@@ -68,21 +68,41 @@ final class EngineIntegrationTests: XCTestCase {
         for path in ["../escape", "/tmp/escape", "dir/../../escape", "C:\\escape"] { XCTAssertFalse(ArchiveEngine.safePath(path)) }
         let invalid = try file("invalid.rar", "not an archive")
         XCTAssertThrowsError(try ArchiveEngine.repack(invalid, to: folder.appendingPathComponent("invalid.zip"), format: "zip"))
-        try FileManager.default.createSymbolicLink(at: directory.appendingPathComponent("link"), withDestinationURL: URL(fileURLWithPath: "/etc/passwd"))
+        try FileManager.default.createSymbolicLink(at: directory.appendingPathComponent("link"), withDestinationURL: try file("sentinel", "fixture"))
         XCTAssertThrowsError(try ArchiveEngine.zipDirectory(directory, to: folder.appendingPathComponent("unsafe.zip")))
     }
-    func testRARInputAndWorkerWriteBoundary() async throws {
+    func testRARDecode() throws {
         let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Fixtures/regular-files.rar")
         let output = folder.appendingPathComponent("rar-export.zip")
         try ArchiveEngine.repack(fixture, to: output, format: "zip")
         XCTAssertNotNil(try ArchiveEngine.readEntries(output)["test.txt"])
-        let outside = folder.deletingLastPathComponent().appendingPathComponent("miracle-write-boundary-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: outside) }
+    }
+    func testWorkerErrorClassification() throws {
+        XCTAssertThrowsError(try ProcessRunner.classify(status: 71, diagnostic: "sandbox-exec: sandbox_apply: Operation not permitted")) {
+            XCTAssertTrue($0 is WorkerInfrastructureError)
+        }
+        XCTAssertEqual(try ProcessRunner.classify(status: 1, diagnostic: "Invalid input"), .failed)
+        XCTAssertEqual(try ProcessRunner.classify(status: 1, diagnostic: "ffmpeg: sandbox_apply:"), .failed)
+        XCTAssertEqual(try ProcessRunner.classify(status: 1, diagnostic: "touch: file: Operation not permitted"), .denied)
+    }
+    func testWorkerWriteBoundary() async throws {
+        let touch = URL(fileURLWithPath: "/usr/bin/touch")
+        let worker = folder.appendingPathComponent("worker")
+        try FileManager.default.createDirectory(at: worker, withIntermediateDirectories: false)
+        let inside = worker.appendingPathComponent("allowed")
         do {
-            try await ProcessRunner.run(URL(fileURLWithPath: "/usr/bin/touch"), arguments: [outside.path], directory: folder)
-            XCTFail("Worker must not write outside its private job directory")
-        } catch { XCTAssertTrue(error is AppError) }
-        XCTAssertFalse(FileManager.default.fileExists(atPath: outside.path))
+            try await ProcessRunner.run(touch, arguments: [inside.path], directory: worker)
+            guard FileManager.default.fileExists(atPath: inside.path) else { return XCTFail("Allowed write missing") }
+            // The outside path is still inside this test's private fixture directory.
+            let outside = folder.appendingPathComponent("outside")
+            try Data().write(to: outside, options: .withoutOverwriting)
+            try FileManager.default.removeItem(at: outside)
+            let outcome = try await ProcessRunner.execute(touch, arguments: [outside.path], directory: worker)
+            XCTAssertEqual(outcome, .denied, "Expected an explicit write denial from touch")
+            XCTAssertFalse(FileManager.default.fileExists(atPath: outside.path))
+        } catch let error as WorkerInfrastructureError {
+            throw XCTSkip(error.description)
+        }
     }
     func testEPUBSpineOrderAndTextRoundTrip() async throws {
         let output = folder.appendingPathComponent("fixture.epub")
@@ -150,7 +170,7 @@ final class EngineIntegrationTests: XCTestCase {
             try await ProcessRunner.run(URL(fileURLWithPath: "/bin/sleep"), arguments: ["30"], directory: work)
         }
         try await Task.sleep(for: .milliseconds(150)); task.cancel()
-        do { try await task.value; XCTFail("Cancelled worker must stop") } catch is CancellationError {} catch { XCTFail("Unexpected error: \(error)") }
+        do { try await task.value; XCTFail("Cancelled worker must stop") } catch is CancellationError {}
         XCTAssertLessThan(Date().timeIntervalSince(start), 3)
         XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: work.path).isEmpty)
     }

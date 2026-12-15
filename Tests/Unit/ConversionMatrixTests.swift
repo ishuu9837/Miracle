@@ -3,11 +3,16 @@ import AppKit
 @testable import Miracle
 
 /// Opt-in slow audit of each requested canonical pair, using generated fixtures.
-/// Run with MIRACLE_FULL_MATRIX_REPORT=/absolute/path/results.csv Scripts/test.sh.
+/// Run with bash Scripts/test-packaged.sh matrix.
 final class ConversionMatrixTests: XCTestCase {
     func testFullRequestedMatrix() async throws {
         guard let report = ProcessInfo.processInfo.environment["MIRACLE_FULL_MATRIX_REPORT"] else {
             throw XCTSkip("Set MIRACLE_FULL_MATRIX_REPORT to run the complete fixture audit.")
+        }
+        let reportURL = URL(fileURLWithPath: report).standardizedFileURL.resolvingSymlinksInPath()
+        let temp = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        guard reportURL.path.hasPrefix(temp.path + "/"), reportURL.lastPathComponent == "matrix.csv" else {
+            throw POSIXError(.EPERM)
         }
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("miracle-matrix-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -109,6 +114,8 @@ final class ConversionMatrixTests: XCTestCase {
                         XCTAssertFalse(results.isEmpty)
                         for output in results { try await validate(output, format: target, category: category, directory: job) }
                         rows.append("\(categoryName),\(source),\(target),PASS,Generated fixture exported and output reopened")
+                    } catch let error as WorkerInfrastructureError {
+                        throw error
                     } catch {
                         failures.append("\(categoryName).\(source).\(target)")
                         rows.append("\(categoryName),\(source),\(target),FAIL,\(String(describing: error).replacingOccurrences(of: ",", with: ";").replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\"", with: "'"))")
@@ -117,7 +124,7 @@ final class ConversionMatrixTests: XCTestCase {
                 }
             }
         }
-        try rows.joined(separator: "\n").appending("\n").write(toFile: report, atomically: true, encoding: .utf8)
+        try Data((rows.joined(separator: "\n") + "\n").utf8).write(to: reportURL, options: .withoutOverwriting)
         XCTAssertEqual(checked, 230)
         // The requested GIF → MP3 pair has no possible audio source. Any other
         // failure is unexpected and must fail the audit after its report is saved.

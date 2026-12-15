@@ -83,12 +83,20 @@ open Miracle.xcodeproj
 Choose the **Miracle** scheme and **My Mac** in Xcode, then run. Build scripts fetch pinned, checksum-verified engines; runtime conversions use local engines. Intel Macs are outside the Mac build's supported scope.
 
 ```sh
-Scripts/test.sh
-# Optional generated-fixture catalog audit:
-MIRACLE_FULL_MATRIX_REPORT="$PWD/Docs/CONVERSION_RESULTS.csv" Scripts/test.sh
+bash Scripts/test-native.sh
+bash Scripts/test-native.sh heic
+bash Scripts/test-packaged.sh recovery
+# Run the following from normal Terminal with Miracle.app installed.
+export MIRACLE_APP="/Applications/Miracle.app"
+bash Scripts/test-packaged.sh containment
+bash Scripts/test-packaged.sh workers
+bash Scripts/test-packaged.sh matrix
+bash Scripts/test-cross-volume.sh
 # Ad-hoc signed test DMG, with a strict <270 MB download gate:
 Scripts/build-dmg.sh
 ```
+
+The native suite uses in-process tests. HEIC has a separate diagnostic. Recovery launches disposable XCTest children. Packaged workers and the matrix require a successful inside write followed by an explicit outside denial under the production sandbox. Both paths are in a temporary test directory. Exit 78 means infrastructure prevented verification. A skipped test never satisfies a script gate. The matrix prints its CSV before removing the temporary checkout. See [the verification notes](Docs/COVERAGE.md).
 
 ### Windows / .NET
 

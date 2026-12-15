@@ -25,7 +25,7 @@ The catalog-count test checks every canonical source against the actual native c
 
 The full audit exported generated fixtures and reopened the results, using media decoding, native image/PDF loading and office package inspection. It records failed routes explicitly. It does not certify arbitrary damaged, encrypted or complex real-world documents. Tests also validate 300-DPI metadata, output rollback and cancellation. Pages routes still need an environment with Apple Pages.
 
-Reproduce the full audit with `MIRACLE_FULL_MATRIX_REPORT="$PWD/Docs/CONVERSION_RESULTS.csv" Scripts/test.sh`. Run `Scripts/audit-capabilities.py` to regenerate the requested catalog; that script counts registrations and does not run conversions.
+Reproduce the full audit with `bash Scripts/test-packaged.sh matrix`. Run `Scripts/audit-capabilities.py` to regenerate the requested catalog; that script counts registrations and does not run conversions.
 
 Pages export needs Apple Pages installed and an Automation approval; Pages is absent on this Mac. PDF office exports are best-effort: DOCX/text outputs reflow text (OCR when needed), XLSX exports Page/Text columns rather than reconstructed tables, PPTX creates one slide per page. Document conversions other than direct office → PDF are text-first. Legacy resource-fork text clippings may require exporting TXT first. CSV/TSV export uses the first spreadsheet sheet. GZIP archive export is .tar.gz. RAR is input-only; unsafe links and paths are rejected.
 
@@ -42,3 +42,19 @@ All six requested actions are implemented: AirDrop, Float, Copy, Move, Copy Path
 ## Build and release limits
 
 Apple Silicon is the only supported build and runtime platform; Intel is outside scope. Test DMGs are ad-hoc signed, not Developer ID signed or notarized. See INSTALL.txt and THIRD_PARTY.md for installation and redistribution limitations.
+
+## Mac test groups
+
+Run from the project root. Each driver builds a disposable checkout with temporary home, application support and caches. Like Scripts/test.sh, SwiftPM disables its manifest sandbox so it can evaluate Package.swift on restricted hosts. This does not change ProcessRunner. There is no unsandboxed worker path.
+
+| Command | Checks |
+|---|---|
+| bash Scripts/test-native.sh | 45 in-process cases, including RAR decode, rollback and error classification. No engine binaries are copied. |
+| bash Scripts/test-native.sh heic | Matrix SVG to PNG to JPEG and HEIC. On failure, two ImageIO memory controls and HEVC session creation. |
+| bash Scripts/test-packaged.sh recovery | Two child-process interruption cases, independent of conversion engines. |
+| bash Scripts/test-packaged.sh containment | The production sandbox must allow a private write and explicitly deny a sibling write. |
+| bash Scripts/test-packaged.sh workers | Containment followed by seven worker tests using engines copied from MIRACLE_APP (default /Applications/Miracle.app). |
+| bash Scripts/test-packaged.sh matrix | Containment, HEIC probe, then 230 registrations. Prints the generated CSV on completion, including product failures. |
+| bash Scripts/test-cross-volume.sh | Separate APFS image in normal Terminal. Never run automatically. |
+
+Exit 78 marks an incomplete group due to infrastructure. A failed assertion, a missing pass, or a build failure also returns nonzero. Check the logs for concurrent product errors. A zero from XCTest alone with skips cannot certify a group. The matrix distinguishes conditional Pages entries and the expected silent GIF audio limitation. A completed matrix does not imply 230 successful conversions. No host policy changes are required or recommended.

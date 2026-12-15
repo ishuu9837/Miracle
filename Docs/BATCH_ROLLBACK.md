@@ -14,6 +14,6 @@ The next launch checks unfinished journals. It leaves changed or unverifiable fi
 
 ## Regression coverage
 
-Run the focused SwiftPM XCTest class `BatchCommitTests` in an isolated checkout under a new private temporary directory with temporary HOME, CFFIXED_USER_HOME and TMPDIR. The suite checks the root and builds its own inputs. The child-process crash test terminates only its disposable XCTest process. The cross-volume test skips unless a distinct temporary filesystem is mounted at `$TMPDIR/miracle-test-volume`. Disk-full testing injects ENOSPC at a publication boundary.
+Run the focused SwiftPM XCTest class `BatchCommitTests` in an isolated checkout under a new private temporary directory with temporary HOME, CFFIXED_USER_HOME and TMPDIR. The suite checks the root and builds its own inputs. The child-process crash test terminates only its disposable XCTest process. The cross-volume test skips unless a distinct temporary filesystem is mounted at `miracle-test-volume` under Foundation’s effective temporary directory, which can differ from TMPDIR. Use `bash Scripts/test-cross-volume.sh` in normal Terminal. Disk-full testing injects ENOSPC at a publication boundary.
 
 M0.1 changes zero conversion pairs and zero tools. Keep the existing catalogs unchanged. Require real cross-volume testing and the separate M0.2 production sandbox run before a hotfix release.

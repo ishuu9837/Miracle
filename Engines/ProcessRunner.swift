@@ -1,9 +1,40 @@
 import Foundation
 
+struct WorkerInfrastructureError: LocalizedError, CustomStringConvertible {
+    let description: String
+    var errorDescription: String? { description }
+
+    init(_ reason: String) {
+        description = "MIRACLE_INFRASTRUCTURE: " + reason
+    }
+}
+
 /// Executes only fixed engine paths with argument arrays, never through a shell.
 /// Output goes to private files so a full pipe cannot deadlock a converter.
 struct ProcessRunner {
     static func run(_ executable: URL, arguments: [String], directory: URL, timeout: TimeInterval = 600) async throws {
+        guard try await execute(executable, arguments: arguments, directory: directory, timeout: timeout) == .success else {
+            throw AppError.engine("This file could not be converted. It may be damaged, protected, or use an unsupported codec.")
+        }
+    }
+
+    enum Outcome { case success, denied, failed }
+
+    static func classify(status: Int32, diagnostic: String) throws -> Outcome {
+        guard status != 0 else { return .success }
+        // Only classify the launcher's own diagnostic. Never expose worker logs or filenames.
+        if diagnostic.hasPrefix("sandbox-exec: sandbox_apply:") {
+            let reason = diagnostic == "sandbox-exec: sandbox_apply: Operation not permitted" ? "Operation not permitted" : "failed"
+            throw WorkerInfrastructureError("sandbox-exec sandbox_apply: \(reason) (exit \(status)).")
+        }
+        if diagnostic.hasPrefix("touch: ") &&
+            (diagnostic.hasSuffix(": Operation not permitted") || diagnostic.hasSuffix(": Permission denied")) {
+            return .denied
+        }
+        return .failed
+    }
+
+    static func execute(_ executable: URL, arguments: [String], directory: URL, timeout: TimeInterval = 600) async throws -> Outcome {
         try Task.checkCancellation()
         guard FileManager.default.isExecutableFile(atPath: executable.path) else {
             throw AppError.unsupported("The required conversion engine is missing. Reinstall the complete Miracle app.")
@@ -48,7 +79,7 @@ struct ProcessRunner {
         process.standardOutput = handle; process.standardError = handle
         process.environment = ["PATH": "/usr/bin:/bin", "HOME": directory.path, "TMPDIR": directory.path,
                                "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8", "OMP_NUM_THREADS": "2"]
-        do { try process.run() } catch { throw AppError.engine("The conversion engine could not start. Reinstall Miracle and try again.") }
+        do { try process.run() } catch { throw WorkerInfrastructureError("Could not start /usr/bin/sandbox-exec.") }
         let deadline = Date().addingTimeInterval(timeout)
         while process.isRunning {
             if Task.isCancelled || Date() > deadline {
@@ -62,8 +93,11 @@ struct ProcessRunner {
             try? await Task.sleep(for: .milliseconds(60))
         }
         try Task.checkCancellation()
-        guard process.terminationStatus == 0 else {
-            throw AppError.engine("This file could not be converted. It may be damaged, protected, or use an unsupported codec.")
-        }
+        if process.terminationStatus == 0 { return .success }
+        let reader = try FileHandle(forReadingFrom: log)
+        defer { try? reader.close() }
+        let prefix = try reader.read(upToCount: 4096) ?? Data()
+        return try classify(status: process.terminationStatus,
+                            diagnostic: String(decoding: prefix, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))
     }
 }
