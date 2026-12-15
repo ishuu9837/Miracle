@@ -42,13 +42,14 @@ final class HEICProbeTests: XCTestCase {
                     codecType: kCMVideoCodecType_HEVC, encoderSpecification: nil, imageBufferAttributes: nil,
                     compressedDataAllocator: nil, outputCallback: nil, refcon: nil, compressionSessionOut: &session)
                 print("HEIC probe: \(input.width)x\(input.height) memory finalize=\(finalized) bytes=\(data.length) HEVC create=\(status)")
-                if !finalized && data.length == 0 && status == kVTInvalidSessionErr { unavailable += 1 }
+                if !finalized && data.length == 0 && (status == kVTInvalidSessionErr || status == kVTCouldNotFindVideoEncoderErr) { unavailable += 1 }
                 if let session {
                     print("HEIC probe: HEVC prepare=\(VTCompressionSessionPrepareToEncodeFrames(session))")
                     VTCompressionSessionInvalidate(session)
                 }
             }
             if unavailable == 2 {
+                XCTAssertFalse(CapabilityRegistry.options(for: [png], mode: .convert).contains { $0.title == "HEIC" })
                 throw XCTSkip("MIRACLE_INFRASTRUCTURE: both ImageIO memory controls failed and HEVC sessions are invalid")
             }
             throw error
