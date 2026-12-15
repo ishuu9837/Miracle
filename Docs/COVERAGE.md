@@ -58,3 +58,18 @@ Run from the project root. Each driver builds a disposable checkout with tempora
 | bash Scripts/test-cross-volume.sh | Separate APFS image in normal Terminal. Never run automatically. |
 
 Exit 78 marks an incomplete group due to infrastructure. A failed assertion, a missing pass, or a build failure also returns nonzero. Check the logs for concurrent product errors. A zero from XCTest alone with skips cannot certify a group. The matrix distinguishes conditional Pages entries and the expected silent GIF audio limitation. A completed matrix does not imply 230 successful conversions. No host policy changes are required or recommended.
+
+### M0 gate review · 14 December 2026
+
+| Gate | Engineering status | Evidence and next check |
+|---|---|---|
+| M0.1 · Rollback | PASS for the hotfix engineering gate | The real second APFS volume test passed and ejected disk4. Serial launch now queues a conversion without blocking the UI. Native tests cover a held journal lock, cancellation and retry. Both interrupted-process tests passed. |
+| M0.2 · Test separation | PASS for the hotfix engineering gate | 47 native tests passed locally. Normal Terminal passed containment twice, all seven workers, both HEIC probes and the complete historical matrix. No mandatory test skipped. |
+| M0.3 · Performance and privacy | Not started | Await explicit continuation. Existing publication timings cover only a part of S-5. |
+| M0.4 · Core spike | Not started | After M0.3. Swift remains the default. |
+| M0.5 · Release automation | Not started | After M0.4. Keep the maintenance release separate. |
+| v0.3.1 · Public distribution | BLOCKED | Verify Developer ID signing including nested engines, notarization and stapling, exact FFmpeg/x264/x265 corresponding source, build scripts and notices, and a clean installation with Gatekeeper and smoke tests. |
+
+The Terminal transcript identifies macOS 27.2.1 (26B131), arm64. It predates the launch queue change and does not contain a commit hash. The two new queue tests and updated native and recovery suites ran locally after that change. Repeat the four Terminal checks on the exact release candidate before shipping. No release candidate was built.
+
+The matrix has 230 unique registrations. The 215 PASS, 1 FAIL and 14 UNAVAILABLE records match Docs/CONVERSION_RESULTS.csv in all five fields and row order. Tests/Unit/ConversionMatrixTests.swift expects the silent GIF → MP3 failure and marks every Pages route unavailable without checking installation. Real Pages import and export and the installed-app PNG → HEIC result remain UNVERIFIED. There was no observed regression or need for a sandbox or codec change.

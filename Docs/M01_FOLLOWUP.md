@@ -40,3 +40,12 @@ proc_pid_rusage attributes disk I/O to the process. Caching, writeback and APFS 
 Run bash Scripts/test-cross-volume.sh from the checkout in ordinary Terminal. It derives all temporary environment variables, creates a sparse APFS image, attaches it at the Foundation temp mount expected by the test and detaches on exit. A skip, attach failure or missing pass is UNVERIFIED. Do not run inside Codex. A failed detach preserves the image for manual cleanup.
 
 Launch recovery operates on recorded private slots only. Unlogged scratch, unverified partial writes and changed data are deliberately left alone. Review warnings before deleting anything.
+
+## Mac upgrade plan amendments
+
+**S-5 publication baseline · M0.1** — Median of three paired trials on the M5 MacBook Air with 16 GB RAM and APFS. Two SHA-256 passes cost 2,006.07 ms for one 2 GiB file and 21.61 ms for 100 × 64 KiB. Total publication with cloning took 2,009.93 ms and 63.31 ms respectively. The paired v0.3.0-equivalent resolver took 0.237 ms and 18.93 ms. Both checks remain required. Keep publication in the end-to-end measurement and report its cost separately. Conversion throughput and S-5 target attainment remain UNVERIFIED. See Docs/M01_FOLLOWUP.md and Scripts/benchmark-publication.sh.
+
+### M2a exit requirements
+
+- **Before enabling concurrency**, replace the directory-wide lock in Core/Output/CommitJournal.swift with independent exclusive locks keyed by immutable job ID. Recovery must take the same job lock, skip live owners and reconcile abandoned work exactly once. Keep exclusive destination publication and identity checks across jobs. Block concurrent scheduling until tests cover simultaneous unrelated jobs, competing final names, cancellation, worker death and relaunch during commit. Retain the serial fallback.
+- **Typed encoder errors** belong in the M2a engine adapter and UI mapping. Add encoderUnavailable(format, underlyingStatus) only when the encoder reports unavailability or a capability probe confirms it. A false ImageIO finalize result alone is inconclusive. Distinguish verified ENOSPC, permission errors, invalid input and unknown encoding errors. Show the format and an actionable retry message through App/AppModel.swift. Test all cases, including a healthy HEIC round trip. No codec fallback or change to Engines/Image/ImageEngine.swift in M0.
