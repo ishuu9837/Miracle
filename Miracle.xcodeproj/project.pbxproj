@@ -82,11 +82,12 @@ B0F76E31BE4F42D79CE12BA5 = { isa = PBXFileReference; lastKnownFileType = sourcec
 2E4820A4F3878489DED100A2 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MiracleTests.swift"; sourceTree = "<group>"; };
 13DF0EAC1C16961A46863343 = { isa = PBXGroup; children = (0AC815216ADDCBBDFE93902F, 59E0F7ADCEF413ED3435B18B, 4C2393B0A62450D645624BED, B0F76E31BE4F42D79CE12BA5, 2E4820A4F3878489DED100A2,); path = "Unit"; sourceTree = "<group>"; };
 6DC4FAD667A85B8567F612FB = { isa = PBXGroup; children = (60BA4B177ECD1ADBE0F0F1A6, 13DF0EAC1C16961A46863343,); path = "Tests"; sourceTree = "<group>"; };
+BB122BA11C93E7D291245306 = { isa = PBXFileReference; lastKnownFileType = text; path = "BATCH_ROLLBACK.md"; sourceTree = "<group>"; };
 63AC94337A3533F7BA72E743 = { isa = PBXFileReference; lastKnownFileType = text; path = "COVERAGE.md"; sourceTree = "<group>"; };
 1FE82EF84422E1B9F5BF5365 = { isa = PBXFileReference; lastKnownFileType = text; path = "IMPLEMENTATION.md"; sourceTree = "<group>"; };
 28A23A691D5452651160E710 = { isa = PBXFileReference; lastKnownFileType = text; path = "INSTALL.txt"; sourceTree = "<group>"; };
 641229B9E1985CD09A4FC146 = { isa = PBXFileReference; lastKnownFileType = text; path = "THIRD_PARTY.md"; sourceTree = "<group>"; };
-C9740FDFA314A18420334661 = { isa = PBXGroup; children = (63AC94337A3533F7BA72E743, 1FE82EF84422E1B9F5BF5365, 28A23A691D5452651160E710, 641229B9E1985CD09A4FC146,); path = "Docs"; sourceTree = "<group>"; };
+C9740FDFA314A18420334661 = { isa = PBXGroup; children = (BB122BA11C93E7D291245306, 63AC94337A3533F7BA72E743, 1FE82EF84422E1B9F5BF5365, 28A23A691D5452651160E710, 641229B9E1985CD09A4FC146,); path = "Docs"; sourceTree = "<group>"; };
 681C948D238C526E9E3424E0 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Miracle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 F739566ED5280322FF98A798 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiracleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 0A3E27B8CA818264D75C8D81 = { isa = PBXGroup; children = (681C948D238C526E9E3424E0, F739566ED5280322FF98A798,); name = Products; sourceTree = "<group>"; };

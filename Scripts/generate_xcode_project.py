@@ -15,19 +15,30 @@ def obj(object_name, isa, **fields):
 def array(items): return '(' + ', '.join(items) + (',' if items else '') + ')'
 def settings(values): return '{ ' + ' '.join(k+' = '+q(v)+';' for k,v in values.items()) + ' }'
 
+# Keep a stable project before fetching engines or materializing sparse assets.
+resource_folders = {'AppIcon.iconset', 'Engines', 'Licenses'}
+
 def group(path):
     children=[]
-    for item in sorted((root/path).iterdir(), key=lambda x:(x.is_file(),x.name)):
+    items = set((root/path).iterdir())
+    if path == Path('Resources'):
+        items.update(root/path/name for name in resource_folders)
+    if path == Path('Tests/Fixtures'):
+        items.add(root/path/'sample.png')
+    def folder(item):
+        return item.is_dir() or (path == Path('Resources') and item.name in resource_folders)
+    for item in sorted(items, key=lambda x:(not folder(x), x.name)):
         rel = item.relative_to(root)
         if rel == Path("Docs/SOURCE_REQUIREMENTS.txt"): continue
-        if item.is_dir() and path == Path('Resources'):
+        if folder(item) and path == Path('Resources'):
             children.append(obj('file:'+str(rel), 'PBXFileReference', lastKnownFileType='folder', path=q(item.name), sourceTree=q('<group>')))
         elif item.is_dir(): children.append(group(rel))
         elif item.suffix in ('.swift','.plist','.md','.txt','.png','.icns'):
             typ={'.swift':'sourcecode.swift','.plist':'text.plist.xml','.png':'image.png','.icns':'image.icns'}.get(item.suffix,'text')
             children.append(obj('file:'+str(rel),'PBXFileReference',lastKnownFileType=typ,path=q(item.name),sourceTree=q('<group>')))
     return obj('group:'+str(path),'PBXGroup',children=array(children),path=q(path.name),sourceTree=q('<group>'))
-folders=['App','Core','Engines','Services','Features','Persistence','Shared','Resources','Tests','Docs']
+app_folders = ['App','Core','Engines','Services','Features','Persistence','Shared']
+folders = app_folders + ['Resources','Tests','Docs']
 groups=[group(Path(x)) for x in folders]
 app_product=obj('app-product','PBXFileReference',explicitFileType='wrapper.application',includeInIndex='0',path='Miracle.app',sourceTree='BUILT_PRODUCTS_DIR')
 test_product=obj('test-product','PBXFileReference',explicitFileType='wrapper.cfbundle',includeInIndex='0',path='MiracleTests.xctest',sourceTree='BUILT_PRODUCTS_DIR')
@@ -36,9 +47,11 @@ main=obj('main-group','PBXGroup',children=array(groups+[products]),sourceTree=q(
 def sources(name, paths):
     entries=[]
     for path in paths:
+        if ident('file:'+str(path)) not in objects:
+            raise ValueError(f"Missing Xcode source reference for {path}")
         entries.append(obj('build:'+str(path),'PBXBuildFile',fileRef=ident('file:'+str(path))))
     return obj(name,'PBXSourcesBuildPhase',buildActionMask='2147483647',files=array(entries),runOnlyForDeploymentPostprocessing='0')
-app_paths=sorted(p.relative_to(root) for folder in folders[:7] for p in (root/folder).rglob('*.swift'))
+app_paths=sorted(p.relative_to(root) for folder in app_folders for p in (root/folder).rglob('*.swift'))
 test_paths=sorted(p.relative_to(root) for p in (root/'Tests/Unit').rglob('*.swift'))
 app_sources=sources('app-sources',app_paths)
 test_sources=sources('test-sources',test_paths)
