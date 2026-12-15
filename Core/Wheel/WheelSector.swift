@@ -4,13 +4,14 @@ import SwiftUI
 struct WheelSector: Shape {
     let index: Int
     let count: Int
+    var hub: CGFloat? = nil
 
     func path(in rect: CGRect) -> Path {
         guard rect.width > 16, rect.height > 16 else { return Path() }
         let center = CGPoint(x: rect.midX, y: rect.midY)
         let outer = min(rect.width, rect.height) / 2 - 8
-        let inner = outer * 0.37
-        let corner: CGFloat = 12
+        let inner = hub ?? outer * 0.37
+        let corner: CGFloat = min(12, inner * 0.24)
         let step = 2 * Double.pi / Double(max(count, 1))
         let start = -Double.pi / 2 + Double(index) * step - step / 2 + 0.018
         let end = start + step - 0.036
