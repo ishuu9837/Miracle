@@ -16,7 +16,7 @@ struct ProgressHUD: View {
         VStack(alignment: .leading, spacing: DesignTokens.spacing) {
             HStack(spacing: 12) {
                 Image(systemName: model.running ? "arrow.triangle.2.circlepath" : model.failed ? "exclamationmark.triangle" : "checkmark.circle.fill")
-                    .font(.title2).foregroundStyle(model.failed ? .red : model.running ? .blue : .green)
+                    .font(.title2).foregroundStyle(model.failed ? .red : model.running ? MiracleTheme.selected : MiracleTheme.text)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(model.message).font(.headline)
                     if model.failed && model.detail.contains("\n") {
@@ -38,6 +38,9 @@ struct ProgressHUD: View {
             }
             if !model.outputs.isEmpty {
                 HStack {
+                    if let file=model.outputs.first {Image(nsImage:NSWorkspace.shared.icon(forFile:file.path)).resizable().frame(width:26,height:26)}
+                    Text(model.sizeSummary).font(.caption.monospacedDigit()).lineLimit(1)
+                    Spacer()
                     Button("Reveal in Finder", action: revealOutputs)
                     Button("Open", action: openOutput)
                 }

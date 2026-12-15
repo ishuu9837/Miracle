@@ -26,7 +26,7 @@ struct ShelfView: View {
                                 Spacer()
                                 Button { model.shelf.removeAll { $0 == url } } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
                                     .buttonStyle(.plain).accessibilityLabel("Remove \(url.lastPathComponent) from shelf")
-                            }.padding(8).background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
+                            }.padding(8).background(.quaternary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                                 .onDrag { NSItemProvider(contentsOf: url) ?? NSItemProvider() }
                                 .contextMenu {
                                     Button("Reveal in Finder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
@@ -38,7 +38,7 @@ struct ShelfView: View {
             }
             Text("Drag a file back out whenever you need it.").font(DesignTokens.caption).foregroundStyle(.secondary)
         }.padding(DesignTokens.spacing).frame(width: 320)
-            .background(targeted ? Color.green.opacity(0.1) : Color.clear)
+            .background(targeted ? MiracleTheme.selected.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 22,style:.continuous))
             .onDrop(of: [.fileURL], isTargeted: $targeted) { providers in
                 receiveFiles(providers) { urls in for url in urls where !model.shelf.contains(url) { model.shelf.append(url) } }
                 return true
