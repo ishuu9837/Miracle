@@ -1,0 +1,16 @@
+Miracle 2.1 preview • Offline typesetting
+
+SwiftLaTeX v20022022, GNU Affero General Public License v3 (see LICENSE).
+https://github.com/SwiftLaTeX/SwiftLaTeX/releases/tag/v20022022
+The accompanying Xcode archive includes the engine source under ThirdParty.
+The application supplies an offline JavaScriptCore host in env.js and OfflineTeX.swift.
+The host substitutes local WebAssembly instantiation at runtime.
+SwiftLaTeX format files come from https://github.com/SwiftLaTeX/Texlive-Ondemand
+TeX Live data and fonts retain their individual package licenses.
+https://tug.org/texlive/copying.html
+Runtime archives are from https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/
+The 2019 packages take precedence over 2021 files with matching names.
+2019 tlnet-final/archive/
+amscls.tar.xz amsmath.tar.xz atbegshi.tar.xz atveryend.tar.xz auxhook.tar.xz beamer.tar.xz bigintcalc.tar.xz bitset.tar.xz dvipdfmx.tar.xz epstopdf-pkg.tar.xz etexcmds.tar.xz etoolbox.tar.xz extsizes.tar.xz filehook.tar.xz fontspec.tar.xz geometry.tar.xz gettitlestring.tar.xz graphics-cfg.tar.xz graphics-def.tar.xz graphics.tar.xz hycolor.tar.xz hyperref.tar.xz iftex.tar.xz infwarerr.tar.xz intcalc.tar.xz kvdefinekeys.tar.xz kvoptions.tar.xz kvsetkeys.tar.xz l3backend.tar.xz l3kernel.tar.xz l3packages.tar.xz latex-fonts.tar.xz latex.tar.xz latexconfig.tar.xz letltxmacro.tar.xz listings.tar.xz ltxcmds.tar.xz luatexbase.tar.xz microtype.tar.xz ms.tar.xz oberdiek.tar.xz pdfescape.tar.xz pdftexcmds.tar.xz pgf.tar.xz refcount.tar.xz rerunfilecheck.tar.xz sansmathaccent.tar.xz stringenc.tar.xz tools.tar.xz translator.tar.xz unicode-math.tar.xz uniquecounter.tar.xz xcolor.tar.xz xetex.tar.xz xetexconfig.tar.xz xkeyval.tar.xz xstring.tar.xz
+2021 tlnet-final/archive/
+amsfonts.tar.xz amsmath.tar.xz atbegshi.tar.xz atveryend.tar.xz auxhook.tar.xz beamer.tar.xz bibtex.tar.xz bigintcalc.tar.xz bitset.tar.xz booktabs.tar.xz caption.tar.xz cm.tar.xz colorprofiles.tar.xz dvipdfmx.tar.xz ec.tar.xz epstopdf-pkg.tar.xz etoolbox.tar.xz fancyhdr.tar.xz fancyvrb.tar.xz float.tar.xz fontspec.tar.xz geometry.tar.xz gettitlestring.tar.xz graphics-cfg.tar.xz graphics-def.tar.xz graphics.tar.xz grfext.tar.xz hycolor.tar.xz hyperref.tar.xz iftex.tar.xz infwarerr.tar.xz intcalc.tar.xz kpathsea.tar.xz kvdefinekeys.tar.xz kvoptions.tar.xz kvsetkeys.tar.xz l3backend.tar.xz l3kernel.tar.xz l3packages.tar.xz latex-bin.tar.xz latex-fonts.tar.xz latex.tar.xz latexconfig.tar.xz letltxmacro.tar.xz listings.tar.xz lm-math.tar.xz lm.tar.xz ltxcmds.tar.xz luatexbase.tar.xz microtype.tar.xz natbib.tar.xz oberdiek.tar.xz parskip.tar.xz pdfescape.tar.xz pdftex.tar.xz pdftexcmds.tar.xz pgf.tar.xz refcount.tar.xz rerunfilecheck.tar.xz setspace.tar.xz stringenc.tar.xz tex-ini-files.tar.xz texlive-scripts.tar.xz times.tar.xz tools.tar.xz translator.tar.xz unicode-data.tar.xz unicode-math.tar.xz uniquecounter.tar.xz url.tar.xz xcolor.tar.xz xetex.tar.xz xetexconfig.tar.xz xkeyval.tar.xz
