@@ -1,0 +1,550 @@
+Report position,Reference name,Reference test type,Reference result (website only),Miracle ID,Miracle tool,Catalog mapping
+1,Photo Editor,SCREENSHOT-ONLY,PASS,74,Photo Editor,Direct
+2,Screenshot Studio,SCREENSHOT-ONLY,PASS,88,Screenshot Studio,Direct
+3,Image Compressor,SCREENSHOT-ONLY,PASS,43,Image Compressor,Direct
+4,Image Converter,SCREENSHOT-ONLY,PASS,44,Image Converter,Direct
+5,Image Resizer,SCREENSHOT-ONLY,PASS,52,Image Resizer,Direct
+6,Image Cropper,SCREENSHOT-ONLY,PASS,45,Image Cropper,Direct
+7,Image Rotator,SCREENSHOT-ONLY,PASS,53,Image Rotator,Direct
+8,Image Metadata,SCREENSHOT-ONLY,PASS,50,Image Metadata & EXIF,Direct
+9,Remove Metadata,SCREENSHOT-ONLY,PASS,50,Image Metadata & EXIF,Merged
+10,Image Optimizer,SCREENSHOT-ONLY,PASS,51,Image Optimizer,Direct
+11,Batch Resize,FULL OPERATIONS,PASS,12,Batch Resize,Direct
+12,Batch Converter,FULL OPERATIONS,PASS,9,Batch Converter,Direct
+13,Batch Compressor,FULL OPERATIONS,PASS,8,Batch Compressor,Direct
+14,Blur & Redact,SCREENSHOT-ONLY,PASS,15,Blur & Redact,Direct
+15,Pixelate,SCREENSHOT-ONLY,PASS,76,Pixelate,Direct
+16,Image Splitter,SCREENSHOT-ONLY,PASS,54,Image Splitter,Direct
+17,Image Combiner,SCREENSHOT-ONLY,PASS,41,Image Combiner,Direct
+18,Contact Sheet,SCREENSHOT-ONLY,PASS,24,Contact Sheet,Direct
+19,Color Extractor,SCREENSHOT-ONLY,PASS,22,Color Extractor,Direct
+20,Palette from Image,SCREENSHOT-ONLY,PASS,70,Palette from Image,Direct
+21,Image Dimensions,SCREENSHOT-ONLY,PASS,46,Image Dimensions,Direct
+22,Image Compare,SCREENSHOT-ONLY,PASS,42,Image Compare,Direct
+23,Image Watermark,SCREENSHOT-ONLY,PASS,59,Image Watermark,Direct
+24,Remove Watermark from Image,SCREENSHOT-ONLY,PASS,84,Object Eraser,Direct
+25,Image Filters,SCREENSHOT-ONLY,PASS,48,Image Filters,Direct
+26,Image Effects,SCREENSHOT-ONLY,PASS,47,Image Effects,Direct
+27,Grayscale Image,SCREENSHOT-ONLY,PASS,36,Grayscale Image,Direct
+28,Sepia Filter,SCREENSHOT-ONLY,PASS,89,Sepia Filter,Direct
+29,Invert Colors,SCREENSHOT-ONLY,PASS,61,Invert Colors,Direct
+30,Duotone Effect,SCREENSHOT-ONLY,PASS,26,Duotone Effect,Direct
+31,Posterize Image,SCREENSHOT-ONLY,PASS,81,Posterize Image,Direct
+32,Black & White Threshold,FULL OPERATIONS,PASS,14,Black & White Threshold,Direct
+33,Emboss Effect,SCREENSHOT-ONLY,PASS,28,Emboss Effect,Direct
+34,Edge Detection,SCREENSHOT-ONLY,PASS,27,Edge Detection,Direct
+35,Photo to Pencil Sketch,SCREENSHOT-ONLY,PASS,75,Photo to Pencil Sketch,Direct
+36,Halftone Generator,SCREENSHOT-ONLY,PASS,38,Halftone Generator,Direct
+37,Pixelate Image,SCREENSHOT-ONLY,PASS,76,Pixelate,Merged
+38,Colorize Image,SCREENSHOT-ONLY,PASS,23,Colorize Image,Direct
+39,Vignette,SCREENSHOT-ONLY,PASS,97,Vignette,Direct
+40,Film Grain,SCREENSHOT-ONLY,PASS,31,Film Grain,Direct
+41,Blur Image,SCREENSHOT-ONLY,PASS,16,Blur Image,Direct
+42,Sharpen Image,SCREENSHOT-ONLY,PASS,90,Sharpen Image,Direct
+43,Gamma Correction,SCREENSHOT-ONLY,PASS,32,Gamma Correction,Direct
+44,Hue Shift,SCREENSHOT-ONLY,PASS,40,Hue Shift,Direct
+45,Solarize,SCREENSHOT-ONLY,PASS,92,Solarize,Direct
+46,Color Blindness Check (Image),SCREENSHOT-ONLY,PASS,20,Color Blindness Check (Image),Direct
+47,Image Viewer,SCREENSHOT-ONLY,PASS,58,Image Viewer,Direct
+48,"Rotate, Flip & Crop (Batch)",SCREENSHOT-ONLY,PASS,86,"Rotate, Flip & Crop (Batch)",Direct
+49,Image Flipper,SCREENSHOT-ONLY,PASS,49,Image Flipper,Direct
+50,Batch Rotate,FULL OPERATIONS,PASS,13,Batch Rotate,Direct
+51,Batch Crop to Ratio,FULL OPERATIONS,PASS,10,Batch Crop to Ratio,Direct
+52,Add Border & Frame,FULL OPERATIONS,PASS,1,Add Border & Frame,Direct
+53,Rounded Corners,SCREENSHOT-ONLY,PASS,87,Rounded Corners,Direct
+54,Circle Crop,SCREENSHOT-ONLY,PASS,19,Circle Crop,Direct
+55,Stitch Screenshots (Vertical),SCREENSHOT-ONLY,PASS,95,Stitch Screenshots (Vertical),Direct
+56,Stitch Images (Side by Side),SCREENSHOT-ONLY,PASS,94,Stitch Images (Side by Side),Direct
+57,Browser Mockup,SCREENSHOT-ONLY,PASS,18,Browser Mockup,Direct
+58,macOS Window Frame,SCREENSHOT-ONLY,PASS,66,macOS Window Frame,Direct
+59,Windows Window Frame,SCREENSHOT-ONLY,PASS,101,Windows Window Frame,Direct
+60,Phone Mockup,SCREENSHOT-ONLY,PASS,73,Phone Mockup,Direct
+61,Laptop Mockup,SCREENSHOT-ONLY,PASS,64,Laptop Mockup,Direct
+62,JPG to PNG,SCREENSHOT-ONLY,PASS,62,JPG to PNG,Direct
+63,HEIC to JPG,SCREENSHOT-ONLY,PASS,39,HEIC to JPG,Direct
+64,PNG to JPG,SCREENSHOT-ONLY,PASS,79,PNG to JPG,Direct
+65,JPG to WebP,SCREENSHOT-ONLY,PASS,63,JPG to WebP,Direct
+66,PNG to WebP,SCREENSHOT-ONLY,PASS,80,PNG to WebP,Direct
+67,WebP to JPG,SCREENSHOT-ONLY,PASS,99,WebP to JPG,Direct
+68,WebP to PNG,SCREENSHOT-ONLY,PASS,100,WebP to PNG,Direct
+69,AVIF to JPG,FULL OPERATIONS,PASS,5,AVIF to JPG,Direct
+70,AVIF to PNG,FULL OPERATIONS,PASS,6,AVIF to PNG,Direct
+71,BMP to PNG,SCREENSHOT-ONLY,PASS,17,BMP to PNG,Direct
+72,GIF to PNG,SCREENSHOT-ONLY,PASS,35,GIF to PNG,Direct
+73,GIF Maker,SCREENSHOT-ONLY,PASS,34,GIF Maker,Direct
+74,Favicon Generator,SCREENSHOT-ONLY,PASS,30,Favicon Generator,Direct
+75,Letter / Emoji Favicon,SCREENSHOT-ONLY,PASS,65,Letter / Emoji Favicon,Direct
+76,Image to ICO,SCREENSHOT-ONLY,PASS,57,Image to ICO,Direct
+77,App Icon Generator,FULL OPERATIONS,PASS,4,App Icon Generator,Direct
+78,Remove Solid Background,SCREENSHOT-ONLY,PASS,83,Remove Solid Background,Direct
+79,Remove White Background,SCREENSHOT-ONLY,PASS,85,Remove White Background,Direct
+80,Signature Extractor,SCREENSHOT-ONLY,PASS,91,Signature Extractor,Direct
+81,Green Screen Remover,SCREENSHOT-ONLY,PASS,37,Green Screen Remover,Direct
+82,Meme Generator,SCREENSHOT-ONLY,PASS,67,Meme Generator,Direct
+83,Add Caption to Image,FULL OPERATIONS,PASS,2,Add Caption to Image,Direct
+84,Add Text to Image,FULL OPERATIONS,PASS,3,Add Text to Image,Direct
+85,Image to ASCII Art,SCREENSHOT-ONLY,PASS,55,Image to ASCII Art,Direct
+86,Sprite Sheet Generator,SCREENSHOT-ONLY,PASS,93,Sprite Sheet Generator,Direct
+87,Placeholder Image Generator,SCREENSHOT-ONLY,PASS,78,Placeholder Image Generator,Direct
+88,Image to Base64,SCREENSHOT-ONLY,PASS,56,Image to Base64,Direct
+89,Batch Image Processor,FULL OPERATIONS,PASS,11,Batch Image Processor,Direct
+90,Images to PDF,SCREENSHOT-ONLY,PASS,60,Images to PDF,Direct
+91,PDF to Images,SCREENSHOT-ONLY,PASS,72,PDF to Images,Direct
+92,Extract PDF Images,SCREENSHOT-ONLY,PARTIAL,29,Extract PDF Images,Direct
+93,SVG to PNG,SCREENSHOT-ONLY,PASS,96,SVG to PNG,Direct
+94,Color Blindness Simulator,SCREENSHOT-ONLY,PASS,21,Color Blindness Simulator,Direct
+95,Background Generator,FULL OPERATIONS,PASS,7,Background Generator,Direct
+96,Mesh Gradient Generator,SCREENSHOT-ONLY,PASS,68,Mesh Gradient Generator,Direct
+97,Pattern Generator,SCREENSHOT-ONLY,PASS,71,Pattern Generator,Direct
+98,Noise Texture Generator,SCREENSHOT-ONLY,PASS,69,Noise Texture Generator,Direct
+99,CSS Pattern Generator,SCREENSHOT-ONLY,PASS,25,CSS Pattern Generator,Direct
+100,GIF Frame Extractor,SCREENSHOT-ONLY,PASS,33,GIF Frame Extractor,Direct
+101,Webcam Photo,SCREENSHOT-ONLY,PASS,98,Webcam Photo,Direct
+102,PDF Editor,SCREENSHOT-ONLY,PASS,128,PDF Editor,Direct
+103,PDF Studio,SCREENSHOT-ONLY,PASS,138,PDF Studio,Direct
+104,PDF Viewer,SCREENSHOT-ONLY,PASS,145,PDF Viewer,Direct
+105,Compress PDF,SCREENSHOT-ONLY,PASS,109,Compress PDF,Direct
+106,Merge PDF,SCREENSHOT-ONLY,PASS,121,Merge PDF,Direct
+107,Split PDF,SCREENSHOT-ONLY,PASS,159,Split PDF,Direct
+108,Extract Pages,SCREENSHOT-ONLY,PASS,115,Extract Pages,Direct
+109,Delete Pages,SCREENSHOT-ONLY,PASS,111,Delete Pages,Direct
+110,Reorder Pages,SCREENSHOT-ONLY,PASS,153,Reorder Pages,Direct
+111,Rotate Pages,SCREENSHOT-ONLY,PASS,157,Rotate Pages,Direct
+112,Duplicate Pages,SCREENSHOT-ONLY,PASS,112,Duplicate Pages,Direct
+113,Reverse Pages,SCREENSHOT-ONLY,PASS,156,Reverse Pages,Direct
+114,Page Organizer,SCREENSHOT-ONLY,PASS,123,Page Organizer,Direct
+115,PDF Annotator,SCREENSHOT-ONLY,PASS,124,PDF Annotator,Direct
+116,Sign PDF,SCREENSHOT-ONLY,PASS,158,Sign PDF,Direct
+117,PDF to Text,SCREENSHOT-ONLY,PASS,142,PDF to Text,Direct
+118,PDF Metadata,SCREENSHOT-ONLY,PASS,131,PDF Metadata,Direct
+119,Remove PDF Metadata,SCREENSHOT-ONLY,PASS,151,Remove PDF Metadata,Direct
+120,PDF Size Analyzer,SCREENSHOT-ONLY,PASS,136,PDF Size Analyzer,Direct
+121,Add Watermark,SCREENSHOT-ONLY,PASS,105,Add Watermark,Direct
+122,Remove PDF Watermark,SCREENSHOT-ONLY,PASS,152,Remove PDF Watermark,Direct
+123,Add Page Numbers,SCREENSHOT-ONLY,PASS,104,Add Page Numbers,Direct
+124,PDF Screenshot,SCREENSHOT-ONLY,PASS,135,PDF Screenshot,Direct
+125,Remove Pages by Range,SCREENSHOT-ONLY,PASS,150,Remove Pages by Range,Direct
+126,Compare PDFs,SCREENSHOT-ONLY,PASS,108,Compare PDFs,Direct
+127,Redact PDF (secure),SCREENSHOT-ONLY,PASS,149,Redact PDF (secure),Direct
+128,PDF Header & Footer,SCREENSHOT-ONLY,PASS,130,PDF Header & Footer,Direct
+129,Add Date to PDF,SCREENSHOT-ONLY,PASS,102,Add Date to PDF,Direct
+130,Bates Numbering,SCREENSHOT-ONLY,PASS,106,Bates Numbering,Direct
+131,Flatten PDF Form,SCREENSHOT-ONLY,PASS,116,Flatten PDF Form,Direct
+132,PDF Structure Inspector,SCREENSHOT-ONLY,PASS,137,PDF Structure Inspector,Direct
+133,PDF Page Counter,SCREENSHOT-ONLY,PASS,132,PDF Page Counter,Direct
+134,PDF Page Size & Orientation,SCREENSHOT-ONLY,PASS,133,PDF Page Size & Orientation,Direct
+135,PDF Version Checker,SCREENSHOT-ONLY,PASS,144,PDF Version Checker,Direct
+136,PDF Font Inspector,SCREENSHOT-ONLY,PASS,129,PDF Font Inspector,Direct
+137,PDF Attachment Extractor,SCREENSHOT-ONLY,PASS,125,PDF Attachment Extractor,Direct
+138,PDF Color Space Inspector,SCREENSHOT-ONLY,PASS,127,PDF Color Space Inspector,Direct
+139,Text to PDF,SCREENSHOT-ONLY,PASS,160,Text to PDF,Direct
+140,Markdown to PDF,SCREENSHOT-ONLY,PASS,119,Markdown to PDF,Direct
+141,Word to PDF,SCREENSHOT-ONLY,PASS,162,Word to PDF,Direct
+142,PowerPoint to PDF,SCREENSHOT-ONLY,PASS,147,PowerPoint to PDF,Direct
+143,Excel to PDF,SCREENSHOT-ONLY,PASS,113,Excel to PDF,Direct
+144,HTML to PDF,SCREENSHOT-ONLY,PASS,117,HTML to PDF,Direct
+145,PDF Word Counter,SCREENSHOT-ONLY,PASS,146,PDF Word Counter,Direct
+146,PDF to HTML,SCREENSHOT-ONLY,PASS,139,PDF to HTML,Direct
+147,PDF Presentation Mode,SCREENSHOT-ONLY,PASS,134,PDF Presentation Mode,Direct
+148,PDF to WebP,SCREENSHOT-ONLY,PASS,143,PDF to WebP,Direct
+149,PDF to JPG,SCREENSHOT-ONLY,PASS,140,PDF to JPG,Direct
+150,PDF to PNG,SCREENSHOT-ONLY,PASS,141,PDF to PNG,Direct
+151,Extract Odd or Even Pages,SCREENSHOT-ONLY,PASS,114,Extract Odd or Even Pages,Direct
+152,Unlock PDF,SCREENSHOT-ONLY,PASS,161,Unlock PDF,Direct
+153,Protect PDF,SCREENSHOT-ONLY,PASS,148,Protect PDF,Direct
+154,Change PDF Password,SCREENSHOT-ONLY,PASS,107,Change PDF Password,Direct
+155,Restrict PDF Permissions,SCREENSHOT-ONLY,PASS,155,Restrict PDF Permissions,Direct
+156,N-up PDF (Pages per Sheet),SCREENSHOT-ONLY,PASS,122,N-up PDF (Pages per Sheet),Direct
+157,PDF Booklet Maker,SCREENSHOT-ONLY,PASS,126,PDF Booklet Maker,Direct
+158,Crop PDF,SCREENSHOT-ONLY,PASS,110,Crop PDF,Direct
+159,Resize PDF Pages,SCREENSHOT-ONLY,PASS,154,Resize PDF Pages,Direct
+160,Add Margins to PDF,SCREENSHOT-ONLY,PASS,103,Add Margins to PDF,Direct
+161,Merge Front & Back Scans,SCREENSHOT-ONLY,PASS,120,Merge Front & Back Scans,Direct
+162,LaTeX Editor,SCREENSHOT-ONLY,PASS,118,LaTeX Editor,Direct
+163,CSV Studio,SCREENSHOT-ONLY,PASS,170,CSV Studio,Direct
+164,JSON Studio,SCREENSHOT-ONLY,PASS,183,JSON Studio,Direct
+165,CSV Analyzer,SCREENSHOT-ONLY,PASS,165,CSV Analyzer,Direct
+166,CSV Cleaner,SCREENSHOT-ONLY,PASS,167,CSV Cleaner,Direct
+167,CSV Charts,SCREENSHOT-ONLY,PASS,166,CSV Charts,Direct
+168,Duplicate Row Finder,SCREENSHOT-ONLY,PASS,175,Duplicate Row Finder,Direct
+169,Missing Value Analyzer,SCREENSHOT-ONLY,PASS,192,Missing Value Analyzer,Direct
+170,Column Splitter,SCREENSHOT-ONLY,PASS,164,Column Splitter,Direct
+171,Column Merger,SCREENSHOT-ONLY,PASS,163,Column Merger,Direct
+172,Sort & Filter Data,SCREENSHOT-ONLY,PASS,196,Sort & Filter Data,Direct
+173,CSV to JSON,SCREENSHOT-ONLY,PASS,171,CSV to JSON,Direct
+174,JSON to CSV,SCREENSHOT-ONLY,PASS,184,JSON to CSV,Direct
+175,JSON Formatter,SCREENSHOT-ONLY,PASS,179,JSON Formatter,Direct
+176,JSON Validator,SCREENSHOT-ONLY,PASS,189,JSON Validator,Direct
+177,JSON Viewer,SCREENSHOT-ONLY,PASS,190,JSON Viewer,Direct
+178,JSON Schema Generator,SCREENSHOT-ONLY,PASS,181,JSON Schema Generator,Direct
+179,JSON Diff,SCREENSHOT-ONLY,PASS,176,JSON Diff,Direct
+180,TSV to CSV,SCREENSHOT-ONLY,PASS,199,TSV to CSV,Direct
+181,CSV to TSV,SCREENSHOT-ONLY,PASS,173,CSV to TSV,Direct
+182,CSV Delimiter Converter,SCREENSHOT-ONLY,PASS,168,CSV Delimiter Converter,Direct
+183,CSV Validator,SCREENSHOT-ONLY,PASS,174,CSV Validator,Direct
+184,CSV Formatter,SCREENSHOT-ONLY,PASS,169,CSV Formatter,Direct
+185,Statistics Calculator,SCREENSHOT-ONLY,PASS,198,Statistics Calculator,Direct
+186,Standard Deviation Calculator,SCREENSHOT-ONLY,PASS,197,Standard Deviation Calculator,Direct
+187,Percentile Calculator,SCREENSHOT-ONLY,PASS,195,Percentile Calculator,Direct
+188,YAML JSON,SCREENSHOT-ONLY,PASS,200,YAML ⇄ JSON,Direct
+189,JSON Minifier,SCREENSHOT-ONLY,PASS,180,JSON Minifier,Direct
+190,JSON Sort Keys,SCREENSHOT-ONLY,PASS,182,JSON Sort Keys,Direct
+191,JSON Flatten,SCREENSHOT-ONLY,PASS,178,JSON Flatten,Direct
+192,JSON Unflatten,SCREENSHOT-ONLY,PASS,188,JSON Unflatten,Direct
+193,JSON Escape,SCREENSHOT-ONLY,PASS,177,JSON Escape,Direct
+194,JSON Unescape,SCREENSHOT-ONLY,PASS,187,JSON Unescape,Direct
+195,JSONPath Tester,SCREENSHOT-ONLY,PASS,191,JSONPath Tester,Direct
+196,JSON to TypeScript,SCREENSHOT-ONLY,PASS,186,JSON to TypeScript,Direct
+197,CSV to SQL INSERT,SCREENSHOT-ONLY,PASS,172,CSV to SQL INSERT,Direct
+198,JSON to SQL INSERT,SCREENSHOT-ONLY,PASS,185,JSON to SQL INSERT,Direct
+199,Mock Data Generator,SCREENSHOT-ONLY,PASS,194,Mock Data Generator,Direct
+200,Mock CSV Generator,SCREENSHOT-ONLY,PASS,193,Mock CSV Generator,Direct
+201,Regex Tester,SCREENSHOT-ONLY,PASS,271,Regex Tester,Direct
+202,Regex Patterns,SCREENSHOT-ONLY,PASS,269,Regex Patterns,Direct
+203,Diff Checker,SCREENSHOT-ONLY,PASS,223,Diff Checker,Direct
+204,JWT Decoder,SCREENSHOT-ONLY,PASS,249,JWT Decoder,Direct
+205,Base64 Encoder,SCREENSHOT-ONLY,PASS,207,Base64 Encoder,Direct
+206,Base64 Decoder,SCREENSHOT-ONLY,PASS,206,Base64 Decoder,Direct
+207,URL Encoder,SCREENSHOT-ONLY,PASS,299,URL Encoder,Direct
+208,URL Decoder,SCREENSHOT-ONLY,PASS,298,URL Decoder,Direct
+209,HTML Encoder,SCREENSHOT-ONLY,PASS,238,HTML Encoder,Direct
+210,HTML Decoder,SCREENSHOT-ONLY,PASS,237,HTML Decoder,Direct
+211,Hash Generator,SCREENSHOT-ONLY,PARTIAL,232,Hash Generator,Direct
+212,UUID Generator,SCREENSHOT-ONLY,PASS,304,UUID Generator,Direct
+213,Nano ID Generator,SCREENSHOT-ONLY,PASS,258,Nano ID Generator,Direct
+214,Timestamp Converter,SCREENSHOT-ONLY,PASS,291,Timestamp Converter,Direct
+215,SQL Formatter,SCREENSHOT-ONLY,PASS,280,SQL Formatter,Direct
+216,SQL Minifier,SCREENSHOT-ONLY,PASS,283,SQL Minifier,Direct
+217,YAML Formatter,SCREENSHOT-ONLY,PASS,309,YAML Formatter,Direct
+218,XML Formatter,SCREENSHOT-ONLY,PASS,307,XML Formatter,Direct
+219,XML Validator,SCREENSHOT-ONLY,PASS,308,XML Validator,Direct
+220,Cron Expression Helper,SCREENSHOT-ONLY,PASS,216,Cron Expression Helper,Direct
+221,HTTP Status Codes,SCREENSHOT-ONLY,PASS,243,HTTP Status Codes,Direct
+222,MIME Type Lookup,SCREENSHOT-ONLY,PASS,255,MIME Type Lookup,Direct
+223,User-Agent Inspector,SCREENSHOT-ONLY,PASS,301,User-Agent Inspector,Direct
+224,Keyboard Inspector,SCREENSHOT-ONLY,PASS,253,Keyboard Inspector,Direct
+225,Hex Encoder,SCREENSHOT-ONLY,PASS,234,Hex Encoder,Direct
+226,Hex Decoder,SCREENSHOT-ONLY,PASS,233,Hex Decoder,Direct
+227,Text Binary,SCREENSHOT-ONLY,PASS,288,Text ⇄ Binary,Direct
+228,Text ASCII Codes,SCREENSHOT-ONLY,PASS,287,Text ⇄ ASCII Codes,Direct
+229,Text Octal,SCREENSHOT-ONLY,PASS,289,Text ⇄ Octal,Direct
+230,Unicode Escape Converter,SCREENSHOT-ONLY,PASS,294,Unicode Escape Converter,Direct
+231,Text Unicode Code Points,SCREENSHOT-ONLY,PASS,290,Text ⇄ Unicode Code Points,Direct
+232,Base32 Encode / Decode,SCREENSHOT-ONLY,PASS,205,Base32 Encode / Decode,Direct
+233,ROT13,SCREENSHOT-ONLY,PASS,272,ROT13,Direct
+234,Morse Code Translator,SCREENSHOT-ONLY,PASS,257,Morse Code Translator,Direct
+235,Unicode Character Inspector,SCREENSHOT-ONLY,PASS,293,Unicode Character Inspector,Direct
+236,URL Parser,SCREENSHOT-ONLY,PASS,300,URL Parser,Direct
+237,URL Cleaner,SCREENSHOT-ONLY,PARTIAL,297,URL Cleaner,Direct
+238,UTM Cleaner,SCREENSHOT-ONLY,PARTIAL,302,UTM Cleaner,Direct
+239,Query String Builder,SCREENSHOT-ONLY,PASS,264,Query String Builder,Direct
+240,Query String Parser,SCREENSHOT-ONLY,PASS,265,Query String Parser,Direct
+241,UTM Link Builder,SCREENSHOT-ONLY,PASS,303,UTM Link Builder,Direct
+242,cURL Converter,SCREENSHOT-ONLY,PASS,221,cURL Converter,Direct
+243,cURL Generator,SCREENSHOT-ONLY,PASS,222,cURL Generator,Direct
+244,fetch() Code Generator,SCREENSHOT-ONLY,PASS,225,fetch() Code Generator,Direct
+245,Axios Code Generator,SCREENSHOT-ONLY,PASS,204,Axios Code Generator,Direct
+246,HTTPie Command Generator,SCREENSHOT-ONLY,PASS,244,HTTPie Command Generator,Direct
+247,HTTP Headers Reference,SCREENSHOT-ONLY,PASS,242,HTTP Headers Reference,Direct
+248,Git Command Reference,SCREENSHOT-ONLY,PASS,228,Git Command Reference,Direct
+249,ASCII Table,SCREENSHOT-ONLY,PASS,203,ASCII Table,Direct
+250,Gitignore Generator,SCREENSHOT-ONLY,PASS,230,Gitignore Generator,Direct
+251,Conventional Commit Builder,SCREENSHOT-ONLY,PASS,215,Conventional Commit Builder,Direct
+252,Git Branch Name Generator,SCREENSHOT-ONLY,PASS,227,Git Branch Name Generator,Direct
+253,SemVer Calculator,SCREENSHOT-ONLY,PASS,275,SemVer Calculator,Direct
+254,SemVer Parser,SCREENSHOT-ONLY,PASS,276,SemVer Parser,Direct
+255,GitHub URL Parser,SCREENSHOT-ONLY,PASS,229,GitHub URL Parser,Direct
+256,SQL INSERT Generator,SCREENSHOT-ONLY,PASS,282,SQL INSERT Generator,Direct
+257,SQL IN Clause Generator,SCREENSHOT-ONLY,PASS,281,SQL IN Clause Generator,Direct
+258,Mock JSON Generator,SCREENSHOT-ONLY,PASS,256,Mock JSON Generator,Direct
+259,HTML Formatter,SCREENSHOT-ONLY,PASS,239,HTML Formatter,Direct
+260,HTML Minifier,SCREENSHOT-ONLY,PASS,240,HTML Minifier,Direct
+261,CSS Formatter,SCREENSHOT-ONLY,PASS,218,CSS Formatter,Direct
+262,CSS Minifier,SCREENSHOT-ONLY,PASS,219,CSS Minifier,Direct
+263,CSS Playground,SCREENSHOT-ONLY,PASS,220,CSS Playground,Direct
+264,Regex Escape,SCREENSHOT-ONLY,PASS,267,Regex Escape,Direct
+265,Regex Splitter,SCREENSHOT-ONLY,PASS,270,Regex Splitter,Direct
+266,Regex Match Extractor,SCREENSHOT-ONLY,PASS,268,Regex Match Extractor,Direct
+267,JWT Generator / Signer,SCREENSHOT-ONLY,PASS,250,JWT Generator / Signer,Direct
+268,Subnet / CIDR Calculator,SCREENSHOT-ONLY,PASS,285,Subnet / CIDR Calculator,Direct
+269,Subnet Splitter,SCREENSHOT-ONLY,PASS,286,Subnet Splitter,Direct
+270,IP Range to CIDR,SCREENSHOT-ONLY,PASS,246,IP Range to CIDR,Direct
+271,IPv6 Calculator,SCREENSHOT-ONLY,PASS,247,IPv6 Calculator,Direct
+272,IP Address Converter,SCREENSHOT-ONLY,PASS,245,IP Address Converter,Direct
+273,chmod Calculator,SCREENSHOT-ONLY,PASS,210,chmod Calculator,Direct
+274,Code to Image,SCREENSHOT-ONLY,PASS,211,Code to Image,Direct
+275,Unix Timestamp,SCREENSHOT-ONLY,PASS,295,Unix Timestamp,Direct
+276,camelCase,SCREENSHOT-ONLY,PASS,209,camelCase,Direct
+277,PascalCase,SCREENSHOT-ONLY,PASS,261,PascalCase,Direct
+278,snake_case,SCREENSHOT-ONLY,PASS,279,snake_case,Direct
+279,kebab-case,SCREENSHOT-ONLY,PASS,251,kebab-case,Direct
+280,Slug Generator,SCREENSHOT-ONLY,PASS,278,Slug Generator,Direct
+281,Whitespace Visualizer,SCREENSHOT-ONLY,PASS,306,Whitespace Visualizer,Direct
+282,CONSTANT_CASE,SCREENSHOT-ONLY,PASS,213,CONSTANT_CASE,Direct
+283,dot.case,SCREENSHOT-ONLY,PASS,224,dot.case,Direct
+284,path/case,SCREENSHOT-ONLY,PASS,262,path/case,Direct
+285,lowercase,SCREENSHOT-ONLY,PASS,254,lowercase,Direct
+286,UPPERCASE,SCREENSHOT-ONLY,PASS,296,UPPERCASE,Direct
+287,Title Case,SCREENSHOT-ONLY,PASS,292,Title Case,Direct
+288,Sentence case,SCREENSHOT-ONLY,PASS,277,Sentence case,Direct
+289,Color Picker,SCREENSHOT-ONLY,PASS,212,Color Picker,Direct
+290,Contrast Checker,SCREENSHOT-ONLY,PASS,214,Contrast Checker,Direct
+291,CSS clamp() Generator,SCREENSHOT-ONLY,PASS,217,CSS clamp() Generator,Direct
+292,Hex Viewer,SCREENSHOT-ONLY,PASS,235,Hex Viewer,Direct
+293,px rem/em Converter,SCREENSHOT-ONLY,PASS,263,px ⇄ rem / em Converter,Direct
+294,Viewport Unit Calculator,SCREENSHOT-ONLY,PASS,305,Viewport Unit Calculator,Direct
+295,8px Grid Calculator,SCREENSHOT-ONLY,PASS,202,8px Grid Calculator,Direct
+296,Golden Ratio Calculator,SCREENSHOT-ONLY,PASS,231,Golden Ratio Calculator,Direct
+297,Number Base Converter,SCREENSHOT-ONLY,PASS,259,Number Base Converter,Direct
+298,Random String Generator,SCREENSHOT-ONLY,PASS,266,Random String Generator,Direct
+299,Secret Key Generator,SCREENSHOT-ONLY,PASS,274,Secret Key Generator,Direct
+300,File Hash / Checksum,SCREENSHOT-ONLY,PASS,226,File Hash / Checksum,Direct
+301,2FA Code Generator (TOTP),SCREENSHOT-ONLY,PASS,201,2FA Code Generator (TOTP),Direct
+302,Key Pair Generator,SCREENSHOT-ONLY,PASS,252,Key Pair Generator,Direct
+303,SSH Key Generator,SCREENSHOT-ONLY,PASS,284,SSH Key Generator,Direct
+304,RSA Key Generator,SCREENSHOT-ONLY,PASS,273,RSA Key Generator,Direct
+305,Open Graph Image (1200x630),SCREENSHOT-ONLY,PASS,260,Open Graph Image (1200×630),Direct
+306,Markdown Editor,SCREENSHOT-ONLY,PASS,333,Markdown Editor,Direct
+307,Markdown Preview,SCREENSHOT-ONLY,PASS,336,Markdown Preview,Direct
+308,Text Cleaner,SCREENSHOT-ONLY,PASS,354,Text Cleaner,Direct
+309,Text Analyzer,SCREENSHOT-ONLY,PASS,353,Text Analyzer,Direct
+310,Word Counter,SCREENSHOT-ONLY,PASS,359,Word Counter,Direct
+311,Character Counter,SCREENSHOT-ONLY,PASS,313,Character Counter,Direct
+312,Reading Time,SCREENSHOT-ONLY,PASS,340,Reading Time,Direct
+313,Remove Duplicate Lines,SCREENSHOT-ONLY,PASS,341,Remove Duplicate Lines,Direct
+314,Sort Lines,SCREENSHOT-ONLY,PASS,350,Sort Lines,Direct
+315,Reverse Lines,SCREENSHOT-ONLY,PASS,345,Reverse Lines,Direct
+316,Remove Empty Lines,SCREENSHOT-ONLY,PASS,342,Remove Empty Lines,Direct
+317,Extract URLs,SCREENSHOT-ONLY,PASS,323,Extract URLs,Direct
+318,Extract Emails,SCREENSHOT-ONLY,PASS,318,Extract Emails,Direct
+319,Extract Hashtags,SCREENSHOT-ONLY,PASS,319,Extract Hashtags,Direct
+320,Extract Mentions,SCREENSHOT-ONLY,PASS,320,Extract Mentions,Direct
+321,Case Converter,SCREENSHOT-ONLY,PASS,312,Case Converter,Direct
+322,Lorem Ipsum,SCREENSHOT-ONLY,PASS,331,Lorem Ipsum,Direct
+323,Text Diff,SCREENSHOT-ONLY,PASS,355,Text Diff,Direct
+324,Find & Replace,SCREENSHOT-ONLY,PASS,326,Find & Replace,Direct
+325,Line Numbers,SCREENSHOT-ONLY,PASS,330,Line Numbers,Direct
+326,Markdown to HTML,SCREENSHOT-ONLY,PASS,337,Markdown to HTML,Direct
+327,HTML to Markdown,SCREENSHOT-ONLY,PASS,327,HTML to Markdown,Direct
+328,Markdown TOC Generator,SCREENSHOT-ONLY,PASS,338,Markdown TOC Generator,Direct
+329,Markdown Link Extractor,SCREENSHOT-ONLY,PASS,335,Markdown Link Extractor,Direct
+330,Markdown Formatter,SCREENSHOT-ONLY,PASS,334,Markdown Formatter,Direct
+331,Duplicate Word Finder,SCREENSHOT-ONLY,PASS,316,Duplicate Word Finder,Direct
+332,Repeated Phrase Finder,SCREENSHOT-ONLY,PASS,344,Repeated Phrase Finder,Direct
+333,Shuffle Lines,SCREENSHOT-ONLY,PASS,347,Shuffle Lines,Direct
+334,Trim Whitespace,SCREENSHOT-ONLY,PASS,357,Trim Whitespace,Direct
+335,Remove Extra Spaces,SCREENSHOT-ONLY,PASS,343,Remove Extra Spaces,Direct
+336,Strip HTML Tags,SCREENSHOT-ONLY,PASS,352,Strip HTML Tags,Direct
+337,Smart Quotes to Straight,SCREENSHOT-ONLY,PASS,349,Smart Quotes to Straight,Direct
+338,Extract Numbers,SCREENSHOT-ONLY,PASS,321,Extract Numbers,Direct
+339,Extract Phone Numbers,SCREENSHOT-ONLY,PASS,322,Extract Phone Numbers,Direct
+340,Sentence Counter,SCREENSHOT-ONLY,PASS,346,Sentence Counter,Direct
+341,Paragraph Counter,SCREENSHOT-ONLY,PASS,339,Paragraph Counter,Direct
+342,Line Counter,SCREENSHOT-ONLY,PASS,329,Line Counter,Direct
+343,Markdown Diff,SCREENSHOT-ONLY,PASS,332,Markdown Diff,Direct
+344,Fancy Text Generator,SCREENSHOT-ONLY,PASS,324,Fancy Text Generator,Direct
+345,Bold Text Generator,SCREENSHOT-ONLY,PASS,310,Bold Text Generator,Direct
+346,Italic Text Generator,SCREENSHOT-ONLY,PASS,328,Italic Text Generator,Direct
+347,Cursive Text Generator,SCREENSHOT-ONLY,PASS,314,Cursive Text Generator,Direct
+348,Strikethrough Text,SCREENSHOT-ONLY,PASS,351,Strikethrough Text,Direct
+349,Upside Down Text,SCREENSHOT-ONLY,PASS,358,Upside Down Text,Direct
+350,Small Caps Text,SCREENSHOT-ONLY,PASS,348,Small Caps Text,Direct
+351,Bubble Text,SCREENSHOT-ONLY,PASS,311,Bubble Text,Direct
+352,Fancy Text to Plain Text,SCREENSHOT-ONLY,PASS,325,Fancy Text to Plain Text,Direct
+353,Text Redactor,SCREENSHOT-ONLY,PASS,356,Text Redactor,Direct
+354,Encrypt Text,SCREENSHOT-ONLY,PASS,317,Encrypt Text,Direct
+355,Decrypt Text,SCREENSHOT-ONLY,PASS,315,Decrypt Text,Direct
+356,Palette Generator,SCREENSHOT-ONLY,PASS,372,Palette Generator,Direct
+357,Gradient Generator,SCREENSHOT-ONLY,PASS,369,Gradient Generator,Direct
+358,Shadow Generator,SCREENSHOT-ONLY,PASS,374,Shadow Generator,Direct
+359,Border Radius,SCREENSHOT-ONLY,PASS,361,Border Radius,Direct
+360,Type Scale,SCREENSHOT-ONLY,PASS,380,Type Scale,Direct
+361,Font Pairing,SCREENSHOT-ONLY,PASS,366,Font Pairing,Direct
+362,Font Preview,SCREENSHOT-ONLY,PASS,367,Font Preview,Direct
+363,SVG Viewer,SCREENSHOT-ONLY,PASS,378,SVG Viewer,Direct
+364,SVG Optimizer,SCREENSHOT-ONLY,PASS,377,SVG Optimizer,Direct
+365,SVG Inspector,SCREENSHOT-ONLY,PASS,376,SVG Inspector,Direct
+366,Spacing Calculator,SCREENSHOT-ONLY,PASS,375,Spacing Calculator,Direct
+367,Text Shadow Generator,SCREENSHOT-ONLY,PASS,379,Text Shadow Generator,Direct
+368,Glassmorphism Generator,SCREENSHOT-ONLY,PASS,368,Glassmorphism Generator,Direct
+369,Neumorphism Generator,SCREENSHOT-ONLY,PASS,371,Neumorphism Generator,Direct
+370,Neo-Brutalism Generator,SCREENSHOT-ONLY,PASS,370,Neo-Brutalism Generator,Direct
+371,CSS Button Generator,SCREENSHOT-ONLY,PASS,363,CSS Button Generator,Direct
+372,CSS Blob Generator,SCREENSHOT-ONLY,PASS,362,CSS Blob Generator,Direct
+373,CSS Noise Generator,SCREENSHOT-ONLY,PASS,364,CSS Noise Generator,Direct
+374,Responsive Font Calculator,SCREENSHOT-ONLY,PASS,373,Responsive Font Calculator,Direct
+375,Aspect Ratio Calculator,SCREENSHOT-ONLY,PASS,360,Aspect Ratio Calculator,Direct
+376,DPI & Print Size,SCREENSHOT-ONLY,PASS,365,DPI & Print Size,Direct
+377,File Inspector,SCREENSHOT-ONLY,PASS,387,File Inspector,Direct
+378,ZIP Extractor,SCREENSHOT-ONLY,PASS,392,Archive Extractor,Direct
+379,ZIP Creator,SCREENSHOT-ONLY,PASS,391,ZIP Creator,Direct
+380,File Type Detector,SCREENSHOT-ONLY,PASS,389,File Type Detector,Direct
+381,File Size Analyzer,SCREENSHOT-ONLY,PASS,388,File Size Analyzer,Direct
+382,Batch Rename,SCREENSHOT-ONLY,PASS,382,Batch Rename,Direct
+383,Duplicate File Finder,SCREENSHOT-ONLY,PASS,384,Duplicate File Finder,Direct
+384,File Compare,SCREENSHOT-ONLY,PASS,386,File Compare,Direct
+385,Folder Overview,SCREENSHOT-ONLY,PASS,390,Folder Overview,Direct
+386,Archive Browser,SCREENSHOT-ONLY,PASS,381,Archive Browser,Direct
+387,Encrypt File,SCREENSHOT-ONLY,PASS,385,Encrypt File,Direct
+388,Decrypt File,SCREENSHOT-ONLY,PASS,383,Decrypt File,Direct
+389,Scientific Calculator Pro,SCREENSHOT-ONLY,PASS,450,Scientific Calculator,Direct
+390,Unit Converter,SCREENSHOT-ONLY,PASS,461,Unit Converter,Direct
+391,Length Converter,SCREENSHOT-ONLY,PASS,423,Length Converter,Direct
+392,Weight Converter,SCREENSHOT-ONLY,PASS,467,Weight Converter,Direct
+393,Temperature Converter,SCREENSHOT-ONLY,PASS,456,Temperature Converter,Direct
+394,Speed Converter,SCREENSHOT-ONLY,PASS,453,Speed Converter,Direct
+395,Area Converter,SCREENSHOT-ONLY,PASS,396,Area Converter,Direct
+396,Volume Converter,SCREENSHOT-ONLY,PASS,465,Volume Converter,Direct
+397,Bytes Converter,SCREENSHOT-ONLY,PASS,400,Bytes Converter,Direct
+398,Percentage Calculator,SCREENSHOT-ONLY,PASS,430,Percentage Calculator,Direct
+399,Percentage Change,SCREENSHOT-ONLY,PASS,431,Percentage Change,Direct
+400,Ratio Calculator,SCREENSHOT-ONLY,PASS,441,Ratio Calculator,Direct
+401,Compound Interest,SCREENSHOT-ONLY,PASS,403,Compound Interest,Direct
+402,CAGR Calculator,SCREENSHOT-ONLY,PASS,401,CAGR Calculator,Direct
+403,Loan Calculator,SCREENSHOT-ONLY,PASS,424,Loan Calculator,Direct
+404,EMI Calculator,SCREENSHOT-ONLY,PASS,413,EMI Calculator,Direct
+405,Discount Calculator,SCREENSHOT-ONLY,PASS,409,Discount Calculator,Direct
+406,Tip Calculator,SCREENSHOT-ONLY,PASS,459,Tip Calculator,Direct
+407,Time Calculator,SCREENSHOT-ONLY,PASS,457,Time Calculator,Direct
+408,Date Difference,SCREENSHOT-ONLY,PASS,407,Date Difference,Direct
+409,Time Zone Converter,SCREENSHOT-ONLY,PASS,458,Time Zone Converter,Direct
+410,Resolution Calculator,SCREENSHOT-ONLY,PASS,443,Resolution Calculator,Direct
+411,Scientific Calculator,SCREENSHOT-ONLY,PASS,450,Scientific Calculator,Merged
+412,Simple Interest,SCREENSHOT-ONLY,PASS,451,Simple Interest,Direct
+413,SIP Calculator,SCREENSHOT-ONLY,PASS,452,SIP Calculator,Direct
+414,Inflation Calculator,SCREENSHOT-ONLY,PASS,421,Inflation Calculator,Direct
+415,Savings Goal Calculator,SCREENSHOT-ONLY,PASS,448,Savings Goal Calculator,Direct
+416,Rule of 72,SCREENSHOT-ONLY,PASS,446,Rule of 72,Direct
+417,Unit Price Comparison,SCREENSHOT-ONLY,PASS,462,Unit Price Comparison,Direct
+418,VAT / GST / Sales Tax,SCREENSHOT-ONLY,PASS,464,VAT / GST / Sales Tax,Direct
+419,Average Calculator,SCREENSHOT-ONLY,PASS,397,Average Calculator,Direct
+420,Weighted Average,SCREENSHOT-ONLY,PASS,468,Weighted Average,Direct
+421,Prime Number Checker,SCREENSHOT-ONLY,PASS,433,Prime Number Checker,Direct
+422,GCD & LCM Calculator,SCREENSHOT-ONLY,PASS,418,GCD & LCM Calculator,Direct
+423,Factorial Calculator,SCREENSHOT-ONLY,PASS,415,Factorial Calculator,Direct
+424,Exponent & Root Calculator,SCREENSHOT-ONLY,PASS,414,Exponent & Root Calculator,Direct
+425,Logarithm Calculator,SCREENSHOT-ONLY,PASS,425,Logarithm Calculator,Direct
+426,Modulo Calculator,SCREENSHOT-ONLY,PASS,427,Modulo Calculator,Direct
+427,Quadratic Equation Solver,SCREENSHOT-ONLY,PASS,436,Quadratic Equation Solver,Direct
+428,Fraction Calculator,SCREENSHOT-ONLY,PASS,416,Fraction Calculator,Direct
+429,Split Bill Calculator,SCREENSHOT-ONLY,PASS,454,Split Bill Calculator,Direct
+430,Proportion Calculator,SCREENSHOT-ONLY,PASS,434,Proportion Calculator,Direct
+431,Mortgage Calculator,SCREENSHOT-ONLY,PASS,428,Mortgage Calculator,Direct
+432,World Clock,SCREENSHOT-ONLY,PASS,472,World Clock,Direct
+433,QR Code Generator,SCREENSHOT-ONLY,PASS,435,QR Code Generator,Direct
+434,Wi-Fi QR Code,SCREENSHOT-ONLY,PASS,470,Wi-Fi QR Code,Direct
+435,Contact QR Code (vCard),SCREENSHOT-ONLY,PASS,404,Contact QR Code (vCard),Direct
+436,Image QR Code Scanner,SCREENSHOT-ONLY,PASS,420,Image QR Code Scanner,Direct
+437,Barcode Generator,SCREENSHOT-ONLY,PASS,398,Barcode Generator,Direct
+438,EAN-13 Barcode,SCREENSHOT-ONLY,PASS,411,EAN-13 Barcode,Direct
+439,UPC-A Barcode,SCREENSHOT-ONLY,PASS,463,UPC-A Barcode,Direct
+440,Week Number,SCREENSHOT-ONLY,PASS,466,Week Number,Direct
+441,ISO 8601 Formatter,SCREENSHOT-ONLY,PASS,422,ISO 8601 Formatter,Direct
+442,Relative Time,SCREENSHOT-ONLY,PASS,442,Relative Time,Direct
+443,Countdown,SCREENSHOT-ONLY,PASS,405,Countdown,Direct
+444,Duration Calculator,SCREENSHOT-ONLY,PASS,410,Duration Calculator,Direct
+445,Working Days Calculator,SCREENSHOT-ONLY,PASS,471,Working Days Calculator,Direct
+446,Add / Subtract Days,SCREENSHOT-ONLY,PASS,393,Add / Subtract Days,Direct
+447,Random Number Generator,SCREENSHOT-ONLY,PASS,439,Random Number Generator,Direct
+448,Random Color Generator,SCREENSHOT-ONLY,PASS,437,Random Color Generator,Direct
+449,Random Name Generator,SCREENSHOT-ONLY,PASS,438,Random Name Generator,Direct
+450,Random Picker,SCREENSHOT-ONLY,PASS,440,Random Picker,Direct
+451,Dice Roller & Coin Flip,SCREENSHOT-ONLY,PASS,408,Dice Roller & Coin Flip,Direct
+452,Roman Numeral Converter,SCREENSHOT-ONLY,PASS,445,Roman Numeral Converter,Direct
+453,Number to Words,SCREENSHOT-ONLY,PASS,429,Number to Words,Direct
+454,Amount in Words (Cheque Writer),SCREENSHOT-ONLY,PASS,395,Amount in Words (Cheque Writer),Direct
+455,Stopwatch,SCREENSHOT-ONLY,PASS,455,Stopwatch,Direct
+456,Countdown Timer,SCREENSHOT-ONLY,PASS,405,Countdown,Merged
+457,Pomodoro Timer,SCREENSHOT-ONLY,PASS,432,Pomodoro Timer,Direct
+458,BMI Calculator,SCREENSHOT-ONLY,PASS,399,BMI Calculator,Direct
+459,Calorie Calculator (TDEE),SCREENSHOT-ONLY,PASS,402,Calorie Calculator (TDEE),Direct
+460,Age Calculator,SCREENSHOT-ONLY,PASS,394,Age Calculator,Direct
+461,Fuel Cost Calculator,SCREENSHOT-ONLY,PASS,417,Fuel Cost Calculator,Direct
+462,Electricity Cost Calculator,SCREENSHOT-ONLY,PASS,412,Electricity Cost Calculator,Direct
+463,Running Pace Calculator,SCREENSHOT-ONLY,PASS,447,Running Pace Calculator,Direct
+464,Tone Generator,SCREENSHOT-ONLY,PASS,460,Tone Generator,Direct
+465,White / Pink / Brown Noise,SCREENSHOT-ONLY,PASS,469,White / Pink / Brown Noise,Direct
+466,Metronome,SCREENSHOT-ONLY,PASS,426,Metronome,Direct
+467,Hourly Annual Salary,SCREENSHOT-ONLY,PASS,419,Hourly ↔ Annual Salary,Direct
+468,ROI Calculator,SCREENSHOT-ONLY,PASS,444,ROI Calculator,Direct
+469,Invoice Generator,SCREENSHOT-ONLY,PASS,483,Invoice Generator,Direct
+470,Receipt Generator,SCREENSHOT-ONLY,PASS,490,Receipt Generator,Direct
+471,Quote / Estimate Generator,SCREENSHOT-ONLY,PASS,489,Quote / Estimate Generator,Direct
+472,Simple Bill Generator,SCREENSHOT-ONLY,PASS,493,Simple Bill Generator,Direct
+473,Expense Report,SCREENSHOT-ONLY,PASS,480,Expense Report,Direct
+474,Packing Slip,SCREENSHOT-ONLY,PASS,485,Packing Slip,Direct
+475,Profit Margin Calculator,SCREENSHOT-ONLY,PASS,486,Profit Margin Calculator,Direct
+476,Markup Calculator,SCREENSHOT-ONLY,PASS,484,Markup Calculator,Direct
+477,Break-even Calculator,SCREENSHOT-ONLY,PASS,473,Break-even Calculator,Direct
+478,Revenue Calculator,SCREENSHOT-ONLY,PASS,491,Revenue Calculator,Direct
+479,Commission Calculator,SCREENSHOT-ONLY,PASS,474,Commission Calculator,Direct
+480,ROAS Calculator,SCREENSHOT-ONLY,PASS,492,ROAS Calculator,Direct
+481,Conversion Rate Calculator,SCREENSHOT-ONLY,PASS,475,Conversion Rate Calculator,Direct
+482,CTR Calculator,SCREENSHOT-ONLY,PASS,479,CTR Calculator,Direct
+483,CPM Calculator,SCREENSHOT-ONLY,PASS,477,CPM Calculator,Direct
+484,CPC Calculator,SCREENSHOT-ONLY,PASS,476,CPC Calculator,Direct
+485,Timesheet to Invoice,SCREENSHOT-ONLY,PASS,494,Timesheet to Invoice,Direct
+486,Purchase Order Generator,SCREENSHOT-ONLY,PASS,488,Purchase Order Generator,Direct
+487,Proforma Invoice,SCREENSHOT-ONLY,PASS,487,Proforma Invoice,Direct
+488,Credit Note,SCREENSHOT-ONLY,PASS,478,Credit Note,Direct
+489,Freelance Rate Calculator,SCREENSHOT-ONLY,PASS,481,Freelance Rate Calculator,Direct
+490,Image Signature Extractor,SCREENSHOT-ONLY,PASS,91,Signature Extractor,Merged
+491,Social Image Maker,FULL OPERATIONS,PASS,504,Social Image Maker,Direct
+492,Social Image Resizer,FULL OPERATIONS,PASS,505,Social Image Resizer,Direct
+493,Instagram Post (1080x1080),FULL OPERATIONS,PARTIAL,497,Instagram Post (1080×1080),Direct
+494,Instagram Story (1080x1920),FULL OPERATIONS,PASS,498,Instagram Story (1080×1920),Direct
+495,X / Twitter Post Image (1600x900),FULL OPERATIONS,PASS,508,X / Twitter Post Image (1600×900),Direct
+496,X / Twitter Header (1500x500),FULL OPERATIONS,PASS,507,X / Twitter Header (1500×500),Direct
+497,LinkedIn Post (1200x627),FULL OPERATIONS,PASS,501,LinkedIn Post (1200×627),Direct
+498,LinkedIn Banner (1584x396),FULL OPERATIONS,PASS,500,LinkedIn Banner (1584×396),Direct
+499,YouTube Thumbnail (1280x720),FULL OPERATIONS,PASS,510,YouTube Thumbnail (1280×720),Direct
+500,YouTube Banner (2560x1440),FULL OPERATIONS,PASS,509,YouTube Banner (2560×1440),Direct
+501,Profile Picture Maker,FULL OPERATIONS,PASS,502,Profile Picture Maker,Direct
+502,Social Character Counter,FULL OPERATIONS,PASS,503,Social Character Counter,Direct
+503,Caption Formatter,FULL OPERATIONS,PASS,495,Caption Formatter,Direct
+504,Line Break Formatter,FULL OPERATIONS,PASS,499,Line Break Formatter,Direct
+505,Hashtag Formatter,FULL OPERATIONS,PASS,496,Hashtag Formatter,Direct
+506,Thread Splitter,FULL OPERATIONS,PASS,506,Thread Splitter,Direct
+507,Password Generator,SCREENSHOT-ONLY,PASS,514,Password Generator,Direct
+508,Passphrase Generator,SCREENSHOT-ONLY,PASS,513,Passphrase Generator,Direct
+509,Image EXIF Viewer,SCREENSHOT-ONLY,PASS,50,Image Metadata & EXIF,Merged
+510,Image EXIF Remover,SCREENSHOT-ONLY,PASS,50,Image Metadata & EXIF,Merged
+511,Token Inspector,SCREENSHOT-ONLY,PASS,518,Token Inspector,Direct
+512,Random Hex Generator,SCREENSHOT-ONLY,PASS,517,Random Hex Generator,Direct
+513,Random Base64 / Key Generator,SCREENSHOT-ONLY,PASS,516,Random Base64 / Key Generator,Direct
+514,PIN Generator,SCREENSHOT-ONLY,PASS,515,PIN Generator,Direct
+515,Audio Inspector,SCREENSHOT-ONLY,PASS,520,Audio Inspector,Direct
+516,Waveform Viewer,SCREENSHOT-ONLY,PASS,552,Waveform Viewer,Direct
+517,Audio Trimmer,SCREENSHOT-ONLY,PASS,524,Audio Trimmer,Direct
+518,Video Metadata,SCREENSHOT-ONLY,PASS,548,Video Metadata,Direct
+519,Video Frame Extractor,SCREENSHOT-ONLY,PASS,547,Video Frame Extractor,Direct
+520,Video Thumbnails,SCREENSHOT-ONLY,PASS,549,Video Thumbnails,Direct
+521,Video to GIF,SCREENSHOT-ONLY,PASS,550,Video to GIF,Direct
+522,Audio Spectrogram,SCREENSHOT-ONLY,PASS,522,Audio Spectrogram,Direct
+523,Extract Audio from Video,SCREENSHOT-ONLY,PASS,533,Extract Audio from Video,Direct
+524,Change Audio Volume,SCREENSHOT-ONLY,PASS,527,Change Audio Volume,Direct
+525,Audio Fade In / Out,SCREENSHOT-ONLY,PASS,519,Audio Fade In / Out,Direct
+526,Trim Video,SCREENSHOT-ONLY,PASS,545,Trim Video,Direct
+527,Crop Video,SCREENSHOT-ONLY,PASS,531,Crop Video,Direct
+528,Compress Video,SCREENSHOT-ONLY,PASS,530,Compress Video,Direct
+529,Resize Video,SCREENSHOT-ONLY,PASS,540,Resize Video,Direct
+530,Remove Audio from Video,SCREENSHOT-ONLY,PARTIAL,538,Remove Audio from Video,Direct
+531,Images to GIF,SCREENSHOT-ONLY,PASS,535,Images to GIF,Direct
+532,Screen Recorder,SCREENSHOT-ONLY,PASS,543,Screen Recorder,Direct
+533,Webcam Recorder,SCREENSHOT-ONLY,PASS,553,Webcam Recorder,Direct
+534,Voice Recorder,SCREENSHOT-ONLY,PASS,551,Voice Recorder,Direct
+535,Change Audio Speed,SCREENSHOT-ONLY,PASS,526,Change Audio Speed,Direct
+536,Change Tempo (Keep Pitch),SCREENSHOT-ONLY,PASS,528,Change Tempo (Keep Pitch),Direct
+537,Pitch Shifter,SCREENSHOT-ONLY,PASS,537,Pitch Shifter,Direct
+538,Reverse Audio,SCREENSHOT-ONLY,PASS,541,Reverse Audio,Direct
+539,Normalize Audio,SCREENSHOT-ONLY,PASS,536,Normalize Audio,Direct
+540,Remove Silence,SCREENSHOT-ONLY,PASS,539,Remove Silence,Direct
+541,Stereo Mono,SCREENSHOT-ONLY,PASS,544,Stereo ↔ Mono,Direct
+542,Audio to WAV Converter,SCREENSHOT-ONLY,PASS,523,Audio to WAV Converter,Direct
+543,Audio Joiner,SCREENSHOT-ONLY,PASS,521,Audio Joiner,Direct
+544,Frequency Sweep,SCREENSHOT-ONLY,PASS,534,Frequency Sweep,Direct
+545,Binaural Beats,SCREENSHOT-ONLY,PASS,525,Binaural Beats,Direct
+546,DTMF Tone Generator,SCREENSHOT-ONLY,PASS,532,DTMF Tone Generator,Direct
+547,Rotate / Flip Video,SCREENSHOT-ONLY,PASS,542,Rotate / Flip Video,Direct
+548,Change Video Speed,SCREENSHOT-ONLY,PASS,529,Change Video Speed,Direct
+549,Video Converter (WebM / MP4),SCREENSHOT-ONLY,PASS,546,Video Converter (WebM / MP4),Direct

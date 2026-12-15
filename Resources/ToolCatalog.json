@@ -1,0 +1,3626 @@
+[
+  {
+    "id": 74,
+    "category": "Images",
+    "title": "Photo Editor",
+    "summary": "Crop, adjust, filter, annotate and layer photos"
+  },
+  {
+    "id": 88,
+    "category": "Images",
+    "title": "Screenshot Studio",
+    "summary": "Frame screenshots with backgrounds, shadows and annotations"
+  },
+  {
+    "id": 43,
+    "category": "Images",
+    "title": "Image Compressor",
+    "summary": "Make images smaller with a live quality preview"
+  },
+  {
+    "id": 44,
+    "category": "Images",
+    "title": "Image Converter",
+    "summary": "Convert between PNG, JPEG, WebP and AVIF"
+  },
+  {
+    "id": 52,
+    "category": "Images",
+    "title": "Image Resizer",
+    "summary": "Resize by pixels or percentage with aspect lock"
+  },
+  {
+    "id": 45,
+    "category": "Images",
+    "title": "Image Cropper",
+    "summary": "Crop to any aspect ratio, then export"
+  },
+  {
+    "id": 53,
+    "category": "Images",
+    "title": "Image Rotator",
+    "summary": "Rotate, flip and straighten images"
+  },
+  {
+    "id": 50,
+    "category": "Images",
+    "title": "Image Metadata & EXIF",
+    "summary": "Inspect metadata or export a clean PNG."
+  },
+  {
+    "id": 51,
+    "category": "Images",
+    "title": "Image Optimizer",
+    "summary": "One-click WebP optimization for the web"
+  },
+  {
+    "id": 12,
+    "category": "Images",
+    "title": "Batch Resize",
+    "summary": "Resize dozens of images at once"
+  },
+  {
+    "id": 9,
+    "category": "Images",
+    "title": "Batch Converter",
+    "summary": "Convert many images to one format"
+  },
+  {
+    "id": 8,
+    "category": "Images",
+    "title": "Batch Compressor",
+    "summary": "Compress a whole folder of images"
+  },
+  {
+    "id": 15,
+    "category": "Images",
+    "title": "Blur & Redact",
+    "summary": "Hides faces, names and numbers in an image before sharing."
+  },
+  {
+    "id": 76,
+    "category": "Images",
+    "title": "Pixelate",
+    "summary": "Pixelate selected areas of an image"
+  },
+  {
+    "id": 54,
+    "category": "Images",
+    "title": "Image Splitter",
+    "summary": "Cut an image into a grid of tiles"
+  },
+  {
+    "id": 41,
+    "category": "Images",
+    "title": "Image Combiner",
+    "summary": "Join images side by side or stacked"
+  },
+  {
+    "id": 24,
+    "category": "Images",
+    "title": "Contact Sheet",
+    "summary": "Lay out many images in a captioned grid"
+  },
+  {
+    "id": 22,
+    "category": "Images",
+    "title": "Color Extractor",
+    "summary": "Pull the dominant colors out of an image"
+  },
+  {
+    "id": 70,
+    "category": "Images",
+    "title": "Palette from Image",
+    "summary": "Turn a photo into a CSS-ready colour palette"
+  },
+  {
+    "id": 46,
+    "category": "Images",
+    "title": "Image Dimensions",
+    "summary": "Width, height, aspect ratio and megapixels"
+  },
+  {
+    "id": 42,
+    "category": "Images",
+    "title": "Image Compare",
+    "summary": "Compare two images with a slider or difference view"
+  },
+  {
+    "id": 59,
+    "category": "Images",
+    "title": "Image Watermark",
+    "summary": "Stamp text across one or many images"
+  },
+  {
+    "id": 84,
+    "category": "Images",
+    "title": "Object Eraser",
+    "summary": "Fill a rectangular area using adjacent pixels. Best for simple backgrounds."
+  },
+  {
+    "id": 48,
+    "category": "Images",
+    "title": "Image Filters",
+    "summary": "Apply film looks like Noir, Warm and Matte"
+  },
+  {
+    "id": 47,
+    "category": "Images",
+    "title": "Image Effects",
+    "summary": "21 effects: duotone, halftone, sketch, emboss, edges, posterize and more"
+  },
+  {
+    "id": 36,
+    "category": "Images",
+    "title": "Grayscale Image",
+    "summary": "Convert a photo to black and white"
+  },
+  {
+    "id": 89,
+    "category": "Images",
+    "title": "Sepia Filter",
+    "summary": "Warm vintage brown tones"
+  },
+  {
+    "id": 61,
+    "category": "Images",
+    "title": "Invert Colors",
+    "summary": "Negative of an image"
+  },
+  {
+    "id": 26,
+    "category": "Images",
+    "title": "Duotone Effect",
+    "summary": "Map shadows and highlights to two colors"
+  },
+  {
+    "id": 81,
+    "category": "Images",
+    "title": "Posterize Image",
+    "summary": "Reduce to a few color levels"
+  },
+  {
+    "id": 14,
+    "category": "Images",
+    "title": "Black & White Threshold",
+    "summary": "Pure black and white, adjustable cutoff"
+  },
+  {
+    "id": 28,
+    "category": "Images",
+    "title": "Emboss Effect",
+    "summary": "Raised relief look"
+  },
+  {
+    "id": 27,
+    "category": "Images",
+    "title": "Edge Detection",
+    "summary": "Sobel edges: outlines of an image"
+  },
+  {
+    "id": 75,
+    "category": "Images",
+    "title": "Photo to Pencil Sketch",
+    "summary": "Turn a photo into a pencil drawing"
+  },
+  {
+    "id": 38,
+    "category": "Images",
+    "title": "Halftone Generator",
+    "summary": "Comic-style dot screens"
+  },
+  {
+    "id": 23,
+    "category": "Images",
+    "title": "Colorize Image",
+    "summary": "Tint a whole image with one color"
+  },
+  {
+    "id": 97,
+    "category": "Images",
+    "title": "Vignette",
+    "summary": "Darken the edges to focus attention"
+  },
+  {
+    "id": 31,
+    "category": "Images",
+    "title": "Film Grain",
+    "summary": "Add analog grain and noise"
+  },
+  {
+    "id": 16,
+    "category": "Images",
+    "title": "Blur Image",
+    "summary": "Blur a whole image (for backgrounds)"
+  },
+  {
+    "id": 90,
+    "category": "Images",
+    "title": "Sharpen Image",
+    "summary": "Crisper detail"
+  },
+  {
+    "id": 32,
+    "category": "Images",
+    "title": "Gamma Correction",
+    "summary": "Brighten or darken midtones"
+  },
+  {
+    "id": 40,
+    "category": "Images",
+    "title": "Hue Shift",
+    "summary": "Rotate every color around the color wheel"
+  },
+  {
+    "id": 92,
+    "category": "Images",
+    "title": "Solarize",
+    "summary": "Partially inverted, surreal tones"
+  },
+  {
+    "id": 20,
+    "category": "Images",
+    "title": "Color Blindness Check (Image)",
+    "summary": "Preview a screenshot or chart under four types of color blindness"
+  },
+  {
+    "id": 58,
+    "category": "Images",
+    "title": "Image Viewer",
+    "summary": "Zoom, pan and flip through images with the keyboard"
+  },
+  {
+    "id": 86,
+    "category": "Images",
+    "title": "Rotate, Flip & Crop (Batch)",
+    "summary": "Rotate, flip, crop to a ratio and frame, one image or hundreds"
+  },
+  {
+    "id": 49,
+    "category": "Images",
+    "title": "Image Flipper",
+    "summary": "Mirror an image horizontally or vertically"
+  },
+  {
+    "id": 13,
+    "category": "Images",
+    "title": "Batch Rotate",
+    "summary": "Rotate or flip many images at once"
+  },
+  {
+    "id": 10,
+    "category": "Images",
+    "title": "Batch Crop to Ratio",
+    "summary": "Crop many images to 1:1, 4:5, 16:9 and more"
+  },
+  {
+    "id": 1,
+    "category": "Images",
+    "title": "Add Border & Frame",
+    "summary": "Borders, padding, shadows and a background around photos"
+  },
+  {
+    "id": 87,
+    "category": "Images",
+    "title": "Rounded Corners",
+    "summary": "Round the corners of any image (transparent PNG)"
+  },
+  {
+    "id": 19,
+    "category": "Images",
+    "title": "Circle Crop",
+    "summary": "Crop to a circle, for avatars and profile photos"
+  },
+  {
+    "id": 95,
+    "category": "Images",
+    "title": "Stitch Screenshots (Vertical)",
+    "summary": "Combine screenshots into one long image"
+  },
+  {
+    "id": 94,
+    "category": "Images",
+    "title": "Stitch Images (Side by Side)",
+    "summary": "Join images left to right"
+  },
+  {
+    "id": 18,
+    "category": "Images",
+    "title": "Browser Mockup",
+    "summary": "Put a screenshot in a browser window"
+  },
+  {
+    "id": 66,
+    "category": "Images",
+    "title": "macOS Window Frame",
+    "summary": "Screenshot in a macOS window with traffic lights"
+  },
+  {
+    "id": 101,
+    "category": "Images",
+    "title": "Windows Window Frame",
+    "summary": "Screenshot in a Windows-style title bar"
+  },
+  {
+    "id": 73,
+    "category": "Images",
+    "title": "Phone Mockup",
+    "summary": "Screenshot inside a modern phone frame"
+  },
+  {
+    "id": 64,
+    "category": "Images",
+    "title": "Laptop Mockup",
+    "summary": "Screenshot on a laptop screen"
+  },
+  {
+    "id": 62,
+    "category": "Images",
+    "title": "JPG to PNG",
+    "summary": "Convert JPG images to PNG, one or many"
+  },
+  {
+    "id": 39,
+    "category": "Images",
+    "title": "HEIC to JPG",
+    "summary": "Convert iPhone HEIC photos to JPG, one or many"
+  },
+  {
+    "id": 79,
+    "category": "Images",
+    "title": "PNG to JPG",
+    "summary": "Convert PNG images to JPG, one or many"
+  },
+  {
+    "id": 63,
+    "category": "Images",
+    "title": "JPG to WebP",
+    "summary": "Convert JPG images to WebP, one or many"
+  },
+  {
+    "id": 80,
+    "category": "Images",
+    "title": "PNG to WebP",
+    "summary": "Convert PNG images to WebP, one or many"
+  },
+  {
+    "id": 99,
+    "category": "Images",
+    "title": "WebP to JPG",
+    "summary": "Convert WebP images to JPG, one or many"
+  },
+  {
+    "id": 100,
+    "category": "Images",
+    "title": "WebP to PNG",
+    "summary": "Convert WebP images to PNG, one or many"
+  },
+  {
+    "id": 5,
+    "category": "Images",
+    "title": "AVIF to JPG",
+    "summary": "Convert AVIF images to JPG, one or many"
+  },
+  {
+    "id": 6,
+    "category": "Images",
+    "title": "AVIF to PNG",
+    "summary": "Convert AVIF images to PNG, one or many"
+  },
+  {
+    "id": 17,
+    "category": "Images",
+    "title": "BMP to PNG",
+    "summary": "Convert BMP images to PNG, one or many"
+  },
+  {
+    "id": 35,
+    "category": "Images",
+    "title": "GIF to PNG",
+    "summary": "Convert GIF images to PNG, one or many"
+  },
+  {
+    "id": 34,
+    "category": "Images",
+    "title": "GIF Maker",
+    "summary": "Make an animated GIF from a sequence of images"
+  },
+  {
+    "id": 30,
+    "category": "Images",
+    "title": "Favicon Generator",
+    "summary": "favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter"
+  },
+  {
+    "id": 65,
+    "category": "Images",
+    "title": "Letter / Emoji Favicon",
+    "summary": "A favicon from a letter, initials or an emoji"
+  },
+  {
+    "id": 57,
+    "category": "Images",
+    "title": "Image to ICO",
+    "summary": "Convert PNG, JPG or SVG to a multi-size .ico file"
+  },
+  {
+    "id": 4,
+    "category": "Images",
+    "title": "App Icon Generator",
+    "summary": "Every iOS and Android launcher icon size from one image"
+  },
+  {
+    "id": 83,
+    "category": "Images",
+    "title": "Remove Solid Background",
+    "summary": "Make plain or white backgrounds transparent, logos, products, signatures"
+  },
+  {
+    "id": 85,
+    "category": "Images",
+    "title": "Remove White Background",
+    "summary": "Turn white pixels transparent, including inside letters"
+  },
+  {
+    "id": 91,
+    "category": "Images",
+    "title": "Signature Extractor",
+    "summary": "Extract a signature from an image."
+  },
+  {
+    "id": 37,
+    "category": "Images",
+    "title": "Green Screen Remover",
+    "summary": "Chroma-key green or blue backgrounds with spill suppression"
+  },
+  {
+    "id": 67,
+    "category": "Images",
+    "title": "Meme Generator",
+    "summary": "Classic top-and-bottom text memes from any image"
+  },
+  {
+    "id": 2,
+    "category": "Images",
+    "title": "Add Caption to Image",
+    "summary": "A clean caption bar above or below an image"
+  },
+  {
+    "id": 3,
+    "category": "Images",
+    "title": "Add Text to Image",
+    "summary": "Place text with outline, font and position on a photo"
+  },
+  {
+    "id": 55,
+    "category": "Images",
+    "title": "Image to ASCII Art",
+    "summary": "Turn an image into plain, block or coloured text art"
+  },
+  {
+    "id": 93,
+    "category": "Images",
+    "title": "Sprite Sheet Generator",
+    "summary": "Pack icons or frames into one PNG with CSS and JSON"
+  },
+  {
+    "id": 78,
+    "category": "Images",
+    "title": "Placeholder Image Generator",
+    "summary": "Dummy images of any size as PNG, JPG, WebP or SVG"
+  },
+  {
+    "id": 56,
+    "category": "Images",
+    "title": "Image to Base64",
+    "summary": "Encode an image as a Base64 data URI for HTML or CSS"
+  },
+  {
+    "id": 11,
+    "category": "Images",
+    "title": "Batch Image Processor",
+    "summary": "Resize, convert and compress many images to a ZIP"
+  },
+  {
+    "id": 60,
+    "category": "Images",
+    "title": "Images to PDF",
+    "summary": "Combine images into a single PDF"
+  },
+  {
+    "id": 72,
+    "category": "Images",
+    "title": "PDF to Images",
+    "summary": "Render pages to PNG, JPEG or WebP at up to 300 DPI"
+  },
+  {
+    "id": 29,
+    "category": "Images",
+    "title": "Extract PDF Images",
+    "summary": "Extract supported image objects from PDF pages."
+  },
+  {
+    "id": 96,
+    "category": "Images",
+    "title": "SVG to PNG",
+    "summary": "Rasterize SVG at any size"
+  },
+  {
+    "id": 21,
+    "category": "Images",
+    "title": "Color Blindness Simulator",
+    "summary": "See images and palettes as people with color vision deficiencies do"
+  },
+  {
+    "id": 7,
+    "category": "Images",
+    "title": "Background Generator",
+    "summary": "Wallpapers: mesh, gradients, noise and patterns at any size"
+  },
+  {
+    "id": 68,
+    "category": "Images",
+    "title": "Mesh Gradient Generator",
+    "summary": "Soft, blended multi-color gradients"
+  },
+  {
+    "id": 71,
+    "category": "Images",
+    "title": "Pattern Generator",
+    "summary": "Dots, grids, stripes, waves, checks and geometric patterns"
+  },
+  {
+    "id": 69,
+    "category": "Images",
+    "title": "Noise Texture Generator",
+    "summary": "Grainy textures as PNG"
+  },
+  {
+    "id": 25,
+    "category": "Images",
+    "title": "CSS Pattern Generator",
+    "summary": "Patterns you can copy as pure CSS backgrounds"
+  },
+  {
+    "id": 33,
+    "category": "Images",
+    "title": "GIF Frame Extractor",
+    "summary": "Split an animated GIF into individual frames"
+  },
+  {
+    "id": 98,
+    "category": "Images",
+    "title": "Webcam Photo",
+    "summary": "Take photos with your camera, with a countdown"
+  },
+  {
+    "id": 128,
+    "category": "PDF",
+    "title": "PDF Editor",
+    "summary": "Add text, images and signatures, fill forms, organize pages and redact PDFs"
+  },
+  {
+    "id": 138,
+    "category": "PDF",
+    "title": "PDF Studio",
+    "summary": "Organize, annotate, sign and watermark, all in one workspace"
+  },
+  {
+    "id": 145,
+    "category": "PDF",
+    "title": "PDF Viewer",
+    "summary": "Fast, private PDF reading with zoom and search"
+  },
+  {
+    "id": 109,
+    "category": "PDF",
+    "title": "Compress PDF",
+    "summary": "Reduce PDF file size locally"
+  },
+  {
+    "id": 121,
+    "category": "PDF",
+    "title": "Merge PDF",
+    "summary": "Combine multiple PDFs in any order"
+  },
+  {
+    "id": 159,
+    "category": "PDF",
+    "title": "Split PDF",
+    "summary": "Split by ranges, every page or every N pages"
+  },
+  {
+    "id": 115,
+    "category": "PDF",
+    "title": "Extract Pages",
+    "summary": "Pick pages and save them as a new PDF"
+  },
+  {
+    "id": 111,
+    "category": "PDF",
+    "title": "Delete Pages",
+    "summary": "Remove unwanted pages"
+  },
+  {
+    "id": 153,
+    "category": "PDF",
+    "title": "Reorder Pages",
+    "summary": "Drag pages into a new order"
+  },
+  {
+    "id": 157,
+    "category": "PDF",
+    "title": "Rotate Pages",
+    "summary": "Turn individual pages or all of them"
+  },
+  {
+    "id": 112,
+    "category": "PDF",
+    "title": "Duplicate Pages",
+    "summary": "Copy pages within a document"
+  },
+  {
+    "id": 156,
+    "category": "PDF",
+    "title": "Reverse Pages",
+    "summary": "Flip the page order"
+  },
+  {
+    "id": 123,
+    "category": "PDF",
+    "title": "Page Organizer",
+    "summary": "Visual page grid for any document"
+  },
+  {
+    "id": 124,
+    "category": "PDF",
+    "title": "PDF Annotator",
+    "summary": "Highlight, underline, draw and comment"
+  },
+  {
+    "id": 158,
+    "category": "PDF",
+    "title": "Sign PDF",
+    "summary": "Place a visible signature annotation on a PDF."
+  },
+  {
+    "id": 142,
+    "category": "PDF",
+    "title": "PDF to Text",
+    "summary": "Extract the text layer from every PDF page"
+  },
+  {
+    "id": 131,
+    "category": "PDF",
+    "title": "PDF Metadata",
+    "summary": "View and edit title, author and document info"
+  },
+  {
+    "id": 151,
+    "category": "PDF",
+    "title": "Remove PDF Metadata",
+    "summary": "Strips author, software and XMP metadata from a PDF."
+  },
+  {
+    "id": 136,
+    "category": "PDF",
+    "title": "PDF Size Analyzer",
+    "summary": "See what makes a PDF large: images, fonts, pages"
+  },
+  {
+    "id": 105,
+    "category": "PDF",
+    "title": "Add Watermark",
+    "summary": "Stamp text diagonally across pages"
+  },
+  {
+    "id": 152,
+    "category": "PDF",
+    "title": "Remove PDF Watermark",
+    "summary": "Find and remove watermarks, stamps and overlays added to PDF pages"
+  },
+  {
+    "id": 104,
+    "category": "PDF",
+    "title": "Add Page Numbers",
+    "summary": "Number pages with your choice of format and position"
+  },
+  {
+    "id": 135,
+    "category": "PDF",
+    "title": "PDF Screenshot",
+    "summary": "Capture a region of a page as a crisp PNG"
+  },
+  {
+    "id": 150,
+    "category": "PDF",
+    "title": "Remove Pages by Range",
+    "summary": "Drop page ranges like 2-4, 9"
+  },
+  {
+    "id": 108,
+    "category": "PDF",
+    "title": "Compare PDFs",
+    "summary": "Side-by-side, overlay, blink and difference views with per-page change scores"
+  },
+  {
+    "id": 149,
+    "category": "PDF",
+    "title": "Redact PDF (secure)",
+    "summary": "Blacks out PDF text so it is truly removed; search or draw, then flatten."
+  },
+  {
+    "id": 130,
+    "category": "PDF",
+    "title": "PDF Header & Footer",
+    "summary": "Add file name, dates and page numbers to the top and bottom"
+  },
+  {
+    "id": 102,
+    "category": "PDF",
+    "title": "Add Date to PDF",
+    "summary": "Stamp today’s (or any) date on every page"
+  },
+  {
+    "id": 106,
+    "category": "PDF",
+    "title": "Bates Numbering",
+    "summary": "Sequential legal numbering like ACME-000001"
+  },
+  {
+    "id": 116,
+    "category": "PDF",
+    "title": "Flatten PDF Form",
+    "summary": "Turn completed form fields into fixed page content"
+  },
+  {
+    "id": 137,
+    "category": "PDF",
+    "title": "PDF Structure Inspector",
+    "summary": "Inspect version, pages, fonts, attachments, color spaces and annotations"
+  },
+  {
+    "id": 132,
+    "category": "PDF",
+    "title": "PDF Page Counter",
+    "summary": "Count pages, with paper sizes and orientation"
+  },
+  {
+    "id": 133,
+    "category": "PDF",
+    "title": "PDF Page Size & Orientation",
+    "summary": "See exact size, paper name, rotation and page boxes for every page"
+  },
+  {
+    "id": 144,
+    "category": "PDF",
+    "title": "PDF Version Checker",
+    "summary": "Check a PDF's version, encryption, tagging and fast-web-view status"
+  },
+  {
+    "id": 129,
+    "category": "PDF",
+    "title": "PDF Font Inspector",
+    "summary": "See which fonts a PDF uses and whether they are embedded or substituted"
+  },
+  {
+    "id": 125,
+    "category": "PDF",
+    "title": "PDF Attachment Extractor",
+    "summary": "Save PDF attachments as numbered files with a name index."
+  },
+  {
+    "id": 127,
+    "category": "PDF",
+    "title": "PDF Color Space Inspector",
+    "summary": "Inspect image color spaces and annotation types in a PDF"
+  },
+  {
+    "id": 160,
+    "category": "PDF",
+    "title": "Text to PDF",
+    "summary": "Turn plain text into a clean, paginated PDF"
+  },
+  {
+    "id": 119,
+    "category": "PDF",
+    "title": "Markdown to PDF",
+    "summary": "Print Markdown as a styled PDF in any language"
+  },
+  {
+    "id": 162,
+    "category": "PDF",
+    "title": "Word to PDF",
+    "summary": "Convert a DOCX Word document to a PDF with selectable text"
+  },
+  {
+    "id": 147,
+    "category": "PDF",
+    "title": "PowerPoint to PDF",
+    "summary": "Export slide text to a reflowed PDF."
+  },
+  {
+    "id": 113,
+    "category": "PDF",
+    "title": "Excel to PDF",
+    "summary": "Export the first worksheet’s text to a PDF."
+  },
+  {
+    "id": 117,
+    "category": "PDF",
+    "title": "HTML to PDF",
+    "summary": "Print sanitized HTML as a PDF through the browser"
+  },
+  {
+    "id": 146,
+    "category": "PDF",
+    "title": "PDF Word Counter",
+    "summary": "Count words and characters in a PDF, with reading time and per-page counts"
+  },
+  {
+    "id": 139,
+    "category": "PDF",
+    "title": "PDF to HTML",
+    "summary": "Convert a PDF text layer into simple semantic HTML"
+  },
+  {
+    "id": 134,
+    "category": "PDF",
+    "title": "PDF Presentation Mode",
+    "summary": "Present a PDF full-screen with keyboard navigation"
+  },
+  {
+    "id": 143,
+    "category": "PDF",
+    "title": "PDF to WebP",
+    "summary": "Render PDF pages as WebP images where the browser supports it"
+  },
+  {
+    "id": 140,
+    "category": "PDF",
+    "title": "PDF to JPG",
+    "summary": "Turn each page of a PDF into a JPG image"
+  },
+  {
+    "id": 141,
+    "category": "PDF",
+    "title": "PDF to PNG",
+    "summary": "Render PDF pages as lossless PNG images"
+  },
+  {
+    "id": 114,
+    "category": "PDF",
+    "title": "Extract Odd or Even Pages",
+    "summary": "Split out the odd or even pages of a PDF, for example from duplex scans"
+  },
+  {
+    "id": 161,
+    "category": "PDF",
+    "title": "Unlock PDF",
+    "summary": "Remove a PDF open password you know, or lift printing, copying and editing restrictions"
+  },
+  {
+    "id": 148,
+    "category": "PDF",
+    "title": "Protect PDF",
+    "summary": "Encrypts a PDF with a password using AES-256."
+  },
+  {
+    "id": 107,
+    "category": "PDF",
+    "title": "Change PDF Password",
+    "summary": "Replaces the password or permissions of a protected PDF."
+  },
+  {
+    "id": 155,
+    "category": "PDF",
+    "title": "Restrict PDF Permissions",
+    "summary": "Blocks copying, editing or printing without an open password."
+  },
+  {
+    "id": 122,
+    "category": "PDF",
+    "title": "N-up PDF (Pages per Sheet)",
+    "summary": "Place 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper"
+  },
+  {
+    "id": 126,
+    "category": "PDF",
+    "title": "PDF Booklet Maker",
+    "summary": "Impose PDF pages for printing and folding into a booklet"
+  },
+  {
+    "id": 110,
+    "category": "PDF",
+    "title": "Crop PDF",
+    "summary": "Trim PDF page margins with automatic white-space detection"
+  },
+  {
+    "id": 154,
+    "category": "PDF",
+    "title": "Resize PDF Pages",
+    "summary": "Scale PDF pages to A4, Letter, A3, A5 or Legal"
+  },
+  {
+    "id": 103,
+    "category": "PDF",
+    "title": "Add Margins to PDF",
+    "summary": "Add white space around PDF pages for binding or notes"
+  },
+  {
+    "id": 120,
+    "category": "PDF",
+    "title": "Merge Front & Back Scans",
+    "summary": "Interleave two PDFs page by page: front 1, back 1, front 2 and so on"
+  },
+  {
+    "id": 118,
+    "category": "PDF",
+    "title": "LaTeX Editor",
+    "summary": "Edit LaTeX source and export a plain-text PDF proof."
+  },
+  {
+    "id": 170,
+    "category": "Data",
+    "title": "CSV Studio",
+    "summary": "Browse, clean, profile, chart and export CSV or TSV tables."
+  },
+  {
+    "id": 183,
+    "category": "Data",
+    "title": "JSON Studio",
+    "summary": "Format, check, explore and convert JSON in one workspace."
+  },
+  {
+    "id": 165,
+    "category": "Data",
+    "title": "CSV Analyzer",
+    "summary": "Profile CSV columns, distributions, statistics and outliers."
+  },
+  {
+    "id": 167,
+    "category": "Data",
+    "title": "CSV Cleaner",
+    "summary": "Trim, deduplicate, rename, split and convert CSV columns."
+  },
+  {
+    "id": 166,
+    "category": "Data",
+    "title": "CSV Charts",
+    "summary": "Create bar, line, histogram, scatter and pie charts from CSV data."
+  },
+  {
+    "id": 175,
+    "category": "Data",
+    "title": "Duplicate Row Finder",
+    "summary": "Count and remove exact duplicate rows."
+  },
+  {
+    "id": 192,
+    "category": "Data",
+    "title": "Missing Value Analyzer",
+    "summary": "Show empty cells for each column."
+  },
+  {
+    "id": 164,
+    "category": "Data",
+    "title": "Column Splitter",
+    "summary": "Divide one column into several using a delimiter."
+  },
+  {
+    "id": 163,
+    "category": "Data",
+    "title": "Column Merger",
+    "summary": "Combine columns into one using a separator."
+  },
+  {
+    "id": 196,
+    "category": "Data",
+    "title": "Sort & Filter Data",
+    "summary": "Sort by a chosen column and filter rows."
+  },
+  {
+    "id": 171,
+    "category": "Data",
+    "title": "CSV to JSON",
+    "summary": "Convert CSV rows into a JSON array of objects."
+  },
+  {
+    "id": 184,
+    "category": "Data",
+    "title": "JSON to CSV",
+    "summary": "Flatten JSON arrays into spreadsheet-style CSV."
+  },
+  {
+    "id": 179,
+    "category": "Data",
+    "title": "JSON Formatter",
+    "summary": "Beautify, minify and validate JSON with multiple data views."
+  },
+  {
+    "id": 189,
+    "category": "Data",
+    "title": "JSON Validator",
+    "summary": "Locate JSON syntax errors by exact line and column."
+  },
+  {
+    "id": 190,
+    "category": "Data",
+    "title": "JSON Viewer",
+    "summary": "Explore large JSON documents in a collapsible tree."
+  },
+  {
+    "id": 181,
+    "category": "Data",
+    "title": "JSON Schema Generator",
+    "summary": "Infer a JSON Schema from example JSON data."
+  },
+  {
+    "id": 176,
+    "category": "Data",
+    "title": "JSON Diff",
+    "summary": "Compare two JSON documents while ignoring key order."
+  },
+  {
+    "id": 199,
+    "category": "Data",
+    "title": "TSV to CSV",
+    "summary": "Convert tab-separated data to correctly quoted CSV."
+  },
+  {
+    "id": 173,
+    "category": "Data",
+    "title": "CSV to TSV",
+    "summary": "Convert comma-separated data to tab-separated output."
+  },
+  {
+    "id": 168,
+    "category": "Data",
+    "title": "CSV Delimiter Converter",
+    "summary": "Switch delimited data between comma, semicolon, tab and pipe."
+  },
+  {
+    "id": 174,
+    "category": "Data",
+    "title": "CSV Validator",
+    "summary": "Find ragged rows, repeated headers and CSV parse errors."
+  },
+  {
+    "id": 169,
+    "category": "Data",
+    "title": "CSV Formatter",
+    "summary": "Normalise CSV quoting, cell spacing and line endings."
+  },
+  {
+    "id": 198,
+    "category": "Data",
+    "title": "Statistics Calculator",
+    "summary": "Calculate descriptive statistics, percentiles and outliers."
+  },
+  {
+    "id": 197,
+    "category": "Data",
+    "title": "Standard Deviation Calculator",
+    "summary": "Calculate sample and population standard deviation and variance."
+  },
+  {
+    "id": 195,
+    "category": "Data",
+    "title": "Percentile Calculator",
+    "summary": "Find quartiles, IQR and percentiles from P10 to P99."
+  },
+  {
+    "id": 200,
+    "category": "Data",
+    "title": "YAML ⇄ JSON",
+    "summary": "Convert YAML to JSON and JSON back to YAML."
+  },
+  {
+    "id": 180,
+    "category": "Data",
+    "title": "JSON Minifier",
+    "summary": "Remove JSON whitespace and show the size saved."
+  },
+  {
+    "id": 182,
+    "category": "Data",
+    "title": "JSON Sort Keys",
+    "summary": "Alphabetise JSON object keys at every nesting level."
+  },
+  {
+    "id": 178,
+    "category": "Data",
+    "title": "JSON Flatten",
+    "summary": "Turn nested JSON objects into dot-path keys."
+  },
+  {
+    "id": 188,
+    "category": "Data",
+    "title": "JSON Unflatten",
+    "summary": "Expand dot-path keys back into nested JSON."
+  },
+  {
+    "id": 177,
+    "category": "Data",
+    "title": "JSON Escape",
+    "summary": "Encode plain text as a JSON string literal."
+  },
+  {
+    "id": 187,
+    "category": "Data",
+    "title": "JSON Unescape",
+    "summary": "Decode a JSON string literal back into plain text."
+  },
+  {
+    "id": 191,
+    "category": "Data",
+    "title": "JSONPath Tester",
+    "summary": "Query JSON with JSONPath expressions and filters."
+  },
+  {
+    "id": 186,
+    "category": "Data",
+    "title": "JSON to TypeScript",
+    "summary": "Generate TypeScript interfaces from a JSON example."
+  },
+  {
+    "id": 172,
+    "category": "Data",
+    "title": "CSV to SQL INSERT",
+    "summary": "Convert a CSV file into SQL INSERT statements, with optional CREATE TABLE"
+  },
+  {
+    "id": 185,
+    "category": "Data",
+    "title": "JSON to SQL INSERT",
+    "summary": "Generate SQL INSERT statements from JSON objects."
+  },
+  {
+    "id": 194,
+    "category": "Data",
+    "title": "Mock Data Generator",
+    "summary": "Generate realistic fake records as JSON, CSV, SQL or TypeScript."
+  },
+  {
+    "id": 193,
+    "category": "Data",
+    "title": "Mock CSV Generator",
+    "summary": "Create synthetic CSV datasets from a schema."
+  },
+  {
+    "id": 271,
+    "category": "Developer",
+    "title": "Regex Tester",
+    "summary": "Test patterns with live matches, capture groups and replacement"
+  },
+  {
+    "id": 269,
+    "category": "Developer",
+    "title": "Regex Patterns",
+    "summary": "Prebuilt patterns for common formats such as email, URL and date"
+  },
+  {
+    "id": 223,
+    "category": "Developer",
+    "title": "Diff Checker",
+    "summary": "Compare text, JSON or code side by side"
+  },
+  {
+    "id": 249,
+    "category": "Developer",
+    "title": "JWT Decoder",
+    "summary": "Decodes a JWT's header and claims, flags expiry, and verifies HMAC signatures."
+  },
+  {
+    "id": 207,
+    "category": "Developer",
+    "title": "Base64 Encoder",
+    "summary": "Encodes text or files as Base64, Base64URL or data URLs, and decodes back."
+  },
+  {
+    "id": 206,
+    "category": "Developer",
+    "title": "Base64 Decoder",
+    "summary": "Decode Base64 back to text or a file"
+  },
+  {
+    "id": 299,
+    "category": "Developer",
+    "title": "URL Encoder",
+    "summary": "Percent-encode text and inspect query strings"
+  },
+  {
+    "id": 298,
+    "category": "Developer",
+    "title": "URL Decoder",
+    "summary": "Decode percent-encoded URLs and parameters"
+  },
+  {
+    "id": 238,
+    "category": "Developer",
+    "title": "HTML Encoder",
+    "summary": "Escape text as HTML entities"
+  },
+  {
+    "id": 237,
+    "category": "Developer",
+    "title": "HTML Decoder",
+    "summary": "Convert HTML entities back to characters"
+  },
+  {
+    "id": 232,
+    "category": "Developer",
+    "title": "Hash Generator",
+    "summary": "Computes SHA-1, SHA-256, SHA-384, SHA-512 and HMAC hashes."
+  },
+  {
+    "id": 304,
+    "category": "Developer",
+    "title": "UUID Generator",
+    "summary": "Generates UUID v4, time-ordered v7 and Nano IDs, up to 10,000 at a time, and inspects UUIDs."
+  },
+  {
+    "id": 258,
+    "category": "Developer",
+    "title": "Nano ID Generator",
+    "summary": "Create short URL-safe random IDs with custom alphabets"
+  },
+  {
+    "id": 291,
+    "category": "Developer",
+    "title": "Timestamp Converter",
+    "summary": "Turn Unix timestamps of any unit into readable dates in any time zone, and back"
+  },
+  {
+    "id": 280,
+    "category": "Developer",
+    "title": "SQL Formatter",
+    "summary": "Format and highlight SQL in many dialects"
+  },
+  {
+    "id": 283,
+    "category": "Developer",
+    "title": "SQL Minifier",
+    "summary": "Collapse SQL to one line"
+  },
+  {
+    "id": 309,
+    "category": "Developer",
+    "title": "YAML Formatter",
+    "summary": "Validate and format YAML, with conversion to JSON"
+  },
+  {
+    "id": 307,
+    "category": "Developer",
+    "title": "XML Formatter",
+    "summary": "Pretty-print, minify and validate XML"
+  },
+  {
+    "id": 308,
+    "category": "Developer",
+    "title": "XML Validator",
+    "summary": "Check whether XML is well-formed"
+  },
+  {
+    "id": 216,
+    "category": "Developer",
+    "title": "Cron Expression Helper",
+    "summary": "Explain cron schedules and preview upcoming runs"
+  },
+  {
+    "id": 243,
+    "category": "Developer",
+    "title": "HTTP Status Codes",
+    "summary": "Reference for status codes, meanings and use"
+  },
+  {
+    "id": 255,
+    "category": "Developer",
+    "title": "MIME Type Lookup",
+    "summary": "Look up a MIME type from an extension or find extensions for a MIME type"
+  },
+  {
+    "id": 301,
+    "category": "Developer",
+    "title": "User-Agent Inspector",
+    "summary": "Parse browser, engine, OS and device from a user-agent string"
+  },
+  {
+    "id": 253,
+    "category": "Developer",
+    "title": "Keyboard Inspector",
+    "summary": "Show key, code and modifiers for keypresses, plus app shortcuts"
+  },
+  {
+    "id": 234,
+    "category": "Developer",
+    "title": "Hex Encoder",
+    "summary": "Convert text to hexadecimal UTF-8 bytes"
+  },
+  {
+    "id": 233,
+    "category": "Developer",
+    "title": "Hex Decoder",
+    "summary": "Convert hexadecimal bytes back to text"
+  },
+  {
+    "id": 288,
+    "category": "Developer",
+    "title": "Text ⇄ Binary",
+    "summary": "Convert text to 8-bit binary and back"
+  },
+  {
+    "id": 287,
+    "category": "Developer",
+    "title": "Text ⇄ ASCII Codes",
+    "summary": "Convert characters to decimal byte values and back"
+  },
+  {
+    "id": 289,
+    "category": "Developer",
+    "title": "Text ⇄ Octal",
+    "summary": "Convert characters to octal byte values"
+  },
+  {
+    "id": 294,
+    "category": "Developer",
+    "title": "Unicode Escape Converter",
+    "summary": "Convert text to and from unicode escapes and code points"
+  },
+  {
+    "id": 290,
+    "category": "Developer",
+    "title": "Text ⇄ Unicode Code Points",
+    "summary": "Show U+ notation for each character"
+  },
+  {
+    "id": 205,
+    "category": "Developer",
+    "title": "Base32 Encode / Decode",
+    "summary": "RFC 4648 Base32 encoding and decoding"
+  },
+  {
+    "id": 272,
+    "category": "Developer",
+    "title": "ROT13",
+    "summary": "Apply the classic ROT13 letter rotation"
+  },
+  {
+    "id": 257,
+    "category": "Developer",
+    "title": "Morse Code Translator",
+    "summary": "Convert between text and Morse code"
+  },
+  {
+    "id": 293,
+    "category": "Developer",
+    "title": "Unicode Character Inspector",
+    "summary": "Inspect code point, UTF-8/16 bytes and type of each character"
+  },
+  {
+    "id": 300,
+    "category": "Developer",
+    "title": "URL Parser",
+    "summary": "Split a URL into its protocol, host, path, query and fragment parts"
+  },
+  {
+    "id": 297,
+    "category": "Developer",
+    "title": "URL Cleaner",
+    "summary": "Strips utm_, fbclid, gclid and other tracking parameters from links."
+  },
+  {
+    "id": 302,
+    "category": "Developer",
+    "title": "UTM Cleaner",
+    "summary": "Remove UTM campaign parameters from a link"
+  },
+  {
+    "id": 264,
+    "category": "Developer",
+    "title": "Query String Builder",
+    "summary": "Assemble correctly encoded ?key=value query strings"
+  },
+  {
+    "id": 265,
+    "category": "Developer",
+    "title": "Query String Parser",
+    "summary": "Show every parameter in a URL in decoded form"
+  },
+  {
+    "id": 303,
+    "category": "Developer",
+    "title": "UTM Link Builder",
+    "summary": "Build campaign URLs with utm_source, utm_medium and utm_campaign"
+  },
+  {
+    "id": 221,
+    "category": "Developer",
+    "title": "cURL Converter",
+    "summary": "Translate a cURL command into code for several languages/libraries"
+  },
+  {
+    "id": 222,
+    "category": "Developer",
+    "title": "cURL Generator",
+    "summary": "Assemble a cURL command by filling in a request form"
+  },
+  {
+    "id": 225,
+    "category": "Developer",
+    "title": "fetch() Code Generator",
+    "summary": "Generate JavaScript fetch code for a described request"
+  },
+  {
+    "id": 204,
+    "category": "Developer",
+    "title": "Axios Code Generator",
+    "summary": "Generate Axios request code for a described request"
+  },
+  {
+    "id": 244,
+    "category": "Developer",
+    "title": "HTTPie Command Generator",
+    "summary": "Generate HTTPie commands for a described request"
+  },
+  {
+    "id": 242,
+    "category": "Developer",
+    "title": "HTTP Headers Reference",
+    "summary": "Look up what common HTTP request and response headers do"
+  },
+  {
+    "id": 228,
+    "category": "Developer",
+    "title": "Git Command Reference",
+    "summary": "Everyday Git commands with recipes for undoing mistakes"
+  },
+  {
+    "id": 203,
+    "category": "Developer",
+    "title": "ASCII Table",
+    "summary": "All 128 ASCII characters with their numeric codes in four bases"
+  },
+  {
+    "id": 230,
+    "category": "Developer",
+    "title": "Gitignore Generator",
+    "summary": "Combine .gitignore templates for languages, frameworks, IDEs and operating systems"
+  },
+  {
+    "id": 215,
+    "category": "Developer",
+    "title": "Conventional Commit Builder",
+    "summary": "Build well-formed Conventional Commits messages with type, scope and breaking-change marking"
+  },
+  {
+    "id": 227,
+    "category": "Developer",
+    "title": "Git Branch Name Generator",
+    "summary": "Turn a ticket reference and description into a clean branch name"
+  },
+  {
+    "id": 275,
+    "category": "Developer",
+    "title": "SemVer Calculator",
+    "summary": "Parse, compare and bump semantic versions and test npm version ranges"
+  },
+  {
+    "id": 276,
+    "category": "Developer",
+    "title": "SemVer Parser",
+    "summary": "Break a semantic version into major, minor, patch, pre-release and build parts"
+  },
+  {
+    "id": 229,
+    "category": "Developer",
+    "title": "GitHub URL Parser",
+    "summary": "Extract owner, repo, branch and path from a GitHub URL, with raw, clone and ZIP links"
+  },
+  {
+    "id": 282,
+    "category": "Developer",
+    "title": "SQL INSERT Generator",
+    "summary": "Generate batch INSERT statements for four major SQL dialects"
+  },
+  {
+    "id": 281,
+    "category": "Developer",
+    "title": "SQL IN Clause Generator",
+    "summary": "Turn a plain list of values into a SQL IN (...) clause"
+  },
+  {
+    "id": 256,
+    "category": "Developer",
+    "title": "Mock JSON Generator",
+    "summary": "Generate synthetic JSON records from a schema"
+  },
+  {
+    "id": 239,
+    "category": "Developer",
+    "title": "HTML Formatter",
+    "summary": "Beautify HTML with consistent indentation"
+  },
+  {
+    "id": 240,
+    "category": "Developer",
+    "title": "HTML Minifier",
+    "summary": "Shrink HTML by removing whitespace and comments"
+  },
+  {
+    "id": 218,
+    "category": "Developer",
+    "title": "CSS Formatter",
+    "summary": "Beautify CSS rules and media queries"
+  },
+  {
+    "id": 219,
+    "category": "Developer",
+    "title": "CSS Minifier",
+    "summary": "Shrink CSS while handling strings and comments safely"
+  },
+  {
+    "id": 220,
+    "category": "Developer",
+    "title": "CSS Playground",
+    "summary": "Preview colors, typography and spacing on a single block."
+  },
+  {
+    "id": 267,
+    "category": "Developer",
+    "title": "Regex Escape",
+    "summary": "Escape special characters so text is matched literally in a regex"
+  },
+  {
+    "id": 270,
+    "category": "Developer",
+    "title": "Regex Splitter",
+    "summary": "Split text into pieces using a regular expression as the separator"
+  },
+  {
+    "id": 268,
+    "category": "Developer",
+    "title": "Regex Match Extractor",
+    "summary": "Pull every regex match or capture group out of text into a list"
+  },
+  {
+    "id": 250,
+    "category": "Developer",
+    "title": "JWT Generator / Signer",
+    "summary": "Signs JWTs with HS256, RS256, PS256, ES256 or EdDSA."
+  },
+  {
+    "id": 285,
+    "category": "Developer",
+    "title": "Subnet / CIDR Calculator",
+    "summary": "For any IPv4 CIDR, show network, broadcast, host range and mask"
+  },
+  {
+    "id": 286,
+    "category": "Developer",
+    "title": "Subnet Splitter",
+    "summary": "Divide a network into equal smaller subnets"
+  },
+  {
+    "id": 246,
+    "category": "Developer",
+    "title": "IP Range to CIDR",
+    "summary": "Find the smallest set of CIDR blocks that covers an IP range"
+  },
+  {
+    "id": 247,
+    "category": "Developer",
+    "title": "IPv6 Calculator",
+    "summary": "Compress, expand and analyse IPv6 addresses and prefixes"
+  },
+  {
+    "id": 245,
+    "category": "Developer",
+    "title": "IP Address Converter",
+    "summary": "Show an IPv4 address as integer, hex, binary and IPv4-mapped IPv6"
+  },
+  {
+    "id": 210,
+    "category": "Developer",
+    "title": "chmod Calculator",
+    "summary": "Work out Unix file permissions via checkboxes, octal, symbolic notation and umask"
+  },
+  {
+    "id": 211,
+    "category": "Developer",
+    "title": "Code to Image",
+    "summary": "Syntax-highlighted code screenshots for slides and posts"
+  },
+  {
+    "id": 295,
+    "category": "Developer",
+    "title": "Unix Timestamp",
+    "summary": "Show current epoch time and convert timestamps"
+  },
+  {
+    "id": 209,
+    "category": "Developer",
+    "title": "camelCase",
+    "summary": "Rewrite text as a camelCase identifier."
+  },
+  {
+    "id": 261,
+    "category": "Developer",
+    "title": "PascalCase",
+    "summary": "Rewrite text as a PascalCase identifier."
+  },
+  {
+    "id": 279,
+    "category": "Developer",
+    "title": "snake_case",
+    "summary": "Rewrite text as a snake_case identifier."
+  },
+  {
+    "id": 251,
+    "category": "Developer",
+    "title": "kebab-case",
+    "summary": "Rewrite text as a kebab-case identifier."
+  },
+  {
+    "id": 278,
+    "category": "Developer",
+    "title": "Slug Generator",
+    "summary": "Turn titles into clean URL slugs."
+  },
+  {
+    "id": 306,
+    "category": "Developer",
+    "title": "Whitespace Visualizer",
+    "summary": "Make tabs, non-breaking spaces and other invisible characters visible."
+  },
+  {
+    "id": 213,
+    "category": "Developer",
+    "title": "CONSTANT_CASE",
+    "summary": "Convert text into CONSTANT_CASE."
+  },
+  {
+    "id": 224,
+    "category": "Developer",
+    "title": "dot.case",
+    "summary": "Rewrite text in dot.case"
+  },
+  {
+    "id": 262,
+    "category": "Developer",
+    "title": "path/case",
+    "summary": "Rewrite text in path/case"
+  },
+  {
+    "id": 254,
+    "category": "Developer",
+    "title": "lowercase",
+    "summary": "Convert text to all lowercase"
+  },
+  {
+    "id": 296,
+    "category": "Developer",
+    "title": "UPPERCASE",
+    "summary": "Convert text to ALL UPPERCASE"
+  },
+  {
+    "id": 292,
+    "category": "Developer",
+    "title": "Title Case",
+    "summary": "Convert text to Title Case"
+  },
+  {
+    "id": 277,
+    "category": "Developer",
+    "title": "Sentence case",
+    "summary": "Convert text to Sentence case"
+  },
+  {
+    "id": 212,
+    "category": "Developer",
+    "title": "Color Picker",
+    "summary": "Pick a colour and convert it between HEX, RGB, HSL and HSV"
+  },
+  {
+    "id": 214,
+    "category": "Developer",
+    "title": "Contrast Checker",
+    "summary": "Check WCAG contrast between text and background colours"
+  },
+  {
+    "id": 217,
+    "category": "Developer",
+    "title": "CSS clamp() Generator",
+    "summary": "Build fluid font sizes and spacing between two viewport widths"
+  },
+  {
+    "id": 235,
+    "category": "Developer",
+    "title": "Hex Viewer",
+    "summary": "View a file's raw bytes in hex and ASCII with search"
+  },
+  {
+    "id": 263,
+    "category": "Developer",
+    "title": "px ⇄ rem / em Converter",
+    "summary": "Convert between pixels, rem and em for any root size"
+  },
+  {
+    "id": 305,
+    "category": "Developer",
+    "title": "Viewport Unit Calculator",
+    "summary": "Convert vw, vh, vmin and vmax values to pixels"
+  },
+  {
+    "id": 202,
+    "category": "Developer",
+    "title": "8px Grid Calculator",
+    "summary": "Snap sizes to an 8-point or custom spacing grid"
+  },
+  {
+    "id": 231,
+    "category": "Developer",
+    "title": "Golden Ratio Calculator",
+    "summary": "Split a size by phi and build a golden type scale"
+  },
+  {
+    "id": 259,
+    "category": "Developer",
+    "title": "Number Base Converter",
+    "summary": "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36, at any size"
+  },
+  {
+    "id": 266,
+    "category": "Developer",
+    "title": "Random String Generator",
+    "summary": "Generate random strings from any character set."
+  },
+  {
+    "id": 274,
+    "category": "Developer",
+    "title": "Secret Key Generator",
+    "summary": "Generate 256-bit keys in hex, Base64 or Base64URL form."
+  },
+  {
+    "id": 226,
+    "category": "Developer",
+    "title": "File Hash / Checksum",
+    "summary": "Compute file hashes and verify downloads."
+  },
+  {
+    "id": 201,
+    "category": "Developer",
+    "title": "2FA Code Generator (TOTP)",
+    "summary": "Shows live authenticator codes from a secret or otpauth:// link, and makes setup QR codes."
+  },
+  {
+    "id": 252,
+    "category": "Developer",
+    "title": "Key Pair Generator",
+    "summary": "Creates Ed25519, RSA and ECDSA key pairs as OpenSSH, PEM and JWK."
+  },
+  {
+    "id": 284,
+    "category": "Developer",
+    "title": "SSH Key Generator",
+    "summary": "Creates id_ed25519 and id_rsa key pairs ready for ~/.ssh and GitHub."
+  },
+  {
+    "id": 273,
+    "category": "Developer",
+    "title": "RSA Key Generator",
+    "summary": "Creates 2048-4096-bit RSA keys in PEM (SPKI / PKCS#8)."
+  },
+  {
+    "id": 260,
+    "category": "Developer",
+    "title": "Open Graph Image (1200×630)",
+    "summary": "1200×630 link-preview images for websites and blogs"
+  },
+  {
+    "id": 333,
+    "category": "Text",
+    "title": "Markdown Editor",
+    "summary": "Write Markdown beside a live rendered preview and export it as Markdown or HTML."
+  },
+  {
+    "id": 336,
+    "category": "Text",
+    "title": "Markdown Preview",
+    "summary": "Render Markdown at full width for reading rather than editing."
+  },
+  {
+    "id": 354,
+    "category": "Text",
+    "title": "Text Cleaner",
+    "summary": "Apply combinations of sixteen clean-up steps, or switch to extracting items from text."
+  },
+  {
+    "id": 353,
+    "category": "Text",
+    "title": "Text Analyzer",
+    "summary": "Measure words, sentences, paragraphs and reading time in a piece of text."
+  },
+  {
+    "id": 359,
+    "category": "Text",
+    "title": "Word Counter",
+    "summary": "Count words and characters live, with timing, length averages and frequent-word analysis."
+  },
+  {
+    "id": 313,
+    "category": "Text",
+    "title": "Character Counter",
+    "summary": "Count characters with and without spaces, plus byte size."
+  },
+  {
+    "id": 340,
+    "category": "Text",
+    "title": "Reading Time",
+    "summary": "Estimate how long a passage takes to read aloud or silently."
+  },
+  {
+    "id": 341,
+    "category": "Text",
+    "title": "Remove Duplicate Lines",
+    "summary": "Keep only the first occurrence of each repeated line."
+  },
+  {
+    "id": 350,
+    "category": "Text",
+    "title": "Sort Lines",
+    "summary": "Order lines alphabetically, naturally or by length."
+  },
+  {
+    "id": 345,
+    "category": "Text",
+    "title": "Reverse Lines",
+    "summary": "Flip a block of text so its last line comes first."
+  },
+  {
+    "id": 342,
+    "category": "Text",
+    "title": "Remove Empty Lines",
+    "summary": "Delete blank lines from a block of text."
+  },
+  {
+    "id": 323,
+    "category": "Text",
+    "title": "Extract URLs",
+    "summary": "Pull every link out of surrounding text."
+  },
+  {
+    "id": 318,
+    "category": "Text",
+    "title": "Extract Emails",
+    "summary": "Find every email address buried in text."
+  },
+  {
+    "id": 319,
+    "category": "Text",
+    "title": "Extract Hashtags",
+    "summary": "Collect all #hashtags from a post"
+  },
+  {
+    "id": 320,
+    "category": "Text",
+    "title": "Extract Mentions",
+    "summary": "Collect all @mentions from a post"
+  },
+  {
+    "id": 312,
+    "category": "Text",
+    "title": "Case Converter",
+    "summary": "Convert text between upper, lower, title, sentence and programming cases."
+  },
+  {
+    "id": 331,
+    "category": "Text",
+    "title": "Lorem Ipsum",
+    "summary": "Generate placeholder text as paragraphs, sentences or words."
+  },
+  {
+    "id": 355,
+    "category": "Text",
+    "title": "Text Diff",
+    "summary": "Compare two versions of a text to see what changed."
+  },
+  {
+    "id": 326,
+    "category": "Text",
+    "title": "Find & Replace",
+    "summary": "Replace matches in text using either plain search or regular expressions."
+  },
+  {
+    "id": 330,
+    "category": "Text",
+    "title": "Line Numbers",
+    "summary": "Add numbering to lines, or strip numbering that is already there."
+  },
+  {
+    "id": 337,
+    "category": "Text",
+    "title": "Markdown to HTML",
+    "summary": "Convert Markdown into clean, sanitized HTML."
+  },
+  {
+    "id": 327,
+    "category": "Text",
+    "title": "HTML to Markdown",
+    "summary": "Convert HTML into Markdown after sanitizing it first."
+  },
+  {
+    "id": 338,
+    "category": "Text",
+    "title": "Markdown TOC Generator",
+    "summary": "Build a table of contents with GitHub-style heading anchors."
+  },
+  {
+    "id": 335,
+    "category": "Text",
+    "title": "Markdown Link Extractor",
+    "summary": "List every link, image and reference inside a Markdown file."
+  },
+  {
+    "id": 334,
+    "category": "Text",
+    "title": "Markdown Formatter",
+    "summary": "Make Markdown headings, bullets and spacing consistent."
+  },
+  {
+    "id": 316,
+    "category": "Text",
+    "title": "Duplicate Word Finder",
+    "summary": "Spot overused words and accidental doubles such as a repeated 'the'."
+  },
+  {
+    "id": 344,
+    "category": "Text",
+    "title": "Repeated Phrase Finder",
+    "summary": "Find phrases that appear more than once in a text."
+  },
+  {
+    "id": 347,
+    "category": "Text",
+    "title": "Shuffle Lines",
+    "summary": "Randomize the order of lines in a block of text."
+  },
+  {
+    "id": 357,
+    "category": "Text",
+    "title": "Trim Whitespace",
+    "summary": "Strip leading and trailing spaces from every line"
+  },
+  {
+    "id": 343,
+    "category": "Text",
+    "title": "Remove Extra Spaces",
+    "summary": "Collapse repeated spaces down to a single space"
+  },
+  {
+    "id": 352,
+    "category": "Text",
+    "title": "Strip HTML Tags",
+    "summary": "Recover plain text by removing HTML markup"
+  },
+  {
+    "id": 349,
+    "category": "Text",
+    "title": "Smart Quotes to Straight",
+    "summary": "Swap curly quotes and apostrophes for straight ones"
+  },
+  {
+    "id": 321,
+    "category": "Text",
+    "title": "Extract Numbers",
+    "summary": "Pull every number out of a block of text"
+  },
+  {
+    "id": 322,
+    "category": "Text",
+    "title": "Extract Phone Numbers",
+    "summary": "Find phone numbers hidden in text"
+  },
+  {
+    "id": 346,
+    "category": "Text",
+    "title": "Sentence Counter",
+    "summary": "Count sentences, average length and readability"
+  },
+  {
+    "id": 339,
+    "category": "Text",
+    "title": "Paragraph Counter",
+    "summary": "Count paragraphs and words per paragraph"
+  },
+  {
+    "id": 329,
+    "category": "Text",
+    "title": "Line Counter",
+    "summary": "Count lines and blank lines, and find the longest line"
+  },
+  {
+    "id": 332,
+    "category": "Text",
+    "title": "Markdown Diff",
+    "summary": "Compare two Markdown documents line by line"
+  },
+  {
+    "id": 324,
+    "category": "Text",
+    "title": "Fancy Text Generator",
+    "summary": "Turn text into 30 paste-anywhere Unicode styles"
+  },
+  {
+    "id": 310,
+    "category": "Text",
+    "title": "Bold Text Generator",
+    "summary": "Make bold Unicode text for posts and bios"
+  },
+  {
+    "id": 328,
+    "category": "Text",
+    "title": "Italic Text Generator",
+    "summary": "Italic Unicode text that pastes anywhere"
+  },
+  {
+    "id": 314,
+    "category": "Text",
+    "title": "Cursive Text Generator",
+    "summary": "Make script and cursive Unicode letters"
+  },
+  {
+    "id": 351,
+    "category": "Text",
+    "title": "Strikethrough Text",
+    "summary": "Crossed-out text made with Unicode combining marks"
+  },
+  {
+    "id": 358,
+    "category": "Text",
+    "title": "Upside Down Text",
+    "summary": "Flip text upside down"
+  },
+  {
+    "id": 348,
+    "category": "Text",
+    "title": "Small Caps Text",
+    "summary": "Make small-caps Unicode text"
+  },
+  {
+    "id": 311,
+    "category": "Text",
+    "title": "Bubble Text",
+    "summary": "Make circled and squared bubble letters"
+  },
+  {
+    "id": 325,
+    "category": "Text",
+    "title": "Fancy Text to Plain Text",
+    "summary": "Turn Unicode-styled text back into normal letters"
+  },
+  {
+    "id": 356,
+    "category": "Text",
+    "title": "Text Redactor",
+    "summary": "Black out emails, phone numbers, cards and names in text"
+  },
+  {
+    "id": 317,
+    "category": "Text",
+    "title": "Encrypt Text",
+    "summary": "Turn a message into password-protected Base64"
+  },
+  {
+    "id": 315,
+    "category": "Text",
+    "title": "Decrypt Text",
+    "summary": "Read a message encrypted with Encrypt Text"
+  },
+  {
+    "id": 372,
+    "category": "Design",
+    "title": "Palette Generator",
+    "summary": "Build colour harmonies with shades, tints and full scales"
+  },
+  {
+    "id": 369,
+    "category": "Design",
+    "title": "Gradient Generator",
+    "summary": "Create linear, radial and conic CSS gradients or PNG exports"
+  },
+  {
+    "id": 374,
+    "category": "Design",
+    "title": "Shadow Generator",
+    "summary": "Design layered CSS box-shadows with a live preview"
+  },
+  {
+    "id": 361,
+    "category": "Design",
+    "title": "Border Radius",
+    "summary": "Set rounded corners individually and copy the CSS"
+  },
+  {
+    "id": 380,
+    "category": "Design",
+    "title": "Type Scale",
+    "summary": "Generate a modular typographic scale as CSS"
+  },
+  {
+    "id": 366,
+    "category": "Design",
+    "title": "Font Pairing",
+    "summary": "Try heading and body font combinations side by side"
+  },
+  {
+    "id": 367,
+    "category": "Design",
+    "title": "Font Preview",
+    "summary": "Preview a local font file as a type specimen"
+  },
+  {
+    "id": 378,
+    "category": "Design",
+    "title": "SVG Viewer",
+    "summary": "Preview and inspect an SVG file safely"
+  },
+  {
+    "id": 377,
+    "category": "Design",
+    "title": "SVG Optimizer",
+    "summary": "Minify an SVG and strip editor metadata"
+  },
+  {
+    "id": 376,
+    "category": "Design",
+    "title": "SVG Inspector",
+    "summary": "Report an SVG's viewBox, dimensions, elements and safety"
+  },
+  {
+    "id": 375,
+    "category": "Design",
+    "title": "Spacing Calculator",
+    "summary": "Convert px and rem and build spacing scales as CSS tokens"
+  },
+  {
+    "id": 379,
+    "category": "Design",
+    "title": "Text Shadow Generator",
+    "summary": "Create layered, 3D and neo-brutal CSS text shadows"
+  },
+  {
+    "id": 368,
+    "category": "Design",
+    "title": "Glassmorphism Generator",
+    "summary": "Make frosted-glass cards with backdrop blur"
+  },
+  {
+    "id": 371,
+    "category": "Design",
+    "title": "Neumorphism Generator",
+    "summary": "Build soft-UI surfaces in flat, concave, convex or pressed styles"
+  },
+  {
+    "id": 370,
+    "category": "Design",
+    "title": "Neo-Brutalism Generator",
+    "summary": "Style elements with thick borders, hard shadows and tactile states"
+  },
+  {
+    "id": 363,
+    "category": "Design",
+    "title": "CSS Button Generator",
+    "summary": "Design solid, outline, soft and neo-brutal buttons with hover states"
+  },
+  {
+    "id": 362,
+    "category": "Design",
+    "title": "CSS Blob Generator",
+    "summary": "Make organic blob shapes using pure border-radius"
+  },
+  {
+    "id": 364,
+    "category": "Design",
+    "title": "CSS Noise Generator",
+    "summary": "Add grain texture as a tiny inline SVG"
+  },
+  {
+    "id": 373,
+    "category": "Design",
+    "title": "Responsive Font Calculator",
+    "summary": "Calculate a viewport-scaling font size as clamp()"
+  },
+  {
+    "id": 360,
+    "category": "Design",
+    "title": "Aspect Ratio Calculator",
+    "summary": "Calculate aspect ratios and scale dimensions by ratio"
+  },
+  {
+    "id": 365,
+    "category": "Design",
+    "title": "DPI & Print Size",
+    "summary": "Relate pixels, inches and DPI for print output"
+  },
+  {
+    "id": 387,
+    "category": "Files",
+    "title": "File Inspector",
+    "summary": "Identifies a file by its contents, with signature, metadata and hex view."
+  },
+  {
+    "id": 392,
+    "category": "Files",
+    "title": "Archive Extractor",
+    "summary": "Extract ZIP, TAR, 7z and RAR files supported by macOS libarchive."
+  },
+  {
+    "id": 391,
+    "category": "Files",
+    "title": "ZIP Creator",
+    "summary": "Bundle files and folders into a downloadable ZIP"
+  },
+  {
+    "id": 389,
+    "category": "Files",
+    "title": "File Type Detector",
+    "summary": "Work out what a file is from its contents rather than its filename"
+  },
+  {
+    "id": 388,
+    "category": "Files",
+    "title": "File Size Analyzer",
+    "summary": "See which items in a folder consume the most space"
+  },
+  {
+    "id": 382,
+    "category": "Files",
+    "title": "Batch Rename",
+    "summary": "Rename many files using patterns and download them as a ZIP"
+  },
+  {
+    "id": 384,
+    "category": "Files",
+    "title": "Duplicate File Finder",
+    "summary": "Find identical files by comparing content hashes"
+  },
+  {
+    "id": 386,
+    "category": "Files",
+    "title": "File Compare",
+    "summary": "Check whether two files match byte for byte"
+  },
+  {
+    "id": 390,
+    "category": "Files",
+    "title": "Folder Overview",
+    "summary": "Count files by type across a dropped folder"
+  },
+  {
+    "id": 381,
+    "category": "Files",
+    "title": "Archive Browser",
+    "summary": "Look inside a ZIP without extracting it"
+  },
+  {
+    "id": 385,
+    "category": "Files",
+    "title": "Encrypt File",
+    "summary": "Locks any file with a password using AES-256-GCM."
+  },
+  {
+    "id": 383,
+    "category": "Files",
+    "title": "Decrypt File",
+    "summary": "Open an .enc file created by the companion Encrypt File tool"
+  },
+  {
+    "id": 450,
+    "category": "Utilities",
+    "title": "Scientific Calculator",
+    "summary": "Calculate expressions in radians or degrees."
+  },
+  {
+    "id": 461,
+    "category": "Utilities",
+    "title": "Unit Converter",
+    "summary": "Convert length, mass, temperature, data, speed and more"
+  },
+  {
+    "id": 423,
+    "category": "Utilities",
+    "title": "Length Converter",
+    "summary": "Convert length units instantly"
+  },
+  {
+    "id": 467,
+    "category": "Utilities",
+    "title": "Weight Converter",
+    "summary": "Convert weight units instantly"
+  },
+  {
+    "id": 456,
+    "category": "Utilities",
+    "title": "Temperature Converter",
+    "summary": "Convert temperature units instantly"
+  },
+  {
+    "id": 453,
+    "category": "Utilities",
+    "title": "Speed Converter",
+    "summary": "Convert speed units instantly"
+  },
+  {
+    "id": 396,
+    "category": "Utilities",
+    "title": "Area Converter",
+    "summary": "Convert area units instantly"
+  },
+  {
+    "id": 465,
+    "category": "Utilities",
+    "title": "Volume Converter",
+    "summary": "Convert volume units instantly"
+  },
+  {
+    "id": 400,
+    "category": "Utilities",
+    "title": "Bytes Converter",
+    "summary": "Convert bytes units instantly"
+  },
+  {
+    "id": 430,
+    "category": "Utilities",
+    "title": "Percentage Calculator",
+    "summary": "Percent of, what percent, change and difference"
+  },
+  {
+    "id": 431,
+    "category": "Utilities",
+    "title": "Percentage Change",
+    "summary": "Increase or decrease between two values"
+  },
+  {
+    "id": 441,
+    "category": "Utilities",
+    "title": "Ratio Calculator",
+    "summary": "Simplify ratios and solve a : b = c : x"
+  },
+  {
+    "id": 403,
+    "category": "Utilities",
+    "title": "Compound Interest",
+    "summary": "Growth with contributions, year by year"
+  },
+  {
+    "id": 401,
+    "category": "Utilities",
+    "title": "CAGR Calculator",
+    "summary": "Compound annual growth rate between two values"
+  },
+  {
+    "id": 424,
+    "category": "Utilities",
+    "title": "Loan Calculator",
+    "summary": "Monthly payment, total interest and amortization"
+  },
+  {
+    "id": 413,
+    "category": "Utilities",
+    "title": "EMI Calculator",
+    "summary": "Equated monthly installment for any loan"
+  },
+  {
+    "id": 409,
+    "category": "Utilities",
+    "title": "Discount Calculator",
+    "summary": "Sale price, savings and stacked discounts"
+  },
+  {
+    "id": 459,
+    "category": "Utilities",
+    "title": "Tip Calculator",
+    "summary": "Tip and split the bill"
+  },
+  {
+    "id": 457,
+    "category": "Utilities",
+    "title": "Time Calculator",
+    "summary": "Add and subtract hours, minutes and seconds"
+  },
+  {
+    "id": 407,
+    "category": "Utilities",
+    "title": "Date Difference",
+    "summary": "Days, weeks and business days between dates"
+  },
+  {
+    "id": 458,
+    "category": "Utilities",
+    "title": "Time Zone Converter",
+    "summary": "Compare a moment across time zones"
+  },
+  {
+    "id": 443,
+    "category": "Utilities",
+    "title": "Resolution Calculator",
+    "summary": "Megapixels, aspect ratio and pixel density"
+  },
+  {
+    "id": 451,
+    "category": "Utilities",
+    "title": "Simple Interest",
+    "summary": "Interest on a principal without compounding"
+  },
+  {
+    "id": 452,
+    "category": "Utilities",
+    "title": "SIP Calculator",
+    "summary": "Future value of a monthly investment plan"
+  },
+  {
+    "id": 421,
+    "category": "Utilities",
+    "title": "Inflation Calculator",
+    "summary": "Future cost and purchasing power over time"
+  },
+  {
+    "id": 448,
+    "category": "Utilities",
+    "title": "Savings Goal Calculator",
+    "summary": "How long until you reach a savings target"
+  },
+  {
+    "id": 446,
+    "category": "Utilities",
+    "title": "Rule of 72",
+    "summary": "Years for an investment to double"
+  },
+  {
+    "id": 462,
+    "category": "Utilities",
+    "title": "Unit Price Comparison",
+    "summary": "Which pack is better value per gram, ml or piece"
+  },
+  {
+    "id": 464,
+    "category": "Utilities",
+    "title": "VAT / GST / Sales Tax",
+    "summary": "Add or remove tax from a price"
+  },
+  {
+    "id": 397,
+    "category": "Utilities",
+    "title": "Average Calculator",
+    "summary": "Mean, sum and count of a list of numbers"
+  },
+  {
+    "id": 468,
+    "category": "Utilities",
+    "title": "Weighted Average",
+    "summary": "Average where each value has a weight"
+  },
+  {
+    "id": 433,
+    "category": "Utilities",
+    "title": "Prime Number Checker",
+    "summary": "Is it prime? Prime factorization and the next prime"
+  },
+  {
+    "id": 418,
+    "category": "Utilities",
+    "title": "GCD & LCM Calculator",
+    "summary": "Greatest common divisor and least common multiple"
+  },
+  {
+    "id": 415,
+    "category": "Utilities",
+    "title": "Factorial Calculator",
+    "summary": "Exact n! for large numbers"
+  },
+  {
+    "id": 414,
+    "category": "Utilities",
+    "title": "Exponent & Root Calculator",
+    "summary": "Powers and nth roots"
+  },
+  {
+    "id": 425,
+    "category": "Utilities",
+    "title": "Logarithm Calculator",
+    "summary": "Log in any base, ln and log base 2"
+  },
+  {
+    "id": 427,
+    "category": "Utilities",
+    "title": "Modulo Calculator",
+    "summary": "Modulo vs. remainder, and the integer quotient"
+  },
+  {
+    "id": 436,
+    "category": "Utilities",
+    "title": "Quadratic Equation Solver",
+    "summary": "Real and complex roots of ax squared + bx + c"
+  },
+  {
+    "id": 416,
+    "category": "Utilities",
+    "title": "Fraction Calculator",
+    "summary": "Add, subtract, multiply and divide fractions"
+  },
+  {
+    "id": 454,
+    "category": "Utilities",
+    "title": "Split Bill Calculator",
+    "summary": "Split a bill and tip between people"
+  },
+  {
+    "id": 434,
+    "category": "Utilities",
+    "title": "Proportion Calculator",
+    "summary": "Solve a : b = c : x and simplify ratios"
+  },
+  {
+    "id": 428,
+    "category": "Utilities",
+    "title": "Mortgage Calculator",
+    "summary": "Work out a home loan's monthly payment, overall interest and repayment schedule"
+  },
+  {
+    "id": 472,
+    "category": "Utilities",
+    "title": "World Clock",
+    "summary": "See the current time in cities and time zones around the world"
+  },
+  {
+    "id": 435,
+    "category": "Utilities",
+    "title": "QR Code Generator",
+    "summary": "Create QR codes for links, text, Wi-Fi, contacts and more, as PNG or SVG"
+  },
+  {
+    "id": 470,
+    "category": "Utilities",
+    "title": "Wi-Fi QR Code",
+    "summary": "Let visitors join a Wi-Fi network by scanning a code"
+  },
+  {
+    "id": 404,
+    "category": "Utilities",
+    "title": "Contact QR Code (vCard)",
+    "summary": "Turn contact details into a scannable business card"
+  },
+  {
+    "id": 420,
+    "category": "Utilities",
+    "title": "Image QR Code Scanner",
+    "summary": "Read QR codes from pictures, screenshots or a camera"
+  },
+  {
+    "id": 398,
+    "category": "Utilities",
+    "title": "Barcode Generator",
+    "summary": "Generate barcodes in five common symbologies"
+  },
+  {
+    "id": 411,
+    "category": "Utilities",
+    "title": "EAN-13 Barcode",
+    "summary": "Make retail EAN-13 barcodes with the check digit worked out for you"
+  },
+  {
+    "id": 463,
+    "category": "Utilities",
+    "title": "UPC-A Barcode",
+    "summary": "Make UPC-A barcodes of the kind used in US and Canadian retail"
+  },
+  {
+    "id": 466,
+    "category": "Utilities",
+    "title": "Week Number",
+    "summary": "Find a date's ISO week, its day within the year, and the week's date span"
+  },
+  {
+    "id": 422,
+    "category": "Utilities",
+    "title": "ISO 8601 Formatter",
+    "summary": "Express one date in ISO 8601, RFC 2822, Unix and further formats"
+  },
+  {
+    "id": 442,
+    "category": "Utilities",
+    "title": "Relative Time",
+    "summary": "Describe any date as a human phrase such as a few days ago or in a couple of hours"
+  },
+  {
+    "id": 405,
+    "category": "Utilities",
+    "title": "Countdown",
+    "summary": "Watch a live countdown to a future date, or the time elapsed since a past one"
+  },
+  {
+    "id": 410,
+    "category": "Utilities",
+    "title": "Duration Calculator",
+    "summary": "Add lengths of time written in mixed styles and express the total in ISO 8601"
+  },
+  {
+    "id": 471,
+    "category": "Utilities",
+    "title": "Working Days Calculator",
+    "summary": "Count business days between two dates, leaving out weekends and holidays"
+  },
+  {
+    "id": 393,
+    "category": "Utilities",
+    "title": "Add / Subtract Days",
+    "summary": "Find the date a given number of days before or after another date"
+  },
+  {
+    "id": 439,
+    "category": "Utilities",
+    "title": "Random Number Generator",
+    "summary": "Draw secure random numbers from any range, optionally unique or sorted"
+  },
+  {
+    "id": 437,
+    "category": "Utilities",
+    "title": "Random Color Generator",
+    "summary": "Generate random colours with their HEX, RGB and HSL values"
+  },
+  {
+    "id": 438,
+    "category": "Utilities",
+    "title": "Random Name Generator",
+    "summary": "Invent made-up names and usernames for testing"
+  },
+  {
+    "id": 440,
+    "category": "Utilities",
+    "title": "Random Picker",
+    "summary": "Choose winners from a list, or shuffle the whole list fairly"
+  },
+  {
+    "id": 408,
+    "category": "Utilities",
+    "title": "Dice Roller & Coin Flip",
+    "summary": "Roll dice from d4 up to d100, or flip a coin"
+  },
+  {
+    "id": 445,
+    "category": "Utilities",
+    "title": "Roman Numeral Converter",
+    "summary": "Convert between ordinary numbers and Roman numerals for values 1 to 3999"
+  },
+  {
+    "id": 429,
+    "category": "Utilities",
+    "title": "Number to Words",
+    "summary": "Spell a number out in English words"
+  },
+  {
+    "id": 395,
+    "category": "Utilities",
+    "title": "Amount in Words (Cheque Writer)",
+    "summary": "Write money amounts in words for cheques and invoices"
+  },
+  {
+    "id": 455,
+    "category": "Utilities",
+    "title": "Stopwatch",
+    "summary": "A precise stopwatch that records lap times"
+  },
+  {
+    "id": 432,
+    "category": "Utilities",
+    "title": "Pomodoro Timer",
+    "summary": "Run focus and break rounds in the 25/5/15 pattern, with sound"
+  },
+  {
+    "id": 399,
+    "category": "Utilities",
+    "title": "BMI Calculator",
+    "summary": "Compute body mass index and the healthy weight range for a height"
+  },
+  {
+    "id": 402,
+    "category": "Utilities",
+    "title": "Calorie Calculator (TDEE)",
+    "summary": "Estimate daily calories needed to maintain, lose or gain weight"
+  },
+  {
+    "id": 394,
+    "category": "Utilities",
+    "title": "Age Calculator",
+    "summary": "Get an exact age in years, months and days, plus the next birthday"
+  },
+  {
+    "id": 417,
+    "category": "Utilities",
+    "title": "Fuel Cost Calculator",
+    "summary": "Estimate a trip's fuel bill from distance, economy and fuel price"
+  },
+  {
+    "id": 412,
+    "category": "Utilities",
+    "title": "Electricity Cost Calculator",
+    "summary": "Work out what running a device costs per day, month and year"
+  },
+  {
+    "id": 447,
+    "category": "Utilities",
+    "title": "Running Pace Calculator",
+    "summary": "Convert between running pace and speed, with race-time predictions"
+  },
+  {
+    "id": 460,
+    "category": "Utilities",
+    "title": "Tone Generator",
+    "summary": "Generate sine, square, sawtooth and triangle tones at any frequency"
+  },
+  {
+    "id": 469,
+    "category": "Utilities",
+    "title": "White / Pink / Brown Noise",
+    "summary": "Generate white, pink or brown noise for focus, sleep or acoustic testing"
+  },
+  {
+    "id": 426,
+    "category": "Utilities",
+    "title": "Metronome",
+    "summary": "An accurate metronome with accented beats, from 30 to 260 BPM"
+  },
+  {
+    "id": 419,
+    "category": "Utilities",
+    "title": "Hourly ↔ Annual Salary",
+    "summary": "Convert pay between hourly, weekly, monthly and yearly amounts"
+  },
+  {
+    "id": 444,
+    "category": "Utilities",
+    "title": "ROI Calculator",
+    "summary": "Calculate return on investment, including the annualized figure"
+  },
+  {
+    "id": 483,
+    "category": "Business",
+    "title": "Invoice Generator",
+    "summary": "Build professional invoices with items, tax and discounts, saved as PDF"
+  },
+  {
+    "id": 490,
+    "category": "Business",
+    "title": "Receipt Generator",
+    "summary": "Create payment receipts as printable PDFs"
+  },
+  {
+    "id": 489,
+    "category": "Business",
+    "title": "Quote / Estimate Generator",
+    "summary": "Prepare price quotes that carry a validity date"
+  },
+  {
+    "id": 493,
+    "category": "Business",
+    "title": "Simple Bill Generator",
+    "summary": "Make a quick customer bill"
+  },
+  {
+    "id": 480,
+    "category": "Business",
+    "title": "Expense Report",
+    "summary": "List expenses item by item for reimbursement"
+  },
+  {
+    "id": 485,
+    "category": "Business",
+    "title": "Packing Slip",
+    "summary": "Document shipment contents with no prices shown"
+  },
+  {
+    "id": 486,
+    "category": "Business",
+    "title": "Profit Margin Calculator",
+    "summary": "Work out margin, markup and profit from cost and price"
+  },
+  {
+    "id": 484,
+    "category": "Business",
+    "title": "Markup Calculator",
+    "summary": "Find a selling price from cost plus markup"
+  },
+  {
+    "id": 473,
+    "category": "Business",
+    "title": "Break-even Calculator",
+    "summary": "Find the units and revenue needed to cover costs"
+  },
+  {
+    "id": 491,
+    "category": "Business",
+    "title": "Revenue Calculator",
+    "summary": "See current revenue and project it with monthly growth"
+  },
+  {
+    "id": 474,
+    "category": "Business",
+    "title": "Commission Calculator",
+    "summary": "Calculate sales commission and overall earnings"
+  },
+  {
+    "id": 492,
+    "category": "Business",
+    "title": "ROAS Calculator",
+    "summary": "Measure the return generated by advertising spend"
+  },
+  {
+    "id": 475,
+    "category": "Business",
+    "title": "Conversion Rate Calculator",
+    "summary": "Express conversions as a proportion of visitors"
+  },
+  {
+    "id": 479,
+    "category": "Business",
+    "title": "CTR Calculator",
+    "summary": "Work out click-through rate from impressions and clicks"
+  },
+  {
+    "id": 477,
+    "category": "Business",
+    "title": "CPM Calculator",
+    "summary": "Find the cost of one thousand ad impressions"
+  },
+  {
+    "id": 476,
+    "category": "Business",
+    "title": "CPC Calculator",
+    "summary": "Find the cost paid for each ad click"
+  },
+  {
+    "id": 494,
+    "category": "Business",
+    "title": "Timesheet to Invoice",
+    "summary": "Turn logged hours multiplied by a rate into an invoice"
+  },
+  {
+    "id": 488,
+    "category": "Business",
+    "title": "Purchase Order Generator",
+    "summary": "Create purchase orders to send to suppliers"
+  },
+  {
+    "id": 487,
+    "category": "Business",
+    "title": "Proforma Invoice",
+    "summary": "Make a preliminary invoice for quotations and customs"
+  },
+  {
+    "id": 478,
+    "category": "Business",
+    "title": "Credit Note",
+    "summary": "Issue credit notes for refunds and correcting invoices"
+  },
+  {
+    "id": 481,
+    "category": "Business",
+    "title": "Freelance Rate Calculator",
+    "summary": "Derive hourly and day rates from an income goal, costs and tax"
+  },
+  {
+    "id": 504,
+    "category": "Social",
+    "title": "Social Image Maker",
+    "summary": "Create post images for different platforms from a photo, background and headline"
+  },
+  {
+    "id": 505,
+    "category": "Social",
+    "title": "Social Image Resizer",
+    "summary": "Fit a photo to a platform size while respecting safe areas"
+  },
+  {
+    "id": 497,
+    "category": "Social",
+    "title": "Instagram Post (1080×1080)",
+    "summary": "Square Instagram posts at 1080×1080"
+  },
+  {
+    "id": 498,
+    "category": "Social",
+    "title": "Instagram Story (1080×1920)",
+    "summary": "Vertical 1080×1920 images for Stories and Reels covers, with safe areas"
+  },
+  {
+    "id": 508,
+    "category": "Social",
+    "title": "X / Twitter Post Image (1600×900)",
+    "summary": "1600×900 in-feed images for X/Twitter that avoid cropping"
+  },
+  {
+    "id": 507,
+    "category": "Social",
+    "title": "X / Twitter Header (1500×500)",
+    "summary": "1500×500 X/Twitter profile header with an avatar-overlap guide"
+  },
+  {
+    "id": 501,
+    "category": "Social",
+    "title": "LinkedIn Post (1200×627)",
+    "summary": "1200×627 images for LinkedIn feed posts and article covers"
+  },
+  {
+    "id": 500,
+    "category": "Social",
+    "title": "LinkedIn Banner (1584×396)",
+    "summary": "1584×396 LinkedIn profile background banner"
+  },
+  {
+    "id": 510,
+    "category": "Social",
+    "title": "YouTube Thumbnail (1280×720)",
+    "summary": "1280×720 YouTube thumbnails with large, readable text"
+  },
+  {
+    "id": 509,
+    "category": "Social",
+    "title": "YouTube Banner (2560×1440)",
+    "summary": "Channel art at 2560×1440 with the TV, desktop and mobile safe area"
+  },
+  {
+    "id": 502,
+    "category": "Social",
+    "title": "Profile Picture Maker",
+    "summary": "Square or round avatars made from any photo"
+  },
+  {
+    "id": 503,
+    "category": "Social",
+    "title": "Social Character Counter",
+    "summary": "Live character limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS"
+  },
+  {
+    "id": 495,
+    "category": "Social",
+    "title": "Caption Formatter",
+    "summary": "Instagram-safe line breaks and tidied hashtags for captions"
+  },
+  {
+    "id": 499,
+    "category": "Social",
+    "title": "Line Break Formatter",
+    "summary": "Keep blank lines between paragraphs in Instagram and LinkedIn posts"
+  },
+  {
+    "id": 496,
+    "category": "Social",
+    "title": "Hashtag Formatter",
+    "summary": "Turn words into clean, unique #CamelCase hashtags"
+  },
+  {
+    "id": 506,
+    "category": "Social",
+    "title": "Thread Splitter",
+    "summary": "Split long text into numbered posts for X, Threads, Bluesky or Mastodon"
+  },
+  {
+    "id": 514,
+    "category": "Security",
+    "title": "Password Generator",
+    "summary": "Creates strong random passwords and estimates their entropy."
+  },
+  {
+    "id": 513,
+    "category": "Security",
+    "title": "Passphrase Generator",
+    "summary": "Creates memorable passphrases made of several words."
+  },
+  {
+    "id": 518,
+    "category": "Security",
+    "title": "Token Inspector",
+    "summary": "Checks a JWT's claims and expiry before use."
+  },
+  {
+    "id": 517,
+    "category": "Security",
+    "title": "Random Hex Generator",
+    "summary": "Creates secure random hexadecimal strings."
+  },
+  {
+    "id": 516,
+    "category": "Security",
+    "title": "Random Base64 / Key Generator",
+    "summary": "Creates secure random bytes shown as hex, Base64 and Base64URL."
+  },
+  {
+    "id": 515,
+    "category": "Security",
+    "title": "PIN Generator",
+    "summary": "Creates random numeric PINs."
+  },
+  {
+    "id": 520,
+    "category": "Media",
+    "title": "Audio Inspector",
+    "summary": "Inspect an audio file's format, timing, sampling, tags and waveform"
+  },
+  {
+    "id": 552,
+    "category": "Media",
+    "title": "Waveform Viewer",
+    "summary": "Draw a waveform picture from an audio file"
+  },
+  {
+    "id": 524,
+    "category": "Media",
+    "title": "Audio Trimmer",
+    "summary": "Cut out part of an audio file and save it as WAV"
+  },
+  {
+    "id": 548,
+    "category": "Media",
+    "title": "Video Metadata",
+    "summary": "Check a video's duration and resolution with a frame preview"
+  },
+  {
+    "id": 547,
+    "category": "Media",
+    "title": "Video Frame Extractor",
+    "summary": "Save video frames at chosen times or intervals as images"
+  },
+  {
+    "id": 549,
+    "category": "Media",
+    "title": "Video Thumbnails",
+    "summary": "Make a grid of evenly spaced thumbnails from a video"
+  },
+  {
+    "id": 550,
+    "category": "Media",
+    "title": "Video to GIF",
+    "summary": "Convert a short video clip into an animated GIF"
+  },
+  {
+    "id": 522,
+    "category": "Media",
+    "title": "Audio Spectrogram",
+    "summary": "Visualise audio frequencies over time and find the dominant pitch"
+  },
+  {
+    "id": 533,
+    "category": "Media",
+    "title": "Extract Audio from Video",
+    "summary": "Save a video's soundtrack as WAV, with optional trim and fade"
+  },
+  {
+    "id": 527,
+    "category": "Media",
+    "title": "Change Audio Volume",
+    "summary": "Make audio louder or quieter, with fades"
+  },
+  {
+    "id": 519,
+    "category": "Media",
+    "title": "Audio Fade In / Out",
+    "summary": "Add smooth fade-in and fade-out to an audio clip"
+  },
+  {
+    "id": 545,
+    "category": "Media",
+    "title": "Trim Video",
+    "summary": "Cut the start and end off a video, with optional crop, rotation, speed and size changes"
+  },
+  {
+    "id": 531,
+    "category": "Media",
+    "title": "Crop Video",
+    "summary": "Crop a video to common aspect ratios"
+  },
+  {
+    "id": 530,
+    "category": "Media",
+    "title": "Compress Video",
+    "summary": "Shrink a video by lowering its resolution and bitrate"
+  },
+  {
+    "id": 540,
+    "category": "Media",
+    "title": "Resize Video",
+    "summary": "Scale a video down to a chosen size"
+  },
+  {
+    "id": 538,
+    "category": "Media",
+    "title": "Remove Audio from Video",
+    "summary": "Export a silent copy of a video"
+  },
+  {
+    "id": 535,
+    "category": "Media",
+    "title": "Images to GIF",
+    "summary": "Turn a set of images into an animated GIF"
+  },
+  {
+    "id": 543,
+    "category": "Media",
+    "title": "Screen Recorder",
+    "summary": "Record the main screen with optional microphone audio."
+  },
+  {
+    "id": 553,
+    "category": "Media",
+    "title": "Webcam Recorder",
+    "summary": "Record video from a camera and microphone"
+  },
+  {
+    "id": 551,
+    "category": "Media",
+    "title": "Voice Recorder",
+    "summary": "Record microphone audio and save it as WebM, M4A or WAV"
+  },
+  {
+    "id": 526,
+    "category": "Media",
+    "title": "Change Audio Speed",
+    "summary": "Speed audio up or slow it down with pitch following, like tape"
+  },
+  {
+    "id": 528,
+    "category": "Media",
+    "title": "Change Tempo (Keep Pitch)",
+    "summary": "Make audio faster or slower while keeping its pitch"
+  },
+  {
+    "id": 537,
+    "category": "Media",
+    "title": "Pitch Shifter",
+    "summary": "Shift pitch up or down in semitones while keeping the length"
+  },
+  {
+    "id": 541,
+    "category": "Media",
+    "title": "Reverse Audio",
+    "summary": "Play and save a recording backwards"
+  },
+  {
+    "id": 536,
+    "category": "Media",
+    "title": "Normalize Audio",
+    "summary": "Raise audio level so the loudest peak reaches a target"
+  },
+  {
+    "id": 539,
+    "category": "Media",
+    "title": "Remove Silence",
+    "summary": "Cut long pauses and trim silent starts and ends"
+  },
+  {
+    "id": 544,
+    "category": "Media",
+    "title": "Stereo ↔ Mono",
+    "summary": "Convert between stereo and mono and manipulate channels"
+  },
+  {
+    "id": 523,
+    "category": "Media",
+    "title": "Audio to WAV Converter",
+    "summary": "Convert MP3, M4A, Ogg, FLAC or video audio to WAV at chosen bit depth and sample rate"
+  },
+  {
+    "id": 521,
+    "category": "Media",
+    "title": "Audio Joiner",
+    "summary": "Merge several audio files into one, with gaps or crossfades"
+  },
+  {
+    "id": 534,
+    "category": "Media",
+    "title": "Frequency Sweep",
+    "summary": "Play a tone gliding from low to high frequency"
+  },
+  {
+    "id": 525,
+    "category": "Media",
+    "title": "Binaural Beats",
+    "summary": "Play slightly different tones in each ear through headphones"
+  },
+  {
+    "id": 532,
+    "category": "Media",
+    "title": "DTMF Tone Generator",
+    "summary": "Generate telephone keypad tones for any number"
+  },
+  {
+    "id": 542,
+    "category": "Media",
+    "title": "Rotate / Flip Video",
+    "summary": "Turn a sideways video upright or mirror it"
+  },
+  {
+    "id": 529,
+    "category": "Media",
+    "title": "Change Video Speed",
+    "summary": "Speed a video up or slow it down while keeping audio pitch"
+  },
+  {
+    "id": 546,
+    "category": "Media",
+    "title": "Video Converter (WebM / MP4)",
+    "summary": "Re-encode a video to WebM or MP4, whichever the browser can encode"
+  },
+  {
+    "id": 600,
+    "category": "Images",
+    "title": "OCR · Image or PDF",
+    "summary": "Recognize text in images or scanned PDF pages with Apple Vision."
+  },
+  {
+    "id": 601,
+    "category": "PDF",
+    "title": "PDF to Word",
+    "summary": "Export recognized or selectable text as a reflowed DOCX."
+  },
+  {
+    "id": 602,
+    "category": "PDF",
+    "title": "PDF Form Filler",
+    "summary": "Enter one field name=value per line for text fields."
+  },
+  {
+    "id": 603,
+    "category": "PDF",
+    "title": "Sanitize PDF",
+    "summary": "Rebuild visible pages as images. Check visible details before sharing."
+  },
+  {
+    "id": 604,
+    "category": "PDF",
+    "title": "Visual PDF Compare",
+    "summary": "Choose two PDFs with the same page count. Bright areas mark changes."
+  },
+  {
+    "id": 605,
+    "category": "PDF",
+    "title": "Split PDF by Size",
+    "summary": "Maximum MB per part. A single oversized page cannot be split."
+  },
+  {
+    "id": 606,
+    "category": "PDF",
+    "title": "PDF to Excel",
+    "summary": "Export recognized lines to XLSX. Tabs separate columns."
+  },
+  {
+    "id": 607,
+    "category": "Images",
+    "title": "AI Background Remover",
+    "summary": "Isolate foreground objects with Vision on macOS 14 or newer."
+  },
+  {
+    "id": 608,
+    "category": "Images",
+    "title": "Image Upscaler",
+    "summary": "Lanczos scaling by 2 or 3. Enter the factor."
+  },
+  {
+    "id": 609,
+    "category": "Images",
+    "title": "QR & Barcode Scanner",
+    "summary": "Scan one or many images using Apple Vision."
+  },
+  {
+    "id": 610,
+    "category": "Security",
+    "title": "Verify Checksum",
+    "summary": "Enter the expected SHA-256 digest."
+  },
+  {
+    "id": 611,
+    "category": "Images",
+    "title": "Image Pipeline",
+    "summary": "Resize, JPEG compress and convert to WebP. Enter maximum pixels and quality percent."
+  },
+  {
+    "id": 612,
+    "category": "Images",
+    "title": "Collage Maker",
+    "summary": "Choose two or more images for a square-cell contact sheet."
+  },
+  {
+    "id": 613,
+    "category": "Images",
+    "title": "HEIC, RAW & TIFF Converter",
+    "summary": "Convert files supported by ImageIO to PNG, TIFF, ICNS or JPG."
+  },
+  {
+    "id": 614,
+    "category": "Data",
+    "title": "CSV to Excel",
+    "summary": "Create an XLSX workbook with text cells."
+  },
+  {
+    "id": 615,
+    "category": "Data",
+    "title": "Dedupe by Key",
+    "summary": "Enter a column heading. Keeps the first record per key."
+  },
+  {
+    "id": 616,
+    "category": "Data",
+    "title": "Join CSV Files",
+    "summary": "Select two CSVs and enter a shared key heading for an inner join."
+  },
+  {
+    "id": 617,
+    "category": "Data",
+    "title": "Pivot Table",
+    "summary": "Enter row heading and column heading separated by a comma. Counts records."
+  },
+  {
+    "id": 618,
+    "category": "Data",
+    "title": "CSV Profile",
+    "summary": "Count rows, columns and missing cells."
+  },
+  {
+    "id": 619,
+    "category": "Data",
+    "title": "Excel to CSV",
+    "summary": "Read the first worksheet of an XLSX workbook, using cached values."
+  },
+  {
+    "id": 620,
+    "category": "Files",
+    "title": "Empty Folder Finder",
+    "summary": "List empty subfolders without deleting anything."
+  },
+  {
+    "id": 621,
+    "category": "Files",
+    "title": "Organize Folder",
+    "summary": "Copy top-level files into groups by type or date. Enter type or date."
+  },
+  {
+    "id": 622,
+    "category": "Security",
+    "title": "Folder Privacy Scan",
+    "summary": "Scan image GPS, camera details and PDF author metadata recursively."
+  },
+  {
+    "id": 623,
+    "category": "Files",
+    "title": "File Splitter",
+    "summary": "Enter part size in MB, 1 to 512."
+  },
+  {
+    "id": 624,
+    "category": "Files",
+    "title": "File Joiner",
+    "summary": "Join numbered parts in filename order. Enter the original extension."
+  },
+  {
+    "id": 625,
+    "category": "Media",
+    "title": "Silence Detector",
+    "summary": "Find quiet segments of at least half a second in audio."
+  },
+  {
+    "id": 626,
+    "category": "Media",
+    "title": "Video Merger",
+    "summary": "Join clips of matching orientation and dimensions."
+  },
+  {
+    "id": 627,
+    "category": "Media",
+    "title": "HEVC Video",
+    "summary": "Encode H.265 in a MOV container."
+  },
+  {
+    "id": 628,
+    "category": "Media",
+    "title": "Audio to M4A",
+    "summary": "Encode Apple-supported audio as AAC in M4A."
+  },
+  {
+    "id": 629,
+    "category": "Media",
+    "title": "Audio to FLAC",
+    "summary": "Convert decoded audio to lossless FLAC."
+  },
+  {
+    "id": 630,
+    "category": "Developer",
+    "title": "SQLite Viewer",
+    "summary": "Read table names and preview up to 100 rows per table as text."
+  },
+  {
+    "id": 631,
+    "category": "Developer",
+    "title": "X.509 Certificate Decoder",
+    "summary": "Inspect a PEM or DER certificate."
+  },
+  {
+    "id": 632,
+    "category": "Images",
+    "title": "Red-Eye Correction",
+    "summary": "Run Core Image automatic red-eye detection."
+  },
+  {
+    "id": 633,
+    "category": "Images",
+    "title": "Perspective Correction",
+    "summary": "Enter top-left, top-right, bottom-right and bottom-left x y pairs from bottom left."
+  },
+  {
+    "id": 634,
+    "category": "Images",
+    "title": "Color LUT",
+    "summary": "Select an image and a 3D .cube LUT with standard 0–1 domain."
+  },
+  {
+    "id": 635,
+    "category": "Security",
+    "title": "Image Steganography",
+    "summary": "Enter text to hide in a PNG or leave empty to read Miracle text. No encryption."
+  },
+  {
+    "id": 636,
+    "category": "Utilities",
+    "title": "Local Summarizer",
+    "summary": "Summarize PDF or UTF-8 text in sections with Apple Intelligence."
+  },
+  {
+    "id": 637,
+    "category": "PDF",
+    "title": "Ask a PDF",
+    "summary": "Enter a question. Apple Intelligence answers from one matching excerpt. Check the source."
+  },
+  {
+    "id": 638,
+    "category": "Utilities",
+    "title": "Offline Translator",
+    "summary": "Choose a text file or PDF. Enter installed languages, e.g. en es."
+  },
+  {
+    "id": 639,
+    "category": "Media",
+    "title": "Transcribe to Subtitles",
+    "summary": "Apple Speech. Enter an installed locale and output format, e.g. en-US srt or en-US vtt."
+  },
+  {
+    "id": 640,
+    "category": "Media",
+    "title": "Screen to GIF",
+    "summary": "Record the main display for up to 25 seconds, without audio."
+  },
+  {
+    "id": 641,
+    "category": "Media",
+    "title": "GIF Optimizer",
+    "summary": "Resize animation frames. Enter a maximum dimension in pixels, default 480."
+  },
+  {
+    "id": 642,
+    "category": "Media",
+    "title": "Audio Ducking",
+    "summary": "Mix two equal-rate mono tracks. The second reduces the first when active."
+  },
+  {
+    "id": 643,
+    "category": "Files",
+    "title": "Bulk Photo Metadata",
+    "summary": "Write an author and description to JPEG copies. Separate with a vertical bar."
+  },
+  {
+    "id": 650,
+    "category": "Developer",
+    "title": "ULID Generator",
+    "summary": "Generate a time-sortable identifier with random suffix."
+  },
+  {
+    "id": 651,
+    "category": "Developer",
+    "title": "HMAC-SHA256",
+    "summary": "Enter message and supply the key in Extra."
+  },
+  {
+    "id": 652,
+    "category": "Developer",
+    "title": "Environment Diff",
+    "summary": "Enter two .env texts separated by a line containing three dashes. Shows changed keys only."
+  },
+  {
+    "id": 653,
+    "category": "Developer",
+    "title": "Dockerfile Linter",
+    "summary": "Flag common missing and unsafe defaults."
+  },
+  {
+    "id": 654,
+    "category": "Developer",
+    "title": "JSON to XML",
+    "summary": "Convert an object or array to typed XML elements."
+  },
+  {
+    "id": 655,
+    "category": "Developer",
+    "title": "JSON to Python",
+    "summary": "Generate a Python literal from a JSON object or array."
+  },
+  {
+    "id": 656,
+    "category": "Developer",
+    "title": "JSON to Swift",
+    "summary": "Infer top-level Swift properties for simple objects."
+  },
+  {
+    "id": 657,
+    "category": "Developer",
+    "title": "JSON to Go",
+    "summary": "Infer top-level Go struct fields for simple objects."
+  },
+  {
+    "id": 658,
+    "category": "Developer",
+    "title": "Log Analyzer",
+    "summary": "Count log levels and list frequent messages."
+  },
+  {
+    "id": 659,
+    "category": "Developer",
+    "title": "GraphQL Schema Viewer",
+    "summary": "Index type and operation declarations."
+  },
+  {
+    "id": 660,
+    "category": "Developer",
+    "title": "Protobuf Viewer",
+    "summary": "Index message, enum and service declarations."
+  },
+  {
+    "id": 661,
+    "category": "Developer",
+    "title": "OpenAPI Viewer",
+    "summary": "List paths and operations from OpenAPI JSON."
+  },
+  {
+    "id": 662,
+    "category": "Security",
+    "title": "Password Strength",
+    "summary": "Local length and pattern heuristic. Never use a real password in shared sessions."
+  },
+  {
+    "id": 663,
+    "category": "Media",
+    "title": "Subtitle Editor",
+    "summary": "Edit SRT or VTT text. Enter srt or vtt in Extra to convert timestamps."
+  },
+  {
+    "id": 664,
+    "category": "Developer",
+    "title": "SVG to React",
+    "summary": "Convert simple, trusted SVG markup to JSX. Review before use."
+  },
+  {
+    "id": 665,
+    "category": "Developer",
+    "title": "Tailwind Class Sorter",
+    "summary": "Group utilities by layout, spacing, typography and color. Uses a simplified order."
+  },
+  {
+    "id": 666,
+    "category": "Developer",
+    "title": "JS & TS Formatter",
+    "summary": "Indent simple brace-delimited source. Keeps original line boundaries."
+  },
+  {
+    "id": 667,
+    "category": "Developer",
+    "title": "JS & TS Minifier",
+    "summary": "Trim whitespace and remove blank and comment-only lines. Single-line strings only."
+  }
+]

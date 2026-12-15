@@ -1,0 +1,605 @@
+ID,Category,Tool,Scope
+1,Images,Add Border & Frame,"Borders, padding, shadows and a background around photos"
+2,Images,Add Caption to Image,A clean caption bar above or below an image
+3,Images,Add Text to Image,"Place text with outline, font and position on a photo"
+4,Images,App Icon Generator,Every iOS and Android launcher icon size from one image
+5,Images,AVIF to JPG,"Convert AVIF images to JPG, one or many"
+6,Images,AVIF to PNG,"Convert AVIF images to PNG, one or many"
+7,Images,Background Generator,"Wallpapers: mesh, gradients, noise and patterns at any size"
+8,Images,Batch Compressor,Compress a whole folder of images
+9,Images,Batch Converter,Convert many images to one format
+10,Images,Batch Crop to Ratio,"Crop many images to 1:1, 4:5, 16:9 and more"
+11,Images,Batch Image Processor,"Resize, convert and compress many images to a ZIP"
+12,Images,Batch Resize,Resize dozens of images at once
+13,Images,Batch Rotate,Rotate or flip many images at once
+14,Images,Black & White Threshold,"Pure black and white, adjustable cutoff"
+15,Images,Blur & Redact,"Hides faces, names and numbers in an image before sharing."
+16,Images,Blur Image,Blur a whole image (for backgrounds)
+17,Images,BMP to PNG,"Convert BMP images to PNG, one or many"
+18,Images,Browser Mockup,Put a screenshot in a browser window
+19,Images,Circle Crop,"Crop to a circle, for avatars and profile photos"
+20,Images,Color Blindness Check (Image),Preview a screenshot or chart under four types of color blindness
+21,Images,Color Blindness Simulator,See images and palettes as people with color vision deficiencies do
+22,Images,Color Extractor,Pull the dominant colors out of an image
+23,Images,Colorize Image,Tint a whole image with one color
+24,Images,Contact Sheet,Lay out many images in a captioned grid
+25,Images,CSS Pattern Generator,Patterns you can copy as pure CSS backgrounds
+26,Images,Duotone Effect,Map shadows and highlights to two colors
+27,Images,Edge Detection,Sobel edges: outlines of an image
+28,Images,Emboss Effect,Raised relief look
+29,Images,Extract PDF Images,Extract supported image objects from PDF pages.
+30,Images,Favicon Generator,"favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter"
+31,Images,Film Grain,Add analog grain and noise
+32,Images,Gamma Correction,Brighten or darken midtones
+33,Images,GIF Frame Extractor,Split an animated GIF into individual frames
+34,Images,GIF Maker,Make an animated GIF from a sequence of images
+35,Images,GIF to PNG,"Convert GIF images to PNG, one or many"
+36,Images,Grayscale Image,Convert a photo to black and white
+37,Images,Green Screen Remover,Chroma-key green or blue backgrounds with spill suppression
+38,Images,Halftone Generator,Comic-style dot screens
+39,Images,HEIC to JPG,"Convert iPhone HEIC photos to JPG, one or many"
+40,Images,Hue Shift,Rotate every color around the color wheel
+41,Images,Image Combiner,Join images side by side or stacked
+42,Images,Image Compare,Compare two images with a slider or difference view
+43,Images,Image Compressor,Make images smaller with a live quality preview
+44,Images,Image Converter,"Convert between PNG, JPEG, WebP and AVIF"
+45,Images,Image Cropper,"Crop to any aspect ratio, then export"
+46,Images,Image Dimensions,"Width, height, aspect ratio and megapixels"
+47,Images,Image Effects,"21 effects: duotone, halftone, sketch, emboss, edges, posterize and more"
+48,Images,Image Filters,"Apply film looks like Noir, Warm and Matte"
+49,Images,Image Flipper,Mirror an image horizontally or vertically
+50,Images,Image Metadata & EXIF,Inspect metadata or export a clean PNG.
+51,Images,Image Optimizer,One-click WebP optimization for the web
+52,Images,Image Resizer,Resize by pixels or percentage with aspect lock
+53,Images,Image Rotator,"Rotate, flip and straighten images"
+54,Images,Image Splitter,Cut an image into a grid of tiles
+55,Images,Image to ASCII Art,"Turn an image into plain, block or coloured text art"
+56,Images,Image to Base64,Encode an image as a Base64 data URI for HTML or CSS
+57,Images,Image to ICO,"Convert PNG, JPG or SVG to a multi-size .ico file"
+58,Images,Image Viewer,"Zoom, pan and flip through images with the keyboard"
+59,Images,Image Watermark,Stamp text across one or many images
+60,Images,Images to PDF,Combine images into a single PDF
+61,Images,Invert Colors,Negative of an image
+62,Images,JPG to PNG,"Convert JPG images to PNG, one or many"
+63,Images,JPG to WebP,"Convert JPG images to WebP, one or many"
+64,Images,Laptop Mockup,Screenshot on a laptop screen
+65,Images,Letter / Emoji Favicon,"A favicon from a letter, initials or an emoji"
+66,Images,macOS Window Frame,Screenshot in a macOS window with traffic lights
+67,Images,Meme Generator,Classic top-and-bottom text memes from any image
+68,Images,Mesh Gradient Generator,"Soft, blended multi-color gradients"
+69,Images,Noise Texture Generator,Grainy textures as PNG
+70,Images,Palette from Image,Turn a photo into a CSS-ready colour palette
+71,Images,Pattern Generator,"Dots, grids, stripes, waves, checks and geometric patterns"
+72,Images,PDF to Images,"Render pages to PNG, JPEG or WebP at up to 300 DPI"
+73,Images,Phone Mockup,Screenshot inside a modern phone frame
+74,Images,Photo Editor,"Crop, adjust, filter, annotate and layer photos"
+75,Images,Photo to Pencil Sketch,Turn a photo into a pencil drawing
+76,Images,Pixelate,Pixelate selected areas of an image
+78,Images,Placeholder Image Generator,"Dummy images of any size as PNG, JPG, WebP or SVG"
+79,Images,PNG to JPG,"Convert PNG images to JPG, one or many"
+80,Images,PNG to WebP,"Convert PNG images to WebP, one or many"
+81,Images,Posterize Image,Reduce to a few color levels
+83,Images,Remove Solid Background,"Make plain or white backgrounds transparent, logos, products, signatures"
+84,Images,Object Eraser,Fill a rectangular area using adjacent pixels. Best for simple backgrounds.
+85,Images,Remove White Background,"Turn white pixels transparent, including inside letters"
+86,Images,"Rotate, Flip & Crop (Batch)","Rotate, flip, crop to a ratio and frame, one image or hundreds"
+87,Images,Rounded Corners,Round the corners of any image (transparent PNG)
+88,Images,Screenshot Studio,"Frame screenshots with backgrounds, shadows and annotations"
+89,Images,Sepia Filter,Warm vintage brown tones
+90,Images,Sharpen Image,Crisper detail
+91,Images,Signature Extractor,Extract a signature from an image.
+92,Images,Solarize,"Partially inverted, surreal tones"
+93,Images,Sprite Sheet Generator,Pack icons or frames into one PNG with CSS and JSON
+94,Images,Stitch Images (Side by Side),Join images left to right
+95,Images,Stitch Screenshots (Vertical),Combine screenshots into one long image
+96,Images,SVG to PNG,Rasterize SVG at any size
+97,Images,Vignette,Darken the edges to focus attention
+98,Images,Webcam Photo,"Take photos with your camera, with a countdown"
+99,Images,WebP to JPG,"Convert WebP images to JPG, one or many"
+100,Images,WebP to PNG,"Convert WebP images to PNG, one or many"
+101,Images,Windows Window Frame,Screenshot in a Windows-style title bar
+102,PDF,Add Date to PDF,Stamp today’s (or any) date on every page
+103,PDF,Add Margins to PDF,Add white space around PDF pages for binding or notes
+104,PDF,Add Page Numbers,Number pages with your choice of format and position
+105,PDF,Add Watermark,Stamp text diagonally across pages
+106,PDF,Bates Numbering,Sequential legal numbering like ACME-000001
+107,PDF,Change PDF Password,Replaces the password or permissions of a protected PDF.
+108,PDF,Compare PDFs,"Side-by-side, overlay, blink and difference views with per-page change scores"
+109,PDF,Compress PDF,Reduce PDF file size locally
+110,PDF,Crop PDF,Trim PDF page margins with automatic white-space detection
+111,PDF,Delete Pages,Remove unwanted pages
+112,PDF,Duplicate Pages,Copy pages within a document
+113,PDF,Excel to PDF,Export the first worksheet’s text to a PDF.
+114,PDF,Extract Odd or Even Pages,"Split out the odd or even pages of a PDF, for example from duplex scans"
+115,PDF,Extract Pages,Pick pages and save them as a new PDF
+116,PDF,Flatten PDF Form,Turn completed form fields into fixed page content
+117,PDF,HTML to PDF,Print sanitized HTML as a PDF through the browser
+118,PDF,LaTeX Editor,Edit LaTeX source and export a plain-text PDF proof.
+119,PDF,Markdown to PDF,Print Markdown as a styled PDF in any language
+120,PDF,Merge Front & Back Scans,"Interleave two PDFs page by page: front 1, back 1, front 2 and so on"
+121,PDF,Merge PDF,Combine multiple PDFs in any order
+122,PDF,N-up PDF (Pages per Sheet),"Place 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper"
+123,PDF,Page Organizer,Visual page grid for any document
+124,PDF,PDF Annotator,"Highlight, underline, draw and comment"
+125,PDF,PDF Attachment Extractor,Save PDF attachments as numbered files with a name index.
+126,PDF,PDF Booklet Maker,Impose PDF pages for printing and folding into a booklet
+127,PDF,PDF Color Space Inspector,Inspect image color spaces and annotation types in a PDF
+128,PDF,PDF Editor,"Add text, images and signatures, fill forms, organize pages and redact PDFs"
+129,PDF,PDF Font Inspector,See which fonts a PDF uses and whether they are embedded or substituted
+130,PDF,PDF Header & Footer,"Add file name, dates and page numbers to the top and bottom"
+131,PDF,PDF Metadata,"View and edit title, author and document info"
+132,PDF,PDF Page Counter,"Count pages, with paper sizes and orientation"
+133,PDF,PDF Page Size & Orientation,"See exact size, paper name, rotation and page boxes for every page"
+134,PDF,PDF Presentation Mode,Present a PDF full-screen with keyboard navigation
+135,PDF,PDF Screenshot,Capture a region of a page as a crisp PNG
+136,PDF,PDF Size Analyzer,"See what makes a PDF large: images, fonts, pages"
+137,PDF,PDF Structure Inspector,"Inspect version, pages, fonts, attachments, color spaces and annotations"
+138,PDF,PDF Studio,"Organize, annotate, sign and watermark, all in one workspace"
+139,PDF,PDF to HTML,Convert a PDF text layer into simple semantic HTML
+140,PDF,PDF to JPG,Turn each page of a PDF into a JPG image
+141,PDF,PDF to PNG,Render PDF pages as lossless PNG images
+142,PDF,PDF to Text,Extract the text layer from every PDF page
+143,PDF,PDF to WebP,Render PDF pages as WebP images where the browser supports it
+144,PDF,PDF Version Checker,"Check a PDF's version, encryption, tagging and fast-web-view status"
+145,PDF,PDF Viewer,"Fast, private PDF reading with zoom and search"
+146,PDF,PDF Word Counter,"Count words and characters in a PDF, with reading time and per-page counts"
+147,PDF,PowerPoint to PDF,Export slide text to a reflowed PDF.
+148,PDF,Protect PDF,Encrypts a PDF with a password using AES-256.
+149,PDF,Redact PDF (secure),"Blacks out PDF text so it is truly removed; search or draw, then flatten."
+150,PDF,Remove Pages by Range,"Drop page ranges like 2-4, 9"
+151,PDF,Remove PDF Metadata,"Strips author, software and XMP metadata from a PDF."
+152,PDF,Remove PDF Watermark,"Find and remove watermarks, stamps and overlays added to PDF pages"
+153,PDF,Reorder Pages,Drag pages into a new order
+154,PDF,Resize PDF Pages,"Scale PDF pages to A4, Letter, A3, A5 or Legal"
+155,PDF,Restrict PDF Permissions,"Blocks copying, editing or printing without an open password."
+156,PDF,Reverse Pages,Flip the page order
+157,PDF,Rotate Pages,Turn individual pages or all of them
+158,PDF,Sign PDF,Place a visible signature annotation on a PDF.
+159,PDF,Split PDF,"Split by ranges, every page or every N pages"
+160,PDF,Text to PDF,"Turn plain text into a clean, paginated PDF"
+161,PDF,Unlock PDF,"Remove a PDF open password you know, or lift printing, copying and editing restrictions"
+162,PDF,Word to PDF,Convert a DOCX Word document to a PDF with selectable text
+163,Data,Column Merger,Combine columns into one using a separator.
+164,Data,Column Splitter,Divide one column into several using a delimiter.
+165,Data,CSV Analyzer,"Profile CSV columns, distributions, statistics and outliers."
+166,Data,CSV Charts,"Create bar, line, histogram, scatter and pie charts from CSV data."
+167,Data,CSV Cleaner,"Trim, deduplicate, rename, split and convert CSV columns."
+168,Data,CSV Delimiter Converter,"Switch delimited data between comma, semicolon, tab and pipe."
+169,Data,CSV Formatter,"Normalise CSV quoting, cell spacing and line endings."
+170,Data,CSV Studio,"Browse, clean, profile, chart and export CSV or TSV tables."
+171,Data,CSV to JSON,Convert CSV rows into a JSON array of objects.
+172,Data,CSV to SQL INSERT,"Convert a CSV file into SQL INSERT statements, with optional CREATE TABLE"
+173,Data,CSV to TSV,Convert comma-separated data to tab-separated output.
+174,Data,CSV Validator,"Find ragged rows, repeated headers and CSV parse errors."
+175,Data,Duplicate Row Finder,Count and remove exact duplicate rows.
+176,Data,JSON Diff,Compare two JSON documents while ignoring key order.
+177,Data,JSON Escape,Encode plain text as a JSON string literal.
+178,Data,JSON Flatten,Turn nested JSON objects into dot-path keys.
+179,Data,JSON Formatter,"Beautify, minify and validate JSON with multiple data views."
+180,Data,JSON Minifier,Remove JSON whitespace and show the size saved.
+181,Data,JSON Schema Generator,Infer a JSON Schema from example JSON data.
+182,Data,JSON Sort Keys,Alphabetise JSON object keys at every nesting level.
+183,Data,JSON Studio,"Format, check, explore and convert JSON in one workspace."
+184,Data,JSON to CSV,Flatten JSON arrays into spreadsheet-style CSV.
+185,Data,JSON to SQL INSERT,Generate SQL INSERT statements from JSON objects.
+186,Data,JSON to TypeScript,Generate TypeScript interfaces from a JSON example.
+187,Data,JSON Unescape,Decode a JSON string literal back into plain text.
+188,Data,JSON Unflatten,Expand dot-path keys back into nested JSON.
+189,Data,JSON Validator,Locate JSON syntax errors by exact line and column.
+190,Data,JSON Viewer,Explore large JSON documents in a collapsible tree.
+191,Data,JSONPath Tester,Query JSON with JSONPath expressions and filters.
+192,Data,Missing Value Analyzer,Show empty cells for each column.
+193,Data,Mock CSV Generator,Create synthetic CSV datasets from a schema.
+194,Data,Mock Data Generator,"Generate realistic fake records as JSON, CSV, SQL or TypeScript."
+195,Data,Percentile Calculator,"Find quartiles, IQR and percentiles from P10 to P99."
+196,Data,Sort & Filter Data,Sort by a chosen column and filter rows.
+197,Data,Standard Deviation Calculator,Calculate sample and population standard deviation and variance.
+198,Data,Statistics Calculator,"Calculate descriptive statistics, percentiles and outliers."
+199,Data,TSV to CSV,Convert tab-separated data to correctly quoted CSV.
+200,Data,YAML ⇄ JSON,Convert YAML to JSON and JSON back to YAML.
+201,Developer,2FA Code Generator (TOTP),"Shows live authenticator codes from a secret or otpauth:// link, and makes setup QR codes."
+202,Developer,8px Grid Calculator,Snap sizes to an 8-point or custom spacing grid
+203,Developer,ASCII Table,All 128 ASCII characters with their numeric codes in four bases
+204,Developer,Axios Code Generator,Generate Axios request code for a described request
+205,Developer,Base32 Encode / Decode,RFC 4648 Base32 encoding and decoding
+206,Developer,Base64 Decoder,Decode Base64 back to text or a file
+207,Developer,Base64 Encoder,"Encodes text or files as Base64, Base64URL or data URLs, and decodes back."
+209,Developer,camelCase,Rewrite text as a camelCase identifier.
+210,Developer,chmod Calculator,"Work out Unix file permissions via checkboxes, octal, symbolic notation and umask"
+211,Developer,Code to Image,Syntax-highlighted code screenshots for slides and posts
+212,Developer,Color Picker,"Pick a colour and convert it between HEX, RGB, HSL and HSV"
+213,Developer,CONSTANT_CASE,Convert text into CONSTANT_CASE.
+214,Developer,Contrast Checker,Check WCAG contrast between text and background colours
+215,Developer,Conventional Commit Builder,"Build well-formed Conventional Commits messages with type, scope and breaking-change marking"
+216,Developer,Cron Expression Helper,Explain cron schedules and preview upcoming runs
+217,Developer,CSS clamp() Generator,Build fluid font sizes and spacing between two viewport widths
+218,Developer,CSS Formatter,Beautify CSS rules and media queries
+219,Developer,CSS Minifier,Shrink CSS while handling strings and comments safely
+220,Developer,CSS Playground,"Preview colors, typography and spacing on a single block."
+221,Developer,cURL Converter,Translate a cURL command into code for several languages/libraries
+222,Developer,cURL Generator,Assemble a cURL command by filling in a request form
+223,Developer,Diff Checker,"Compare text, JSON or code side by side"
+224,Developer,dot.case,Rewrite text in dot.case
+225,Developer,fetch() Code Generator,Generate JavaScript fetch code for a described request
+226,Developer,File Hash / Checksum,Compute file hashes and verify downloads.
+227,Developer,Git Branch Name Generator,Turn a ticket reference and description into a clean branch name
+228,Developer,Git Command Reference,Everyday Git commands with recipes for undoing mistakes
+229,Developer,GitHub URL Parser,"Extract owner, repo, branch and path from a GitHub URL, with raw, clone and ZIP links"
+230,Developer,Gitignore Generator,"Combine .gitignore templates for languages, frameworks, IDEs and operating systems"
+231,Developer,Golden Ratio Calculator,Split a size by phi and build a golden type scale
+232,Developer,Hash Generator,"Computes SHA-1, SHA-256, SHA-384, SHA-512 and HMAC hashes."
+233,Developer,Hex Decoder,Convert hexadecimal bytes back to text
+234,Developer,Hex Encoder,Convert text to hexadecimal UTF-8 bytes
+235,Developer,Hex Viewer,View a file's raw bytes in hex and ASCII with search
+237,Developer,HTML Decoder,Convert HTML entities back to characters
+238,Developer,HTML Encoder,Escape text as HTML entities
+239,Developer,HTML Formatter,Beautify HTML with consistent indentation
+240,Developer,HTML Minifier,Shrink HTML by removing whitespace and comments
+242,Developer,HTTP Headers Reference,Look up what common HTTP request and response headers do
+243,Developer,HTTP Status Codes,"Reference for status codes, meanings and use"
+244,Developer,HTTPie Command Generator,Generate HTTPie commands for a described request
+245,Developer,IP Address Converter,"Show an IPv4 address as integer, hex, binary and IPv4-mapped IPv6"
+246,Developer,IP Range to CIDR,Find the smallest set of CIDR blocks that covers an IP range
+247,Developer,IPv6 Calculator,"Compress, expand and analyse IPv6 addresses and prefixes"
+249,Developer,JWT Decoder,"Decodes a JWT's header and claims, flags expiry, and verifies HMAC signatures."
+250,Developer,JWT Generator / Signer,"Signs JWTs with HS256, RS256, PS256, ES256 or EdDSA."
+251,Developer,kebab-case,Rewrite text as a kebab-case identifier.
+252,Developer,Key Pair Generator,"Creates Ed25519, RSA and ECDSA key pairs as OpenSSH, PEM and JWK."
+253,Developer,Keyboard Inspector,"Show key, code and modifiers for keypresses, plus app shortcuts"
+254,Developer,lowercase,Convert text to all lowercase
+255,Developer,MIME Type Lookup,Look up a MIME type from an extension or find extensions for a MIME type
+256,Developer,Mock JSON Generator,Generate synthetic JSON records from a schema
+257,Developer,Morse Code Translator,Convert between text and Morse code
+258,Developer,Nano ID Generator,Create short URL-safe random IDs with custom alphabets
+259,Developer,Number Base Converter,"Convert numbers between binary, octal, decimal, hex and any base from 2 to 36, at any size"
+260,Developer,Open Graph Image (1200×630),1200×630 link-preview images for websites and blogs
+261,Developer,PascalCase,Rewrite text as a PascalCase identifier.
+262,Developer,path/case,Rewrite text in path/case
+263,Developer,px ⇄ rem / em Converter,"Convert between pixels, rem and em for any root size"
+264,Developer,Query String Builder,Assemble correctly encoded ?key=value query strings
+265,Developer,Query String Parser,Show every parameter in a URL in decoded form
+266,Developer,Random String Generator,Generate random strings from any character set.
+267,Developer,Regex Escape,Escape special characters so text is matched literally in a regex
+268,Developer,Regex Match Extractor,Pull every regex match or capture group out of text into a list
+269,Developer,Regex Patterns,"Prebuilt patterns for common formats such as email, URL and date"
+270,Developer,Regex Splitter,Split text into pieces using a regular expression as the separator
+271,Developer,Regex Tester,"Test patterns with live matches, capture groups and replacement"
+272,Developer,ROT13,Apply the classic ROT13 letter rotation
+273,Developer,RSA Key Generator,Creates 2048-4096-bit RSA keys in PEM (SPKI / PKCS#8).
+274,Developer,Secret Key Generator,"Generate 256-bit keys in hex, Base64 or Base64URL form."
+275,Developer,SemVer Calculator,"Parse, compare and bump semantic versions and test npm version ranges"
+276,Developer,SemVer Parser,"Break a semantic version into major, minor, patch, pre-release and build parts"
+277,Developer,Sentence case,Convert text to Sentence case
+278,Developer,Slug Generator,Turn titles into clean URL slugs.
+279,Developer,snake_case,Rewrite text as a snake_case identifier.
+280,Developer,SQL Formatter,Format and highlight SQL in many dialects
+281,Developer,SQL IN Clause Generator,Turn a plain list of values into a SQL IN (...) clause
+282,Developer,SQL INSERT Generator,Generate batch INSERT statements for four major SQL dialects
+283,Developer,SQL Minifier,Collapse SQL to one line
+284,Developer,SSH Key Generator,Creates id_ed25519 and id_rsa key pairs ready for ~/.ssh and GitHub.
+285,Developer,Subnet / CIDR Calculator,"For any IPv4 CIDR, show network, broadcast, host range and mask"
+286,Developer,Subnet Splitter,Divide a network into equal smaller subnets
+287,Developer,Text ⇄ ASCII Codes,Convert characters to decimal byte values and back
+288,Developer,Text ⇄ Binary,Convert text to 8-bit binary and back
+289,Developer,Text ⇄ Octal,Convert characters to octal byte values
+290,Developer,Text ⇄ Unicode Code Points,Show U+ notation for each character
+291,Developer,Timestamp Converter,"Turn Unix timestamps of any unit into readable dates in any time zone, and back"
+292,Developer,Title Case,Convert text to Title Case
+293,Developer,Unicode Character Inspector,"Inspect code point, UTF-8/16 bytes and type of each character"
+294,Developer,Unicode Escape Converter,Convert text to and from unicode escapes and code points
+295,Developer,Unix Timestamp,Show current epoch time and convert timestamps
+296,Developer,UPPERCASE,Convert text to ALL UPPERCASE
+297,Developer,URL Cleaner,"Strips utm_, fbclid, gclid and other tracking parameters from links."
+298,Developer,URL Decoder,Decode percent-encoded URLs and parameters
+299,Developer,URL Encoder,Percent-encode text and inspect query strings
+300,Developer,URL Parser,"Split a URL into its protocol, host, path, query and fragment parts"
+301,Developer,User-Agent Inspector,"Parse browser, engine, OS and device from a user-agent string"
+302,Developer,UTM Cleaner,Remove UTM campaign parameters from a link
+303,Developer,UTM Link Builder,"Build campaign URLs with utm_source, utm_medium and utm_campaign"
+304,Developer,UUID Generator,"Generates UUID v4, time-ordered v7 and Nano IDs, up to 10,000 at a time, and inspects UUIDs."
+305,Developer,Viewport Unit Calculator,"Convert vw, vh, vmin and vmax values to pixels"
+306,Developer,Whitespace Visualizer,"Make tabs, non-breaking spaces and other invisible characters visible."
+307,Developer,XML Formatter,"Pretty-print, minify and validate XML"
+308,Developer,XML Validator,Check whether XML is well-formed
+309,Developer,YAML Formatter,"Validate and format YAML, with conversion to JSON"
+310,Text,Bold Text Generator,Make bold Unicode text for posts and bios
+311,Text,Bubble Text,Make circled and squared bubble letters
+312,Text,Case Converter,"Convert text between upper, lower, title, sentence and programming cases."
+313,Text,Character Counter,"Count characters with and without spaces, plus byte size."
+314,Text,Cursive Text Generator,Make script and cursive Unicode letters
+315,Text,Decrypt Text,Read a message encrypted with Encrypt Text
+316,Text,Duplicate Word Finder,Spot overused words and accidental doubles such as a repeated 'the'.
+317,Text,Encrypt Text,Turn a message into password-protected Base64
+318,Text,Extract Emails,Find every email address buried in text.
+319,Text,Extract Hashtags,Collect all #hashtags from a post
+320,Text,Extract Mentions,Collect all @mentions from a post
+321,Text,Extract Numbers,Pull every number out of a block of text
+322,Text,Extract Phone Numbers,Find phone numbers hidden in text
+323,Text,Extract URLs,Pull every link out of surrounding text.
+324,Text,Fancy Text Generator,Turn text into 30 paste-anywhere Unicode styles
+325,Text,Fancy Text to Plain Text,Turn Unicode-styled text back into normal letters
+326,Text,Find & Replace,Replace matches in text using either plain search or regular expressions.
+327,Text,HTML to Markdown,Convert HTML into Markdown after sanitizing it first.
+328,Text,Italic Text Generator,Italic Unicode text that pastes anywhere
+329,Text,Line Counter,"Count lines and blank lines, and find the longest line"
+330,Text,Line Numbers,"Add numbering to lines, or strip numbering that is already there."
+331,Text,Lorem Ipsum,"Generate placeholder text as paragraphs, sentences or words."
+332,Text,Markdown Diff,Compare two Markdown documents line by line
+333,Text,Markdown Editor,Write Markdown beside a live rendered preview and export it as Markdown or HTML.
+334,Text,Markdown Formatter,"Make Markdown headings, bullets and spacing consistent."
+335,Text,Markdown Link Extractor,"List every link, image and reference inside a Markdown file."
+336,Text,Markdown Preview,Render Markdown at full width for reading rather than editing.
+337,Text,Markdown to HTML,"Convert Markdown into clean, sanitized HTML."
+338,Text,Markdown TOC Generator,Build a table of contents with GitHub-style heading anchors.
+339,Text,Paragraph Counter,Count paragraphs and words per paragraph
+340,Text,Reading Time,Estimate how long a passage takes to read aloud or silently.
+341,Text,Remove Duplicate Lines,Keep only the first occurrence of each repeated line.
+342,Text,Remove Empty Lines,Delete blank lines from a block of text.
+343,Text,Remove Extra Spaces,Collapse repeated spaces down to a single space
+344,Text,Repeated Phrase Finder,Find phrases that appear more than once in a text.
+345,Text,Reverse Lines,Flip a block of text so its last line comes first.
+346,Text,Sentence Counter,"Count sentences, average length and readability"
+347,Text,Shuffle Lines,Randomize the order of lines in a block of text.
+348,Text,Small Caps Text,Make small-caps Unicode text
+349,Text,Smart Quotes to Straight,Swap curly quotes and apostrophes for straight ones
+350,Text,Sort Lines,"Order lines alphabetically, naturally or by length."
+351,Text,Strikethrough Text,Crossed-out text made with Unicode combining marks
+352,Text,Strip HTML Tags,Recover plain text by removing HTML markup
+353,Text,Text Analyzer,"Measure words, sentences, paragraphs and reading time in a piece of text."
+354,Text,Text Cleaner,"Apply combinations of sixteen clean-up steps, or switch to extracting items from text."
+355,Text,Text Diff,Compare two versions of a text to see what changed.
+356,Text,Text Redactor,"Black out emails, phone numbers, cards and names in text"
+357,Text,Trim Whitespace,Strip leading and trailing spaces from every line
+358,Text,Upside Down Text,Flip text upside down
+359,Text,Word Counter,"Count words and characters live, with timing, length averages and frequent-word analysis."
+360,Design,Aspect Ratio Calculator,Calculate aspect ratios and scale dimensions by ratio
+361,Design,Border Radius,Set rounded corners individually and copy the CSS
+362,Design,CSS Blob Generator,Make organic blob shapes using pure border-radius
+363,Design,CSS Button Generator,"Design solid, outline, soft and neo-brutal buttons with hover states"
+364,Design,CSS Noise Generator,Add grain texture as a tiny inline SVG
+365,Design,DPI & Print Size,"Relate pixels, inches and DPI for print output"
+366,Design,Font Pairing,Try heading and body font combinations side by side
+367,Design,Font Preview,Preview a local font file as a type specimen
+368,Design,Glassmorphism Generator,Make frosted-glass cards with backdrop blur
+369,Design,Gradient Generator,"Create linear, radial and conic CSS gradients or PNG exports"
+370,Design,Neo-Brutalism Generator,"Style elements with thick borders, hard shadows and tactile states"
+371,Design,Neumorphism Generator,"Build soft-UI surfaces in flat, concave, convex or pressed styles"
+372,Design,Palette Generator,"Build colour harmonies with shades, tints and full scales"
+373,Design,Responsive Font Calculator,Calculate a viewport-scaling font size as clamp()
+374,Design,Shadow Generator,Design layered CSS box-shadows with a live preview
+375,Design,Spacing Calculator,Convert px and rem and build spacing scales as CSS tokens
+376,Design,SVG Inspector,"Report an SVG's viewBox, dimensions, elements and safety"
+377,Design,SVG Optimizer,Minify an SVG and strip editor metadata
+378,Design,SVG Viewer,Preview and inspect an SVG file safely
+379,Design,Text Shadow Generator,"Create layered, 3D and neo-brutal CSS text shadows"
+380,Design,Type Scale,Generate a modular typographic scale as CSS
+381,Files,Archive Browser,Look inside a ZIP without extracting it
+382,Files,Batch Rename,Rename many files using patterns and download them as a ZIP
+383,Files,Decrypt File,Open an .enc file created by the companion Encrypt File tool
+384,Files,Duplicate File Finder,Find identical files by comparing content hashes
+385,Files,Encrypt File,Locks any file with a password using AES-256-GCM.
+386,Files,File Compare,Check whether two files match byte for byte
+387,Files,File Inspector,"Identifies a file by its contents, with signature, metadata and hex view."
+388,Files,File Size Analyzer,See which items in a folder consume the most space
+389,Files,File Type Detector,Work out what a file is from its contents rather than its filename
+390,Files,Folder Overview,Count files by type across a dropped folder
+391,Files,ZIP Creator,Bundle files and folders into a downloadable ZIP
+392,Files,Archive Extractor,"Extract ZIP, TAR, 7z and RAR files supported by macOS libarchive."
+393,Utilities,Add / Subtract Days,Find the date a given number of days before or after another date
+394,Utilities,Age Calculator,"Get an exact age in years, months and days, plus the next birthday"
+395,Utilities,Amount in Words (Cheque Writer),Write money amounts in words for cheques and invoices
+396,Utilities,Area Converter,Convert area units instantly
+397,Utilities,Average Calculator,"Mean, sum and count of a list of numbers"
+398,Utilities,Barcode Generator,Generate barcodes in five common symbologies
+399,Utilities,BMI Calculator,Compute body mass index and the healthy weight range for a height
+400,Utilities,Bytes Converter,Convert bytes units instantly
+401,Utilities,CAGR Calculator,Compound annual growth rate between two values
+402,Utilities,Calorie Calculator (TDEE),"Estimate daily calories needed to maintain, lose or gain weight"
+403,Utilities,Compound Interest,"Growth with contributions, year by year"
+404,Utilities,Contact QR Code (vCard),Turn contact details into a scannable business card
+405,Utilities,Countdown,"Watch a live countdown to a future date, or the time elapsed since a past one"
+407,Utilities,Date Difference,"Days, weeks and business days between dates"
+408,Utilities,Dice Roller & Coin Flip,"Roll dice from d4 up to d100, or flip a coin"
+409,Utilities,Discount Calculator,"Sale price, savings and stacked discounts"
+410,Utilities,Duration Calculator,Add lengths of time written in mixed styles and express the total in ISO 8601
+411,Utilities,EAN-13 Barcode,Make retail EAN-13 barcodes with the check digit worked out for you
+412,Utilities,Electricity Cost Calculator,"Work out what running a device costs per day, month and year"
+413,Utilities,EMI Calculator,Equated monthly installment for any loan
+414,Utilities,Exponent & Root Calculator,Powers and nth roots
+415,Utilities,Factorial Calculator,Exact n! for large numbers
+416,Utilities,Fraction Calculator,"Add, subtract, multiply and divide fractions"
+417,Utilities,Fuel Cost Calculator,"Estimate a trip's fuel bill from distance, economy and fuel price"
+418,Utilities,GCD & LCM Calculator,Greatest common divisor and least common multiple
+419,Utilities,Hourly ↔ Annual Salary,"Convert pay between hourly, weekly, monthly and yearly amounts"
+420,Utilities,Image QR Code Scanner,"Read QR codes from pictures, screenshots or a camera"
+421,Utilities,Inflation Calculator,Future cost and purchasing power over time
+422,Utilities,ISO 8601 Formatter,"Express one date in ISO 8601, RFC 2822, Unix and further formats"
+423,Utilities,Length Converter,Convert length units instantly
+424,Utilities,Loan Calculator,"Monthly payment, total interest and amortization"
+425,Utilities,Logarithm Calculator,"Log in any base, ln and log base 2"
+426,Utilities,Metronome,"An accurate metronome with accented beats, from 30 to 260 BPM"
+427,Utilities,Modulo Calculator,"Modulo vs. remainder, and the integer quotient"
+428,Utilities,Mortgage Calculator,"Work out a home loan's monthly payment, overall interest and repayment schedule"
+429,Utilities,Number to Words,Spell a number out in English words
+430,Utilities,Percentage Calculator,"Percent of, what percent, change and difference"
+431,Utilities,Percentage Change,Increase or decrease between two values
+432,Utilities,Pomodoro Timer,"Run focus and break rounds in the 25/5/15 pattern, with sound"
+433,Utilities,Prime Number Checker,Is it prime? Prime factorization and the next prime
+434,Utilities,Proportion Calculator,Solve a : b = c : x and simplify ratios
+435,Utilities,QR Code Generator,"Create QR codes for links, text, Wi-Fi, contacts and more, as PNG or SVG"
+436,Utilities,Quadratic Equation Solver,Real and complex roots of ax squared + bx + c
+437,Utilities,Random Color Generator,"Generate random colours with their HEX, RGB and HSL values"
+438,Utilities,Random Name Generator,Invent made-up names and usernames for testing
+439,Utilities,Random Number Generator,"Draw secure random numbers from any range, optionally unique or sorted"
+440,Utilities,Random Picker,"Choose winners from a list, or shuffle the whole list fairly"
+441,Utilities,Ratio Calculator,Simplify ratios and solve a : b = c : x
+442,Utilities,Relative Time,Describe any date as a human phrase such as a few days ago or in a couple of hours
+443,Utilities,Resolution Calculator,"Megapixels, aspect ratio and pixel density"
+444,Utilities,ROI Calculator,"Calculate return on investment, including the annualized figure"
+445,Utilities,Roman Numeral Converter,Convert between ordinary numbers and Roman numerals for values 1 to 3999
+446,Utilities,Rule of 72,Years for an investment to double
+447,Utilities,Running Pace Calculator,"Convert between running pace and speed, with race-time predictions"
+448,Utilities,Savings Goal Calculator,How long until you reach a savings target
+450,Utilities,Scientific Calculator,Calculate expressions in radians or degrees.
+451,Utilities,Simple Interest,Interest on a principal without compounding
+452,Utilities,SIP Calculator,Future value of a monthly investment plan
+453,Utilities,Speed Converter,Convert speed units instantly
+454,Utilities,Split Bill Calculator,Split a bill and tip between people
+455,Utilities,Stopwatch,A precise stopwatch that records lap times
+456,Utilities,Temperature Converter,Convert temperature units instantly
+457,Utilities,Time Calculator,"Add and subtract hours, minutes and seconds"
+458,Utilities,Time Zone Converter,Compare a moment across time zones
+459,Utilities,Tip Calculator,Tip and split the bill
+460,Utilities,Tone Generator,"Generate sine, square, sawtooth and triangle tones at any frequency"
+461,Utilities,Unit Converter,"Convert length, mass, temperature, data, speed and more"
+462,Utilities,Unit Price Comparison,"Which pack is better value per gram, ml or piece"
+463,Utilities,UPC-A Barcode,Make UPC-A barcodes of the kind used in US and Canadian retail
+464,Utilities,VAT / GST / Sales Tax,Add or remove tax from a price
+465,Utilities,Volume Converter,Convert volume units instantly
+466,Utilities,Week Number,"Find a date's ISO week, its day within the year, and the week's date span"
+467,Utilities,Weight Converter,Convert weight units instantly
+468,Utilities,Weighted Average,Average where each value has a weight
+469,Utilities,White / Pink / Brown Noise,"Generate white, pink or brown noise for focus, sleep or acoustic testing"
+470,Utilities,Wi-Fi QR Code,Let visitors join a Wi-Fi network by scanning a code
+471,Utilities,Working Days Calculator,"Count business days between two dates, leaving out weekends and holidays"
+472,Utilities,World Clock,See the current time in cities and time zones around the world
+473,Business,Break-even Calculator,Find the units and revenue needed to cover costs
+474,Business,Commission Calculator,Calculate sales commission and overall earnings
+475,Business,Conversion Rate Calculator,Express conversions as a proportion of visitors
+476,Business,CPC Calculator,Find the cost paid for each ad click
+477,Business,CPM Calculator,Find the cost of one thousand ad impressions
+478,Business,Credit Note,Issue credit notes for refunds and correcting invoices
+479,Business,CTR Calculator,Work out click-through rate from impressions and clicks
+480,Business,Expense Report,List expenses item by item for reimbursement
+481,Business,Freelance Rate Calculator,"Derive hourly and day rates from an income goal, costs and tax"
+483,Business,Invoice Generator,"Build professional invoices with items, tax and discounts, saved as PDF"
+484,Business,Markup Calculator,Find a selling price from cost plus markup
+485,Business,Packing Slip,Document shipment contents with no prices shown
+486,Business,Profit Margin Calculator,"Work out margin, markup and profit from cost and price"
+487,Business,Proforma Invoice,Make a preliminary invoice for quotations and customs
+488,Business,Purchase Order Generator,Create purchase orders to send to suppliers
+489,Business,Quote / Estimate Generator,Prepare price quotes that carry a validity date
+490,Business,Receipt Generator,Create payment receipts as printable PDFs
+491,Business,Revenue Calculator,See current revenue and project it with monthly growth
+492,Business,ROAS Calculator,Measure the return generated by advertising spend
+493,Business,Simple Bill Generator,Make a quick customer bill
+494,Business,Timesheet to Invoice,Turn logged hours multiplied by a rate into an invoice
+495,Social,Caption Formatter,Instagram-safe line breaks and tidied hashtags for captions
+496,Social,Hashtag Formatter,"Turn words into clean, unique #CamelCase hashtags"
+497,Social,Instagram Post (1080×1080),Square Instagram posts at 1080×1080
+498,Social,Instagram Story (1080×1920),"Vertical 1080×1920 images for Stories and Reels covers, with safe areas"
+499,Social,Line Break Formatter,Keep blank lines between paragraphs in Instagram and LinkedIn posts
+500,Social,LinkedIn Banner (1584×396),1584×396 LinkedIn profile background banner
+501,Social,LinkedIn Post (1200×627),1200×627 images for LinkedIn feed posts and article covers
+502,Social,Profile Picture Maker,Square or round avatars made from any photo
+503,Social,Social Character Counter,"Live character limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS"
+504,Social,Social Image Maker,"Create post images for different platforms from a photo, background and headline"
+505,Social,Social Image Resizer,Fit a photo to a platform size while respecting safe areas
+506,Social,Thread Splitter,"Split long text into numbered posts for X, Threads, Bluesky or Mastodon"
+507,Social,X / Twitter Header (1500×500),1500×500 X/Twitter profile header with an avatar-overlap guide
+508,Social,X / Twitter Post Image (1600×900),1600×900 in-feed images for X/Twitter that avoid cropping
+509,Social,YouTube Banner (2560×1440),"Channel art at 2560×1440 with the TV, desktop and mobile safe area"
+510,Social,YouTube Thumbnail (1280×720),"1280×720 YouTube thumbnails with large, readable text"
+513,Security,Passphrase Generator,Creates memorable passphrases made of several words.
+514,Security,Password Generator,Creates strong random passwords and estimates their entropy.
+515,Security,PIN Generator,Creates random numeric PINs.
+516,Security,Random Base64 / Key Generator,"Creates secure random bytes shown as hex, Base64 and Base64URL."
+517,Security,Random Hex Generator,Creates secure random hexadecimal strings.
+518,Security,Token Inspector,Checks a JWT's claims and expiry before use.
+519,Media,Audio Fade In / Out,Add smooth fade-in and fade-out to an audio clip
+520,Media,Audio Inspector,"Inspect an audio file's format, timing, sampling, tags and waveform"
+521,Media,Audio Joiner,"Merge several audio files into one, with gaps or crossfades"
+522,Media,Audio Spectrogram,Visualise audio frequencies over time and find the dominant pitch
+523,Media,Audio to WAV Converter,"Convert MP3, M4A, Ogg, FLAC or video audio to WAV at chosen bit depth and sample rate"
+524,Media,Audio Trimmer,Cut out part of an audio file and save it as WAV
+525,Media,Binaural Beats,Play slightly different tones in each ear through headphones
+526,Media,Change Audio Speed,"Speed audio up or slow it down with pitch following, like tape"
+527,Media,Change Audio Volume,"Make audio louder or quieter, with fades"
+528,Media,Change Tempo (Keep Pitch),Make audio faster or slower while keeping its pitch
+529,Media,Change Video Speed,Speed a video up or slow it down while keeping audio pitch
+530,Media,Compress Video,Shrink a video by lowering its resolution and bitrate
+531,Media,Crop Video,Crop a video to common aspect ratios
+532,Media,DTMF Tone Generator,Generate telephone keypad tones for any number
+533,Media,Extract Audio from Video,"Save a video's soundtrack as WAV, with optional trim and fade"
+534,Media,Frequency Sweep,Play a tone gliding from low to high frequency
+535,Media,Images to GIF,Turn a set of images into an animated GIF
+536,Media,Normalize Audio,Raise audio level so the loudest peak reaches a target
+537,Media,Pitch Shifter,Shift pitch up or down in semitones while keeping the length
+538,Media,Remove Audio from Video,Export a silent copy of a video
+539,Media,Remove Silence,Cut long pauses and trim silent starts and ends
+540,Media,Resize Video,Scale a video down to a chosen size
+541,Media,Reverse Audio,Play and save a recording backwards
+542,Media,Rotate / Flip Video,Turn a sideways video upright or mirror it
+543,Media,Screen Recorder,Record the main screen with optional microphone audio.
+544,Media,Stereo ↔ Mono,Convert between stereo and mono and manipulate channels
+545,Media,Trim Video,"Cut the start and end off a video, with optional crop, rotation, speed and size changes"
+546,Media,Video Converter (WebM / MP4),"Re-encode a video to WebM or MP4, whichever the browser can encode"
+547,Media,Video Frame Extractor,Save video frames at chosen times or intervals as images
+548,Media,Video Metadata,Check a video's duration and resolution with a frame preview
+549,Media,Video Thumbnails,Make a grid of evenly spaced thumbnails from a video
+550,Media,Video to GIF,Convert a short video clip into an animated GIF
+551,Media,Voice Recorder,"Record microphone audio and save it as WebM, M4A or WAV"
+552,Media,Waveform Viewer,Draw a waveform picture from an audio file
+553,Media,Webcam Recorder,Record video from a camera and microphone
+600,Images,OCR · Image or PDF,Recognize text in images or scanned PDF pages with Apple Vision.
+601,PDF,PDF to Word,Export recognized or selectable text as a reflowed DOCX.
+602,PDF,PDF Form Filler,Enter one field name=value per line for text fields.
+603,PDF,Sanitize PDF,Rebuild visible pages as images. Check visible details before sharing.
+604,PDF,Visual PDF Compare,Choose two PDFs with the same page count. Bright areas mark changes.
+605,PDF,Split PDF by Size,Maximum MB per part. A single oversized page cannot be split.
+606,PDF,PDF to Excel,Export recognized lines to XLSX. Tabs separate columns.
+607,Images,AI Background Remover,Isolate foreground objects with Vision on macOS 14 or newer.
+608,Images,Image Upscaler,Lanczos scaling by 2 or 3. Enter the factor.
+609,Images,QR & Barcode Scanner,Scan one or many images using Apple Vision.
+610,Security,Verify Checksum,Enter the expected SHA-256 digest.
+611,Images,Image Pipeline,"Resize, JPEG compress and convert to WebP. Enter maximum pixels and quality percent."
+612,Images,Collage Maker,Choose two or more images for a square-cell contact sheet.
+613,Images,"HEIC, RAW & TIFF Converter","Convert files supported by ImageIO to PNG, TIFF, ICNS or JPG."
+614,Data,CSV to Excel,Create an XLSX workbook with text cells.
+615,Data,Dedupe by Key,Enter a column heading. Keeps the first record per key.
+616,Data,Join CSV Files,Select two CSVs and enter a shared key heading for an inner join.
+617,Data,Pivot Table,Enter row heading and column heading separated by a comma. Counts records.
+618,Data,CSV Profile,"Count rows, columns and missing cells."
+619,Data,Excel to CSV,"Read the first worksheet of an XLSX workbook, using cached values."
+620,Files,Empty Folder Finder,List empty subfolders without deleting anything.
+621,Files,Organize Folder,Copy top-level files into groups by type or date. Enter type or date.
+622,Security,Folder Privacy Scan,"Scan image GPS, camera details and PDF author metadata recursively."
+623,Files,File Splitter,"Enter part size in MB, 1 to 512."
+624,Files,File Joiner,Join numbered parts in filename order. Enter the original extension.
+625,Media,Silence Detector,Find quiet segments of at least half a second in audio.
+626,Media,Video Merger,Join clips of matching orientation and dimensions.
+627,Media,HEVC Video,Encode H.265 in a MOV container.
+628,Media,Audio to M4A,Encode Apple-supported audio as AAC in M4A.
+629,Media,Audio to FLAC,Convert decoded audio to lossless FLAC.
+630,Developer,SQLite Viewer,Read table names and preview up to 100 rows per table as text.
+631,Developer,X.509 Certificate Decoder,Inspect a PEM or DER certificate.
+632,Images,Red-Eye Correction,Run Core Image automatic red-eye detection.
+633,Images,Perspective Correction,"Enter top-left, top-right, bottom-right and bottom-left x y pairs from bottom left."
+634,Images,Color LUT,Select an image and a 3D .cube LUT with standard 0–1 domain.
+635,Security,Image Steganography,Enter text to hide in a PNG or leave empty to read Miracle text. No encryption.
+636,Utilities,Local Summarizer,Summarize PDF or UTF-8 text in sections with Apple Intelligence.
+637,PDF,Ask a PDF,Enter a question. Apple Intelligence answers from one matching excerpt. Check the source.
+638,Utilities,Offline Translator,"Choose a text file or PDF. Enter installed languages, e.g. en es."
+639,Media,Transcribe to Subtitles,"Apple Speech. Enter an installed locale and output format, e.g. en-US srt or en-US vtt."
+640,Media,Screen to GIF,"Record the main display for up to 25 seconds, without audio."
+641,Media,GIF Optimizer,"Resize animation frames. Enter a maximum dimension in pixels, default 480."
+642,Media,Audio Ducking,Mix two equal-rate mono tracks. The second reduces the first when active.
+643,Files,Bulk Photo Metadata,Write an author and description to JPEG copies. Separate with a vertical bar.
+650,Developer,ULID Generator,Generate a time-sortable identifier with random suffix.
+651,Developer,HMAC-SHA256,Enter message and supply the key in Extra.
+652,Developer,Environment Diff,Enter two .env texts separated by a line containing three dashes. Shows changed keys only.
+653,Developer,Dockerfile Linter,Flag common missing and unsafe defaults.
+654,Developer,JSON to XML,Convert an object or array to typed XML elements.
+655,Developer,JSON to Python,Generate a Python literal from a JSON object or array.
+656,Developer,JSON to Swift,Infer top-level Swift properties for simple objects.
+657,Developer,JSON to Go,Infer top-level Go struct fields for simple objects.
+658,Developer,Log Analyzer,Count log levels and list frequent messages.
+659,Developer,GraphQL Schema Viewer,Index type and operation declarations.
+660,Developer,Protobuf Viewer,"Index message, enum and service declarations."
+661,Developer,OpenAPI Viewer,List paths and operations from OpenAPI JSON.
+662,Security,Password Strength,Local length and pattern heuristic. Never use a real password in shared sessions.
+663,Media,Subtitle Editor,Edit SRT or VTT text. Enter srt or vtt in Extra to convert timestamps.
+664,Developer,SVG to React,"Convert simple, trusted SVG markup to JSX. Review before use."
+665,Developer,Tailwind Class Sorter,"Group utilities by layout, spacing, typography and color. Uses a simplified order."
+666,Developer,JS & TS Formatter,Indent simple brace-delimited source. Keeps original line boundaries.
+667,Developer,JS & TS Minifier,Trim whitespace and remove blank and comment-only lines. Single-line strings only.
