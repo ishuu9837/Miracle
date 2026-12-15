@@ -1,0 +1,307 @@
+{
+  "version": "2.1",
+  "description": "Context-aware action mapping for Miracle 2.1 based on selected/dragged file UTTypes.",
+  "default_highlight_hex": "#FFA94D",
+  "contexts": {
+    "image": {
+      "extensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "heic",
+        "avif",
+        "bmp",
+        "gif",
+        "tiff",
+        "svg"
+      ],
+      "primary_actions": [
+        {
+          "id": "img_convert",
+          "label": "Convert",
+          "sf_symbol": "arrow.triangle.2.circlepath",
+          "sub_options": [
+            "PNG",
+            "JPG",
+            "WebP",
+            "HEIC",
+            "PDF",
+            "ICO"
+          ]
+        },
+        {
+          "id": "img_compress",
+          "label": "Compress",
+          "sf_symbol": "square.stack.3d.down.right"
+        },
+        {
+          "id": "img_resize",
+          "label": "Resize",
+          "sf_symbol": "crop"
+        },
+        {
+          "id": "img_remove_exif",
+          "label": "Strip EXIF",
+          "sf_symbol": "eye.slash"
+        },
+        {
+          "id": "img_remove_bg",
+          "label": "Remove BG",
+          "sf_symbol": "wand.and.stars"
+        },
+        {
+          "id": "img_to_pdf",
+          "label": "To PDF",
+          "sf_symbol": "doc.richtext"
+        },
+        {
+          "id": "img_rounded",
+          "label": "Round Corners",
+          "sf_symbol": "app.dashed"
+        }
+      ]
+    },
+    "pdf": {
+      "extensions": [
+        "pdf"
+      ],
+      "primary_actions": [
+        {
+          "id": "pdf_compress",
+          "label": "Compress",
+          "sf_symbol": "arrow.down.doc"
+        },
+        {
+          "id": "pdf_merge",
+          "label": "Merge",
+          "sf_symbol": "doc.on.doc",
+          "multi_file_priority": true
+        },
+        {
+          "id": "pdf_split",
+          "label": "Split",
+          "sf_symbol": "scissors"
+        },
+        {
+          "id": "pdf_to_images",
+          "label": "To Images",
+          "sf_symbol": "photo.on.rectangle"
+        },
+        {
+          "id": "pdf_rotate",
+          "label": "Rotate",
+          "sf_symbol": "rotate.right"
+        },
+        {
+          "id": "pdf_protect",
+          "label": "Protect",
+          "sf_symbol": "lock.doc"
+        },
+        {
+          "id": "pdf_strip_meta",
+          "label": "Clean Meta",
+          "sf_symbol": "sparkles"
+        }
+      ]
+    },
+    "video": {
+      "extensions": [
+        "mp4",
+        "mov",
+        "mkv",
+        "webm",
+        "m4v"
+      ],
+      "primary_actions": [
+        {
+          "id": "vid_compress",
+          "label": "Compress",
+          "sf_symbol": "film.stack"
+        },
+        {
+          "id": "vid_convert",
+          "label": "Convert",
+          "sf_symbol": "arrow.triangle.2.circlepath",
+          "sub_options": [
+            "MP4",
+            "MOV",
+            "GIF"
+          ]
+        },
+        {
+          "id": "vid_extract_audio",
+          "label": "Extract Audio",
+          "sf_symbol": "waveform"
+        },
+        {
+          "id": "vid_trim",
+          "label": "Trim",
+          "sf_symbol": "timeline.selection"
+        },
+        {
+          "id": "vid_mute",
+          "label": "Remove Audio",
+          "sf_symbol": "speaker.slash"
+        },
+        {
+          "id": "vid_frames",
+          "label": "Thumbnails",
+          "sf_symbol": "rectangle.grid.2x2"
+        }
+      ]
+    },
+    "audio": {
+      "extensions": [
+        "mp3",
+        "wav",
+        "m4a",
+        "flac",
+        "ogg",
+        "aac"
+      ],
+      "primary_actions": [
+        {
+          "id": "aud_convert",
+          "label": "Convert",
+          "sf_symbol": "arrow.triangle.2.circlepath",
+          "sub_options": [
+            "WAV",
+            "M4A",
+            "MP3"
+          ]
+        },
+        {
+          "id": "aud_trim",
+          "label": "Trim",
+          "sf_symbol": "scissors"
+        },
+        {
+          "id": "aud_normalize",
+          "label": "Normalize",
+          "sf_symbol": "waveform.path.ecg"
+        },
+        {
+          "id": "aud_compress",
+          "label": "Compress",
+          "sf_symbol": "arrow.down.circle"
+        },
+        {
+          "id": "aud_mono",
+          "label": "Stereo/Mono",
+          "sf_symbol": "headphones"
+        }
+      ]
+    },
+    "data_code": {
+      "extensions": [
+        "json",
+        "csv",
+        "tsv",
+        "yaml",
+        "yml",
+        "xml",
+        "sql",
+        "md",
+        "txt",
+        "html",
+        "css",
+        "js",
+        "swift",
+        "py"
+      ],
+      "primary_actions": [
+        {
+          "id": "data_format",
+          "label": "Format",
+          "sf_symbol": "text.alignleft"
+        },
+        {
+          "id": "data_minify",
+          "label": "Minify",
+          "sf_symbol": "arrow.down.right.and.arrow.up.left"
+        },
+        {
+          "id": "data_convert",
+          "label": "Convert",
+          "sf_symbol": "arrow.left.arrow.right",
+          "sub_options": [
+            "JSON",
+            "CSV",
+            "YAML",
+            "PDF",
+            "HTML"
+          ]
+        },
+        {
+          "id": "data_hash",
+          "label": "Checksum",
+          "sf_symbol": "number.square"
+        },
+        {
+          "id": "data_encrypt",
+          "label": "Encrypt",
+          "sf_symbol": "lock.shield"
+        }
+      ]
+    },
+    "archive": {
+      "extensions": [
+        "zip",
+        "tar",
+        "gz",
+        "7z",
+        "rar"
+      ],
+      "primary_actions": [
+        {
+          "id": "arc_extract",
+          "label": "Extract",
+          "sf_symbol": "archivebox"
+        },
+        {
+          "id": "arc_inspect",
+          "label": "Browse",
+          "sf_symbol": "doc.text.magnifyingglass"
+        },
+        {
+          "id": "arc_hash",
+          "label": "Checksum",
+          "sf_symbol": "checkmark.shield"
+        }
+      ]
+    },
+    "mixed_or_general": {
+      "extensions": [
+        "*"
+      ],
+      "primary_actions": [
+        {
+          "id": "gen_zip",
+          "label": "Archive (ZIP)",
+          "sf_symbol": "doc.zipper"
+        },
+        {
+          "id": "gen_rename",
+          "label": "Batch Rename",
+          "sf_symbol": "pencil.and.list.clipboard"
+        },
+        {
+          "id": "gen_encrypt",
+          "label": "Encrypt",
+          "sf_symbol": "lock.fill"
+        },
+        {
+          "id": "gen_hash",
+          "label": "Hash / Checksum",
+          "sf_symbol": "number"
+        },
+        {
+          "id": "gen_inspect",
+          "label": "Inspect",
+          "sf_symbol": "info.circle"
+        }
+      ]
+    }
+  }
+}
