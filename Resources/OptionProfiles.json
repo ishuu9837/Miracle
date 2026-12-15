@@ -1,0 +1,7466 @@
+[
+ {
+  "id": 1,
+  "tool": 74,
+  "title": "Photo Editor",
+  "purpose": "Crop, adjust, filter, annotate and layer photos",
+  "listing": false,
+  "options": [
+   "Crop, rotate, flip, straighten and perspective fix",
+   "Adjustments: exposure, brightness, contrast, highlights, shadows, saturation, vibrance, temperature, tint, sharpness, vignette, grain",
+   "One-tap filters",
+   "Text, rectangles, ellipses, arrows, lines, brush and eraser",
+   "Image layers with opacity",
+   "Frames and borders",
+   "Undo for every step",
+   "Export PNG, JPEG or WebP at full resolution; AVIF where browser can encode it",
+   "Export format and size choice"
+  ]
+ },
+ {
+  "id": 2,
+  "tool": 88,
+  "title": "Screenshot Studio",
+  "purpose": "Frame screenshots with backgrounds, shadows and annotations",
+  "listing": false,
+  "options": [
+   "Solid or gradient background",
+   "Padding, rounded corners and shadow",
+   "Frames: none, browser window, macOS, Windows, phone, laptop",
+   "Light or dark frame theme",
+   "3D tilt",
+   "Arrows, text and highlights",
+   "Blur, pixelate or box out private details",
+   "Canvas: auto size, 1:1, 16:9, 4:3, 4:5, 9:16",
+   "Export PNG, WebP or JPEG at full resolution",
+   "Paste screenshot directly"
+  ]
+ },
+ {
+  "id": 3,
+  "tool": 43,
+  "title": "Image Compressor",
+  "purpose": "Make images smaller with a live quality preview",
+  "listing": false,
+  "options": [
+   "Live before-and-after preview with updating size",
+   "Output JPEG, WebP or AVIF, or keep same format",
+   "Quality 1-100",
+   "Maximum dimension 800, 1280, 1920, 2560 or 4096 px, or original size",
+   "Optional maximum width/height"
+  ]
+ },
+ {
+  "id": 4,
+  "tool": 44,
+  "title": "Image Converter",
+  "purpose": "Convert between PNG, JPEG, WebP and AVIF",
+  "listing": false,
+  "options": [
+   "Output PNG, JPEG, WebP or AVIF (AVIF where browser can encode it)",
+   "Opens JPG, PNG, WebP, AVIF, GIF, SVG and other browser-displayable images",
+   "Single file or batch conversion",
+   "Multiple results as one ZIP download",
+   "Quality setting for JPG, WebP and AVIF",
+   "Optional resize during conversion",
+   "Background color choice for JPEG transparency fill (white by default)"
+  ]
+ },
+ {
+  "id": 5,
+  "tool": 52,
+  "title": "Image Resizer",
+  "purpose": "Resize by pixels or percentage with aspect lock",
+  "listing": false,
+  "options": [
+   "Resize by pixels: 1 to 16,384 px per side",
+   "Resize by percentage: 1-400%, quick buttons 25%, 50%, 75% and original",
+   "Aspect ratio lock (other side follows)",
+   "Presets: 4K 3840x2160, 1080p, 720p, square 1080x1080, portrait 4:5 1080x1350, story 9:16 1080x1920, link preview 1200x630, avatar 512x512",
+   "Output same format, PNG, JPEG or WebP where browser can encode it",
+   "Quality 1-100, default 90",
+   "Filename includes new size, e.g. photo-1920x1080.jpg",
+   "Upscale warning"
+  ]
+ },
+ {
+  "id": 6,
+  "tool": 45,
+  "title": "Image Cropper",
+  "purpose": "Crop to any aspect ratio, then export",
+  "listing": false,
+  "options": [
+   "Draggable crop handles",
+   "Aspect ratio choice (any ratio)",
+   "Instant preview updates",
+   "Export cropped result"
+  ]
+ },
+ {
+  "id": 7,
+  "tool": 53,
+  "title": "Image Rotator",
+  "purpose": "Rotate, flip and straighten images",
+  "listing": false,
+  "options": [
+   "Rotate",
+   "Flip / mirror",
+   "Straighten",
+   "Instant preview",
+   "Export result"
+  ]
+ },
+ {
+  "id": 8,
+  "tool": 50,
+  "title": "Image Metadata",
+  "purpose": "Inspects an image's EXIF, camera, GPS and dimensions.",
+  "listing": false,
+  "options": [
+   "EXIF inspection",
+   "Camera details",
+   "GPS location",
+   "Image dimensions",
+   "Instant preview",
+   "Download result",
+   "GPS/location data",
+   "IPTC and XMP (per keyword line)"
+  ]
+ },
+ {
+  "id": 9,
+  "tool": 50,
+  "title": "Remove Metadata",
+  "purpose": "Strip EXIF and GPS data, losslessly for JPEG, PNG and WebP",
+  "listing": false,
+  "options": [
+   "Removes EXIF, GPS location, camera details and editing history",
+   "Lossless cleaning for JPEG, PNG and WebP (no re-compression)",
+   "JPEG orientation tag retained so photos are not shown sideways",
+   "HEIC, AVIF and other browser-openable images saved as clean PNG",
+   "Single or multiple photos",
+   "Per-file result showing which tags were removed",
+   "Output named <name>-clean.jpg/.png/.webp",
+   "ZIP download for several photos",
+   "Strip EXIF, GPS location, camera details and editing history",
+   "HEIC/AVIF/other formats saved as clean PNG",
+   "One photo or many at once",
+   "Per-file report of which tags were removed",
+   "Download individually or all as one ZIP"
+  ]
+ },
+ {
+  "id": 10,
+  "tool": 51,
+  "title": "Image Optimizer",
+  "purpose": "One-click WebP optimization for the web",
+  "listing": false,
+  "options": [
+   "One-click WebP optimization for the web",
+   "Instant preview updates",
+   "Download optimized result"
+  ]
+ },
+ {
+  "id": 11,
+  "tool": 12,
+  "title": "Batch Resize",
+  "purpose": "Resize dozens of images at once",
+  "listing": false,
+  "options": [
+   "Batch resize dozens of images at once",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 12,
+  "tool": 9,
+  "title": "Batch Converter",
+  "purpose": "Convert many images to one format",
+  "listing": false,
+  "options": [
+   "Batch convert many images to one format",
+   "Examples include PNG to JPG and converting to WebP",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 13,
+  "tool": 8,
+  "title": "Batch Compressor",
+  "purpose": "Compress a whole folder of images",
+  "listing": false,
+  "options": [
+   "Batch compress a whole folder of images",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 14,
+  "tool": 15,
+  "title": "Blur & Redact",
+  "purpose": "Hides faces, names and numbers in an image before sharing.",
+  "listing": false,
+  "options": [
+   "Blur sensitive areas",
+   "Redact/black out sensitive areas",
+   "Hide faces, names and numbers",
+   "Instant preview",
+   "Download result",
+   "Blur / redact / censor / black out sensitive areas",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 15,
+  "tool": 76,
+  "title": "Pixelate",
+  "purpose": "Pixelate selected areas of an image",
+  "listing": false,
+  "options": [
+   "Pixelate/mosaic selected areas",
+   "Censor/hide details in chosen regions",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 16,
+  "tool": 54,
+  "title": "Image Splitter",
+  "purpose": "Cut an image into a grid of tiles",
+  "listing": false,
+  "options": [
+   "Split/slice image into grid tiles",
+   "Carousel and Instagram grid use",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 17,
+  "tool": 41,
+  "title": "Image Combiner",
+  "purpose": "Join images side by side or stacked",
+  "listing": false,
+  "options": [
+   "Join side by side",
+   "Join stacked",
+   "Merge/stitch multiple images",
+   "Collage-style layout",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 18,
+  "tool": 24,
+  "title": "Contact Sheet",
+  "purpose": "Lay out many images in a captioned grid",
+  "listing": false,
+  "options": [
+   "Captioned grid layout of many images",
+   "Thumbnails / proof sheet / overview",
+   "Multiple files added at once",
+   "Instant preview updates",
+   "Captioned image grid",
+   "Multiple images at once",
+   "Instant preview while adjusting options",
+   "Accepts common browser-readable formats including JPG, PNG, WebP, GIF, SVG and AVIF"
+  ]
+ },
+ {
+  "id": 19,
+  "tool": 22,
+  "title": "Color Extractor",
+  "purpose": "Pull the dominant colors out of an image",
+  "listing": false,
+  "options": [
+   "Dominant color extraction",
+   "Palette/swatches output",
+   "Eyedropper-style color picking (per keyword line)",
+   "Instant preview updates",
+   "Dominant-colour extraction",
+   "Colour swatches",
+   "Downloadable result"
+  ]
+ },
+ {
+  "id": 20,
+  "tool": 70,
+  "title": "Palette from Image",
+  "purpose": "Turn a photo into a CSS-ready colour palette",
+  "listing": false,
+  "options": [
+   "Photo-derived palette",
+   "CSS-ready output",
+   "Theme-from-image use",
+   "Instant preview updates",
+   "Downloadable result",
+   "CSS-ready palette generation from a photo",
+   "Theme-from-image colors"
+  ]
+ },
+ {
+  "id": 21,
+  "tool": 46,
+  "title": "Image Dimensions",
+  "purpose": "Width, height, aspect ratio and megapixels",
+  "listing": false,
+  "options": [
+   "Width and height display",
+   "Aspect ratio",
+   "Megapixels",
+   "Resolution/size readout"
+  ]
+ },
+ {
+  "id": 22,
+  "tool": 42,
+  "title": "Image Compare",
+  "purpose": "Compare two images with a slider or difference view",
+  "listing": false,
+  "options": [
+   "Before/after slider comparison",
+   "Difference/diff view",
+   "Visual regression checking",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 23,
+  "tool": 59,
+  "title": "Image Watermark",
+  "purpose": "Stamp text across one or many images",
+  "listing": false,
+  "options": [
+   "Text watermark stamp",
+   "Apply to one or many images",
+   "Copyright/brand/logo protection use",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 24,
+  "tool": 84,
+  "title": "Remove Watermark from Image",
+  "purpose": "Paint over a watermark, logo or object and fill it from the surrounding pixels",
+  "listing": false,
+  "options": [
+   "Paint-over brush to mark the area, then Remove",
+   "See-through watermark undo (stock-photo text, SAMPLE, faded logo) restoring underlying photo",
+   "Solid mark/object rebuild from surrounding pixels (content-aware fill / inpaint / magic eraser)",
+   "Removes logos, date stamps and small objects",
+   "Second pass possible for large solid marks"
+  ]
+ },
+ {
+  "id": 25,
+  "tool": 48,
+  "title": "Image Filters",
+  "purpose": "Apply film looks like Noir, Warm and Matte",
+  "listing": false,
+  "options": [
+   "Film looks including Noir, Warm and Matte",
+   "Vintage, black-and-white and sepia style looks (per keyword line)",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 26,
+  "tool": 47,
+  "title": "Image Effects",
+  "purpose": "21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
+  "listing": false,
+  "options": [
+   "21 effects total",
+   "Named effects: duotone, halftone, sketch, emboss, edges, posterize, and more",
+   "Artistic/stylize photo effects",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 27,
+  "tool": 36,
+  "title": "Grayscale Image",
+  "purpose": "Convert a photo to black and white",
+  "listing": false,
+  "options": [
+   "Grayscale / black-and-white / monochrome conversion",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 28,
+  "tool": 89,
+  "title": "Sepia Filter",
+  "purpose": "Warm vintage brown tones",
+  "listing": false,
+  "options": [
+   "Sepia warm vintage brown tones",
+   "Old-photo look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 29,
+  "tool": 61,
+  "title": "Invert Colors",
+  "purpose": "Negative of an image",
+  "listing": false,
+  "options": [
+   "Color inversion / negative effect",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 30,
+  "tool": 26,
+  "title": "Duotone Effect",
+  "purpose": "Map shadows and highlights to two colors",
+  "listing": false,
+  "options": [
+   "Two-color duotone mapping of shadows and highlights",
+   "Gradient-map / Spotify-style look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 31,
+  "tool": 81,
+  "title": "Posterize Image",
+  "purpose": "Reduce to a few color levels",
+  "listing": false,
+  "options": [
+   "Reduce to a few color levels",
+   "Flat-color poster look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 32,
+  "tool": 14,
+  "title": "Black & White Threshold",
+  "purpose": "Pure black and white, adjustable cutoff",
+  "listing": false,
+  "options": [
+   "Pure black-and-white threshold/binarize",
+   "Adjustable cutoff",
+   "1-bit / stencil look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 33,
+  "tool": 28,
+  "title": "Emboss Effect",
+  "purpose": "Raised relief look",
+  "listing": false,
+  "options": [
+   "Emboss raised-relief effect",
+   "3D-style look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 34,
+  "tool": 27,
+  "title": "Edge Detection",
+  "purpose": "Sobel edges: outlines of an image",
+  "listing": false,
+  "options": [
+   "Sobel edge detection",
+   "Outline / line-art output",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 35,
+  "tool": 75,
+  "title": "Photo to Pencil Sketch",
+  "purpose": "Turn a photo into a pencil drawing",
+  "listing": false,
+  "options": [
+   "Pencil sketch / line drawing conversion",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 36,
+  "tool": 38,
+  "title": "Halftone Generator",
+  "purpose": "Comic-style dot screens",
+  "listing": false,
+  "options": [
+   "Halftone dot-screen effect",
+   "Comic / pop-art / print look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 37,
+  "tool": 76,
+  "title": "Pixelate Image",
+  "purpose": "Blocky pixel-art look for the whole image",
+  "listing": false,
+  "options": [
+   "Whole-image pixelation",
+   "Pixel-art / 8-bit / mosaic blocks look",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 38,
+  "tool": 23,
+  "title": "Colorize Image",
+  "purpose": "Tint a whole image with one color",
+  "listing": false,
+  "options": [
+   "Single-color tint of whole image",
+   "Monotone / color overlay",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 39,
+  "tool": 97,
+  "title": "Vignette",
+  "purpose": "Darken the edges to focus attention",
+  "listing": false,
+  "options": [
+   "Vignette edge/corner darkening",
+   "Focus-attention effect",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 40,
+  "tool": 31,
+  "title": "Film Grain",
+  "purpose": "Add analog grain and noise",
+  "listing": false,
+  "options": [
+   "Analog film grain",
+   "Noise texture",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 41,
+  "tool": 16,
+  "title": "Blur Image",
+  "purpose": "Blur a whole image (for backgrounds)",
+  "listing": false,
+  "options": [
+   "Whole-image blur",
+   "Gaussian/soft background blur",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 42,
+  "tool": 90,
+  "title": "Sharpen Image",
+  "purpose": "Crisper detail",
+  "listing": false,
+  "options": [
+   "Sharpening for crisper detail",
+   "Unsharp-style enhancement",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 43,
+  "tool": 32,
+  "title": "Gamma Correction",
+  "purpose": "Brighten or darken midtones",
+  "listing": false,
+  "options": [
+   "Gamma adjustment",
+   "Brighten or darken midtones",
+   "Levels-style correction",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 44,
+  "tool": 40,
+  "title": "Hue Shift",
+  "purpose": "Rotate every color around the color wheel",
+  "listing": false,
+  "options": [
+   "Hue rotation around color wheel",
+   "Recolor / color change",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 45,
+  "tool": 92,
+  "title": "Solarize",
+  "purpose": "Partially inverted, surreal tones",
+  "listing": false,
+  "options": [
+   "Solarize partial inversion",
+   "Surreal / psychedelic / Sabattier tones",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 46,
+  "tool": 20,
+  "title": "Color Blindness Check (Image)",
+  "purpose": "Preview a screenshot or chart under four types of color blindness",
+  "listing": false,
+  "options": [
+   "Preview under four types of color blindness",
+   "Screenshot and chart accessibility checking",
+   "Chart-color checking",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 47,
+  "tool": 58,
+  "title": "Image Viewer",
+  "purpose": "Zoom, pan and flip through images with the keyboard",
+  "listing": false,
+  "options": [
+   "Zoom",
+   "Pan",
+   "Flip through images with keyboard navigation",
+   "Multiple files added at once",
+   "Photo preview"
+  ]
+ },
+ {
+  "id": 48,
+  "tool": 86,
+  "title": "Rotate, Flip & Crop (Batch)",
+  "purpose": "Rotate, flip, crop to a ratio and frame, one image or hundreds",
+  "listing": false,
+  "options": [
+   "Batch rotate",
+   "Batch flip",
+   "Batch crop to a ratio",
+   "Frame images",
+   "One image or hundreds",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 49,
+  "tool": 49,
+  "title": "Image Flipper",
+  "purpose": "Mirror an image horizontally or vertically",
+  "listing": false,
+  "options": [
+   "Flip/mirror horizontally",
+   "Flip/mirror vertically",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 50,
+  "tool": 13,
+  "title": "Batch Rotate",
+  "purpose": "Rotate or flip many images at once",
+  "listing": false,
+  "options": [
+   "Batch rotate many images",
+   "Batch flip many images",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 51,
+  "tool": 10,
+  "title": "Batch Crop to Ratio",
+  "purpose": "Crop many images to 1:1, 4:5, 16:9 and more",
+  "listing": false,
+  "options": [
+   "Batch crop to aspect ratio",
+   "Ratios include 1:1, 4:5, 16:9 and more",
+   "Square crop",
+   "Multiple files added at once",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 52,
+  "tool": 1,
+  "title": "Add Border & Frame",
+  "purpose": "Borders, padding, shadows and a background around photos",
+  "listing": false,
+  "options": [
+   "Border around photo",
+   "Padding",
+   "Shadow",
+   "Background around photo",
+   "Multiple images at once",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 53,
+  "tool": 87,
+  "title": "Rounded Corners",
+  "purpose": "Round the corners of any image (transparent PNG)",
+  "listing": false,
+  "options": [
+   "Rounded corners / corner radius",
+   "Transparent PNG output",
+   "Multiple images at once",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 54,
+  "tool": 19,
+  "title": "Circle Crop",
+  "purpose": "Crop to a circle, for avatars and profile photos",
+  "listing": false,
+  "options": [
+   "Circular crop",
+   "For avatars and profile photos",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 55,
+  "tool": 95,
+  "title": "Stitch Screenshots (Vertical)",
+  "purpose": "Combine screenshots into one long image",
+  "listing": false,
+  "options": [
+   "Vertical stitching of multiple screenshots",
+   "One long combined image",
+   "Multiple images at once",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 56,
+  "tool": 94,
+  "title": "Stitch Images (Side by Side)",
+  "purpose": "Join images left to right",
+  "listing": false,
+  "options": [
+   "Horizontal side-by-side joining",
+   "Multiple images at once",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 57,
+  "tool": 18,
+  "title": "Browser Mockup",
+  "purpose": "Put a screenshot in a browser window",
+  "listing": false,
+  "options": [
+   "Browser window frame around screenshot",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 58,
+  "tool": 66,
+  "title": "macOS Window Frame",
+  "purpose": "Screenshot in a macOS window with traffic lights",
+  "listing": false,
+  "options": [
+   "macOS window frame",
+   "Traffic-light window buttons",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 59,
+  "tool": 101,
+  "title": "Windows Window Frame",
+  "purpose": "Screenshot in a Windows-style title bar",
+  "listing": false,
+  "options": [
+   "Windows-style title bar frame",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 60,
+  "tool": 73,
+  "title": "Phone Mockup",
+  "purpose": "Screenshot inside a modern phone frame",
+  "listing": false,
+  "options": [
+   "Modern phone frame around screenshot",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 61,
+  "tool": 64,
+  "title": "Laptop Mockup",
+  "purpose": "Screenshot on a laptop screen",
+  "listing": false,
+  "options": [
+   "Laptop screen mockup",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 62,
+  "tool": 62,
+  "title": "JPG to PNG",
+  "purpose": "Convert JPG images to PNG, one or many",
+  "listing": false,
+  "options": [
+   "JPG to PNG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 63,
+  "tool": 39,
+  "title": "HEIC to JPG",
+  "purpose": "Convert iPhone HEIC photos to JPG, one or many",
+  "listing": false,
+  "options": [
+   "HEIC/HEIF to JPG conversion",
+   "For iPhone photos",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 64,
+  "tool": 79,
+  "title": "PNG to JPG",
+  "purpose": "Convert PNG images to JPG, one or many",
+  "listing": false,
+  "options": [
+   "PNG to JPG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 65,
+  "tool": 63,
+  "title": "JPG to WebP",
+  "purpose": "Convert JPG images to WebP, one or many",
+  "listing": false,
+  "options": [
+   "JPG to WebP conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 66,
+  "tool": 80,
+  "title": "PNG to WebP",
+  "purpose": "Convert PNG images to WebP, one or many",
+  "listing": false,
+  "options": [
+   "PNG to WebP conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 67,
+  "tool": 99,
+  "title": "WebP to JPG",
+  "purpose": "Convert WebP images to JPG, one or many",
+  "listing": false,
+  "options": [
+   "WebP to JPG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 68,
+  "tool": 100,
+  "title": "WebP to PNG",
+  "purpose": "Convert WebP images to PNG, one or many",
+  "listing": false,
+  "options": [
+   "WebP to PNG conversion",
+   "One file or a whole batch",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 69,
+  "tool": 5,
+  "title": "AVIF to JPG",
+  "purpose": "Convert AVIF images to JPG, one or many",
+  "listing": false,
+  "options": [
+   "AVIF to JPG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 70,
+  "tool": 6,
+  "title": "AVIF to PNG",
+  "purpose": "Convert AVIF images to PNG, one or many",
+  "listing": false,
+  "options": [
+   "AVIF to PNG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 71,
+  "tool": 17,
+  "title": "BMP to PNG",
+  "purpose": "Convert BMP images to PNG, one or many",
+  "listing": false,
+  "options": [
+   "BMP to PNG conversion",
+   "One or many images at once",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 72,
+  "tool": 35,
+  "title": "GIF to PNG",
+  "purpose": "Convert GIF images to PNG, one or many",
+  "listing": false,
+  "options": [
+   "GIF to PNG conversion",
+   "One or many images at once",
+   "First frame only for animated GIFs",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 73,
+  "tool": 34,
+  "title": "GIF Maker",
+  "purpose": "Make an animated GIF from a sequence of images",
+  "listing": false,
+  "options": [
+   "Animated GIF from an image sequence",
+   "Add several image files at once",
+   "Accepts common image formats including JPG, PNG, WebP, GIF, SVG and AVIF",
+   "Preview updates while options are adjusted",
+   "Multiple images at once",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 74,
+  "tool": 30,
+  "title": "Favicon Generator",
+  "purpose": "favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
+  "listing": false,
+  "options": [
+   "favicon.ico output",
+   "PNG favicons",
+   "Apple touch icon",
+   "PWA icons",
+   "Web manifest related icons",
+   "From a logo or letter",
+   "Accepts image and SVG",
+   "Instant preview",
+   "Logo or letter as source",
+   "Instant preview updates",
+   "Downloadable icon set",
+   "Apple touch icons",
+   "Logo or letter source"
+  ]
+ },
+ {
+  "id": 75,
+  "tool": 65,
+  "title": "Letter / Emoji Favicon",
+  "purpose": "A favicon from a letter, initials or an emoji",
+  "listing": false,
+  "options": [
+   "Letter favicon",
+   "Initials / monogram favicon",
+   "Emoji favicon",
+   "Instant result update",
+   "Copy or download result",
+   "Initials/monogram favicon",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 76,
+  "tool": 57,
+  "title": "Image to ICO",
+  "purpose": "Convert PNG, JPG or SVG to a multi-size .ico file",
+  "listing": false,
+  "options": [
+   "PNG to ICO",
+   "JPG to ICO",
+   "SVG to ICO",
+   "Multi-size .ico output",
+   "Accepts image and SVG",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 77,
+  "tool": 4,
+  "title": "App Icon Generator",
+  "purpose": "Every iOS and Android launcher icon size from one image",
+  "listing": false,
+  "options": [
+   "All iOS launcher icon sizes",
+   "All Android launcher icon sizes",
+   "Mipmap sizes",
+   "App store icon",
+   "Accepts image and SVG",
+   "Instant preview",
+   "iOS launcher icon sizes",
+   "Android launcher icon sizes",
+   "Single-image source"
+  ]
+ },
+ {
+  "id": 78,
+  "tool": 83,
+  "title": "Remove Solid Background",
+  "purpose": "Make plain or white backgrounds transparent, logos, products, signatures",
+  "listing": false,
+  "options": [
+   "Plain / solid-colour background removal",
+   "Transparent PNG export",
+   "For logos, products and signatures",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 79,
+  "tool": 85,
+  "title": "Remove White Background",
+  "purpose": "Turn white pixels transparent, including inside letters",
+  "listing": false,
+  "options": [
+   "White-to-transparent conversion",
+   "Removes white inside letters too",
+   "For transparent logos",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 80,
+  "tool": 91,
+  "title": "Signature Extractor",
+  "purpose": "Lift a handwritten signature off paper as a transparent PNG",
+  "listing": false,
+  "options": [
+   "Signature extraction from paper",
+   "Transparent PNG output",
+   "Tolerance adjustment",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 81,
+  "tool": 37,
+  "title": "Green Screen Remover",
+  "purpose": "Chroma-key green or blue backgrounds with spill suppression",
+  "listing": false,
+  "options": [
+   "Green screen chroma key",
+   "Blue screen chroma key",
+   "Spill suppression",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 82,
+  "tool": 67,
+  "title": "Meme Generator",
+  "purpose": "Classic top-and-bottom text memes from any image",
+  "listing": false,
+  "options": [
+   "Top text and bottom text on any image",
+   "Classic meme layout associated with Impact-style lettering",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit",
+   "Top text",
+   "Bottom text",
+   "Impact-style meme font",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 83,
+  "tool": 2,
+  "title": "Add Caption to Image",
+  "purpose": "A clean caption bar above or below an image",
+  "listing": false,
+  "options": [
+   "Caption bar above the image",
+   "Caption bar below the image",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit",
+   "Caption bar above image",
+   "Caption bar below image",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 84,
+  "tool": 3,
+  "title": "Add Text to Image",
+  "purpose": "Place text with outline, font and position on a photo",
+  "listing": false,
+  "options": [
+   "Text overlay on photo",
+   "Text outline",
+   "Font choice",
+   "Text position",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 85,
+  "tool": 55,
+  "title": "Image to ASCII Art",
+  "purpose": "Turn an image into plain, block or coloured text art",
+  "listing": false,
+  "options": [
+   "Plain ASCII text art",
+   "Unicode-block art",
+   "Coloured HTML art",
+   "Instant preview while adjusting options",
+   "Downloadable result",
+   "Reads common browser image formats: JPG, PNG, WebP, GIF, SVG, AVIF and more",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Unicode block art",
+   "Coloured HTML output",
+   "Braille art referenced in keywords",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+  ]
+ },
+ {
+  "id": 86,
+  "tool": 93,
+  "title": "Sprite Sheet Generator",
+  "purpose": "Pack icons or frames into one PNG with CSS and JSON",
+  "listing": false,
+  "options": [
+   "Pack icons into one PNG",
+   "Pack frames into one PNG",
+   "CSS output",
+   "JSON output",
+   "Texture atlas / CSS sprites / game sprites",
+   "Multiple images at once",
+   "Instant preview",
+   "Multiple images packed into one PNG",
+   "CSS sprite definitions",
+   "JSON atlas data",
+   "Several files can be added at once",
+   "Instant preview updates",
+   "Downloadable result",
+   "PNG sprite sheet",
+   "Icons or frames as source material"
+  ]
+ },
+ {
+  "id": 87,
+  "tool": 78,
+  "title": "Placeholder Image Generator",
+  "purpose": "Dummy images of any size as PNG, JPG, WebP or SVG",
+  "listing": false,
+  "options": [
+   "Any image size",
+   "PNG output",
+   "JPG output",
+   "WebP output",
+   "SVG output",
+   "Instant result update",
+   "Copy or download result",
+   "Custom image size",
+   "Instant result updates",
+   "Downloadable image",
+   "Custom dimensions"
+  ]
+ },
+ {
+  "id": 88,
+  "tool": 56,
+  "title": "Image to Base64",
+  "purpose": "Encode an image as a Base64 data URI for HTML or CSS",
+  "listing": false,
+  "options": [
+   "Base64 data URI encoding",
+   "For inline HTML images",
+   "For CSS backgrounds",
+   "Instant preview",
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats",
+   "Base64 data URI output",
+   "HTML embedding",
+   "CSS embedding"
+  ]
+ },
+ {
+  "id": 89,
+  "tool": 11,
+  "title": "Batch Image Processor",
+  "purpose": "Resize, convert and compress many images to a ZIP",
+  "listing": false,
+  "options": [
+   "Batch / bulk processing of many images",
+   "Resize",
+   "Convert format",
+   "Compress",
+   "ZIP output",
+   "Multiple images at once",
+   "Instant preview",
+   "Resize many images",
+   "Convert image formats in bulk",
+   "Compress images in bulk",
+   "Download processed images as a ZIP",
+   "Instant preview while adjusting options",
+   "Accepts several image files at once"
+  ]
+ },
+ {
+  "id": 90,
+  "tool": 60,
+  "title": "Images to PDF",
+  "purpose": "Combine images into a single PDF",
+  "listing": false,
+  "options": [
+   "One image per page, drag to reorder",
+   "Page sizes: A4 (default), Letter, Legal, A5, Fit image (page sized to its image)",
+   "Orientation: automatic per image, portrait or landscape",
+   "Placement: Fit inside (whole image on page) or Fill page (edge to edge)",
+   "Margins 0-72 pt (24 pt default)",
+   "Quality setting; at 95+ (Original JPEG) JPEG photos embedded unchanged",
+   "Below 95: re-encoded as JPEG, or PNG for PNGs, longest side capped at 4,000 px",
+   "Accepts any browser-openable image incl. PNG, WebP, HEIC (HEIC in Safari)",
+   "Downloads as images.pdf"
+  ]
+ },
+ {
+  "id": 91,
+  "tool": 72,
+  "title": "PDF to Images",
+  "purpose": "Render pages to PNG, JPEG or WebP at up to 300 DPI",
+  "listing": false,
+  "options": [
+   "Output format PNG (lossless)",
+   "Output format JPEG (quality 30-100%, 90% default)",
+   "Output format WebP where the browser can encode it, with quality setting",
+   "Resolution 72 DPI",
+   "Resolution 150 DPI (default)",
+   "Resolution 200 DPI",
+   "Resolution 300 DPI",
+   "Convert all pages (leave page box empty)",
+   "Page ranges such as 1-3, 8",
+   "Open range such as 5- to the end",
+   "Odd or even pages",
+   "Single page file named <name>-page-01.png",
+   "Multiple pages bundled as <name>-images.zip",
+   "Output formats: PNG (lossless), JPEG (quality 30-100%, 90% default), WebP where browser can encode it",
+   "Resolution: 72, 150 (default), 200 or 300 DPI",
+   "Page ranges: e.g. 1-3, 8, open range 5-, odd or even; empty = all pages",
+   "Single page downloads as <name>-page-01.png style filename",
+   "Multiple pages download as <name>-images.zip"
+  ]
+ },
+ {
+  "id": 92,
+  "tool": 29,
+  "title": "Extract PDF Images",
+  "purpose": "Save the images embedded inside a PDF",
+  "listing": false,
+  "options": [
+   "Extract embedded images",
+   "Save embedded photos from the PDF",
+   "Live-updating preview",
+   "Extract embedded images from a PDF",
+   "Save embedded photos/JPGs",
+   "Instant preview"
+  ]
+ },
+ {
+  "id": 93,
+  "tool": 96,
+  "title": "SVG to PNG",
+  "purpose": "Rasterize SVG at any size",
+  "listing": false,
+  "options": [
+   "Scale presets: 1x, 2x, 3x, 4x, 8x",
+   "Custom width up to 16,384 px",
+   "PNG output",
+   "Instant preview",
+   "Scale presets of 1x, 2x, 3x, 4x and 8x",
+   "Custom width up to 16,384 pixels",
+   "Instant preview updates",
+   "PNG download"
+  ]
+ },
+ {
+  "id": 94,
+  "tool": 21,
+  "title": "Color Blindness Simulator",
+  "purpose": "See images and palettes as people with color vision deficiencies do",
+  "listing": false,
+  "options": [
+   "Simulate deuteranopia",
+   "Simulate protanopia",
+   "Simulate tritanopia",
+   "Simulate achromatopsia",
+   "Works on images and palettes",
+   "Accessibility / CVD checking",
+   "Instant preview",
+   "Image simulation",
+   "Palette simulation",
+   "Deuteranopia, protanopia, tritanopia and achromatopsia named",
+   "Instant preview updates",
+   "Downloadable result"
+  ]
+ },
+ {
+  "id": 95,
+  "tool": 7,
+  "title": "Background Generator",
+  "purpose": "Wallpapers: mesh, gradients, noise and patterns at any size",
+  "listing": false,
+  "options": [
+   "Mesh backgrounds",
+   "Gradient backgrounds",
+   "Noise backgrounds",
+   "Pattern backgrounds",
+   "Any size",
+   "Instant result update",
+   "Copy or download result",
+   "Custom size",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 96,
+  "tool": 68,
+  "title": "Mesh Gradient Generator",
+  "purpose": "Soft, blended multi-color gradients",
+  "listing": false,
+  "options": [
+   "Multi-colour mesh gradients",
+   "Soft blended / blurred gradient look",
+   "Aurora-style backgrounds",
+   "Instant result update",
+   "Copy or download result",
+   "Soft multi-colour blending",
+   "Aurora/blurred gradient look",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 97,
+  "tool": 71,
+  "title": "Pattern Generator",
+  "purpose": "Dots, grids, stripes, waves, checks and geometric patterns",
+  "listing": false,
+  "options": [
+   "Dot patterns",
+   "Grid patterns",
+   "Stripe patterns",
+   "Wave patterns",
+   "Check patterns",
+   "Geometric patterns",
+   "Seamless patterns",
+   "CSS pattern output",
+   "Instant result update",
+   "Copy or download result",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 98,
+  "tool": 69,
+  "title": "Noise Texture Generator",
+  "purpose": "Grainy textures as PNG",
+  "listing": false,
+  "options": [
+   "Noise / grain texture generation",
+   "PNG output",
+   "Instant result update",
+   "Copy or download result",
+   "Grainy texture generation",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 99,
+  "tool": 25,
+  "title": "CSS Pattern Generator",
+  "purpose": "Patterns you can copy as pure CSS backgrounds",
+  "listing": false,
+  "options": [
+   "Pure CSS background patterns",
+   "Repeating-gradient patterns",
+   "CSS stripes",
+   "Copyable CSS output",
+   "Instant result update",
+   "Copy or download result",
+   "Instant result updates"
+  ]
+ },
+ {
+  "id": 100,
+  "tool": 33,
+  "title": "GIF Frame Extractor",
+  "purpose": "Split an animated GIF into individual frames",
+  "listing": false,
+  "options": [
+   "Split animated GIF into individual frames",
+   "Frame extraction for sprites",
+   "Instant preview",
+   "Split an animated GIF into individual frames",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 101,
+  "tool": 98,
+  "title": "Webcam Photo",
+  "purpose": "Take photos with your camera, with a countdown",
+  "listing": false,
+  "options": [
+   "Camera / webcam photo capture",
+   "Countdown timer",
+   "Selfie / photo booth use",
+   "Webcam and camera test",
+   "Instant result update",
+   "Copy or download result",
+   "Camera photo capture",
+   "Countdown before capture"
+  ]
+ },
+ {
+  "id": 102,
+  "tool": 128,
+  "title": "PDF Editor",
+  "purpose": "Add text, images and signatures, fill forms, organize pages and redact PDFs",
+  "listing": false,
+  "options": [
+   "Add text",
+   "Add images",
+   "Add signatures (drawn, typed or uploaded image)",
+   "Shapes",
+   "Highlights",
+   "Comments",
+   "Fill PDF forms",
+   "Reorder pages",
+   "Rotate pages",
+   "Crop pages",
+   "Insert pages",
+   "Delete pages",
+   "Merge PDFs",
+   "Split PDFs",
+   "Redact content (page flattened to image)",
+   "Edit existing text as visual replacement with closest built-in font: Helvetica, Times or Courier",
+   "Optional erase of original text, flattening that page to an image",
+   "Recovery copy of document and edits kept in browser, on by default and can be turned off",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 103,
+  "tool": 138,
+  "title": "PDF Studio",
+  "purpose": "Organize, annotate, sign and watermark, all in one workspace",
+  "listing": false,
+  "options": [
+   "Combine PDFs and images",
+   "Reorder pages by drag or keyboard (Alt+Arrow)",
+   "Rotate pages",
+   "Duplicate pages",
+   "Delete pages",
+   "Insert blank pages",
+   "Extract selected pages to a new PDF",
+   "Text annotations",
+   "Highlight",
+   "Underline",
+   "Strikethrough",
+   "Rectangles",
+   "Ellipses",
+   "Lines",
+   "Arrows",
+   "Freehand drawing",
+   "Insert images",
+   "White-out",
+   "Drawn signature",
+   "Typed signature",
+   "Text watermark with adjustable size, angle, colour and opacity",
+   "Accepts several files at once (page FAQ lists PDF; intro/steps also mention images)"
+  ]
+ },
+ {
+  "id": 104,
+  "tool": 145,
+  "title": "PDF Viewer",
+  "purpose": "Fast, private PDF reading with zoom and search",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 105,
+  "tool": 109,
+  "title": "Compress PDF",
+  "purpose": "Reduce PDF file size locally",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 106,
+  "tool": 121,
+  "title": "Merge PDF",
+  "purpose": "Combine multiple PDFs in any order",
+  "listing": false,
+  "options": [
+   "Drag files to set merge order",
+   "Per-file page ranges, e.g. 1-3, 5",
+   "Open-ended range such as 8- to the end",
+   "Odd pages only",
+   "Even pages only",
+   "Leave range empty to keep every page",
+   "Several PDFs at once",
+   "Output named merged.pdf"
+  ]
+ },
+ {
+  "id": 107,
+  "tool": 159,
+  "title": "Split PDF",
+  "purpose": "Split by ranges, every page or every N pages",
+  "listing": false,
+  "options": [
+   "Pick mode: keep selected pages",
+   "Remove mode: delete selected pages",
+   "Ranges mode: one PDF per comma-separated range",
+   "Each mode: one PDF per page",
+   "Every N mode: files of N pages each",
+   "Typed ranges such as 1-3, 7",
+   "Open range such as 7- to the end",
+   "Odd/even in Ranges mode",
+   "Shift-click to select a run of thumbnails",
+   "All, None, Odd and Even selection buttons",
+   "Multiple outputs downloaded together as one ZIP"
+  ]
+ },
+ {
+  "id": 108,
+  "tool": 115,
+  "title": "Extract Pages",
+  "purpose": "Pick pages and save them as a new PDF",
+  "listing": false,
+  "options": [
+   "Select pages to keep",
+   "Live-updating preview while adjusting options"
+  ]
+ },
+ {
+  "id": 109,
+  "tool": 111,
+  "title": "Delete Pages",
+  "purpose": "Remove unwanted pages",
+  "listing": false,
+  "options": [
+   "Select individual pages",
+   "Shift-click to select a range of pages",
+   "Delete selected pages",
+   "Export PDF",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 110,
+  "tool": 153,
+  "title": "Reorder Pages",
+  "purpose": "Drag pages into a new order",
+  "listing": false,
+  "options": [
+   "Drag pages to reorder",
+   "Select pages and move with Alt+Left / Alt+Right",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 111,
+  "tool": 157,
+  "title": "Rotate Pages",
+  "purpose": "Turn individual pages or all of them",
+  "listing": false,
+  "options": [
+   "Rotate individual selected pages",
+   "Rotate all pages",
+   "Press R to rotate right",
+   "Press Shift+R to rotate left",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 112,
+  "tool": 112,
+  "title": "Duplicate Pages",
+  "purpose": "Copy pages within a document",
+  "listing": false,
+  "options": [
+   "Select pages to copy",
+   "Duplicate with Cmd+D / Ctrl+D",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 113,
+  "tool": 156,
+  "title": "Reverse Pages",
+  "purpose": "Flip the page order",
+  "listing": false,
+  "options": [
+   "Reverse all pages",
+   "Reverse only selected pages",
+   "Reverse action in the panel",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 114,
+  "tool": 123,
+  "title": "Page Organizer",
+  "purpose": "Visual page grid for any document",
+  "listing": false,
+  "options": [
+   "Visual page thumbnail grid",
+   "Drag to reorder pages",
+   "Rotate selected pages",
+   "Duplicate selected pages",
+   "Delete selected pages",
+   "Extract selected pages",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 115,
+  "tool": 124,
+  "title": "PDF Annotator",
+  "purpose": "Highlight, underline, draw and comment",
+  "listing": false,
+  "options": [
+   "Highlight",
+   "Underline",
+   "Strikethrough",
+   "Freehand drawing",
+   "Add text",
+   "Comments",
+   "Double-click a page to open it",
+   "Tool rail for selecting markup tools",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 116,
+  "tool": 158,
+  "title": "Sign PDF",
+  "purpose": "Draw or type a signature and place it",
+  "listing": false,
+  "options": [
+   "Draw a signature",
+   "Type a signature",
+   "Choose Signature in the tool rail",
+   "Drag signature into place",
+   "Initials (per keywords)",
+   "Fill (per keywords)",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 117,
+  "tool": 142,
+  "title": "PDF to Text",
+  "purpose": "Extract the text layer from every PDF page",
+  "listing": false,
+  "options": [
+   "Extracts the text layer from every page",
+   "Instant preview while adjusting options",
+   "Downloadable result",
+   "Suitable for confidential PDFs such as contracts, statements and IDs",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 118,
+  "tool": 131,
+  "title": "PDF Metadata",
+  "purpose": "View and edit title, author and document info",
+  "listing": false,
+  "options": [
+   "View document metadata",
+   "Edit title",
+   "Edit author",
+   "Edit other document info/properties",
+   "Producer info (per keywords)",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 119,
+  "tool": 151,
+  "title": "Remove PDF Metadata",
+  "purpose": "Strips author, software and XMP metadata from a PDF.",
+  "listing": false,
+  "options": [
+   "Strip author metadata",
+   "Strip software metadata",
+   "Strip XMP metadata",
+   "Instant preview",
+   "Download cleaned PDF",
+   "Remove author metadata",
+   "Remove software/producer metadata",
+   "Remove XMP metadata",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 120,
+  "tool": 136,
+  "title": "PDF Size Analyzer",
+  "purpose": "See what makes a PDF large: images, fonts, pages",
+  "listing": false,
+  "options": [
+   "Size breakdown by images",
+   "Size breakdown by fonts",
+   "Size breakdown by pages",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 121,
+  "tool": 105,
+  "title": "Add Watermark",
+  "purpose": "Stamp text diagonally across pages",
+  "listing": false,
+  "options": [
+   "Diagonal text watermark across pages",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 122,
+  "tool": 152,
+  "title": "Remove PDF Watermark",
+  "purpose": "Find and remove watermarks, stamps and overlays added to PDF pages",
+  "listing": false,
+  "options": [
+   "Detect software-added watermark text (e.g. DRAFT, CONFIDENTIAL)",
+   "Detect watermark layers",
+   "Detect stamps",
+   "Detect overlays",
+   "Choose which detected items to remove",
+   "Works with watermarks from Acrobat, Word, stamping tools and Jellykit Add Watermark",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 123,
+  "tool": 104,
+  "title": "Add Page Numbers",
+  "purpose": "Number pages with your choice of format and position",
+  "listing": false,
+  "options": [
+   "Choice of page-number format",
+   "Choice of position",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 124,
+  "tool": 135,
+  "title": "PDF Screenshot",
+  "purpose": "Capture a region of a page as a crisp PNG",
+  "listing": false,
+  "options": [
+   "Drag a rectangle on any page to select the capture region",
+   "PNG output",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 125,
+  "tool": 150,
+  "title": "Remove Pages by Range",
+  "purpose": "Drop page ranges like 2-4, 9",
+  "listing": false,
+  "options": [
+   "Remove pages by typed ranges, e.g. 2-4, 9",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 126,
+  "tool": 108,
+  "title": "Compare PDFs",
+  "purpose": "Side-by-side, overlay, blink and difference views with per-page change scores",
+  "listing": false,
+  "options": [
+   "Side-by-side view",
+   "Overlay view",
+   "Blink view",
+   "Difference view",
+   "Per-page change scores",
+   "Live-updating preview",
+   "Accepts several PDF files at once"
+  ]
+ },
+ {
+  "id": 127,
+  "tool": 149,
+  "title": "Redact PDF (secure)",
+  "purpose": "Blacks out PDF text so it is truly removed; search or draw, then flatten.",
+  "listing": false,
+  "options": [
+   "Permanent black-out redaction",
+   "Find text to redact by search",
+   "Draw redaction areas manually",
+   "Flatten output so redacted text is truly removed",
+   "Instant preview",
+   "Download redacted PDF"
+  ]
+ },
+ {
+  "id": 128,
+  "tool": 130,
+  "title": "PDF Header & Footer",
+  "purpose": "Add file name, dates and page numbers to the top and bottom",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 129,
+  "tool": 102,
+  "title": "Add Date to PDF",
+  "purpose": "Stamp today’s (or any) date on every page",
+  "listing": false,
+  "options": [
+   "Stamp today's date",
+   "Stamp any chosen date",
+   "Applied to every page",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 130,
+  "tool": 106,
+  "title": "Bates Numbering",
+  "purpose": "Sequential legal numbering like ACME-000001",
+  "listing": false,
+  "options": [
+   "Sequential page numbering",
+   "Prefix-plus-number format, e.g. ACME-000001",
+   "Live-updating preview"
+  ]
+ },
+ {
+  "id": 131,
+  "tool": 116,
+  "title": "Flatten PDF Form",
+  "purpose": "Turn completed form fields into fixed page content",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 132,
+  "tool": 137,
+  "title": "PDF Structure Inspector",
+  "purpose": "Inspect version, pages, fonts, attachments, color spaces and annotations",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 133,
+  "tool": 132,
+  "title": "PDF Page Counter",
+  "purpose": "Count pages, with paper sizes and orientation",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 134,
+  "tool": 133,
+  "title": "PDF Page Size & Orientation",
+  "purpose": "See exact size, paper name, rotation and page boxes for every page",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 135,
+  "tool": 144,
+  "title": "PDF Version Checker",
+  "purpose": "Check a PDF's version, encryption, tagging and fast-web-view status",
+  "listing": false,
+  "options": [
+   "PDF version report",
+   "Encryption status",
+   "Tagging status",
+   "Fast web view status"
+  ]
+ },
+ {
+  "id": 136,
+  "tool": 129,
+  "title": "PDF Font Inspector",
+  "purpose": "See which fonts a PDF uses and whether they are embedded or substituted",
+  "listing": false,
+  "options": [
+   "List fonts used in the document",
+   "Show embedded-font status",
+   "Show substituted fonts"
+  ]
+ },
+ {
+  "id": 137,
+  "tool": 125,
+  "title": "PDF Attachment Extractor",
+  "purpose": "List and save files embedded inside a PDF",
+  "listing": false,
+  "options": [
+   "List embedded files and attachments",
+   "Save embedded files from the PDF"
+  ]
+ },
+ {
+  "id": 138,
+  "tool": 127,
+  "title": "PDF Color Space Inspector",
+  "purpose": "Inspect image color spaces and annotation types in a PDF",
+  "listing": false,
+  "options": [
+   "Image color-space report covering RGB, CMYK and gray",
+   "Annotation-type report"
+  ]
+ },
+ {
+  "id": 139,
+  "tool": 160,
+  "title": "Text to PDF",
+  "purpose": "Turn plain text into a clean, paginated PDF",
+  "listing": false,
+  "options": [
+   "Clean paginated PDF output",
+   "Instant result preview",
+   "Copy or download where available",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Convert plain text to a paginated PDF",
+   "Clean page layout"
+  ]
+ },
+ {
+  "id": 140,
+  "tool": 119,
+  "title": "Markdown to PDF",
+  "purpose": "Print Markdown as a styled PDF in any language",
+  "listing": false,
+  "options": [
+   "Styled PDF rendering of Markdown",
+   "Works with Markdown in any language",
+   "Instant result preview",
+   "Copy or download where available",
+   "Accepts Markdown files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Convert Markdown to a styled PDF",
+   "Support for Markdown in any language"
+  ]
+ },
+ {
+  "id": 141,
+  "tool": 162,
+  "title": "Word to PDF",
+  "purpose": "Convert a DOCX Word document to a PDF with selectable text",
+  "listing": false,
+  "options": [
+   "Selectable text in the output PDF",
+   "Preserves headings",
+   "Preserves tables",
+   "Preserves images",
+   "Preserves page breaks",
+   "Preserves headers"
+  ]
+ },
+ {
+  "id": 142,
+  "tool": 147,
+  "title": "PowerPoint to PDF",
+  "purpose": "Convert a PPTX presentation to a PDF with one slide per page",
+  "listing": false,
+  "options": [
+   "One slide per PDF page",
+   "Preserves slide text",
+   "Preserves shapes",
+   "Preserves images",
+   "Preserves charts",
+   "Animations become still slides"
+  ]
+ },
+ {
+  "id": 143,
+  "tool": 113,
+  "title": "Excel to PDF",
+  "purpose": "Convert XLSX spreadsheets and CSV files to PDF",
+  "listing": false,
+  "options": [
+   "Choose which sheets to include",
+   "Choose paper size",
+   "Choose orientation",
+   "Fit to page width",
+   "Preserves number formats and dates",
+   "Preserves merged cells",
+   "Preserves colours and borders",
+   "Preserves pictures"
+  ]
+ },
+ {
+  "id": 144,
+  "tool": 117,
+  "title": "HTML to PDF",
+  "purpose": "Print sanitized HTML as a PDF through the browser",
+  "listing": false,
+  "options": [
+   "Sanitizes HTML before printing",
+   "Prints HTML to PDF via the browser",
+   "Sanitized HTML",
+   "Browser-based PDF printing"
+  ]
+ },
+ {
+  "id": 145,
+  "tool": 146,
+  "title": "PDF Word Counter",
+  "purpose": "Count words and characters in a PDF, with reading time and per-page counts",
+  "listing": false,
+  "options": [
+   "Total word count",
+   "Character count",
+   "Reading-time estimate",
+   "Per-page counts"
+  ]
+ },
+ {
+  "id": 146,
+  "tool": 139,
+  "title": "PDF to HTML",
+  "purpose": "Convert a PDF text layer into simple semantic HTML",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 147,
+  "tool": 134,
+  "title": "PDF Presentation Mode",
+  "purpose": "Present a PDF full-screen with keyboard navigation",
+  "listing": false,
+  "options": [
+   "Full-screen slide display",
+   "Keyboard navigation"
+  ]
+ },
+ {
+  "id": 148,
+  "tool": 143,
+  "title": "PDF to WebP",
+  "purpose": "Render PDF pages as WebP images where the browser supports it",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 149,
+  "tool": 140,
+  "title": "PDF to JPG",
+  "purpose": "Turn each page of a PDF into a JPG image",
+  "listing": false,
+  "options": [
+   "Renders each PDF page as a JPEG image"
+  ]
+ },
+ {
+  "id": 150,
+  "tool": 141,
+  "title": "PDF to PNG",
+  "purpose": "Render PDF pages as lossless PNG images",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 151,
+  "tool": 114,
+  "title": "Extract Odd or Even Pages",
+  "purpose": "Split out the odd or even pages of a PDF, for example from duplex scans",
+  "listing": false,
+  "options": [
+   "Extract odd pages by typing odd as the page range",
+   "Extract even pages by typing even as the page range"
+  ]
+ },
+ {
+  "id": 152,
+  "tool": 161,
+  "title": "Unlock PDF",
+  "purpose": "Remove a PDF open password you know, or lift printing, copying and editing restrictions",
+  "listing": false,
+  "options": [
+   "Shows encryption and permissions before unlocking",
+   "Remove an open password using the user password",
+   "Unlock using the owner (permissions) password",
+   "Remove printing, copying and editing restrictions without a password when the file opens freely",
+   "Supports standard PDF security: RC4 40- and 128-bit, AES-128 and AES-256, revisions 2 to 6",
+   "Unlock & download action, or Remove restrictions for restriction-only files",
+   "Show encryption and permissions before unlocking",
+   "Remove open password with user or owner password",
+   "Remove printing/copying/editing restrictions without a password",
+   "Supports RC4 40/128-bit, AES-128 and AES-256, revisions 2 to 6",
+   "Output named <name>-unlocked.pdf; original unchanged"
+  ]
+ },
+ {
+  "id": 153,
+  "tool": 148,
+  "title": "Protect PDF",
+  "purpose": "Encrypts a PDF with a password using AES-256.",
+  "listing": false,
+  "options": [
+   "AES-256 PDF encryption",
+   "Password protection",
+   "Instant preview",
+   "Download protected PDF",
+   "AES-256 password encryption"
+  ]
+ },
+ {
+  "id": 154,
+  "tool": 107,
+  "title": "Change PDF Password",
+  "purpose": "Replaces the password or permissions of a protected PDF.",
+  "listing": false,
+  "options": [
+   "Replace existing PDF password",
+   "Change PDF permissions",
+   "Re-encrypt PDF",
+   "Instant preview",
+   "Download updated PDF",
+   "Replace the password of a protected PDF",
+   "Replace the permissions of a protected PDF",
+   "Re-encrypt the document"
+  ]
+ },
+ {
+  "id": 155,
+  "tool": 155,
+  "title": "Restrict PDF Permissions",
+  "purpose": "Blocks copying, editing or printing without an open password.",
+  "listing": false,
+  "options": [
+   "Block copying",
+   "Block editing",
+   "Block printing",
+   "No open password required to read",
+   "Owner-password permissions",
+   "Instant preview",
+   "Download restricted PDF",
+   "No open password required to view the file",
+   "Owner-password based restrictions"
+  ]
+ },
+ {
+  "id": 156,
+  "tool": 122,
+  "title": "N-up PDF (Pages per Sheet)",
+  "purpose": "Place 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper",
+  "listing": false,
+  "options": [
+   "2 pages per sheet",
+   "4 pages per sheet",
+   "6 pages per sheet",
+   "9 pages per sheet",
+   "16 pages per sheet"
+  ]
+ },
+ {
+  "id": 157,
+  "tool": 126,
+  "title": "PDF Booklet Maker",
+  "purpose": "Impose PDF pages for printing and folding into a booklet",
+  "listing": false,
+  "options": [
+   "Booklet page imposition for print-and-fold output"
+  ]
+ },
+ {
+  "id": 158,
+  "tool": 110,
+  "title": "Crop PDF",
+  "purpose": "Trim PDF page margins with automatic white-space detection",
+  "listing": false,
+  "options": [
+   "Trim page margins",
+   "Automatic white-space detection"
+  ]
+ },
+ {
+  "id": 159,
+  "tool": 154,
+  "title": "Resize PDF Pages",
+  "purpose": "Scale PDF pages to A4, Letter, A3, A5 or Legal",
+  "listing": false,
+  "options": [
+   "Scale pages to A4",
+   "Scale pages to Letter",
+   "Scale pages to A3",
+   "Scale pages to A5",
+   "Scale pages to Legal"
+  ]
+ },
+ {
+  "id": 160,
+  "tool": 103,
+  "title": "Add Margins to PDF",
+  "purpose": "Add white space around PDF pages for binding or notes",
+  "listing": false,
+  "options": [
+   "Add white-space margins around pages"
+  ]
+ },
+ {
+  "id": 161,
+  "tool": 120,
+  "title": "Merge Front & Back Scans",
+  "purpose": "Interleave two PDFs page by page: front 1, back 1, front 2 and so on",
+  "listing": false,
+  "options": [
+   "Interleave two PDFs in alternating page order",
+   "Add several PDF files at once"
+  ]
+ },
+ {
+  "id": 162,
+  "tool": 118,
+  "title": "LaTeX Editor",
+  "purpose": "Write LaTeX with autocomplete and compile real PDFs using in-browser TeX Live.",
+  "listing": false,
+  "options": [
+   "LaTeX editing with autocomplete",
+   "Real PDF compilation with TeX Live",
+   "pdfLaTeX",
+   "XeLaTeX",
+   "BibTeX",
+   "TikZ",
+   "Beamer",
+   "Compile with TeX Live in the browser",
+   "pdfLaTeX support",
+   "XeLaTeX support",
+   "BibTeX support",
+   "TikZ support",
+   "Beamer support"
+  ]
+ },
+ {
+  "id": 163,
+  "tool": 170,
+  "title": "CSV Studio",
+  "purpose": "Browse, clean, profile, chart and export CSV or TSV tables.",
+  "listing": false,
+  "options": [
+   "Sortable table with search and filters for every column",
+   "Column types and statistics",
+   "Trim spaces",
+   "Remove duplicate rows",
+   "Remove empty rows and columns",
+   "Find and replace with regex, match-case or whole-cell options",
+   "Rename columns",
+   "Change case",
+   "Convert column types",
+   "Fill missing values",
+   "Split or merge columns",
+   "Undo up to 8 steps with Ctrl/Command+Z",
+   "Bar, line, area, histogram, scatter and pie charts",
+   "Chart aggregation by count, sum, average, minimum or maximum",
+   "Download charts as PNG or SVG",
+   "Export CSV, TSV or JSON",
+   "CSV/TSV export uses UTF-8 with byte-order mark for Excel accents",
+   "Optionally export only rows matching search and filters",
+   "Automatic detection of comma, tab, semicolon and pipe delimiters",
+   "Choose whether first row is a header",
+   "Background-worker processing and virtualised row display for many thousands of rows"
+  ]
+ },
+ {
+  "id": 164,
+  "tool": 183,
+  "title": "JSON Studio",
+  "purpose": "Format, check, explore and convert JSON in one workspace.",
+  "listing": false,
+  "options": [
+   "Format JSON",
+   "Validate JSON",
+   "Explore JSON",
+   "Convert JSON",
+   "Instant result updates",
+   "Copy result",
+   "Download result where available",
+   "Formatting",
+   "Validation",
+   "Exploration",
+   "Conversion"
+  ]
+ },
+ {
+  "id": 165,
+  "tool": 165,
+  "title": "CSV Analyzer",
+  "purpose": "Profile CSV columns, distributions, statistics and outliers.",
+  "listing": false,
+  "options": [
+   "Column type detection",
+   "Column statistics",
+   "Distribution views",
+   "Outlier detection",
+   "Instant preview when options change",
+   "Download result"
+  ]
+ },
+ {
+  "id": 166,
+  "tool": 167,
+  "title": "CSV Cleaner",
+  "purpose": "Trim, deduplicate, rename, split and convert CSV columns.",
+  "listing": false,
+  "options": [
+   "Cleaning operations in right-hand panel",
+   "Undo changes",
+   "Trim whitespace",
+   "Deduplicate",
+   "Rename columns",
+   "Change case",
+   "Find and replace",
+   "Split columns",
+   "Convert column types",
+   "Instant preview",
+   "Download cleaned result"
+  ]
+ },
+ {
+  "id": 167,
+  "tool": 166,
+  "title": "CSV Charts",
+  "purpose": "Create bar, line, histogram, scatter and pie charts from CSV data.",
+  "listing": true,
+  "options": [
+   "Bar charts",
+   "Line charts",
+   "Histogram",
+   "Scatter charts",
+   "Pie charts"
+  ]
+ },
+ {
+  "id": 168,
+  "tool": 175,
+  "title": "Duplicate Row Finder",
+  "purpose": "Count and remove exact duplicate rows.",
+  "listing": true,
+  "options": [
+   "Count exact duplicate rows",
+   "Remove exact duplicate rows"
+  ]
+ },
+ {
+  "id": 169,
+  "tool": 192,
+  "title": "Missing Value Analyzer",
+  "purpose": "Show empty cells for each column.",
+  "listing": true,
+  "options": [
+   "Empty-cell counts or display by column"
+  ]
+ },
+ {
+  "id": 170,
+  "tool": 164,
+  "title": "Column Splitter",
+  "purpose": "Divide one column into several using a delimiter.",
+  "listing": true,
+  "options": [
+   "Split one column into several columns",
+   "Delimiter-based splitting"
+  ]
+ },
+ {
+  "id": 171,
+  "tool": 163,
+  "title": "Column Merger",
+  "purpose": "Combine columns into one using a separator.",
+  "listing": true,
+  "options": [
+   "Join columns into one",
+   "Separator between joined values"
+  ]
+ },
+ {
+  "id": 172,
+  "tool": 196,
+  "title": "Sort & Filter Data",
+  "purpose": "Sort by a chosen column and filter rows.",
+  "listing": true,
+  "options": [
+   "Sort by any column",
+   "Filter rows",
+   "Instant updates"
+  ]
+ },
+ {
+  "id": 173,
+  "tool": 171,
+  "title": "CSV to JSON",
+  "purpose": "Convert CSV rows into a JSON array of objects.",
+  "listing": false,
+  "options": [
+   "CSV rows to JSON array of objects",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 174,
+  "tool": 184,
+  "title": "JSON to CSV",
+  "purpose": "Flatten JSON arrays into spreadsheet-style CSV.",
+  "listing": false,
+  "options": [
+   "Flatten JSON arrays",
+   "Spreadsheet/CSV output",
+   "Instant result updates",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 175,
+  "tool": 179,
+  "title": "JSON Formatter",
+  "purpose": "Beautify, minify and validate JSON with multiple data views.",
+  "listing": false,
+  "options": [
+   "Beautify/pretty-print JSON",
+   "Minify JSON",
+   "Strict validation with first-error line and column",
+   "Go to error button",
+   "Indent with 2 spaces, 4 spaces or tabs",
+   "Optional sorted keys",
+   "JSON Lines support for .jsonl and .ndjson",
+   "Raw editor view",
+   "Collapsible tree view",
+   "Table view of first array of objects, up to 5,000 rows, with nested keys flattened",
+   "JSON Schema view",
+   "YAML view",
+   "CSV view",
+   "Copy or download each view",
+   "Statistics for size, depth, keys, objects and arrays",
+   "Accepts pasted JSON or dropped .json, .jsonl or .geojson files",
+   "Beautify JSON",
+   "Selectable indentation"
+  ]
+ },
+ {
+  "id": 176,
+  "tool": 189,
+  "title": "JSON Validator",
+  "purpose": "Locate JSON syntax errors by exact line and column.",
+  "listing": false,
+  "options": [
+   "JSON syntax validation",
+   "Exact error line and column",
+   "Instant result updates",
+   "Copy result",
+   "Download where available",
+   "Syntax-error detection",
+   "Line reporting",
+   "Column reporting"
+  ]
+ },
+ {
+  "id": 177,
+  "tool": 190,
+  "title": "JSON Viewer",
+  "purpose": "Explore large JSON documents in a collapsible tree.",
+  "listing": false,
+  "options": [
+   "Collapsible tree view",
+   "Navigation for large JSON documents",
+   "Instant result updates",
+   "Copy result",
+   "Download where available",
+   "Large-document viewing"
+  ]
+ },
+ {
+  "id": 178,
+  "tool": 181,
+  "title": "JSON Schema Generator",
+  "purpose": "Infer a JSON Schema from example JSON data.",
+  "listing": false,
+  "options": [
+   "Infer schema from sample data",
+   "Type inference",
+   "Draft 2020 keyword indication",
+   "Instant result updates",
+   "Copy result",
+   "Download where available",
+   "Schema inference from samples"
+  ]
+ },
+ {
+  "id": 179,
+  "tool": 176,
+  "title": "JSON Diff",
+  "purpose": "Compare two JSON documents while ignoring key order.",
+  "listing": false,
+  "options": [
+   "Compare two JSON documents",
+   "Ignore object key order",
+   "Accept several JSON files at once",
+   "Instant result updates",
+   "Copy result",
+   "Download where available",
+   "Two-document comparison",
+   "Key-order-insensitive comparison"
+  ]
+ },
+ {
+  "id": 180,
+  "tool": 199,
+  "title": "TSV to CSV",
+  "purpose": "Convert tab-separated data to correctly quoted CSV.",
+  "listing": false,
+  "options": [
+   "Tab-separated to comma-separated conversion",
+   "Correct CSV quoting",
+   "Adjustable options with instant preview",
+   "Download result",
+   "Accepts CSV and text files according to page FAQ"
+  ]
+ },
+ {
+  "id": 181,
+  "tool": 173,
+  "title": "CSV to TSV",
+  "purpose": "Convert comma-separated data to tab-separated output.",
+  "listing": false,
+  "options": [
+   "Comma-separated to tab-separated conversion",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 182,
+  "tool": 168,
+  "title": "CSV Delimiter Converter",
+  "purpose": "Switch delimited data between comma, semicolon, tab and pipe.",
+  "listing": false,
+  "options": [
+   "Comma delimiter",
+   "Semicolon delimiter",
+   "Tab delimiter",
+   "Pipe delimiter",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 183,
+  "tool": 174,
+  "title": "CSV Validator",
+  "purpose": "Find ragged rows, repeated headers and CSV parse errors.",
+  "listing": false,
+  "options": [
+   "Detect ragged rows",
+   "Detect duplicate headers",
+   "Detect parse errors",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 184,
+  "tool": 169,
+  "title": "CSV Formatter",
+  "purpose": "Normalise CSV quoting, cell spacing and line endings.",
+  "listing": false,
+  "options": [
+   "Normalize quoting",
+   "Trim cells",
+   "Fix line endings",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 185,
+  "tool": 198,
+  "title": "Statistics Calculator",
+  "purpose": "Calculate descriptive statistics, percentiles and outliers.",
+  "listing": false,
+  "options": [
+   "Mean",
+   "Median",
+   "Mode",
+   "Standard deviation",
+   "Variance (keyword)",
+   "Percentiles",
+   "Quartiles (keyword)",
+   "Outliers",
+   "Instant result updates",
+   "Copy result",
+   "Download where available",
+   "Accepts text files according to page FAQ",
+   "Outlier detection",
+   "Variance and quartiles among its listed topics",
+   "Background-worker processing for large inputs"
+  ]
+ },
+ {
+  "id": 186,
+  "tool": 197,
+  "title": "Standard Deviation Calculator",
+  "purpose": "Calculate sample and population standard deviation and variance.",
+  "listing": true,
+  "options": [
+   "Sample standard deviation",
+   "Population standard deviation",
+   "Variance"
+  ]
+ },
+ {
+  "id": 187,
+  "tool": 195,
+  "title": "Percentile Calculator",
+  "purpose": "Find quartiles, IQR and percentiles from P10 to P99.",
+  "listing": false,
+  "options": [
+   "Quartiles",
+   "Interquartile range (IQR)",
+   "Percentiles P10 through P99",
+   "P90 and P95 highlighted in keywords",
+   "Instant result updates",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 188,
+  "tool": 200,
+  "title": "YAML JSON",
+  "purpose": "Convert YAML to JSON and JSON back to YAML.",
+  "listing": false,
+  "options": [
+   "YAML to JSON conversion",
+   "JSON to YAML conversion",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts YAML and JSON files"
+  ]
+ },
+ {
+  "id": 189,
+  "tool": 180,
+  "title": "JSON Minifier",
+  "purpose": "Remove JSON whitespace and show the size saved.",
+  "listing": true,
+  "options": [
+   "Remove JSON whitespace",
+   "Show size saved"
+  ]
+ },
+ {
+  "id": 190,
+  "tool": 182,
+  "title": "JSON Sort Keys",
+  "purpose": "Alphabetise JSON object keys at every nesting level.",
+  "listing": true,
+  "options": [
+   "Alphabetical key ordering",
+   "Apply sorting at every level"
+  ]
+ },
+ {
+  "id": 191,
+  "tool": 178,
+  "title": "JSON Flatten",
+  "purpose": "Turn nested JSON objects into dot-path keys.",
+  "listing": false,
+  "options": [
+   "Nested objects to dot-path keys",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files"
+  ]
+ },
+ {
+  "id": 192,
+  "tool": 188,
+  "title": "JSON Unflatten",
+  "purpose": "Expand dot-path keys back into nested JSON.",
+  "listing": false,
+  "options": [
+   "Dot-path keys to nested JSON",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files"
+  ]
+ },
+ {
+  "id": 193,
+  "tool": 177,
+  "title": "JSON Escape",
+  "purpose": "Encode plain text as a JSON string literal.",
+  "listing": false,
+  "options": [
+   "Text to JSON string literal",
+   "Escape quotes and special characters",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files according to page FAQ"
+  ]
+ },
+ {
+  "id": 194,
+  "tool": 187,
+  "title": "JSON Unescape",
+  "purpose": "Decode a JSON string literal back into plain text.",
+  "listing": false,
+  "options": [
+   "JSON string literal to plain text",
+   "Decode escape sequences including \\n",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files"
+  ]
+ },
+ {
+  "id": 195,
+  "tool": 191,
+  "title": "JSONPath Tester",
+  "purpose": "Query JSON with JSONPath expressions and filters.",
+  "listing": false,
+  "options": [
+   "JSONPath expressions",
+   "Wildcard queries such as [*]",
+   "Filters",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files"
+  ]
+ },
+ {
+  "id": 196,
+  "tool": 186,
+  "title": "JSON to TypeScript",
+  "purpose": "Generate TypeScript interfaces from a JSON example.",
+  "listing": false,
+  "options": [
+   "Generate TypeScript interfaces",
+   "Infer types from JSON sample",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files"
+  ]
+ },
+ {
+  "id": 197,
+  "tool": 172,
+  "title": "CSV to SQL INSERT",
+  "purpose": "Convert a CSV file into SQL INSERT statements, with optional CREATE TABLE",
+  "listing": false,
+  "options": [
+   "INSERT statement generation from CSV",
+   "CREATE TABLE generation",
+   "CSV file drop or file picker",
+   "Instant preview while adjusting options",
+   "Downloadable result",
+   "SQL INSERT statements from CSV",
+   "CREATE TABLE statement generation",
+   "Adjustable options with instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 198,
+  "tool": 185,
+  "title": "JSON to SQL INSERT",
+  "purpose": "Generate SQL INSERT statements from JSON objects.",
+  "listing": false,
+  "options": [
+   "SQL INSERT statements from an array of JSON objects",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Accepts JSON files",
+   "INSERT statement generation from JSON",
+   "Accepts an array of JSON objects",
+   "JSON file input"
+  ]
+ },
+ {
+  "id": 199,
+  "tool": 194,
+  "title": "Mock Data Generator",
+  "purpose": "Generate realistic fake records as JSON, CSV, SQL or TypeScript.",
+  "listing": false,
+  "options": [
+   "Editable schema: rename fields, change types and add fields",
+   "Default fields: id, name, email, age, plan and createdAt",
+   "Field types",
+   "Optional minimum and maximum for numbers and prices",
+   "Choice lists for enum fields",
+   "Null rate per field: never, 10% or 30%",
+   "Row count from 10 to 50,000",
+   "Pretty JSON export",
+   "CSV export",
+   "PostgreSQL CREATE TABLE and INSERT export with chosen table name",
+   "SQL INSERT batches of 500 rows",
+   "TypeScript interface with typed data array",
+   "Copy output or download it",
+   "Emails use @example.com",
+   "Phone numbers use +1-555",
+   "Built-in word lists for values",
+   "Stable generated values until New random values is clicked",
+   "Editable schema: rename fields, change types, add fields",
+   "Default fields id, name, email, age, plan, createdAt",
+   "Per-field type",
+   "PostgreSQL CREATE TABLE plus INSERT export with chosen table name, inserts batched 500 rows at a time",
+   "TypeScript interface with typed data array export",
+   "Stable values until 'New random values' is clicked",
+   "Safe fake contacts: @example.com emails and +1-555 phone numbers"
+  ]
+ },
+ {
+  "id": 200,
+  "tool": 193,
+  "title": "Mock CSV Generator",
+  "purpose": "Create synthetic CSV datasets from a schema.",
+  "listing": false,
+  "options": [
+   "Schema-based synthetic CSV generation",
+   "Live updates while typing",
+   "Copy result",
+   "Download result as a file",
+   "Schema-based dataset generation",
+   "Synthetic CSV output"
+  ]
+ },
+ {
+  "id": 201,
+  "tool": 271,
+  "title": "Regex Tester",
+  "purpose": "Test patterns with live matches, capture groups and replacement",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 202,
+  "tool": 269,
+  "title": "Regex Patterns",
+  "purpose": "Prebuilt patterns for common formats such as email, URL and date",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 203,
+  "tool": 223,
+  "title": "Diff Checker",
+  "purpose": "Compare text, JSON or code side by side",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 204,
+  "tool": 249,
+  "title": "JWT Decoder",
+  "purpose": "Decodes a JWT's header and claims, flags expiry, and verifies HMAC signatures.",
+  "listing": false,
+  "options": [
+   "Decode header, payload and signature",
+   "Explain iss, sub, aud, exp, nbf, iat, jti and auth_time claims",
+   "Show claim times as local dates",
+   "Flag expired tokens",
+   "Verify HS256, HS384 and HS512 with a shared secret (Web Crypto)",
+   "Strip a leading 'Bearer ' automatically",
+   "Copy header or payload JSON"
+  ]
+ },
+ {
+  "id": 205,
+  "tool": 207,
+  "title": "Base64 Encoder",
+  "purpose": "Encodes text or files as Base64, Base64URL or data URLs, and decodes back.",
+  "listing": false,
+  "options": [
+   "Encode/decode UTF-8 text (emoji and accents survive)",
+   "URL-safe Base64URL option",
+   "data: URL output",
+   "Encode any file to Base64/Base64URL/data URL",
+   "Decode Base64 back to the original file",
+   "Recognises images, PDFs and ZIPs from contents for correct download type",
+   "Use output as next input button",
+   "Live result as you type",
+   "Copy output or download as file"
+  ]
+ },
+ {
+  "id": 206,
+  "tool": 206,
+  "title": "Base64 Decoder",
+  "purpose": "Decode Base64 back to text or a file",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 207,
+  "tool": 299,
+  "title": "URL Encoder",
+  "purpose": "Percent-encode text and inspect query strings",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 208,
+  "tool": 298,
+  "title": "URL Decoder",
+  "purpose": "Decode percent-encoded URLs and parameters",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 209,
+  "tool": 238,
+  "title": "HTML Encoder",
+  "purpose": "Escape text as HTML entities",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 210,
+  "tool": 237,
+  "title": "HTML Decoder",
+  "purpose": "Convert HTML entities back to characters",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 211,
+  "tool": 232,
+  "title": "Hash Generator",
+  "purpose": "Computes SHA-1, SHA-256, SHA-384, SHA-512 and HMAC hashes.",
+  "listing": false,
+  "options": [
+   "SHA-1 hash",
+   "SHA-256 hash",
+   "SHA-384 hash",
+   "SHA-512 hash",
+   "HMAC",
+   "MD5 mentioned in page heading",
+   "Instant preview",
+   "Download result"
+  ]
+ },
+ {
+  "id": 212,
+  "tool": 304,
+  "title": "UUID Generator",
+  "purpose": "Generates UUID v4, time-ordered v7 and Nano IDs, up to 10,000 at a time, and inspects UUIDs.",
+  "listing": false,
+  "options": [
+   "UUID v4 (fully random, 122 random bits)",
+   "UUID v7 (starts with current time in ms, sorts in creation order)",
+   "Nano IDs using A-Z, a-z, 0-9, _ and -, 4-64 characters (21 by default)",
+   "Up to 10,000 IDs at a time",
+   "Uppercase formatting",
+   "Without hyphens formatting",
+   "Braces formatting",
+   "Copy all or export .txt file",
+   "Ctrl/Cmd+Enter for a new batch",
+   "Inspect a UUID: validity, version, variant and timestamp for time-based UUIDs"
+  ]
+ },
+ {
+  "id": 213,
+  "tool": 258,
+  "title": "Nano ID Generator",
+  "purpose": "Create short URL-safe random IDs with custom alphabets",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 214,
+  "tool": 291,
+  "title": "Timestamp Converter",
+  "purpose": "Turn Unix timestamps of any unit into readable dates in any time zone, and back",
+  "listing": false,
+  "options": [
+   "Detects seconds, milliseconds, microseconds and nanoseconds from the number's size, or lets the unit be set manually",
+   "Accepts a timestamp, an ISO 8601 date, or 'now'",
+   "Outputs Unix seconds and milliseconds, ISO 8601 (UTC), local time, RFC 2822, relative time, day of year and ISO week",
+   "Copy button on each output",
+   "Add any time zone the browser knows, such as Asia/Kolkata or America/New_York",
+   "Live-ticking current Unix time, updating every second",
+   "Reverse conversion from a chosen date, time and time zone",
+   "Unix time conversion",
+   "ISO 8601",
+   "Time zones"
+  ]
+ },
+ {
+  "id": 215,
+  "tool": 280,
+  "title": "SQL Formatter",
+  "purpose": "Format and highlight SQL in many dialects",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 216,
+  "tool": 283,
+  "title": "SQL Minifier",
+  "purpose": "Collapse SQL to one line",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 217,
+  "tool": 309,
+  "title": "YAML Formatter",
+  "purpose": "Validate and format YAML, with conversion to JSON",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 218,
+  "tool": 307,
+  "title": "XML Formatter",
+  "purpose": "Pretty-print, minify and validate XML",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 219,
+  "tool": 308,
+  "title": "XML Validator",
+  "purpose": "Check whether XML is well-formed",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 220,
+  "tool": 216,
+  "title": "Cron Expression Helper",
+  "purpose": "Explain cron schedules and preview upcoming runs",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 221,
+  "tool": 243,
+  "title": "HTTP Status Codes",
+  "purpose": "Reference for status codes, meanings and use",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 222,
+  "tool": 255,
+  "title": "MIME Type Lookup",
+  "purpose": "Look up a MIME type from an extension or find extensions for a MIME type",
+  "listing": false,
+  "options": [
+   "Extension to MIME type lookup",
+   "Reverse MIME type to extension lookup",
+   "Results update as you type",
+   "Copy the result or download it as a file"
+  ]
+ },
+ {
+  "id": 223,
+  "tool": 301,
+  "title": "User-Agent Inspector",
+  "purpose": "Parse browser, engine, OS and device from a user-agent string",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 224,
+  "tool": 253,
+  "title": "Keyboard Inspector",
+  "purpose": "Show key, code and modifiers for keypresses, plus app shortcuts",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 225,
+  "tool": 234,
+  "title": "Hex Encoder",
+  "purpose": "Convert text to hexadecimal UTF-8 bytes",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 226,
+  "tool": 233,
+  "title": "Hex Decoder",
+  "purpose": "Convert hexadecimal bytes back to text",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 227,
+  "tool": 288,
+  "title": "Text Binary",
+  "purpose": "Convert text to 8-bit binary and back",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 228,
+  "tool": 287,
+  "title": "Text ASCII Codes",
+  "purpose": "Convert characters to decimal byte values and back",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 229,
+  "tool": 289,
+  "title": "Text Octal",
+  "purpose": "Convert characters to octal byte values",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 230,
+  "tool": 294,
+  "title": "Unicode Escape Converter",
+  "purpose": "Convert text to and from unicode escapes and code points",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 231,
+  "tool": 290,
+  "title": "Text Unicode Code Points",
+  "purpose": "Show U+ notation for each character",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 232,
+  "tool": 205,
+  "title": "Base32 Encode / Decode",
+  "purpose": "RFC 4648 Base32 encoding and decoding",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 233,
+  "tool": 272,
+  "title": "ROT13",
+  "purpose": "Apply the classic ROT13 letter rotation",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 234,
+  "tool": 257,
+  "title": "Morse Code Translator",
+  "purpose": "Convert between text and Morse code",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 235,
+  "tool": 293,
+  "title": "Unicode Character Inspector",
+  "purpose": "Inspect code point, UTF-8/16 bytes and type of each character",
+  "listing": false,
+  "options": [
+   "Per-character code point",
+   "UTF-8 byte values",
+   "UTF-16 byte values",
+   "Character type for every character",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 236,
+  "tool": 300,
+  "title": "URL Parser",
+  "purpose": "Split a URL into its protocol, host, path, query and fragment parts",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 237,
+  "tool": 297,
+  "title": "URL Cleaner",
+  "purpose": "Strips utm_, fbclid, gclid and other tracking parameters from links.",
+  "listing": false,
+  "options": [
+   "Remove known tracking parameters (utm_*, fbclid, gclid and others)",
+   "Keep functional parameters such as ?id=72",
+   "Option to remove all parameters",
+   "Option to remove the #fragment",
+   "Inspect protocol, host, port, path, query and fragment separately",
+   "Parameter table with tracking ones marked",
+   "List of removed parameters",
+   "Copy clean link",
+   "Adds https:// if the link has no scheme"
+  ]
+ },
+ {
+  "id": 238,
+  "tool": 302,
+  "title": "UTM Cleaner",
+  "purpose": "Remove UTM campaign parameters from a link",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 239,
+  "tool": 264,
+  "title": "Query String Builder",
+  "purpose": "Assemble correctly encoded ?key=value query strings",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 240,
+  "tool": 265,
+  "title": "Query String Parser",
+  "purpose": "Show every parameter in a URL in decoded form",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 241,
+  "tool": 303,
+  "title": "UTM Link Builder",
+  "purpose": "Build campaign URLs with utm_source, utm_medium and utm_campaign",
+  "listing": false,
+  "options": [
+   "Adds utm_source, utm_medium and utm_campaign parameters",
+   "For campaign and Google Analytics tracking links",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit",
+   "utm_source parameter",
+   "utm_medium parameter",
+   "utm_campaign parameter"
+  ]
+ },
+ {
+  "id": 242,
+  "tool": 221,
+  "title": "cURL Converter",
+  "purpose": "Translate a cURL command into code for several languages/libraries",
+  "listing": false,
+  "options": [
+   "fetch output",
+   "Axios output",
+   "Python output",
+   "Go output",
+   "PHP output"
+  ]
+ },
+ {
+  "id": 243,
+  "tool": 222,
+  "title": "cURL Generator",
+  "purpose": "Assemble a cURL command by filling in a request form",
+  "listing": false,
+  "options": [
+   "Request form for building the command",
+   "Generated cURL command output"
+  ]
+ },
+ {
+  "id": 244,
+  "tool": 225,
+  "title": "fetch() Code Generator",
+  "purpose": "Generate JavaScript fetch code for a described request",
+  "listing": false,
+  "options": [
+   "JavaScript fetch() code generation",
+   "Works for any request described"
+  ]
+ },
+ {
+  "id": 245,
+  "tool": 204,
+  "title": "Axios Code Generator",
+  "purpose": "Generate Axios request code for a described request",
+  "listing": false,
+  "options": [
+   "Axios request code generation",
+   "Works for any request described"
+  ]
+ },
+ {
+  "id": 246,
+  "tool": 244,
+  "title": "HTTPie Command Generator",
+  "purpose": "Generate HTTPie commands for a described request",
+  "listing": false,
+  "options": [
+   "HTTPie command generation",
+   "Works for any request described"
+  ]
+ },
+ {
+  "id": 247,
+  "tool": 242,
+  "title": "HTTP Headers Reference",
+  "purpose": "Look up what common HTTP request and response headers do",
+  "listing": false,
+  "options": [
+   "Common request headers explained",
+   "Common response headers explained",
+   "CORS headers",
+   "Cache-Control",
+   "Security headers"
+  ]
+ },
+ {
+  "id": 248,
+  "tool": 228,
+  "title": "Git Command Reference",
+  "purpose": "Everyday Git commands with recipes for undoing mistakes",
+  "listing": false,
+  "options": [
+   "Everyday Git commands",
+   "Undo recipes",
+   "Undo commit guidance",
+   "Git stash coverage"
+  ]
+ },
+ {
+  "id": 249,
+  "tool": 203,
+  "title": "ASCII Table",
+  "purpose": "All 128 ASCII characters with their numeric codes in four bases",
+  "listing": false,
+  "options": [
+   "All 128 ASCII characters",
+   "Decimal codes",
+   "Hex codes",
+   "Octal codes",
+   "Binary codes",
+   "Control characters"
+  ]
+ },
+ {
+  "id": 250,
+  "tool": 230,
+  "title": "Gitignore Generator",
+  "purpose": "Combine .gitignore templates for languages, frameworks, IDEs and operating systems",
+  "listing": false,
+  "options": [
+   "Node template",
+   "Python template",
+   "Go template",
+   "Rust template",
+   "Next.js template",
+   "IDE templates",
+   "Operating system templates",
+   "Combine multiple templates into one file"
+  ]
+ },
+ {
+  "id": 251,
+  "tool": 215,
+  "title": "Conventional Commit Builder",
+  "purpose": "Build well-formed Conventional Commits messages with type, scope and breaking-change marking",
+  "listing": false,
+  "options": [
+   "Commit type",
+   "Commit scope",
+   "Breaking-change indication",
+   "Well-formed conventional commit message output"
+  ]
+ },
+ {
+  "id": 252,
+  "tool": 227,
+  "title": "Git Branch Name Generator",
+  "purpose": "Turn a ticket reference and description into a clean branch name",
+  "listing": false,
+  "options": [
+   "Ticket-based naming",
+   "Description-based naming",
+   "Clean branch name output"
+  ]
+ },
+ {
+  "id": 253,
+  "tool": 275,
+  "title": "SemVer Calculator",
+  "purpose": "Parse, compare and bump semantic versions and test npm version ranges",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 254,
+  "tool": 276,
+  "title": "SemVer Parser",
+  "purpose": "Break a semantic version into major, minor, patch, pre-release and build parts",
+  "listing": false,
+  "options": [
+   "Major version part",
+   "Minor version part",
+   "Patch version part",
+   "Pre-release part",
+   "Build part"
+  ]
+ },
+ {
+  "id": 255,
+  "tool": 229,
+  "title": "GitHub URL Parser",
+  "purpose": "Extract owner, repo, branch and path from a GitHub URL, with raw, clone and ZIP links",
+  "listing": false,
+  "options": [
+   "Owner extraction",
+   "Repository extraction",
+   "Branch extraction",
+   "Path extraction",
+   "Raw link generation",
+   "Clone link generation",
+   "ZIP link generation"
+  ]
+ },
+ {
+  "id": 256,
+  "tool": 282,
+  "title": "SQL INSERT Generator",
+  "purpose": "Generate batch INSERT statements for four major SQL dialects",
+  "listing": false,
+  "options": [
+   "Batch/bulk INSERT generation",
+   "PostgreSQL dialect",
+   "MySQL dialect",
+   "SQLite dialect",
+   "SQL Server dialect"
+  ]
+ },
+ {
+  "id": 257,
+  "tool": 281,
+  "title": "SQL IN Clause Generator",
+  "purpose": "Turn a plain list of values into a SQL IN (...) clause",
+  "listing": false,
+  "options": [
+   "List-to-IN-clause conversion",
+   "Formatted IN (...) output"
+  ]
+ },
+ {
+  "id": 258,
+  "tool": 256,
+  "title": "Mock JSON Generator",
+  "purpose": "Generate synthetic JSON records from a schema",
+  "listing": false,
+  "options": [
+   "Schema-based record generation",
+   "Synthetic JSON output"
+  ]
+ },
+ {
+  "id": 259,
+  "tool": 239,
+  "title": "HTML Formatter",
+  "purpose": "Beautify HTML with consistent indentation",
+  "listing": false,
+  "options": [
+   "Consistent indentation",
+   "HTML file input"
+  ]
+ },
+ {
+  "id": 260,
+  "tool": 240,
+  "title": "HTML Minifier",
+  "purpose": "Shrink HTML by removing whitespace and comments",
+  "listing": false,
+  "options": [
+   "Whitespace removal",
+   "Comment removal",
+   "HTML file input"
+  ]
+ },
+ {
+  "id": 261,
+  "tool": 218,
+  "title": "CSS Formatter",
+  "purpose": "Beautify CSS rules and media queries",
+  "listing": false,
+  "options": [
+   "CSS beautifying/prettifying",
+   "Media-query formatting",
+   "Live updates as you type",
+   "Copy result or download as a file",
+   "CSS rule beautification",
+   "Media query formatting"
+  ]
+ },
+ {
+  "id": 262,
+  "tool": 219,
+  "title": "CSS Minifier",
+  "purpose": "Shrink CSS while handling strings and comments safely",
+  "listing": false,
+  "options": [
+   "CSS size reduction",
+   "Safe handling of strings",
+   "Safe handling of comments"
+  ]
+ },
+ {
+  "id": 263,
+  "tool": 220,
+  "title": "CSS Playground",
+  "purpose": "Try CSS against live HTML in a sandbox",
+  "listing": false,
+  "options": [
+   "Live HTML preview",
+   "CSS editing with instant updates",
+   "Copy result or download as a file",
+   "CSS editing",
+   "Sandbox environment"
+  ]
+ },
+ {
+  "id": 264,
+  "tool": 267,
+  "title": "Regex Escape",
+  "purpose": "Escape special characters so text is matched literally in a regex",
+  "listing": false,
+  "options": [
+   "Escaping of regex special characters",
+   "Literal-match pattern output"
+  ]
+ },
+ {
+  "id": 265,
+  "tool": 270,
+  "title": "Regex Splitter",
+  "purpose": "Split text into pieces using a regular expression as the separator",
+  "listing": false,
+  "options": [
+   "Regex-based text splitting"
+  ]
+ },
+ {
+  "id": 266,
+  "tool": 268,
+  "title": "Regex Match Extractor",
+  "purpose": "Pull every regex match or capture group out of text into a list",
+  "listing": false,
+  "options": [
+   "Extract all matches",
+   "Extract capture groups",
+   "List output"
+  ]
+ },
+ {
+  "id": 267,
+  "tool": 250,
+  "title": "JWT Generator / Signer",
+  "purpose": "Signs JWTs with HS256, RS256, PS256, ES256 or EdDSA.",
+  "listing": false,
+  "options": [
+   "HS256 signing",
+   "RS256 signing",
+   "PS256 signing",
+   "ES256 signing",
+   "EdDSA signing",
+   "Live result as you type",
+   "Copy result or download as file"
+  ]
+ },
+ {
+  "id": 268,
+  "tool": 285,
+  "title": "Subnet / CIDR Calculator",
+  "purpose": "For any IPv4 CIDR, show network, broadcast, host range and mask",
+  "listing": false,
+  "options": [
+   "Network address",
+   "Broadcast address",
+   "Host range",
+   "Subnet mask / netmask",
+   "Wildcard mask",
+   "Works for any IPv4 CIDR"
+  ]
+ },
+ {
+  "id": 269,
+  "tool": 286,
+  "title": "Subnet Splitter",
+  "purpose": "Divide a network into equal smaller subnets",
+  "listing": false,
+  "options": [
+   "Equal-size subnet splitting",
+   "CIDR block division"
+  ]
+ },
+ {
+  "id": 270,
+  "tool": 246,
+  "title": "IP Range to CIDR",
+  "purpose": "Find the smallest set of CIDR blocks that covers an IP range",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 271,
+  "tool": 247,
+  "title": "IPv6 Calculator",
+  "purpose": "Compress, expand and analyse IPv6 addresses and prefixes",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 272,
+  "tool": 245,
+  "title": "IP Address Converter",
+  "purpose": "Show an IPv4 address as integer, hex, binary and IPv4-mapped IPv6",
+  "listing": false,
+  "options": [
+   "IPv4 to integer/decimal",
+   "IPv4 to hex",
+   "IPv4 to binary",
+   "IPv4-mapped IPv6 form",
+   "Integer to IP"
+  ]
+ },
+ {
+  "id": 273,
+  "tool": 210,
+  "title": "chmod Calculator",
+  "purpose": "Work out Unix file permissions via checkboxes, octal, symbolic notation and umask",
+  "listing": false,
+  "options": [
+   "Permission checkboxes",
+   "Octal notation (e.g. 755, 644)",
+   "Symbolic notation (rwx)",
+   "Umask handling"
+  ]
+ },
+ {
+  "id": 274,
+  "tool": 211,
+  "title": "Code to Image",
+  "purpose": "Syntax-highlighted code screenshots for slides and posts",
+  "listing": false,
+  "options": [
+   "Syntax-highlighted code presentation",
+   "Made for slides and social posts",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit",
+   "Syntax-highlighted code rendering",
+   "Screenshot-style image output for slides and posts",
+   "Live updates as you type",
+   "Copy result or download as a file",
+   "Intended for slides and posts"
+  ]
+ },
+ {
+  "id": 275,
+  "tool": 295,
+  "title": "Unix Timestamp",
+  "purpose": "Show current epoch time and convert timestamps",
+  "listing": true,
+  "options": [
+   "Current epoch time",
+   "Timestamp conversions"
+  ]
+ },
+ {
+  "id": 276,
+  "tool": 209,
+  "title": "camelCase",
+  "purpose": "Rewrite text as a camelCase identifier.",
+  "listing": false,
+  "options": [
+   "Convert to camelCase",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "camelCase conversion"
+  ]
+ },
+ {
+  "id": 277,
+  "tool": 261,
+  "title": "PascalCase",
+  "purpose": "Rewrite text as a PascalCase identifier.",
+  "listing": false,
+  "options": [
+   "Convert to PascalCase",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "PascalCase conversion"
+  ]
+ },
+ {
+  "id": 278,
+  "tool": 279,
+  "title": "snake_case",
+  "purpose": "Rewrite text as a snake_case identifier.",
+  "listing": false,
+  "options": [
+   "Convert to snake_case",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "snake_case conversion"
+  ]
+ },
+ {
+  "id": 279,
+  "tool": 251,
+  "title": "kebab-case",
+  "purpose": "Rewrite text as a kebab-case identifier.",
+  "listing": false,
+  "options": [
+   "Convert to kebab-case",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "kebab-case conversion"
+  ]
+ },
+ {
+  "id": 280,
+  "tool": 278,
+  "title": "Slug Generator",
+  "purpose": "Turn titles into clean URL slugs.",
+  "listing": false,
+  "options": [
+   "Generate URL slug from a title",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "Title-to-slug conversion"
+  ]
+ },
+ {
+  "id": 281,
+  "tool": 306,
+  "title": "Whitespace Visualizer",
+  "purpose": "Make tabs, non-breaking spaces and other invisible characters visible.",
+  "listing": false,
+  "options": [
+   "Reveal tabs",
+   "Reveal non-breaking spaces (NBSPs)",
+   "Reveal invisible characters",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file",
+   "Tab visualization",
+   "NBSP visualization",
+   "Invisible-character detection"
+  ]
+ },
+ {
+  "id": 282,
+  "tool": 213,
+  "title": "CONSTANT_CASE",
+  "purpose": "Convert text into CONSTANT_CASE.",
+  "listing": true,
+  "options": [
+   "CONSTANT_CASE conversion"
+  ]
+ },
+ {
+  "id": 283,
+  "tool": 224,
+  "title": "dot.case",
+  "purpose": "Rewrite text in dot.case",
+  "listing": false,
+  "options": [
+   "Converts text to dot.case",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "dot.case conversion"
+  ]
+ },
+ {
+  "id": 284,
+  "tool": 262,
+  "title": "path/case",
+  "purpose": "Rewrite text in path/case",
+  "listing": false,
+  "options": [
+   "Converts text to path/case",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "path/case conversion"
+  ]
+ },
+ {
+  "id": 285,
+  "tool": 254,
+  "title": "lowercase",
+  "purpose": "Convert text to all lowercase",
+  "listing": false,
+  "options": [
+   "Converts text to lowercase",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Lowercase conversion"
+  ]
+ },
+ {
+  "id": 286,
+  "tool": 296,
+  "title": "UPPERCASE",
+  "purpose": "Convert text to ALL UPPERCASE",
+  "listing": false,
+  "options": [
+   "Converts text to UPPERCASE",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Uppercase conversion"
+  ]
+ },
+ {
+  "id": 287,
+  "tool": 292,
+  "title": "Title Case",
+  "purpose": "Convert text to Title Case",
+  "listing": false,
+  "options": [
+   "Converts text to Title Case",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Title Case conversion"
+  ]
+ },
+ {
+  "id": 288,
+  "tool": 277,
+  "title": "Sentence case",
+  "purpose": "Convert text to Sentence case",
+  "listing": false,
+  "options": [
+   "Converts text to Sentence case",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Sentence case conversion"
+  ]
+ },
+ {
+  "id": 289,
+  "tool": 212,
+  "title": "Color Picker",
+  "purpose": "Pick a colour and convert it between HEX, RGB, HSL and HSV",
+  "listing": false,
+  "options": [
+   "Sliders for hue, saturation, lightness and transparency",
+   "Reads HEX with 3, 4, 6 or 8 digits, rgb()/rgba(), hsl()/hsla(), hsv() and CSS colour names",
+   "Copy HEX, RGB, HSL, HSV or a CSS variable",
+   "Five tints and five shades",
+   "Complementary, analogous, triadic, split-complementary, tetradic and monochrome harmonies",
+   "Named 50-950 colour scale",
+   "Random five-colour palettes with locks; Space or Generate for new colours",
+   "Screen eyedropper where the EyeDropper API is available",
+   "HEX",
+   "RGB",
+   "HSL",
+   "HSV",
+   "Color picking"
+  ]
+ },
+ {
+  "id": 290,
+  "tool": 214,
+  "title": "Contrast Checker",
+  "purpose": "Check WCAG contrast between text and background colours",
+  "listing": false,
+  "options": [
+   "WCAG 2 contrast ratio for text and UI",
+   "Accessibility checking against AA and AAA concepts",
+   "Instant result updates",
+   "WCAG 2 contrast ratio",
+   "Text checking",
+   "UI checking"
+  ]
+ },
+ {
+  "id": 291,
+  "tool": 217,
+  "title": "CSS clamp() Generator",
+  "purpose": "Build fluid font sizes and spacing between two viewport widths",
+  "listing": false,
+  "options": [
+   "Fluid typography sizing",
+   "Fluid spacing sizing",
+   "Scaling between two viewport widths",
+   "clamp() CSS output",
+   "Instant result updates",
+   "Fluid font sizes",
+   "Fluid spacing",
+   "Two viewport-width bounds"
+  ]
+ },
+ {
+  "id": 292,
+  "tool": 235,
+  "title": "Hex Viewer",
+  "purpose": "View a file's raw bytes in hex and ASCII with search",
+  "listing": false,
+  "options": [
+   "Hex byte display",
+   "ASCII view",
+   "Search within the bytes",
+   "Byte inspector",
+   "Hexadecimal byte view",
+   "ASCII byte view",
+   "Search",
+   "Inspector"
+  ]
+ },
+ {
+  "id": 293,
+  "tool": 263,
+  "title": "px rem/em Converter",
+  "purpose": "Convert between pixels, rem and em for any root size",
+  "listing": false,
+  "options": [
+   "px to rem",
+   "rem to px",
+   "px to em",
+   "Adjustable root size",
+   "Instant result updates",
+   "Pixels to rem",
+   "Pixels to em",
+   "Rem/em back to pixels",
+   "Reverse conversion",
+   "Custom root size"
+  ]
+ },
+ {
+  "id": 294,
+  "tool": 305,
+  "title": "Viewport Unit Calculator",
+  "purpose": "Convert vw, vh, vmin and vmax values to pixels",
+  "listing": false,
+  "options": [
+   "vw to pixels",
+   "vh to pixels",
+   "vmin to pixels",
+   "vmax to pixels",
+   "Instant result updates"
+  ]
+ },
+ {
+  "id": 295,
+  "tool": 202,
+  "title": "8px Grid Calculator",
+  "purpose": "Snap sizes to an 8-point or custom spacing grid",
+  "listing": false,
+  "options": [
+   "8-point grid snapping",
+   "Custom grid size",
+   "Instant result updates",
+   "Copy or download where available",
+   "Snap sizes to an 8-point grid",
+   "Custom grid step",
+   "Spacing and baseline grid uses"
+  ]
+ },
+ {
+  "id": 296,
+  "tool": 231,
+  "title": "Golden Ratio Calculator",
+  "purpose": "Split a size by phi and build a golden type scale",
+  "listing": false,
+  "options": [
+   "Golden-ratio splitting of a size",
+   "Golden type scale",
+   "Instant result updates",
+   "Copy or download where available",
+   "Split a size by phi (about 1.618)",
+   "Golden-ratio type scale generation",
+   "Golden-ratio size split"
+  ]
+ },
+ {
+  "id": 297,
+  "tool": 259,
+  "title": "Number Base Converter",
+  "purpose": "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36, at any size",
+  "listing": false,
+  "options": [
+   "Binary, octal, decimal and hexadecimal",
+   "Any base from 2 to 36",
+   "Arbitrarily large numbers",
+   "Two's complement among its listed uses",
+   "Binary",
+   "Octal",
+   "Decimal",
+   "Hexadecimal",
+   "Large-number support"
+  ]
+ },
+ {
+  "id": 298,
+  "tool": 266,
+  "title": "Random String Generator",
+  "purpose": "Generate random strings from any character set.",
+  "listing": true,
+  "options": [
+   "Custom character set",
+   "Random string generation",
+   "Random strings",
+   "Choice of character set"
+  ]
+ },
+ {
+  "id": 299,
+  "tool": 274,
+  "title": "Secret Key Generator",
+  "purpose": "Generate 256-bit keys in hex, Base64 or Base64URL form.",
+  "listing": true,
+  "options": [
+   "256-bit keys",
+   "Hex output",
+   "Base64 output",
+   "Base64URL output"
+  ]
+ },
+ {
+  "id": 300,
+  "tool": 226,
+  "title": "File Hash / Checksum",
+  "purpose": "Compute file hashes and verify downloads.",
+  "listing": true,
+  "options": [
+   "SHA-256",
+   "SHA-384",
+   "SHA-512",
+   "SHA-1",
+   "Download verification",
+   "SHA-256 file hash",
+   "SHA-384 file hash",
+   "SHA-512 file hash",
+   "SHA-1 file hash",
+   "Verify downloads"
+  ]
+ },
+ {
+  "id": 301,
+  "tool": 201,
+  "title": "2FA Code Generator (TOTP)",
+  "purpose": "Shows live authenticator codes from a secret or otpauth:// link, and makes setup QR codes.",
+  "listing": false,
+  "options": [
+   "Live TOTP authenticator codes",
+   "Accepts a secret key",
+   "Accepts an otpauth:// link",
+   "Setup QR code generation",
+   "Copy result",
+   "Download where available",
+   "Live TOTP codes",
+   "Secret input",
+   "otpauth:// link input",
+   "Setup QR codes"
+  ]
+ },
+ {
+  "id": 302,
+  "tool": 252,
+  "title": "Key Pair Generator",
+  "purpose": "Creates Ed25519, RSA and ECDSA key pairs as OpenSSH, PEM and JWK.",
+  "listing": false,
+  "options": [
+   "Ed25519 key pairs",
+   "RSA key pairs",
+   "ECDSA key pairs",
+   "OpenSSH format",
+   "PEM format",
+   "JWK format",
+   "Copy result",
+   "Download where available",
+   "Ed25519 keys",
+   "RSA keys",
+   "ECDSA keys"
+  ]
+ },
+ {
+  "id": 303,
+  "tool": 284,
+  "title": "SSH Key Generator",
+  "purpose": "Creates id_ed25519 and id_rsa key pairs ready for ~/.ssh and GitHub.",
+  "listing": false,
+  "options": [
+   "id_ed25519 key pairs",
+   "id_rsa key pairs",
+   "Ready for ~/.ssh",
+   "Ready for GitHub SSH keys",
+   "Copy result",
+   "Download where available",
+   "GitHub use"
+  ]
+ },
+ {
+  "id": 304,
+  "tool": 273,
+  "title": "RSA Key Generator",
+  "purpose": "Creates 2048-4096-bit RSA keys in PEM (SPKI / PKCS#8).",
+  "listing": false,
+  "options": [
+   "RSA key sizes from 2048 to 4096 bits",
+   "PEM output",
+   "SPKI public-key format",
+   "PKCS#8 private-key format",
+   "Copy result",
+   "Download where available",
+   "2048–4096-bit RSA keys",
+   "SPKI form",
+   "PKCS#8 form"
+  ]
+ },
+ {
+  "id": 305,
+  "tool": 260,
+  "title": "Open Graph Image (1200x630)",
+  "purpose": "1200×630 link-preview images for websites and blogs",
+  "listing": false,
+  "options": [
+   "Fixed 1200×630 canvas",
+   "For Open Graph link previews and social cards",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit",
+   "1200×630 dimensions",
+   "Website link previews",
+   "Blog link previews"
+  ]
+ },
+ {
+  "id": 306,
+  "tool": 333,
+  "title": "Markdown Editor",
+  "purpose": "Write Markdown beside a live rendered preview and export it as Markdown or HTML.",
+  "listing": false,
+  "options": [
+   "Editor, Split and Preview views",
+   "Live GitHub-flavored Markdown preview",
+   "Tables, task lists, strikethrough, fenced code blocks and autolinks",
+   "Sanitized preview removing scripts, iframes, forms and inline styles",
+   "Optional loading of remote images",
+   "Browser autosave of the draft",
+   "Copy HTML",
+   "Download standalone HTML",
+   "Export .md"
+  ]
+ },
+ {
+  "id": 307,
+  "tool": 336,
+  "title": "Markdown Preview",
+  "purpose": "Render Markdown at full width for reading rather than editing.",
+  "listing": false,
+  "options": [
+   "Full-width Markdown rendering",
+   "Results update as you type",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 308,
+  "tool": 354,
+  "title": "Text Cleaner",
+  "purpose": "Apply combinations of sixteen clean-up steps, or switch to extracting items from text.",
+  "listing": false,
+  "options": [
+   "Trim each line",
+   "Remove extra spaces",
+   "Remove empty lines",
+   "Remove duplicate lines",
+   "Remove duplicates ignoring case",
+   "Remove leading line numbers",
+   "Sort A to Z",
+   "Sort Z to A",
+   "Natural sort (2 before 10)",
+   "Sort by length",
+   "Reverse lines",
+   "Shuffle lines",
+   "Remove URLs",
+   "Remove email addresses",
+   "Strip HTML tags",
+   "Convert smart quotes to straight quotes",
+   "Extract mode for URLs, emails, hashtags, @mentions, numbers and phone numbers",
+   "Extract in order of appearance",
+   "Optional unique-only extraction",
+   "Copy result",
+   "Download .txt"
+  ]
+ },
+ {
+  "id": 309,
+  "tool": 353,
+  "title": "Text Analyzer",
+  "purpose": "Measure words, sentences, paragraphs and reading time in a piece of text.",
+  "listing": false,
+  "options": [
+   "Word count",
+   "Sentence count",
+   "Paragraph count",
+   "Reading-time estimate",
+   "Results update as you type",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 310,
+  "tool": 359,
+  "title": "Word Counter",
+  "purpose": "Count words and characters live, with timing, length averages and frequent-word analysis.",
+  "listing": false,
+  "options": [
+   "Word count",
+   "Characters with spaces",
+   "Characters without spaces",
+   "Sentence, paragraph and line counts",
+   "Unique-word count",
+   "UTF-8 byte size",
+   "Adjustable reading speed, 50-1,000 words per minute, default 238",
+   "Speaking time at 150 words per minute",
+   "Average sentence length",
+   "Average word length",
+   "Longest word",
+   "Top 12 frequent words excluding common words"
+  ]
+ },
+ {
+  "id": 311,
+  "tool": 313,
+  "title": "Character Counter",
+  "purpose": "Count characters with and without spaces, plus byte size.",
+  "listing": false,
+  "options": [
+   "Characters including spaces",
+   "Characters excluding spaces",
+   "Byte count",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 312,
+  "tool": 340,
+  "title": "Reading Time",
+  "purpose": "Estimate how long a passage takes to read aloud or silently.",
+  "listing": false,
+  "options": [
+   "Reading-time estimate",
+   "Speaking-time estimate",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 313,
+  "tool": 341,
+  "title": "Remove Duplicate Lines",
+  "purpose": "Keep only the first occurrence of each repeated line.",
+  "listing": false,
+  "options": [
+   "Remove repeated lines",
+   "Keep first occurrence",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 314,
+  "tool": 350,
+  "title": "Sort Lines",
+  "purpose": "Order lines alphabetically, naturally or by length.",
+  "listing": false,
+  "options": [
+   "Alphabetical sort",
+   "Natural sort",
+   "Sort by length",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 315,
+  "tool": 345,
+  "title": "Reverse Lines",
+  "purpose": "Flip a block of text so its last line comes first.",
+  "listing": false,
+  "options": [
+   "Reverse line order",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 316,
+  "tool": 342,
+  "title": "Remove Empty Lines",
+  "purpose": "Delete blank lines from a block of text.",
+  "listing": false,
+  "options": [
+   "Delete blank lines",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 317,
+  "tool": 323,
+  "title": "Extract URLs",
+  "purpose": "Pull every link out of surrounding text.",
+  "listing": false,
+  "options": [
+   "Extract links from text",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 318,
+  "tool": 318,
+  "title": "Extract Emails",
+  "purpose": "Find every email address buried in text.",
+  "listing": false,
+  "options": [
+   "Extract email addresses",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 319,
+  "tool": 319,
+  "title": "Extract Hashtags",
+  "purpose": "Collect all #hashtags from a post",
+  "listing": false,
+  "options": [
+   "Collects #hashtags from post text",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit",
+   "Extract hashtags",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 320,
+  "tool": 320,
+  "title": "Extract Mentions",
+  "purpose": "Collect all @mentions from a post",
+  "listing": false,
+  "options": [
+   "Collects @mentions and handles from post text",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit",
+   "Extract @mentions",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 321,
+  "tool": 312,
+  "title": "Case Converter",
+  "purpose": "Convert text between upper, lower, title, sentence and programming cases.",
+  "listing": false,
+  "options": [
+   "UPPERCASE",
+   "lowercase",
+   "Title Case",
+   "Sentence case",
+   "Code cases (specific styles not enumerated on the fetched page)",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 322,
+  "tool": 331,
+  "title": "Lorem Ipsum",
+  "purpose": "Generate placeholder text as paragraphs, sentences or words.",
+  "listing": false,
+  "options": [
+   "Placeholder paragraphs",
+   "Placeholder sentences",
+   "Placeholder words",
+   "Copy result",
+   "Download result as a file",
+   "Paragraph generation",
+   "Sentence generation",
+   "Word generation",
+   "Live updates",
+   "Copy result or download as a file"
+  ]
+ },
+ {
+  "id": 323,
+  "tool": 355,
+  "title": "Text Diff",
+  "purpose": "Compare two versions of a text to see what changed.",
+  "listing": false,
+  "options": [
+   "Compare two text versions",
+   "Add several text files at once",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 324,
+  "tool": 326,
+  "title": "Find & Replace",
+  "purpose": "Replace matches in text using either plain search or regular expressions.",
+  "listing": false,
+  "options": [
+   "Plain-text search and replace",
+   "Regex search and replace",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 325,
+  "tool": 330,
+  "title": "Line Numbers",
+  "purpose": "Add numbering to lines, or strip numbering that is already there.",
+  "listing": false,
+  "options": [
+   "Add line numbers",
+   "Remove line numbers",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 326,
+  "tool": 337,
+  "title": "Markdown to HTML",
+  "purpose": "Convert Markdown into clean, sanitized HTML.",
+  "listing": false,
+  "options": [
+   "Markdown-to-HTML conversion",
+   "Sanitized HTML output",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 327,
+  "tool": 327,
+  "title": "HTML to Markdown",
+  "purpose": "Convert HTML into Markdown after sanitizing it first.",
+  "listing": false,
+  "options": [
+   "Sanitize HTML before conversion",
+   "HTML-to-Markdown conversion",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 328,
+  "tool": 338,
+  "title": "Markdown TOC Generator",
+  "purpose": "Build a table of contents with GitHub-style heading anchors.",
+  "listing": false,
+  "options": [
+   "Generate Markdown table of contents",
+   "GitHub-style anchors",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 329,
+  "tool": 335,
+  "title": "Markdown Link Extractor",
+  "purpose": "List every link, image and reference inside a Markdown file.",
+  "listing": false,
+  "options": [
+   "Extract Markdown links",
+   "Extract Markdown images",
+   "Extract Markdown references",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 330,
+  "tool": 334,
+  "title": "Markdown Formatter",
+  "purpose": "Make Markdown headings, bullets and spacing consistent.",
+  "listing": false,
+  "options": [
+   "Consistent heading formatting",
+   "Consistent bullet formatting",
+   "Consistent spacing",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 331,
+  "tool": 316,
+  "title": "Duplicate Word Finder",
+  "purpose": "Spot overused words and accidental doubles such as a repeated 'the'.",
+  "listing": false,
+  "options": [
+   "Find overused words",
+   "Find accidental doubled words",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 332,
+  "tool": 344,
+  "title": "Repeated Phrase Finder",
+  "purpose": "Find phrases that appear more than once in a text.",
+  "listing": false,
+  "options": [
+   "Find repeated phrases",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 333,
+  "tool": 347,
+  "title": "Shuffle Lines",
+  "purpose": "Randomize the order of lines in a block of text.",
+  "listing": false,
+  "options": [
+   "Randomize line order",
+   "Live updating results",
+   "Copy result",
+   "Download result as a file"
+  ]
+ },
+ {
+  "id": 334,
+  "tool": 357,
+  "title": "Trim Whitespace",
+  "purpose": "Strip leading and trailing spaces from every line",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 335,
+  "tool": 343,
+  "title": "Remove Extra Spaces",
+  "purpose": "Collapse repeated spaces down to a single space",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 336,
+  "tool": 352,
+  "title": "Strip HTML Tags",
+  "purpose": "Recover plain text by removing HTML markup",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 337,
+  "tool": 349,
+  "title": "Smart Quotes to Straight",
+  "purpose": "Swap curly quotes and apostrophes for straight ones",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 338,
+  "tool": 321,
+  "title": "Extract Numbers",
+  "purpose": "Pull every number out of a block of text",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 339,
+  "tool": 322,
+  "title": "Extract Phone Numbers",
+  "purpose": "Find phone numbers hidden in text",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 340,
+  "tool": 346,
+  "title": "Sentence Counter",
+  "purpose": "Count sentences, average length and readability",
+  "listing": false,
+  "options": [
+   "Sentence count",
+   "Average sentence length",
+   "Readability indication",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 341,
+  "tool": 339,
+  "title": "Paragraph Counter",
+  "purpose": "Count paragraphs and words per paragraph",
+  "listing": false,
+  "options": [
+   "Paragraph count",
+   "Words per paragraph",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 342,
+  "tool": 329,
+  "title": "Line Counter",
+  "purpose": "Count lines and blank lines, and find the longest line",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 343,
+  "tool": 332,
+  "title": "Markdown Diff",
+  "purpose": "Compare two Markdown documents line by line",
+  "listing": false,
+  "options": [
+   "Line-by-line comparison of two Markdown documents",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts Markdown and text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 344,
+  "tool": 324,
+  "title": "Fancy Text Generator",
+  "purpose": "Turn text into 30 paste-anywhere Unicode styles",
+  "listing": false,
+  "options": [
+   "30 Unicode styles",
+   "Styles named on the page include bold, script, bubbles and upside-down",
+   "Styled output pastes anywhere plain text does",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Styles include bold, script, bubbles and upside-down",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 345,
+  "tool": 310,
+  "title": "Bold Text Generator",
+  "purpose": "Make bold Unicode text for posts and bios",
+  "listing": false,
+  "options": [
+   "Bold Unicode lettering",
+   "Output pastes into posts and bios",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Bold Unicode lettering for posts and bios",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 346,
+  "tool": 328,
+  "title": "Italic Text Generator",
+  "purpose": "Italic Unicode text that pastes anywhere",
+  "listing": false,
+  "options": [
+   "Italic-style Unicode lettering",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 347,
+  "tool": 314,
+  "title": "Cursive Text Generator",
+  "purpose": "Make script and cursive Unicode letters",
+  "listing": false,
+  "options": [
+   "Script/cursive Unicode lettering",
+   "Output pastes anywhere plain text does",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Script and cursive Unicode lettering",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 348,
+  "tool": 351,
+  "title": "Strikethrough Text",
+  "purpose": "Crossed-out text made with Unicode combining marks",
+  "listing": false,
+  "options": [
+   "Strikethrough via combining marks",
+   "Also listed for underline-style text searches",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 349,
+  "tool": 358,
+  "title": "Upside Down Text",
+  "purpose": "Flip text upside down",
+  "listing": false,
+  "options": [
+   "Upside-down flipped Unicode text",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Upside-down flipped lettering",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 350,
+  "tool": 348,
+  "title": "Small Caps Text",
+  "purpose": "Make small-caps Unicode text",
+  "listing": false,
+  "options": [
+   "Small-caps Unicode lettering",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Small-capital Unicode lettering",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 351,
+  "tool": 311,
+  "title": "Bubble Text",
+  "purpose": "Make circled and squared bubble letters",
+  "listing": false,
+  "options": [
+   "Circled (bubble) letters",
+   "Squared letters",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Circled bubble letters",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 352,
+  "tool": 325,
+  "title": "Fancy Text to Plain Text",
+  "purpose": "Turn Unicode-styled text back into normal letters",
+  "listing": false,
+  "options": [
+   "Removes fancy Unicode styling",
+   "Normalises styled characters to plain letters (NFKC-related)",
+   "Live result while typing",
+   "Copy the result or download it as a file",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory"
+  ]
+ },
+ {
+  "id": 353,
+  "tool": 356,
+  "title": "Text Redactor",
+  "purpose": "Black out emails, phone numbers, cards and names in text",
+  "listing": false,
+  "options": [
+   "Redacts email addresses",
+   "Redacts phone numbers",
+   "Redacts card numbers",
+   "Redacts names",
+   "Instant result preview",
+   "Copy or download where available",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Redact email addresses",
+   "Redact phone numbers",
+   "Redact card numbers",
+   "Redact names"
+  ]
+ },
+ {
+  "id": 354,
+  "tool": 317,
+  "title": "Encrypt Text",
+  "purpose": "Turn a message into password-protected Base64",
+  "listing": false,
+  "options": [
+   "Password-protected encryption of a message",
+   "Base64-encoded output",
+   "Instant result preview",
+   "Copy or download where available",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Password-protected text encryption",
+   "Base64 output",
+   "Instant result",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 355,
+  "tool": 315,
+  "title": "Decrypt Text",
+  "purpose": "Read a message encrypted with Encrypt Text",
+  "listing": false,
+  "options": [
+   "Decrypts Encrypt Text messages",
+   "Instant result preview",
+   "Copy or download where available",
+   "Accepts text files opened from the device",
+   "Free with no sign-up, watermark, account or daily limit",
+   "Runs locally in the browser; entered text/files are not uploaded or stored on a server",
+   "Works in modern browsers on phone, tablet and desktop with nothing to install",
+   "Very large inputs are limited only by device memory",
+   "Decrypt Encrypt Text messages",
+   "Instant result",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 356,
+  "tool": 372,
+  "title": "Palette Generator",
+  "purpose": "Build colour harmonies with shades, tints and full scales",
+  "listing": false,
+  "options": [
+   "Colour harmonies including complementary, analogous and triadic",
+   "Shades and tints",
+   "Full colour scales",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 357,
+  "tool": 369,
+  "title": "Gradient Generator",
+  "purpose": "Create linear, radial and conic CSS gradients or PNG exports",
+  "listing": false,
+  "options": [
+   "Linear, radial and conic gradient types",
+   "Add colour stops by clicking the bar and drag them into position; two or more stops, each with its own position",
+   "Angle 0-360 degrees for linear and conic gradients",
+   "Centre X and Y for radial and conic gradients",
+   "Circle or ellipse shape for radial gradients",
+   "Presets: Dusk, Ocean, Ember, Mint, Slate and Aurora",
+   "Randomize recolours the stops",
+   "PNG export from 1 to 8192 pixels per side, 1920 x 1088 by default"
+  ]
+ },
+ {
+  "id": 358,
+  "tool": 374,
+  "title": "Shadow Generator",
+  "purpose": "Design layered CSS box-shadows with a live preview",
+  "listing": false,
+  "options": [
+   "Layered CSS box-shadows",
+   "Live preview",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 359,
+  "tool": 361,
+  "title": "Border Radius",
+  "purpose": "Set rounded corners individually and copy the CSS",
+  "listing": false,
+  "options": [
+   "Per-corner border-radius values",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 360,
+  "tool": 380,
+  "title": "Type Scale",
+  "purpose": "Generate a modular typographic scale as CSS",
+  "listing": false,
+  "options": [
+   "Modular typographic scale",
+   "CSS output",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 361,
+  "tool": 366,
+  "title": "Font Pairing",
+  "purpose": "Try heading and body font combinations side by side",
+  "listing": false,
+  "options": [
+   "Heading and body font combinations",
+   "Type specimen preview",
+   "Instant result updates"
+  ]
+ },
+ {
+  "id": 362,
+  "tool": 367,
+  "title": "Font Preview",
+  "purpose": "Preview a local font file as a type specimen",
+  "listing": false,
+  "options": [
+   "Local font file preview",
+   "Type specimens",
+   "Instant preview updates",
+   "Downloadable result"
+  ]
+ },
+ {
+  "id": 363,
+  "tool": 378,
+  "title": "SVG Viewer",
+  "purpose": "Preview and inspect an SVG file safely",
+  "listing": false,
+  "options": [
+   "SVG preview",
+   "SVG inspection",
+   "Instant preview updates",
+   "Downloadable result"
+  ]
+ },
+ {
+  "id": 364,
+  "tool": 377,
+  "title": "SVG Optimizer",
+  "purpose": "Minify an SVG and strip editor metadata",
+  "listing": false,
+  "options": [
+   "SVG minification",
+   "Removal of editor metadata",
+   "Instant preview updates",
+   "Downloadable optimised result"
+  ]
+ },
+ {
+  "id": 365,
+  "tool": 376,
+  "title": "SVG Inspector",
+  "purpose": "Report an SVG's viewBox, dimensions, elements and safety",
+  "listing": false,
+  "options": [
+   "viewBox reporting",
+   "Dimension reporting",
+   "Element inventory",
+   "Safety report",
+   "Instant preview updates"
+  ]
+ },
+ {
+  "id": 366,
+  "tool": 375,
+  "title": "Spacing Calculator",
+  "purpose": "Convert px and rem and build spacing scales as CSS tokens",
+  "listing": false,
+  "options": [
+   "px to rem conversion",
+   "rem to px conversion",
+   "Spacing scales",
+   "CSS design-token output",
+   "Instant result updates"
+  ]
+ },
+ {
+  "id": 367,
+  "tool": 379,
+  "title": "Text Shadow Generator",
+  "purpose": "Create layered, 3D and neo-brutal CSS text shadows",
+  "listing": false,
+  "options": [
+   "Layered text shadows",
+   "3D and long-shadow effects",
+   "Neo-brutal text shadows",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 368,
+  "tool": 368,
+  "title": "Glassmorphism Generator",
+  "purpose": "Make frosted-glass cards with backdrop blur",
+  "listing": false,
+  "options": [
+   "Frosted-glass card effect",
+   "Backdrop blur / backdrop-filter styling",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 369,
+  "tool": 371,
+  "title": "Neumorphism Generator",
+  "purpose": "Build soft-UI surfaces in flat, concave, convex or pressed styles",
+  "listing": false,
+  "options": [
+   "Flat surface style",
+   "Concave surface style",
+   "Convex surface style",
+   "Pressed surface style",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 370,
+  "tool": 370,
+  "title": "Neo-Brutalism Generator",
+  "purpose": "Style elements with thick borders, hard shadows and tactile states",
+  "listing": false,
+  "options": [
+   "Thick borders",
+   "Hard offset shadows",
+   "Tactile interaction states",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 371,
+  "tool": 363,
+  "title": "CSS Button Generator",
+  "purpose": "Design solid, outline, soft and neo-brutal buttons with hover states",
+  "listing": false,
+  "options": [
+   "Solid button style",
+   "Outline button style",
+   "Soft button style",
+   "Neo-brutal button style",
+   "Hover states",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 372,
+  "tool": 362,
+  "title": "CSS Blob Generator",
+  "purpose": "Make organic blob shapes using pure border-radius",
+  "listing": false,
+  "options": [
+   "Organic blob shapes",
+   "Pure border-radius implementation",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 373,
+  "tool": 364,
+  "title": "CSS Noise Generator",
+  "purpose": "Add grain texture as a tiny inline SVG",
+  "listing": false,
+  "options": [
+   "Grain/noise texture",
+   "Tiny inline SVG output",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 374,
+  "tool": 373,
+  "title": "Responsive Font Calculator",
+  "purpose": "Calculate a viewport-scaling font size as clamp()",
+  "listing": false,
+  "options": [
+   "Viewport-scaling font size",
+   "clamp() output",
+   "Instant result updates",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 375,
+  "tool": 360,
+  "title": "Aspect Ratio Calculator",
+  "purpose": "Calculate aspect ratios and scale dimensions by ratio",
+  "listing": false,
+  "options": [
+   "Aspect-ratio calculation",
+   "Dimension scaling by ratio",
+   "Instant result updates",
+   "Copy or download where available",
+   "Calculate aspect ratio",
+   "Scale dimensions by ratio"
+  ]
+ },
+ {
+  "id": 376,
+  "tool": 365,
+  "title": "DPI & Print Size",
+  "purpose": "Relate pixels, inches and DPI for print output",
+  "listing": false,
+  "options": [
+   "Pixels to print inches",
+   "DPI/PPI calculation",
+   "Print-size checking, including 300 DPI work",
+   "Instant result updates",
+   "Copy or download where available",
+   "Pixels to inches at a given DPI",
+   "Print size calculation",
+   "DPI/PPI, including 300 dpi"
+  ]
+ },
+ {
+  "id": 377,
+  "tool": 387,
+  "title": "File Inspector",
+  "purpose": "Identifies a file by its contents, with signature, metadata and hex view.",
+  "listing": false,
+  "options": [
+   "Detected vs reported format and MIME type",
+   "Extension/signature mismatch warning",
+   "File size and last modified date",
+   "SHA-256 hash",
+   "Hex and ASCII view of first 512 bytes",
+   "Image size and preview",
+   "Photo EXIF including GPS, with warning",
+   "PDF metadata",
+   "ZIP contents listing",
+   "CSV columns",
+   "Text line counts",
+   "Detected versus reported format and MIME type",
+   "Extension-mismatch warnings",
+   "File size and last-modified date",
+   "Hex and ASCII view of the first 512 bytes",
+   "Image dimensions and preview",
+   "Photo EXIF including GPS location, with a sharing warning",
+   "CSV column information"
+  ]
+ },
+ {
+  "id": 378,
+  "tool": 392,
+  "title": "ZIP Extractor",
+  "purpose": "Browse a ZIP and extract only the entries you select",
+  "listing": false,
+  "options": [
+   "Searchable in-archive file list",
+   "Selective extraction; non-encrypted entries start selected",
+   "Save to a chosen folder in Chrome and Edge on a computer",
+   "Direct download of selected files",
+   "Re-zip the selection as a new archive",
+   "Supports Stored and Deflate entries",
+   "Create tab for zipping files and folders",
+   "Create compression choices: Store, Fast, Balanced (default) and Smallest",
+   "Already-compressed formats such as JPG, PNG, MP4, MP3 and PDF are stored unchanged when creating to save time"
+  ]
+ },
+ {
+  "id": 379,
+  "tool": 391,
+  "title": "ZIP Creator",
+  "purpose": "Bundle files and folders into a downloadable ZIP",
+  "listing": false,
+  "options": [
+   "Accepts files and folders",
+   "Instant preview while adjusting options",
+   "Download the finished ZIP"
+  ]
+ },
+ {
+  "id": 380,
+  "tool": 389,
+  "title": "File Type Detector",
+  "purpose": "Work out what a file is from its contents rather than its filename",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 381,
+  "tool": 388,
+  "title": "File Size Analyzer",
+  "purpose": "See which items in a folder consume the most space",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 382,
+  "tool": 382,
+  "title": "Batch Rename",
+  "purpose": "Rename many files using patterns and download them as a ZIP",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 383,
+  "tool": 384,
+  "title": "Duplicate File Finder",
+  "purpose": "Find identical files by comparing content hashes",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 384,
+  "tool": 386,
+  "title": "File Compare",
+  "purpose": "Check whether two files match byte for byte",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 385,
+  "tool": 390,
+  "title": "Folder Overview",
+  "purpose": "Count files by type across a dropped folder",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 386,
+  "tool": 381,
+  "title": "Archive Browser",
+  "purpose": "Look inside a ZIP without extracting it",
+  "listing": false,
+  "options": [
+   "Browse ZIP contents without extraction",
+   "Preview archive contents",
+   "Instant preview while adjusting options"
+  ]
+ },
+ {
+  "id": 387,
+  "tool": 385,
+  "title": "Encrypt File",
+  "purpose": "Locks any file with a password using AES-256-GCM.",
+  "listing": false,
+  "options": [
+   "AES-256-GCM encryption",
+   "Password protection for any file type",
+   "Instant preview of options",
+   "Download encrypted result"
+  ]
+ },
+ {
+  "id": 388,
+  "tool": 383,
+  "title": "Decrypt File",
+  "purpose": "Open an .enc file created by the companion Encrypt File tool",
+  "listing": false,
+  "options": [
+   "Opens .enc files from Encrypt File",
+   "Instant preview while adjusting options",
+   "Uses the browser Web Crypto secure random generator for keys/passwords where applicable",
+   "Decrypt .enc files from Encrypt File",
+   "Instant preview of options",
+   "Download decrypted result"
+  ]
+ },
+ {
+  "id": 389,
+  "tool": 450,
+  "title": "Scientific Calculator Pro",
+  "purpose": "Full scientific calculator with memory and history",
+  "listing": true,
+  "options": [
+   "Trigonometry",
+   "Logarithms",
+   "Powers and roots",
+   "Factorials",
+   "nCr combinations",
+   "Memory",
+   "History"
+  ]
+ },
+ {
+  "id": 390,
+  "tool": 461,
+  "title": "Unit Converter",
+  "purpose": "Convert length, mass, temperature, data, speed and more",
+  "listing": true,
+  "options": [
+   "Length",
+   "Mass",
+   "Temperature",
+   "Data",
+   "Speed",
+   "Additional unit types"
+  ]
+ },
+ {
+  "id": 391,
+  "tool": 423,
+  "title": "Length Converter",
+  "purpose": "Convert length units instantly",
+  "listing": true,
+  "options": [
+   "Instant length-unit conversion"
+  ]
+ },
+ {
+  "id": 392,
+  "tool": 467,
+  "title": "Weight Converter",
+  "purpose": "Convert weight units instantly",
+  "listing": true,
+  "options": [
+   "Instant weight-unit conversion"
+  ]
+ },
+ {
+  "id": 393,
+  "tool": 456,
+  "title": "Temperature Converter",
+  "purpose": "Convert temperature units instantly",
+  "listing": true,
+  "options": [
+   "Instant temperature-unit conversion"
+  ]
+ },
+ {
+  "id": 394,
+  "tool": 453,
+  "title": "Speed Converter",
+  "purpose": "Convert speed units instantly",
+  "listing": false,
+  "options": [
+   "Instant speed-unit conversion",
+   "Units/terms named on page: mph, km/h, knots, m/s",
+   "Copy result, or download where available"
+  ]
+ },
+ {
+  "id": 395,
+  "tool": 396,
+  "title": "Area Converter",
+  "purpose": "Convert area units instantly",
+  "listing": false,
+  "options": [
+   "Instant area-unit conversion",
+   "Units/terms named on page: square meters, acres, hectares, sq ft",
+   "Copy result, or download where available"
+  ]
+ },
+ {
+  "id": 396,
+  "tool": 465,
+  "title": "Volume Converter",
+  "purpose": "Convert volume units instantly",
+  "listing": false,
+  "options": [
+   "Instant volume-unit conversion",
+   "Units/terms named on page: liters, gallons, cups, ml",
+   "Copy result, or download where available"
+  ]
+ },
+ {
+  "id": 397,
+  "tool": 400,
+  "title": "Bytes Converter",
+  "purpose": "Convert bytes units instantly",
+  "listing": true,
+  "options": [
+   "Instant bytes/data-unit conversion"
+  ]
+ },
+ {
+  "id": 398,
+  "tool": 430,
+  "title": "Percentage Calculator",
+  "purpose": "Percent of, what percent, change and difference",
+  "listing": false,
+  "options": [
+   "Percent of a value",
+   "What percent one value is of another",
+   "Percentage change",
+   "Percentage difference"
+  ]
+ },
+ {
+  "id": 399,
+  "tool": 431,
+  "title": "Percentage Change",
+  "purpose": "Increase or decrease between two values",
+  "listing": false,
+  "options": [
+   "Percentage increase",
+   "Percentage decrease",
+   "Growth/delta between two values"
+  ]
+ },
+ {
+  "id": 400,
+  "tool": 441,
+  "title": "Ratio Calculator",
+  "purpose": "Simplify ratios and solve a : b = c : x",
+  "listing": false,
+  "options": [
+   "Simplify ratios",
+   "Solve a : b = c : x",
+   "Scaling/proportion use"
+  ]
+ },
+ {
+  "id": 401,
+  "tool": 403,
+  "title": "Compound Interest",
+  "purpose": "Growth with contributions, year by year",
+  "listing": false,
+  "options": [
+   "Starting amount, annual interest rate, years (up to 100)",
+   "Monthly contributions",
+   "Compounding: yearly, quarterly, monthly or daily",
+   "Final balance, total contributed, interest earned, growth multiple",
+   "Stacked chart",
+   "Year-by-year table of balance, contributions and interest",
+   "Defaults: 10,000 start, 7% a year, 20 years, 200 a month, monthly compounding",
+   "Copy result"
+  ]
+ },
+ {
+  "id": 402,
+  "tool": 401,
+  "title": "CAGR Calculator",
+  "purpose": "Compound annual growth rate between two values",
+  "listing": false,
+  "options": [
+   "CAGR between two values",
+   "Annual growth/return rate"
+  ]
+ },
+ {
+  "id": 403,
+  "tool": 424,
+  "title": "Loan Calculator",
+  "purpose": "Monthly payment, total interest and amortization",
+  "listing": false,
+  "options": [
+   "Monthly payment",
+   "Total interest",
+   "Amortization schedule"
+  ]
+ },
+ {
+  "id": 404,
+  "tool": 413,
+  "title": "EMI Calculator",
+  "purpose": "Equated monthly installment for any loan",
+  "listing": false,
+  "options": [
+   "EMI for any loan",
+   "Home loan and car loan use"
+  ]
+ },
+ {
+  "id": 405,
+  "tool": 409,
+  "title": "Discount Calculator",
+  "purpose": "Sale price, savings and stacked discounts",
+  "listing": false,
+  "options": [
+   "Sale price",
+   "Savings amount",
+   "Stacked discounts",
+   "Percent-off/coupon use"
+  ]
+ },
+ {
+  "id": 406,
+  "tool": 459,
+  "title": "Tip Calculator",
+  "purpose": "Tip and split the bill",
+  "listing": false,
+  "options": [
+   "Tip/gratuity calculation",
+   "Split bill between people"
+  ]
+ },
+ {
+  "id": 407,
+  "tool": 457,
+  "title": "Time Calculator",
+  "purpose": "Add and subtract hours, minutes and seconds",
+  "listing": false,
+  "options": [
+   "Add time durations",
+   "Subtract time durations",
+   "Hours, minutes and seconds"
+  ]
+ },
+ {
+  "id": 408,
+  "tool": 407,
+  "title": "Date Difference",
+  "purpose": "Days, weeks and business days between dates",
+  "listing": false,
+  "options": [
+   "Days between dates",
+   "Weeks between dates",
+   "Business days between dates"
+  ]
+ },
+ {
+  "id": 409,
+  "tool": 458,
+  "title": "Time Zone Converter",
+  "purpose": "Compare a moment across time zones",
+  "listing": false,
+  "options": [
+   "Compare a moment across time zones",
+   "UTC conversion",
+   "World clock / meeting planner use"
+  ]
+ },
+ {
+  "id": 410,
+  "tool": 443,
+  "title": "Resolution Calculator",
+  "purpose": "Megapixels, aspect ratio and pixel density",
+  "listing": false,
+  "options": [
+   "Megapixels",
+   "Aspect ratio",
+   "Pixel density / PPI / screen density",
+   "4K and 1080p resolutions"
+  ]
+ },
+ {
+  "id": 411,
+  "tool": 450,
+  "title": "Scientific Calculator",
+  "purpose": "Trigonometry, logs, powers, factorials and history",
+  "listing": false,
+  "options": [
+   "Trigonometry (sin, cos, tan)",
+   "Logarithms",
+   "Powers",
+   "Factorials",
+   "Expression entry",
+   "History"
+  ]
+ },
+ {
+  "id": 412,
+  "tool": 451,
+  "title": "Simple Interest",
+  "purpose": "Interest on a principal without compounding",
+  "listing": false,
+  "options": [
+   "Simple (non-compounding) interest",
+   "Principal-based calculation",
+   "Interest without compounding"
+  ]
+ },
+ {
+  "id": 413,
+  "tool": 452,
+  "title": "SIP Calculator",
+  "purpose": "Future value of a monthly investment plan",
+  "listing": false,
+  "options": [
+   "Monthly systematic investment (SIP)",
+   "Future value estimate",
+   "Mutual fund use"
+  ]
+ },
+ {
+  "id": 414,
+  "tool": 421,
+  "title": "Inflation Calculator",
+  "purpose": "Future cost and purchasing power over time",
+  "listing": false,
+  "options": [
+   "Future cost under inflation",
+   "Purchasing power over time",
+   "CPI framing"
+  ]
+ },
+ {
+  "id": 415,
+  "tool": 448,
+  "title": "Savings Goal Calculator",
+  "purpose": "How long until you reach a savings target",
+  "listing": false,
+  "options": [
+   "Time/months to reach a savings target"
+  ]
+ },
+ {
+  "id": 416,
+  "tool": 446,
+  "title": "Rule of 72",
+  "purpose": "Years for an investment to double",
+  "listing": false,
+  "options": [
+   "Doubling time estimate",
+   "Double-money calculation"
+  ]
+ },
+ {
+  "id": 417,
+  "tool": 462,
+  "title": "Unit Price Comparison",
+  "purpose": "Which pack is better value per gram, ml or piece",
+  "listing": false,
+  "options": [
+   "Price per gram",
+   "Price per ml",
+   "Price per piece",
+   "Best-value pack comparison"
+  ]
+ },
+ {
+  "id": 418,
+  "tool": 464,
+  "title": "VAT / GST / Sales Tax",
+  "purpose": "Add or remove tax from a price",
+  "listing": false,
+  "options": [
+   "Add tax to a price",
+   "Remove tax from an inclusive price",
+   "VAT, GST and sales tax",
+   "VAT handling",
+   "GST handling",
+   "Sales tax handling",
+   "Remove tax from a price"
+  ]
+ },
+ {
+  "id": 419,
+  "tool": 397,
+  "title": "Average Calculator",
+  "purpose": "Mean, sum and count of a list of numbers",
+  "listing": false,
+  "options": [
+   "Mean/average",
+   "Sum",
+   "Count"
+  ]
+ },
+ {
+  "id": 420,
+  "tool": 468,
+  "title": "Weighted Average",
+  "purpose": "Average where each value has a weight",
+  "listing": false,
+  "options": [
+   "Weighted mean",
+   "GPA/grade use"
+  ]
+ },
+ {
+  "id": 421,
+  "tool": 433,
+  "title": "Prime Number Checker",
+  "purpose": "Is it prime? Prime factorization and the next prime",
+  "listing": false,
+  "options": [
+   "Primality test",
+   "Prime factorization / factors",
+   "Next prime"
+  ]
+ },
+ {
+  "id": 422,
+  "tool": 418,
+  "title": "GCD & LCM Calculator",
+  "purpose": "Greatest common divisor and least common multiple",
+  "listing": false,
+  "options": [
+   "GCD / HCF",
+   "LCM"
+  ]
+ },
+ {
+  "id": 423,
+  "tool": 415,
+  "title": "Factorial Calculator",
+  "purpose": "Exact n! for large numbers",
+  "listing": false,
+  "options": [
+   "Exact n!",
+   "Large-number factorials",
+   "Permutations use"
+  ]
+ },
+ {
+  "id": 424,
+  "tool": 414,
+  "title": "Exponent & Root Calculator",
+  "purpose": "Powers and nth roots",
+  "listing": false,
+  "options": [
+   "Powers/exponents",
+   "Nth roots",
+   "Square"
+  ]
+ },
+ {
+  "id": 425,
+  "tool": 425,
+  "title": "Logarithm Calculator",
+  "purpose": "Log in any base, ln and log base 2",
+  "listing": false,
+  "options": [
+   "Log in any base",
+   "Natural log (ln)",
+   "Log base 2 (log2)"
+  ]
+ },
+ {
+  "id": 426,
+  "tool": 427,
+  "title": "Modulo Calculator",
+  "purpose": "Modulo vs. remainder, and the integer quotient",
+  "listing": false,
+  "options": [
+   "Modulo (mod)",
+   "Remainder comparison",
+   "Integer quotient"
+  ]
+ },
+ {
+  "id": 427,
+  "tool": 436,
+  "title": "Quadratic Equation Solver",
+  "purpose": "Real and complex roots of ax squared + bx + c",
+  "listing": false,
+  "options": [
+   "Real roots",
+   "Complex roots",
+   "Discriminant"
+  ]
+ },
+ {
+  "id": 428,
+  "tool": 416,
+  "title": "Fraction Calculator",
+  "purpose": "Add, subtract, multiply and divide fractions",
+  "listing": false,
+  "options": [
+   "Add fractions",
+   "Subtract fractions",
+   "Multiply fractions",
+   "Divide fractions",
+   "Mixed numbers",
+   "Simplify"
+  ]
+ },
+ {
+  "id": 429,
+  "tool": 454,
+  "title": "Split Bill Calculator",
+  "purpose": "Split a bill and tip between people",
+  "listing": false,
+  "options": [
+   "Split bill between people",
+   "Include tip in the split",
+   "Per-person amount"
+  ]
+ },
+ {
+  "id": 430,
+  "tool": 434,
+  "title": "Proportion Calculator",
+  "purpose": "Solve a : b = c : x and simplify ratios",
+  "listing": true,
+  "options": [
+   "Solve a : b = c : x",
+   "Simplify ratios"
+  ]
+ },
+ {
+  "id": 431,
+  "tool": 428,
+  "title": "Mortgage Calculator",
+  "purpose": "Work out a home loan's monthly payment, overall interest and repayment schedule",
+  "listing": true,
+  "options": [
+   "Monthly payment estimate",
+   "Total interest over the loan",
+   "Amortization schedule",
+   "Monthly payment",
+   "Total interest",
+   "Amortisation"
+  ]
+ },
+ {
+  "id": 432,
+  "tool": 472,
+  "title": "World Clock",
+  "purpose": "See the current time in cities and time zones around the world",
+  "listing": true,
+  "options": [
+   "Current times for multiple cities",
+   "Comparison across time zones"
+  ]
+ },
+ {
+  "id": 433,
+  "tool": 435,
+  "title": "QR Code Generator",
+  "purpose": "Create QR codes for links, text, Wi-Fi, contacts and more, as PNG or SVG",
+  "listing": true,
+  "options": [
+   "Link QR codes",
+   "Plain-text QR codes",
+   "Wi-Fi QR codes",
+   "Contact QR codes",
+   "PNG output",
+   "SVG output",
+   "Link, text, Wi-Fi and contact QR content"
+  ]
+ },
+ {
+  "id": 434,
+  "tool": 470,
+  "title": "Wi-Fi QR Code",
+  "purpose": "Let visitors join a Wi-Fi network by scanning a code",
+  "listing": true,
+  "options": [
+   "Scannable Wi-Fi joining code"
+  ]
+ },
+ {
+  "id": 435,
+  "tool": 404,
+  "title": "Contact QR Code (vCard)",
+  "purpose": "Turn contact details into a scannable business card",
+  "listing": true,
+  "options": [
+   "vCard contact encoding",
+   "Scannable business-card format",
+   "vCard contact QR code",
+   "Scannable business card"
+  ]
+ },
+ {
+  "id": 436,
+  "tool": 420,
+  "title": "Image QR Code Scanner",
+  "purpose": "Read QR codes from pictures, screenshots or a camera",
+  "listing": true,
+  "options": [
+   "Decode QR codes from images",
+   "Decode QR codes from screenshots",
+   "Camera scanning"
+  ]
+ },
+ {
+  "id": 437,
+  "tool": 398,
+  "title": "Barcode Generator",
+  "purpose": "Generate barcodes in five common symbologies",
+  "listing": false,
+  "options": [
+   "Code 128",
+   "EAN-13",
+   "UPC-A",
+   "EAN-8",
+   "Code 39",
+   "Instant result preview",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 438,
+  "tool": 411,
+  "title": "EAN-13 Barcode",
+  "purpose": "Make retail EAN-13 barcodes with the check digit worked out for you",
+  "listing": false,
+  "options": [
+   "EAN-13 retail barcode generation",
+   "Automatic check-digit calculation",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 439,
+  "tool": 463,
+  "title": "UPC-A Barcode",
+  "purpose": "Make UPC-A barcodes of the kind used in US and Canadian retail",
+  "listing": false,
+  "options": [
+   "UPC-A retail barcode generation",
+   "Instant result preview",
+   "Copy or download where available"
+  ]
+ },
+ {
+  "id": 440,
+  "tool": 466,
+  "title": "Week Number",
+  "purpose": "Find a date's ISO week, its day within the year, and the week's date span",
+  "listing": false,
+  "options": [
+   "ISO week number",
+   "Day-of-year number",
+   "Week date ranges",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 441,
+  "tool": 422,
+  "title": "ISO 8601 Formatter",
+  "purpose": "Express one date in ISO 8601, RFC 2822, Unix and further formats",
+  "listing": false,
+  "options": [
+   "ISO 8601 formatting",
+   "RFC 2822 formatting",
+   "Unix timestamp representation",
+   "Additional date formats",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 442,
+  "tool": 442,
+  "title": "Relative Time",
+  "purpose": "Describe any date as a human phrase such as a few days ago or in a couple of hours",
+  "listing": false,
+  "options": [
+   "Past relative phrases",
+   "Future relative phrases",
+   "Works for any supplied date",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 443,
+  "tool": 405,
+  "title": "Countdown",
+  "purpose": "Watch a live countdown to a future date, or the time elapsed since a past one",
+  "listing": false,
+  "options": [
+   "Live updating countdown",
+   "Time-since mode for past dates",
+   "Any target date"
+  ]
+ },
+ {
+  "id": 444,
+  "tool": 410,
+  "title": "Duration Calculator",
+  "purpose": "Add lengths of time written in mixed styles and express the total in ISO 8601",
+  "listing": false,
+  "options": [
+   "Add multiple durations",
+   "Accepts shorthand such as 1h 30m",
+   "Accepts colon notation such as 2:20:00",
+   "ISO 8601 duration conversion"
+  ]
+ },
+ {
+  "id": 445,
+  "tool": 471,
+  "title": "Working Days Calculator",
+  "purpose": "Count business days between two dates, leaving out weekends and holidays",
+  "listing": false,
+  "options": [
+   "Business-day counting",
+   "Weekends excluded",
+   "Holidays excluded",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 446,
+  "tool": 393,
+  "title": "Add / Subtract Days",
+  "purpose": "Find the date a given number of days before or after another date",
+  "listing": false,
+  "options": [
+   "Add days to a date",
+   "Subtract days from a date",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 447,
+  "tool": 439,
+  "title": "Random Number Generator",
+  "purpose": "Draw secure random numbers from any range, optionally unique or sorted",
+  "listing": false,
+  "options": [
+   "Any numeric range",
+   "Secure randomness",
+   "Unique (no-repeat) draws",
+   "Sorted output option"
+  ]
+ },
+ {
+  "id": 448,
+  "tool": 437,
+  "title": "Random Color Generator",
+  "purpose": "Generate random colours with their HEX, RGB and HSL values",
+  "listing": true,
+  "options": [
+   "Random colour generation",
+   "HEX values",
+   "RGB values",
+   "HSL values"
+  ]
+ },
+ {
+  "id": 449,
+  "tool": 438,
+  "title": "Random Name Generator",
+  "purpose": "Invent made-up names and usernames for testing",
+  "listing": false,
+  "options": [
+   "Made-up personal names",
+   "Generated usernames",
+   "Aimed at testing and placeholder data"
+  ]
+ },
+ {
+  "id": 450,
+  "tool": 440,
+  "title": "Random Picker",
+  "purpose": "Choose winners from a list, or shuffle the whole list fairly",
+  "listing": false,
+  "options": [
+   "Random winner selection",
+   "List shuffling",
+   "Fair random choice"
+  ]
+ },
+ {
+  "id": 451,
+  "tool": 408,
+  "title": "Dice Roller & Coin Flip",
+  "purpose": "Roll dice from d4 up to d100, or flip a coin",
+  "listing": false,
+  "options": [
+   "Dice from d4 to d100",
+   "Coin flip",
+   "Instant results"
+  ]
+ },
+ {
+  "id": 452,
+  "tool": 445,
+  "title": "Roman Numeral Converter",
+  "purpose": "Convert between ordinary numbers and Roman numerals for values 1 to 3999",
+  "listing": false,
+  "options": [
+   "Number to Roman numerals",
+   "Roman numerals to number",
+   "Range 1-3999"
+  ]
+ },
+ {
+  "id": 453,
+  "tool": 429,
+  "title": "Number to Words",
+  "purpose": "Spell a number out in English words",
+  "listing": false,
+  "options": [
+   "Numbers written in English words",
+   "Ordinal forms listed among its uses",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 454,
+  "tool": 395,
+  "title": "Amount in Words (Cheque Writer)",
+  "purpose": "Write money amounts in words for cheques and invoices",
+  "listing": false,
+  "options": [
+   "Money amounts in words",
+   "Cheque wording",
+   "Invoice amount wording",
+   "Dollars in words among its listed uses",
+   "Use on cheques",
+   "Use on invoices"
+  ]
+ },
+ {
+  "id": 455,
+  "tool": 455,
+  "title": "Stopwatch",
+  "purpose": "A precise stopwatch that records lap times",
+  "listing": false,
+  "options": [
+   "Precise elapsed timing",
+   "Lap time recording"
+  ]
+ },
+ {
+  "id": 456,
+  "tool": 405,
+  "title": "Countdown Timer",
+  "purpose": "A minutes-and-seconds timer that sounds an alarm at zero",
+  "listing": false,
+  "options": [
+   "Minutes-and-seconds duration setting",
+   "Audible alarm on completion"
+  ]
+ },
+ {
+  "id": 457,
+  "tool": 432,
+  "title": "Pomodoro Timer",
+  "purpose": "Run focus and break rounds in the 25/5/15 pattern, with sound",
+  "listing": false,
+  "options": [
+   "25-minute focus rounds",
+   "5-minute short breaks",
+   "15-minute long breaks",
+   "Sound signals"
+  ]
+ },
+ {
+  "id": 458,
+  "tool": 399,
+  "title": "BMI Calculator",
+  "purpose": "Compute body mass index and the healthy weight range for a height",
+  "listing": false,
+  "options": [
+   "Body mass index calculation",
+   "Healthy weight range for your height",
+   "Instant result preview"
+  ]
+ },
+ {
+  "id": 459,
+  "tool": 402,
+  "title": "Calorie Calculator (TDEE)",
+  "purpose": "Estimate daily calories needed to maintain, lose or gain weight",
+  "listing": false,
+  "options": [
+   "Maintenance calorie estimate",
+   "Weight-loss calorie target",
+   "Weight-gain calorie target",
+   "BMR / Mifflin method among its listed topics"
+  ]
+ },
+ {
+  "id": 460,
+  "tool": 394,
+  "title": "Age Calculator",
+  "purpose": "Get an exact age in years, months and days, plus the next birthday",
+  "listing": false,
+  "options": [
+   "Age in years, months and days",
+   "Next birthday date",
+   "Age in days among its listed uses"
+  ]
+ },
+ {
+  "id": 461,
+  "tool": 417,
+  "title": "Fuel Cost Calculator",
+  "purpose": "Estimate a trip's fuel bill from distance, economy and fuel price",
+  "listing": false,
+  "options": [
+   "Trip fuel cost estimate",
+   "Uses distance, fuel economy and price",
+   "MPG and petrol cost among its listed uses"
+  ]
+ },
+ {
+  "id": 462,
+  "tool": 412,
+  "title": "Electricity Cost Calculator",
+  "purpose": "Work out what running a device costs per day, month and year",
+  "listing": false,
+  "options": [
+   "Daily running cost",
+   "Monthly running cost",
+   "Yearly running cost",
+   "kWh and wattage based"
+  ]
+ },
+ {
+  "id": 463,
+  "tool": 447,
+  "title": "Running Pace Calculator",
+  "purpose": "Convert between running pace and speed, with race-time predictions",
+  "listing": false,
+  "options": [
+   "Pace calculation",
+   "Speed conversion",
+   "Race-time predictions",
+   "Minutes-per-km, marathon and 5K among its listed uses"
+  ]
+ },
+ {
+  "id": 464,
+  "tool": 460,
+  "title": "Tone Generator",
+  "purpose": "Generate sine, square, sawtooth and triangle tones at any frequency",
+  "listing": false,
+  "options": [
+   "Sine wave",
+   "Square wave",
+   "Sawtooth wave",
+   "Triangle wave",
+   "Choice of frequency",
+   "Sine wave tones",
+   "Square wave tones",
+   "Sawtooth tones",
+   "Triangle tones",
+   "Any frequency"
+  ]
+ },
+ {
+  "id": 465,
+  "tool": 469,
+  "title": "White / Pink / Brown Noise",
+  "purpose": "Generate white, pink or brown noise for focus, sleep or acoustic testing",
+  "listing": false,
+  "options": [
+   "White noise",
+   "Pink noise",
+   "Brown noise",
+   "Focus, sleep and acoustic-testing uses"
+  ]
+ },
+ {
+  "id": 466,
+  "tool": 426,
+  "title": "Metronome",
+  "purpose": "An accurate metronome with accented beats, from 30 to 260 BPM",
+  "listing": false,
+  "options": [
+   "Tempo range 30-260 BPM",
+   "Accented clicks",
+   "Click-track style practice aid",
+   "Tempo from 30 to 260 BPM"
+  ]
+ },
+ {
+  "id": 467,
+  "tool": 419,
+  "title": "Hourly Annual Salary",
+  "purpose": "Convert pay between hourly, weekly, monthly and yearly amounts",
+  "listing": false,
+  "options": [
+   "Hourly pay conversion",
+   "Weekly pay conversion",
+   "Monthly pay conversion",
+   "Yearly pay conversion"
+  ]
+ },
+ {
+  "id": 468,
+  "tool": 444,
+  "title": "ROI Calculator",
+  "purpose": "Calculate return on investment, including the annualized figure",
+  "listing": false,
+  "options": [
+   "Return on investment percentage",
+   "Annualized return",
+   "Profit-oriented result",
+   "Return on investment",
+   "Annualised return"
+  ]
+ },
+ {
+  "id": 469,
+  "tool": 483,
+  "title": "Invoice Generator",
+  "purpose": "Build professional invoices with items, tax and discounts, saved as PDF",
+  "listing": true,
+  "options": [
+   "Line items",
+   "Tax",
+   "Discounts",
+   "PDF saving"
+  ]
+ },
+ {
+  "id": 470,
+  "tool": 490,
+  "title": "Receipt Generator",
+  "purpose": "Create payment receipts as printable PDFs",
+  "listing": true,
+  "options": [
+   "Payment receipts",
+   "Printable PDF output"
+  ]
+ },
+ {
+  "id": 471,
+  "tool": 489,
+  "title": "Quote / Estimate Generator",
+  "purpose": "Prepare price quotes that carry a validity date",
+  "listing": true,
+  "options": [
+   "Price quotes / estimates",
+   "Validity dates"
+  ]
+ },
+ {
+  "id": 472,
+  "tool": 493,
+  "title": "Simple Bill Generator",
+  "purpose": "Make a quick customer bill",
+  "listing": true,
+  "options": [
+   "Quick customer bill"
+  ]
+ },
+ {
+  "id": 473,
+  "tool": 480,
+  "title": "Expense Report",
+  "purpose": "List expenses item by item for reimbursement",
+  "listing": true,
+  "options": [
+   "Itemised expenses",
+   "Reimbursement use"
+  ]
+ },
+ {
+  "id": 474,
+  "tool": 485,
+  "title": "Packing Slip",
+  "purpose": "Document shipment contents with no prices shown",
+  "listing": true,
+  "options": [
+   "Shipment contents",
+   "Prices omitted"
+  ]
+ },
+ {
+  "id": 475,
+  "tool": 486,
+  "title": "Profit Margin Calculator",
+  "purpose": "Work out margin, markup and profit from cost and price",
+  "listing": true,
+  "options": [
+   "Margin from cost and price",
+   "Markup from cost and price",
+   "Profit from cost and price"
+  ]
+ },
+ {
+  "id": 476,
+  "tool": 484,
+  "title": "Markup Calculator",
+  "purpose": "Find a selling price from cost plus markup",
+  "listing": true,
+  "options": [
+   "Selling price from cost and markup"
+  ]
+ },
+ {
+  "id": 477,
+  "tool": 473,
+  "title": "Break-even Calculator",
+  "purpose": "Find the units and revenue needed to cover costs",
+  "listing": true,
+  "options": [
+   "Break-even units",
+   "Break-even revenue"
+  ]
+ },
+ {
+  "id": 478,
+  "tool": 491,
+  "title": "Revenue Calculator",
+  "purpose": "See current revenue and project it with monthly growth",
+  "listing": true,
+  "options": [
+   "Current revenue",
+   "Projection with monthly growth"
+  ]
+ },
+ {
+  "id": 479,
+  "tool": 474,
+  "title": "Commission Calculator",
+  "purpose": "Calculate sales commission and overall earnings",
+  "listing": true,
+  "options": [
+   "Sales commission",
+   "Total earnings"
+  ]
+ },
+ {
+  "id": 480,
+  "tool": 492,
+  "title": "ROAS Calculator",
+  "purpose": "Measure the return generated by advertising spend",
+  "listing": true,
+  "options": [
+   "Return on ad spend"
+  ]
+ },
+ {
+  "id": 481,
+  "tool": 475,
+  "title": "Conversion Rate Calculator",
+  "purpose": "Express conversions as a proportion of visitors",
+  "listing": true,
+  "options": [
+   "Conversions relative to visitors"
+  ]
+ },
+ {
+  "id": 482,
+  "tool": 479,
+  "title": "CTR Calculator",
+  "purpose": "Work out click-through rate from impressions and clicks",
+  "listing": true,
+  "options": [
+   "Click-through rate from impressions",
+   "Click-through rate from clicks"
+  ]
+ },
+ {
+  "id": 483,
+  "tool": 477,
+  "title": "CPM Calculator",
+  "purpose": "Find the cost of one thousand ad impressions",
+  "listing": true,
+  "options": [
+   "Cost per thousand impressions"
+  ]
+ },
+ {
+  "id": 484,
+  "tool": 476,
+  "title": "CPC Calculator",
+  "purpose": "Find the cost paid for each ad click",
+  "listing": true,
+  "options": [
+   "Cost per click"
+  ]
+ },
+ {
+  "id": 485,
+  "tool": 494,
+  "title": "Timesheet to Invoice",
+  "purpose": "Turn logged hours multiplied by a rate into an invoice",
+  "listing": true,
+  "options": [
+   "Hours multiplied by rate",
+   "Invoice output"
+  ]
+ },
+ {
+  "id": 486,
+  "tool": 488,
+  "title": "Purchase Order Generator",
+  "purpose": "Create purchase orders to send to suppliers",
+  "listing": true,
+  "options": [
+   "Purchase orders for suppliers"
+  ]
+ },
+ {
+  "id": 487,
+  "tool": 487,
+  "title": "Proforma Invoice",
+  "purpose": "Make a preliminary invoice for quotations and customs",
+  "listing": true,
+  "options": [
+   "Preliminary invoice",
+   "Use for quotes",
+   "Use for customs"
+  ]
+ },
+ {
+  "id": 488,
+  "tool": 478,
+  "title": "Credit Note",
+  "purpose": "Issue credit notes for refunds and correcting invoices",
+  "listing": true,
+  "options": [
+   "Credit notes for refunds",
+   "Credit notes for invoice corrections"
+  ]
+ },
+ {
+  "id": 489,
+  "tool": 481,
+  "title": "Freelance Rate Calculator",
+  "purpose": "Derive hourly and day rates from an income goal, costs and tax",
+  "listing": true,
+  "options": [
+   "Hourly rate from income goal, costs and tax",
+   "Day rate from income goal, costs and tax"
+  ]
+ },
+ {
+  "id": 490,
+  "tool": 91,
+  "title": "Image Signature Extractor",
+  "purpose": "Extract a handwritten signature from paper as a transparent PNG",
+  "listing": true,
+  "options": [
+   "Handwritten signature extraction",
+   "Transparent PNG output"
+  ]
+ },
+ {
+  "id": 491,
+  "tool": 504,
+  "title": "Social Image Maker",
+  "purpose": "Create post images for different platforms from a photo, background and headline",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 492,
+  "tool": 505,
+  "title": "Social Image Resizer",
+  "purpose": "Fit a photo to a platform size while respecting safe areas",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 493,
+  "tool": 497,
+  "title": "Instagram Post (1080x1080)",
+  "purpose": "Square Instagram posts at 1080×1080",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 494,
+  "tool": 498,
+  "title": "Instagram Story (1080x1920)",
+  "purpose": "Vertical 1080×1920 images for Stories and Reels covers, with safe areas",
+  "listing": false,
+  "options": [
+   "Fixed 1080×1920 (9:16) canvas",
+   "Safe areas for Stories and Reels covers",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 495,
+  "tool": 508,
+  "title": "X / Twitter Post Image (1600x900)",
+  "purpose": "1600×900 in-feed images for X/Twitter that avoid cropping",
+  "listing": false,
+  "options": [
+   "Fixed 1600×900 canvas",
+   "Sized to avoid in-feed cropping",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 496,
+  "tool": 507,
+  "title": "X / Twitter Header (1500x500)",
+  "purpose": "1500×500 X/Twitter profile header with an avatar-overlap guide",
+  "listing": false,
+  "options": [
+   "Fixed 1500×500 canvas",
+   "Avatar-overlap guide",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 497,
+  "tool": 501,
+  "title": "LinkedIn Post (1200x627)",
+  "purpose": "1200×627 images for LinkedIn feed posts and article covers",
+  "listing": false,
+  "options": [
+   "Fixed 1200×627 canvas",
+   "For feed images and article covers",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 498,
+  "tool": 500,
+  "title": "LinkedIn Banner (1584x396)",
+  "purpose": "1584×396 LinkedIn profile background banner",
+  "listing": false,
+  "options": [
+   "Fixed 1584×396 canvas",
+   "Profile background banner size",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 499,
+  "tool": 510,
+  "title": "YouTube Thumbnail (1280x720)",
+  "purpose": "1280×720 YouTube thumbnails with large, readable text",
+  "listing": false,
+  "options": [
+   "Fixed 1280×720 canvas",
+   "Bold thumbnail layout with big readable text",
+   "Drop an image onto the page or click to choose one",
+   "Adjustable options with an instantly updating preview",
+   "Download the finished image",
+   "Runs locally in the browser with no upload, account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 500,
+  "tool": 509,
+  "title": "YouTube Banner (2560x1440)",
+  "purpose": "Channel art at 2560×1440 with the TV, desktop and mobile safe area",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 501,
+  "tool": 502,
+  "title": "Profile Picture Maker",
+  "purpose": "Square or round avatars made from any photo",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 502,
+  "tool": 503,
+  "title": "Social Character Counter",
+  "purpose": "Live character limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS",
+  "listing": false,
+  "options": [
+   "Live limits for X, Instagram, LinkedIn, TikTok and YouTube",
+   "Also covers SEO and SMS limits",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 503,
+  "tool": 495,
+  "title": "Caption Formatter",
+  "purpose": "Instagram-safe line breaks and tidied hashtags for captions",
+  "listing": false,
+  "options": [
+   "Instagram-safe line breaks",
+   "Tidies hashtags in the caption",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 504,
+  "tool": 499,
+  "title": "Line Break Formatter",
+  "purpose": "Keep blank lines between paragraphs in Instagram and LinkedIn posts",
+  "listing": false,
+  "options": [
+   "Keeps blank lines in Instagram posts",
+   "Keeps blank lines in LinkedIn posts",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 505,
+  "tool": 496,
+  "title": "Hashtag Formatter",
+  "purpose": "Turn words into clean, unique #CamelCase hashtags",
+  "listing": true,
+  "options": []
+ },
+ {
+  "id": 506,
+  "tool": 506,
+  "title": "Thread Splitter",
+  "purpose": "Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
+  "listing": false,
+  "options": [
+   "Splits long text into numbered posts",
+   "Targets X, Threads, Bluesky and Mastodon",
+   "Results update as you type",
+   "Copy the result, or download it where available",
+   "Runs locally in the browser; entered text is not sent to a server",
+   "Free with no account, watermark or daily limit"
+  ]
+ },
+ {
+  "id": 507,
+  "tool": 514,
+  "title": "Password Generator",
+  "purpose": "Creates strong random passwords and estimates their entropy.",
+  "listing": true,
+  "options": [
+   "Strong random password generation",
+   "Entropy estimate"
+  ]
+ },
+ {
+  "id": 508,
+  "tool": 513,
+  "title": "Passphrase Generator",
+  "purpose": "Creates memorable passphrases made of several words.",
+  "listing": true,
+  "options": [
+   "Multi-word passphrase generation",
+   "Memorable word-based format"
+  ]
+ },
+ {
+  "id": 509,
+  "tool": 50,
+  "title": "Image EXIF Viewer",
+  "purpose": "Shows what information a photo reveals in its EXIF data.",
+  "listing": true,
+  "options": [
+   "EXIF inspection for photos"
+  ]
+ },
+ {
+  "id": 510,
+  "tool": 50,
+  "title": "Image EXIF Remover",
+  "purpose": "Removes location and camera data from photos.",
+  "listing": true,
+  "options": [
+   "Remove location data",
+   "Remove camera data"
+  ]
+ },
+ {
+  "id": 511,
+  "tool": 518,
+  "title": "Token Inspector",
+  "purpose": "Checks a JWT's claims and expiry before use.",
+  "listing": true,
+  "options": [
+   "JWT claims inspection",
+   "JWT expiry check"
+  ]
+ },
+ {
+  "id": 512,
+  "tool": 517,
+  "title": "Random Hex Generator",
+  "purpose": "Creates secure random hexadecimal strings.",
+  "listing": false,
+  "options": [
+   "Secure random hexadecimal output",
+   "Result updates instantly",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 513,
+  "tool": 516,
+  "title": "Random Base64 / Key Generator",
+  "purpose": "Creates secure random bytes shown as hex, Base64 and Base64URL.",
+  "listing": false,
+  "options": [
+   "Secure random bytes",
+   "Hex encoding",
+   "Base64 encoding",
+   "Base64URL encoding",
+   "Copy result",
+   "Download where available"
+  ]
+ },
+ {
+  "id": 514,
+  "tool": 515,
+  "title": "PIN Generator",
+  "purpose": "Creates random numeric PINs.",
+  "listing": true,
+  "options": [
+   "Random numeric PIN generation"
+  ]
+ },
+ {
+  "id": 515,
+  "tool": 520,
+  "title": "Audio Inspector",
+  "purpose": "Inspect an audio file's format, timing, sampling, tags and waveform",
+  "listing": true,
+  "options": [
+   "Show audio format",
+   "Show duration",
+   "Show sample rate",
+   "Show tags",
+   "Show waveform"
+  ]
+ },
+ {
+  "id": 516,
+  "tool": 552,
+  "title": "Waveform Viewer",
+  "purpose": "Draw a waveform picture from an audio file",
+  "listing": true,
+  "options": [
+   "Render an audio waveform as an image"
+  ]
+ },
+ {
+  "id": 517,
+  "tool": 524,
+  "title": "Audio Trimmer",
+  "purpose": "Cut out part of an audio file and save it as WAV",
+  "listing": true,
+  "options": [
+   "Cut a selected audio section",
+   "Save the cut as WAV"
+  ]
+ },
+ {
+  "id": 518,
+  "tool": 548,
+  "title": "Video Metadata",
+  "purpose": "Check a video's duration and resolution with a frame preview",
+  "listing": true,
+  "options": [
+   "Show duration",
+   "Show resolution",
+   "Preview a frame"
+  ]
+ },
+ {
+  "id": 519,
+  "tool": 547,
+  "title": "Video Frame Extractor",
+  "purpose": "Save video frames at chosen times or intervals as images",
+  "listing": true,
+  "options": [
+   "Extract a frame at a chosen time",
+   "Extract frames at an interval",
+   "Save frames as images"
+  ]
+ },
+ {
+  "id": 520,
+  "tool": 549,
+  "title": "Video Thumbnails",
+  "purpose": "Make a grid of evenly spaced thumbnails from a video",
+  "listing": true,
+  "options": [
+   "Evenly spaced thumbnails",
+   "Thumbnails arranged as a grid"
+  ]
+ },
+ {
+  "id": 521,
+  "tool": 550,
+  "title": "Video to GIF",
+  "purpose": "Convert a short video clip into an animated GIF",
+  "listing": true,
+  "options": [
+   "Convert a short clip to an animated GIF"
+  ]
+ },
+ {
+  "id": 522,
+  "tool": 522,
+  "title": "Audio Spectrogram",
+  "purpose": "Visualise audio frequencies over time and find the dominant pitch",
+  "listing": false,
+  "options": [
+   "Frequency-over-time spectrogram view",
+   "Dominant pitch detection",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 523,
+  "tool": 533,
+  "title": "Extract Audio from Video",
+  "purpose": "Save a video's soundtrack as WAV, with optional trim and fade",
+  "listing": false,
+  "options": [
+   "Extract a video soundtrack",
+   "Optional trimming",
+   "Optional fade",
+   "Export as WAV",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 524,
+  "tool": 527,
+  "title": "Change Audio Volume",
+  "purpose": "Make audio louder or quieter, with fades",
+  "listing": false,
+  "options": [
+   "Increase volume",
+   "Decrease volume",
+   "Apply fades",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 525,
+  "tool": 519,
+  "title": "Audio Fade In / Out",
+  "purpose": "Add smooth fade-in and fade-out to an audio clip",
+  "listing": false,
+  "options": [
+   "Fade in",
+   "Fade out",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 526,
+  "tool": 545,
+  "title": "Trim Video",
+  "purpose": "Cut the start and end off a video, with optional crop, rotation, speed and size changes",
+  "listing": false,
+  "options": [
+   "Start and end points adjustable to a twentieth of a second",
+   "Crop to 1:1, 9:16, 4:5, 16:9 or 4:3, with frame positioning for vertical crops",
+   "Rotate and flip",
+   "Speed from 0.25x to 4x",
+   "Remove the sound",
+   "Output size from 20% to 100%",
+   "High, Medium or Small quality",
+   "24, 30 or 60 fps",
+   "WebM or MP4 output depending on browser recording support"
+  ]
+ },
+ {
+  "id": 527,
+  "tool": 531,
+  "title": "Crop Video",
+  "purpose": "Crop a video to common aspect ratios",
+  "listing": true,
+  "options": [
+   "Crop to 1:1",
+   "Crop to 9:16",
+   "Crop to 4:5",
+   "Crop to 16:9"
+  ]
+ },
+ {
+  "id": 528,
+  "tool": 530,
+  "title": "Compress Video",
+  "purpose": "Shrink a video by lowering its resolution and bitrate",
+  "listing": false,
+  "options": [
+   "Lower resolution",
+   "Lower bitrate",
+   "Real-time browser re-encoding",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 529,
+  "tool": 540,
+  "title": "Resize Video",
+  "purpose": "Scale a video down to a chosen size",
+  "listing": false,
+  "options": [
+   "Scale video down to a chosen size",
+   "Downscale toward sizes such as 720p",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 530,
+  "tool": 538,
+  "title": "Remove Audio from Video",
+  "purpose": "Export a silent copy of a video",
+  "listing": false,
+  "options": [
+   "Remove-audio toggle before export",
+   "Silent video copy",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 531,
+  "tool": 535,
+  "title": "Images to GIF",
+  "purpose": "Turn a set of images into an animated GIF",
+  "listing": false,
+  "options": [
+   "Combine a set of images into an animated GIF",
+   "Add several image files at once",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 532,
+  "tool": 543,
+  "title": "Screen Recorder",
+  "purpose": "Record a screen, window or browser tab with microphone and system audio",
+  "listing": false,
+  "options": [
+   "Record the full screen",
+   "Record a window",
+   "Record a browser tab",
+   "Include microphone audio",
+   "Include system audio"
+  ]
+ },
+ {
+  "id": 533,
+  "tool": 553,
+  "title": "Webcam Recorder",
+  "purpose": "Record video from a camera and microphone",
+  "listing": false,
+  "options": [
+   "Camera video recording",
+   "Microphone audio recording"
+  ]
+ },
+ {
+  "id": 534,
+  "tool": 551,
+  "title": "Voice Recorder",
+  "purpose": "Record microphone audio and save it as WebM, M4A or WAV",
+  "listing": false,
+  "options": [
+   "Microphone recording",
+   "Save as WebM or M4A",
+   "Save as WAV"
+  ]
+ },
+ {
+  "id": 535,
+  "tool": 526,
+  "title": "Change Audio Speed",
+  "purpose": "Speed audio up or slow it down with pitch following, like tape",
+  "listing": false,
+  "options": [
+   "Speed up audio",
+   "Slow down audio",
+   "Pitch follows speed",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 536,
+  "tool": 528,
+  "title": "Change Tempo (Keep Pitch)",
+  "purpose": "Make audio faster or slower while keeping its pitch",
+  "listing": false,
+  "options": [
+   "Faster tempo with pitch preserved",
+   "Slower tempo with pitch preserved",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 537,
+  "tool": 537,
+  "title": "Pitch Shifter",
+  "purpose": "Shift pitch up or down in semitones while keeping the length",
+  "listing": false,
+  "options": [
+   "Shift pitch up in semitones",
+   "Shift pitch down in semitones",
+   "Duration kept unchanged",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 538,
+  "tool": 541,
+  "title": "Reverse Audio",
+  "purpose": "Play and save a recording backwards",
+  "listing": false,
+  "options": [
+   "Reverse audio playback direction",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 539,
+  "tool": 536,
+  "title": "Normalize Audio",
+  "purpose": "Raise audio level so the loudest peak reaches a target",
+  "listing": false,
+  "options": [
+   "Peak normalisation to a target level",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 540,
+  "tool": 539,
+  "title": "Remove Silence",
+  "purpose": "Cut long pauses and trim silent starts and ends",
+  "listing": false,
+  "options": [
+   "Cut long pauses",
+   "Trim silent start",
+   "Trim silent end",
+   "Accepts audio or video input",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 541,
+  "tool": 544,
+  "title": "Stereo Mono",
+  "purpose": "Convert between stereo and mono and manipulate channels",
+  "listing": true,
+  "options": [
+   "Mix stereo to mono",
+   "Duplicate mono to stereo",
+   "Swap channels",
+   "Extract a channel"
+  ]
+ },
+ {
+  "id": 542,
+  "tool": 523,
+  "title": "Audio to WAV Converter",
+  "purpose": "Convert MP3, M4A, Ogg, FLAC or video audio to WAV at chosen bit depth and sample rate",
+  "listing": false,
+  "options": [
+   "Convert MP3 to WAV",
+   "Convert M4A to WAV",
+   "Convert Ogg to WAV",
+   "Convert FLAC to WAV",
+   "Convert video audio to WAV",
+   "16-bit, 24-bit or 32-bit output",
+   "Choice of sample rate and resampling",
+   "Accepts audio or video input"
+  ]
+ },
+ {
+  "id": 543,
+  "tool": 521,
+  "title": "Audio Joiner",
+  "purpose": "Merge several audio files into one, with gaps or crossfades",
+  "listing": false,
+  "options": [
+   "Merge several audio files",
+   "Add gaps between files",
+   "Crossfade between files",
+   "Add several files at once",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 544,
+  "tool": 534,
+  "title": "Frequency Sweep",
+  "purpose": "Play a tone gliding from low to high frequency",
+  "listing": false,
+  "options": [
+   "Low-to-high frequency glide",
+   "Speaker and hearing test use"
+  ]
+ },
+ {
+  "id": 545,
+  "tool": 525,
+  "title": "Binaural Beats",
+  "purpose": "Play slightly different tones in each ear through headphones",
+  "listing": false,
+  "options": [
+   "Different tone in each ear",
+   "Headphone listening"
+  ]
+ },
+ {
+  "id": 546,
+  "tool": 532,
+  "title": "DTMF Tone Generator",
+  "purpose": "Generate telephone keypad tones for any number",
+  "listing": false,
+  "options": [
+   "DTMF keypad tones",
+   "Tones for any entered number"
+  ]
+ },
+ {
+  "id": 547,
+  "tool": 542,
+  "title": "Rotate / Flip Video",
+  "purpose": "Turn a sideways video upright or mirror it",
+  "listing": false,
+  "options": [
+   "Rotate video upright",
+   "Flip or mirror video",
+   "Preview updates while options are adjusted"
+  ]
+ },
+ {
+  "id": 548,
+  "tool": 529,
+  "title": "Change Video Speed",
+  "purpose": "Speed a video up or slow it down while keeping audio pitch",
+  "listing": true,
+  "options": [
+   "Speed up video",
+   "Slow down video",
+   "Audio pitch kept"
+  ]
+ },
+ {
+  "id": 549,
+  "tool": 546,
+  "title": "Video Converter (WebM / MP4)",
+  "purpose": "Re-encode a video to WebM or MP4, whichever the browser can encode",
+  "listing": false,
+  "options": [
+   "Convert to WebM",
+   "Convert to MP4 where the browser supports MP4 recording",
+   "Real-time MediaRecorder encoding",
+   "Preview updates while options are adjusted"
+  ]
+ }
+]
