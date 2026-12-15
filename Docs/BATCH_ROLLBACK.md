@@ -17,3 +17,10 @@ The next launch checks unfinished journals. It leaves changed or unverifiable fi
 Run the focused SwiftPM XCTest class `BatchCommitTests` in an isolated checkout under a new private temporary directory with temporary HOME, CFFIXED_USER_HOME and TMPDIR. The suite checks the root and builds its own inputs. The child-process crash test terminates only its disposable XCTest process. The cross-volume test skips unless a distinct temporary filesystem is mounted at `miracle-test-volume` under Foundation’s effective temporary directory, which can differ from TMPDIR. Use `bash Scripts/test-cross-volume.sh` in normal Terminal. Disk-full testing injects ENOSPC at a publication boundary.
 
 M0.1 changes zero conversion pairs and zero tools. Keep the existing catalogs unchanged. Require real cross-volume testing and the separate M0.2 production sandbox run before a hotfix release.
+
+## Manual preserved-paths HUD check
+
+1. From the local branch in normal Mac Terminal run `bash Scripts/preview-preserved-hud.sh`. Leave the installed app and personal documents alone. The driver uses Scripts/test-workspace.sh and appends a temporary XCTest only to the isolated copy.
+2. The test converts two generated text files, moves the first published output aside, creates a different file at its former name, then injects an I/O error before publishing the second. The real rollback warning is passed to AppModel.fail and the production ProgressHUD.
+3. Look for **Couldn’t finish** and **Cleanup incomplete. Preserved or unable to verify:** followed by the temporary path ending in `a-converted.md`. Select the text and verify the complete path is accessible. The failed result should remain visible beyond four seconds. Click **Done**. The preview closes automatically after 30 seconds.
+4. Expect testManualPreservedHUD to pass. It checks the replacement bytes both before and after showing the HUD. Cleanup removes the disposable fixture directory. This checks the local branch in XCTest. It leaves the installed app and its history unchanged.
