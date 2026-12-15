@@ -5,6 +5,15 @@ struct JobParameters: Sendable {
     var quality: Double = 0.8
     var maxDimension: Int = 1920
     var outputFolder: URL?
+    var secret = ""
+    var prefix = "File"
+    var start = 0.0
+    var duration = 10.0
+    var channels = 1
+    var toolValue = ""
+    var imageRecipe: ImageRecipe?
+    var pagePlan: PagePlan?
+    var zipImages=false
 }
 
 /// Serial engine execution bounds memory use; cancellation is checked at every output boundary.
@@ -30,7 +39,7 @@ actor JobQueue {
                 throw AppError.input("A selected file is no longer readable. Choose it again.")
             }
         }
-        let temp = FileManager.default.temporaryDirectory.appendingPathComponent("miracle-\(UUID().uuidString)")
+        let temp = FileManager.default.temporaryDirectory.appendingPathComponent("Miracle-Jobs",isDirectory:true).appendingPathComponent(UUID().uuidString,isDirectory:true)
         try FileManager.default.createDirectory(at: temp, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         let batch = BatchCommit(root: journalRoot, observe: observe)
         do {
@@ -53,7 +62,47 @@ actor JobQueue {
         func stage(_ file: URL, input: URL, stem: String, ext: String) throws {
             try batch.stage(file, in: parameters.outputFolder ?? input.deletingLastPathComponent(), stem: stem, ext: ext)
         }
-        if option.kind == .imagePDF {
+        if let plan=parameters.pagePlan {
+            for file in try plan.write(inputs,root:temp) {
+                try stage(file,input:inputs[0],stem:file.deletingPathExtension().lastPathComponent,ext:file.pathExtension)
+            }
+        } else if let recipe = parameters.imageRecipe {
+            guard !recipe.suffix.contains("/"),!recipe.suffix.contains(":"),recipe.suffix.utf8.count <= 80 else {
+                throw AppError.input("Use a shorter suffix without slashes or colons.")
+            }
+            let folder=temp.appendingPathComponent("Images")
+            if parameters.zipImages {try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:false)}
+            for (index,input) in inputs.enumerated() {
+                try Task.checkCancellation()
+                let target=temp.appendingPathComponent(UUID().uuidString)
+                try autoreleasepool {try recipe.render(input,to:target)}
+                let stem=input.deletingPathExtension().lastPathComponent+recipe.suffix
+                let ext=recipe.format=="jpeg" ? "jpg":recipe.format
+                if parameters.zipImages {
+                    try FileManager.default.moveItem(at:target,to:folder.appendingPathComponent(String(index+1)+"-"+stem+"."+ext))
+                } else {
+                    try stage(target,input:input,stem:stem,ext:ext)
+                    try FileManager.default.removeItem(at:target)
+                }
+                await progress(Double(index+1)/Double(inputs.count))
+            }
+            if parameters.zipImages {
+                let archive=temp.appendingPathComponent("Images.zip")
+                try ArchiveEngine.zipDirectory(folder,to:archive)
+                try stage(archive,input:inputs[0],stem:"Images",ext:"zip")
+            }
+        } else if case let .context(id) = option.kind {
+            let grouped = ["pdf_merge","gen_zip"].contains(id) || FileTools.grouped.contains(id)
+            for (i,input) in inputs.enumerated() {
+                try Task.checkCancellation()
+                let output = try await NativeTools.run(id, input: input, all: inputs, parameters: parameters, root: temp)
+                let stem = id == "gen_rename" ? parameters.prefix + String(format:"-%03d",i+1) : input.deletingPathExtension().lastPathComponent + "-" + id.split(separator:"_").dropFirst().joined(separator:"-")
+                try stage(output,input:input,stem:stem,ext:output.pathExtension)
+                try FileManager.default.removeItem(at:output)
+                if grouped { break }
+                await progress(Double(i+1)/Double(inputs.count))
+            }
+        } else if option.kind == .imagePDF {
             let target = temp.appendingPathComponent("images.pdf")
             try PDFEngine.create(images: inputs, to: target)
             try stage(target, input: inputs[0], stem: inputs[0].deletingPathExtension().lastPathComponent + "-converted", ext: "pdf")

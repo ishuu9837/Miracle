@@ -10,7 +10,8 @@ struct OutputResolver {
         var index = 0
         while true {
             let suffix = index == 0 ? "" : " \(index + 1)"
-            let url = directory.appendingPathComponent(stem + suffix).appendingPathExtension(ext)
+            let base = directory.appendingPathComponent(stem + suffix)
+            let url = ext.isEmpty ? base : base.appendingPathExtension(ext)
             let component = url.lastPathComponent
             let key = "\(parent.id.device)/\(parent.id.inode)/" + (sensitive ? component : component.lowercased())
             if try parent.info(component) == nil, reserved.insert(key).inserted { return url }

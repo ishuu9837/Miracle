@@ -9,6 +9,7 @@ enum WheelMode: String, CaseIterable, Identifiable, Sendable {
 }
 
 enum OperationKind: Equatable, Sendable {
+    case context(String), choices
     case convert(FileCategory, String)
     case image(String), imagePDF, resize, compress, rotate, pdfImages, pdfSplit, pdfText
     case copy, move, copyPath, reveal, airDrop, float, terminal
@@ -21,7 +22,8 @@ struct FileOption: Identifiable, Sendable {
     let kind: OperationKind
     var unavailableReason: String? = nil
     var note: String? = nil
-    var needsPanel: Bool { kind == .resize || kind == .compress }
+    var children: [FileOption] = []
+    var needsPanel: Bool { kind == .resize || kind == .compress || ["decrypt","pdf_protect","gen_encrypt","data_encrypt","aud_trim","vid_trim","gen_rename","aud_mono"].contains(id) }
 }
 
 /// Source-specific catalog; conditional capabilities carry explicit unavailable reasons.
@@ -54,33 +56,34 @@ struct CapabilityRegistry {
         }
         let formats: [String]
         switch category {
-        case .image: formats = ["jpg", "png", "webp", "heic", "tiff", "avif", "pdf"]
-        case .audio: formats = ["mp3", "m4a", "wav", "flac", "ogg", "opus", "aiff"]
-        case .video: formats = ["mp4", "mov", "mkv", "webm", "gif", "mp3"]
-        case .pdf: formats = ["docx", "pages", "pptx", "xlsx", "jpg", "png", "epub", "txt", "md"]
+        case .image: formats = ["jpg", "png", "heic", "tiff", "bmp", "pdf"]
+        case .audio:
+            guard urls.allSatisfy({ ["wav","mp3","m4a","flac","aif","aiff"].contains($0.pathExtension.lowercased()) }) else { return [] }
+            formats = ["m4a", "wav", "flac", "aiff"]
+        case .video:
+            guard urls.allSatisfy({ ["mp4","mov","m4v"].contains($0.pathExtension.lowercased()) }) else { return [] }
+            formats = ["mp4", "mov", "m4a"]
+        case .pdf: formats = ["docx", "jpg", "png", "epub", "txt", "md"]
         case .document:
-            let officeInputs = urls.allSatisfy { ["docx", "pages"].contains($0.pathExtension.lowercased()) }
-            formats = ["docx", "pages", "md", "txt", "epub", "html"] + (officeInputs ? ["pdf"] : [])
-        case .slides: formats = ["pdf", "jpg", "png"]
-        case .spreadsheet: formats = ["xlsx", "ods", "csv", "tsv", "pdf"]
+            guard !urls.contains(where: { $0.pathExtension.lowercased() == "pages" }) else { return [] }
+            formats = ["docx", "md", "txt", "epub", "html", "pdf"]
+        case .slides: formats = []
+        case .spreadsheet:
+            guard urls.allSatisfy({ ["csv", "tsv"].contains($0.pathExtension.lowercased()) }) else { return [] }
+            formats = ["csv", "tsv"]
         case .subtitle: formats = ["srt", "vtt", "txt"]
         case .archive: formats = ["zip", "tar", "gz"]
         case .other: formats = []
         }
         return formats.filter { format in
-            !urls.allSatisfy { canonical($0.pathExtension) == format }
+            if format == "heic", !ImageEngine.canWriteHEIC { return false }
+            return !urls.allSatisfy { canonical($0.pathExtension) == format }
         }.map { format in
             let imagePDF = category == .image && format == "pdf"
             var result = FileOption(id: "\(category.rawValue).convert.\(format)", title: format == "gz" ? "GZIP" : format.uppercased(),
                 symbol: symbol(for: category), kind: imagePDF ? .imagePDF : .convert(category, format))
-            if format == "pages", !EngineLocator.pagesAvailable { result.unavailableReason = "Install Apple Pages to export .pages files." }
-            if category == .video && format == "mp3" && urls.contains(where: { $0.pathExtension.lowercased() == "gif" }) {
-                result.unavailableReason = "GIF files contain no audio track to extract. Select a video with audio."
-            }
             if category == .pdf {
                 if ["docx", "pages", "md", "epub", "txt"].contains(format) { result.note = "All pages · text reflow, with OCR for scanned pages" }
-                if format == "xlsx" { result.note = "All pages · text lines in Page and Text columns; tables are not reconstructed" }
-                if format == "pptx" { result.note = "All pages · one slide per PDF page" }
                 if ["jpg", "png"].contains(format) { result.note = "All pages · 300 DPI" }
             }
             if category == .document { result.note = "Text-first export · complex layouts and embedded media may change" }
