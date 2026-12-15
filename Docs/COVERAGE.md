@@ -49,7 +49,7 @@ Run from the project root. Each driver builds a disposable checkout with tempora
 
 | Command | Checks |
 |---|---|
-| bash Scripts/test-native.sh | 45 in-process cases, including RAR decode, rollback and error classification. No engine binaries are copied. |
+| bash Scripts/test-native.sh | 47 in-process cases, including RAR decode, rollback and error classification. No engine binaries are copied. |
 | bash Scripts/test-native.sh heic | Matrix SVG to PNG to JPEG and HEIC. On failure, two ImageIO memory controls and HEVC session creation. |
 | bash Scripts/test-packaged.sh recovery | Two child-process interruption cases, independent of conversion engines. |
 | bash Scripts/test-packaged.sh containment | The production sandbox must allow a private write and explicitly deny a sibling write. |

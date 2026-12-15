@@ -15,7 +15,9 @@ import SwiftUI
     @Published var history: [HistoryEntry] = []
     @Published var pendingOption: FileOption?
     let settings: SettingsStore
-    let queue = JobQueue()
+    let queue: JobQueue
+    private var recovering = false
+    private var queuedJob: CheckedContinuation<Void, Never>?
     var historyStore: HistoryStore?
     var task: Task<Void, Never>?
     var wheelController: WheelController?
@@ -29,7 +31,9 @@ import SwiftUI
     private var lastParameters = JobParameters()
     private var lastInputs: [URL] = []
 
-    init(historyLocation: URL? = nil, settings: SettingsStore = SettingsStore()) {
+    init(historyLocation: URL? = nil, settings: SettingsStore = SettingsStore(),
+         queue: JobQueue = JobQueue()) {
+        self.queue = queue
         self.settings = settings
         do { historyStore = try HistoryStore(location: historyLocation); try refreshHistory() }
         catch { message = "History is unavailable"; detail = error.localizedDescription; failed = true }
@@ -48,6 +52,19 @@ import SwiftUI
         if option.needsPanel { pendingOption = option; showTool?(); return }
         run(option)
     }
+    // MainActor serializes registration, cancellation and completion. The running
+    // guard allows a single waiter. A cancelled job never cancels recovery.
+    func beginLaunchRecovery() { recovering = true }
+    func endLaunchRecovery() {
+        recovering = false
+        resumeQueuedJob()
+    }
+    private func resumeQueuedJob() {
+        let waiter = queuedJob
+        queuedJob = nil
+        waiter?.resume()
+    }
+
     func run(_ option: FileOption, parameters: JobParameters? = nil) {
         guard !running, !selected.isEmpty else { return }
         var params = parameters ?? JobParameters(quality: settings.quality)
@@ -80,6 +97,14 @@ import SwiftUI
         task = Task {
             defer { running = false; finishHUD?() }
             do {
+                if recovering {
+                    try Task.checkCancellation()
+                    let originalDetail = detail
+                    detail = "Waiting for interrupted conversions to be checked…"
+                    await withCheckedContinuation { queuedJob = $0 }
+                    try Task.checkCancellation()
+                    detail = originalDetail
+                }
                 outputs = try await queue.run(option: option, inputs: inputs, parameters: params) { value in
                     await MainActor.run { self.progress = value }
                 }
@@ -94,7 +119,10 @@ import SwiftUI
         }
     }
     func retry() { if let lastOption { selected = lastInputs; run(lastOption, parameters: lastParameters) } }
-    func cancel() { task?.cancel() }
+    func cancel() {
+        task?.cancel()
+        resumeQueuedJob()
+    }
     func fail(_ error: Error) {
         failed = true; message = "Couldn’t finish"
         if let error = error as? AppError { detail = error.localizedDescription }

@@ -18,6 +18,7 @@ import AppKit
     var resultWindowLevel: NSWindow.Level? { windows["hud"]?.level }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        model.beginLaunchRecovery()
         NSApp.setActivationPolicy(.accessory)
         let wheel = WheelController(model: model); model.wheelController = wheel
         gesture = GestureEngine(model: model); gesture?.start()
@@ -32,6 +33,7 @@ import AppKit
         model.showTool = { [weak self] in self?.openTool() }
         let recovery = CommitJournal.launchRecovery()
         Task { [weak self] in
+            defer { self?.model.endLaunchRecovery() }
             let notice: AppError
             do {
                 let paths = try await recovery.value

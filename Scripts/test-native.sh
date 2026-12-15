@@ -4,7 +4,7 @@ source "$(dirname "$0")/test-workspace.sh"
 case "${1:-suite}" in
 suite)
     engine='RequestedFormatMatrixAndInputOnlyTypes|CatalogHas230CanonicalOrderedPairs|SubtitleRoundTripAndInvalidTimestamps|ArchiveRepackingAndUnsafePaths|RARDecode|WorkerErrorClassification|EPUBSpineOrderAndTextRoundTrip|RTFAndTextClippingInput'
-    checked_suite 45 --filter "(MiracleTests|InteractionTests|BatchCommitTests)[./]test|EngineIntegrationTests[./]test($engine)$" \
+    checked_suite 47 --filter "(MiracleTests|InteractionTests|BatchCommitTests)[./]test|EngineIntegrationTests[./]test($engine)$" \
         --skip 'test(CrossVolumePublication|InterruptedCommitRecovery|RecoveryPreservesReplacedOutput)$'
     ;;
 heic) checked_suite 1 --filter 'HEICProbeTests[./]testMatrixHEICFixture$' ;;

@@ -416,6 +416,57 @@ final class BatchCommitTests: XCTestCase {
         try s.checkClean()
     }
 
+    @MainActor func testLaunchQueuesConversionUntilJournalUnlocks() async throws {
+        try await checkLaunchQueue(cancelFirst: false)
+    }
+
+    @MainActor func testCancelQueuedConversionDoesNotReleaseRecovery() async throws {
+        try await checkLaunchQueue(cancelFirst: true)
+    }
+
+    @MainActor private func checkLaunchQueue(cancelFirst: Bool) async throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        let suite = "miracle-recovery-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let model = AppModel(historyLocation: try Scratch.checked(s.root.appendingPathComponent("history"), under: s.root),
+                             settings: SettingsStore(defaults: defaults), queue: JobQueue(journalRoot: s.journals))
+        model.settings.outputFolder = s.root
+        defer { model.settings.outputFolder = nil }
+        let option = FileOption(id: "md", title: "Markdown", symbol: "doc", kind: .convert(.document, "md"))
+        model.selected = [s.a]
+        model.beginLaunchRecovery()
+        defer { model.endLaunchRecovery() }
+        do {
+            let held = try CommitJournal(root: s.journals)
+            defer { withExtendedLifetime(held) {} }
+            for cancel in (cancelFirst ? [true, false] : [false]) {
+                model.run(option)
+                // Give the task a chance to suspend while a real exclusive lock is held.
+                let limit = ContinuousClock.now + .seconds(2)
+                while model.running && model.detail == s.a.lastPathComponent && ContinuousClock.now < limit {
+                    await Task.yield()
+                }
+                XCTAssertTrue(model.running)
+                XCTAssertTrue(model.detail.hasPrefix("Waiting for interrupted conversions"))
+                try s.checkClean()
+                if cancel {
+                    model.cancel()
+                    let deadline = ContinuousClock.now + .seconds(2)
+                    while model.running && ContinuousClock.now < deadline { await Task.yield() }
+                    XCTAssertEqual(model.message, "Cancelled")
+                    try s.checkClean()
+                }
+            }
+        }
+        model.endLaunchRecovery()
+        await model.task?.value
+        XCTAssertFalse(model.failed, model.detail)
+        XCTAssertEqual(model.outputs.map(\.lastPathComponent), ["a-converted.md"])
+        XCTAssertEqual(try Data(contentsOf: s.out), Data("first".utf8))
+    }
+
     func testStagedFileHasIndependentIdentityAndBytes() throws {
         let s = try Scratch()
         defer { try? s.cleanup() }
