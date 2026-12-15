@@ -6,7 +6,7 @@ import AppKit
     var body: some Scene { Settings { EmptyView() } }
 }
 
-@MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
+@MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let model = AppModel()
     private var statusItem: NSStatusItem?
     private var gesture: GestureEngine?
@@ -55,9 +55,23 @@ import AppKit
             }
         }
         setupMenu()
-        if !model.settings.hasOpenedBefore && !CommandLine.arguments.contains("--background") {
-            openWelcome(); model.settings.hasOpenedBefore = true
+    }
+    private var mainWindow: LibraryWindow?
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? LibraryWindow, window === mainWindow else { return }
+        mainWindow = nil
+        NSApp.setActivationPolicy(.accessory)
+    }
+    func openLibrary() {
+        if mainWindow == nil {
+            let window = LibraryWindow(model: model, settings: openSettings, history: history)
+            window.delegate = self
+            mainWindow = window
         }
+        NSApp.setActivationPolicy(.regular)
+        mainWindow?.deminiaturize(nil)
+        mainWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard model.running else { return .terminateNow }
@@ -70,19 +84,20 @@ import AppKit
     }
     func applicationWillTerminate(_ notification: Notification) { gesture?.stop(); hudDismissal?.cancel() }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !flag { openWelcome() }
+        if mainWindow != nil { openLibrary() }
         return true
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     private func setupMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "circle.hexagongrid", accessibilityDescription: "miracle file converter")
-        item.button?.toolTip = "miracle — offline file tools"
+        let build = Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "Development"
+        item.button?.toolTip = "Miracle • Build \(build)"
         let menu = NSMenu()
         func add(_ title: String, _ selector: Selector, key: String = "") {
             let row = NSMenuItem(title: title, action: selector, keyEquivalent: key); row.target = self; menu.addItem(row)
         }
-        add("miracle", #selector(welcome))
+        add("Open Miracle", #selector(welcome))
         menu.addItem(.separator())
         add("Choose File…", #selector(choose), key: "o")
         add("Float Shelf", #selector(shelf))
@@ -92,6 +107,9 @@ import AppKit
         add("Pause / Resume Shortcuts", #selector(pause))
         add("Settings…", #selector(settings), key: ",")
         menu.addItem(.separator())
+        add("Toggle Full Screen", #selector(toggleLibraryFullscreen), key: "f")
+        menu.items.last?.keyEquivalentModifierMask = [.control,.command]
+        add("Close Window", #selector(closeWindow), key: "w")
         add("Quit miracle", #selector(quit), key: "q")
         item.menu = menu; statusItem = item
         let mainMenu = NSMenu()
@@ -108,24 +126,20 @@ import AppKit
             if activate { NSApp.activate(ignoringOtherApps: true); window.makeKeyAndOrderFront(nil) } else { window.orderFrontRegardless() }
             return
         }
-        let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
-        window.title = title; window.isReleasedWhenClosed = false
-        window.contentView = NSHostingView(rootView: content())
-        window.center()
-        if floating { window.level = .floating; window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary] }
+        let window = FloatingHUDPanel()
+        window.title = title
+        window.host(content())
         windows[id] = window
         if activate { NSApp.activate(ignoringOtherApps: true); window.makeKeyAndOrderFront(nil) } else { window.orderFrontRegardless() }
     }
-    func openWelcome() { present("welcome", title: "miracle") { WelcomeView(model: model, settings: openSettings, shelf: openShelf) } }
     func openSettings() { present("settings", title: "miracle Settings") { SettingsView(model: model, settings: model.settings) } }
     func openShelf() { present("shelf", title: "Float Shelf", floating: true) { ShelfView(model: model) } }
     func openHUD() {
         hudDismissal?.cancel(); hudGeneration += 1
         if windows["hud"] == nil {
-            let panel = WheelPanel(contentRect: .zero, styleMask: [.titled, .closable, .nonactivatingPanel], backing: .buffered, defer: false)
-            panel.title = "miracle"; panel.isReleasedWhenClosed = false
-            panel.contentView = NSHostingView(rootView: ProgressHUD(model: model))
-            panel.center(); windows["hud"] = panel
+            let panel = FloatingHUDPanel()
+            panel.host(ProgressHUD(model: model), closeButton: false)
+            windows["hud"] = panel
         }
         windows["hud"]?.level = model.running ? .floating : .normal
         windows["hud"]?.orderFrontRegardless()
@@ -135,6 +149,9 @@ import AppKit
         windows["hud"]?.orderOut(nil)
     }
     func completeHUD() {
+        if let panel=windows["hud"] as? FloatingHUDPanel {
+            panel.host(ProgressHUD(model:model),closeButton:false)
+        }
         windows["hud"]?.level = .normal
         hudDismissal?.cancel()
         guard !model.failed else { return }
@@ -153,7 +170,11 @@ import AppKit
         }
     }
     @objc private func lastResult() { openHUD() }
-    @objc private func welcome() { openWelcome() }
+    @objc private func closeWindow() {
+        if let window = NSApp.keyWindow { window.close() } else { mainWindow?.close() }
+    }
+    @objc private func toggleLibraryFullscreen() { mainWindow?.toggleFullScreen(nil) }
+    @objc private func welcome() { openLibrary() }
     @objc private func choose() { model.chooseFiles() }
     @objc private func shelf() { openShelf() }
     @objc private func settings() { openSettings() }

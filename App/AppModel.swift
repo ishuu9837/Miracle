@@ -2,19 +2,21 @@ import AppKit
 import SwiftUI
 
 @MainActor final class AppModel: ObservableObject {
-    @Published var selected: [URL] = []
-    @Published var mode: WheelMode = .convert
+    @Published var selected: [URL] = [] { didSet { cachedOptions = nil } }
+    @Published var mode: WheelMode = .convert { didSet { cachedOptions = nil } }
     @Published var paused = false
     @Published var running = false
     @Published var progress = 0.0
     @Published var message = "Ready when you are"
     @Published var detail = "Your files stay on your Mac."
     @Published var failed = false
+    @Published var sizeSummary = ""
     @Published var outputs: [URL] = []
     @Published var shelf: [URL] = []
     @Published var history: [HistoryEntry] = []
     @Published var pendingOption: FileOption?
     let settings: SettingsStore
+    let presets = PresetStore()
     let queue: JobQueue
     private var recovering = false
     private var queuedJob: CheckedContinuation<Void, Never>?
@@ -38,7 +40,13 @@ import SwiftUI
         do { historyStore = try HistoryStore(location: historyLocation); try refreshHistory() }
         catch { message = "History is unavailable"; detail = error.localizedDescription; failed = true }
     }
-    var options: [FileOption] { CapabilityRegistry.options(for: selected, mode: mode) }
+    private var cachedOptions: [FileOption]?
+    var options: [FileOption] {
+        if let cachedOptions { return cachedOptions }
+        let options = ContextActionEngine.options(selected,mode:mode)
+        cachedOptions = options
+        return options
+    }
     func chooseFiles() {
         let panel = NSOpenPanel(); panel.allowsMultipleSelection = true; panel.canChooseDirectories = true
         panel.message = "Choose files to convert, edit, or use in a file action."
@@ -69,8 +77,8 @@ import SwiftUI
         guard !running, !selected.isEmpty else { return }
         var params = parameters ?? JobParameters(quality: settings.quality)
         params.outputFolder = settings.outputFolder
-        lastOption = option; lastParameters = params; lastInputs = selected
-        failed = false; outputs = []; message = option.title; detail = selected.count == 1 ? selected[0].lastPathComponent : "\(selected.count) files"
+        lastOption = option; lastParameters = params; lastParameters.secret = ""; lastParameters.toolValue = ""; lastInputs = selected
+        failed = false; outputs = []; sizeSummary = ""; message = option.title; detail = selected.count == 1 ? selected[0].lastPathComponent : "\(selected.count) files"
         progress = 0
         running = true
         showHUD?()
@@ -108,6 +116,19 @@ import SwiftUI
                 outputs = try await queue.run(option: option, inputs: inputs, parameters: params) { value in
                     await MainActor.run { self.progress = value }
                 }
+                let results=outputs
+                sizeSummary = await Task.detached {
+                    func total(_ files:[URL])->String? {
+                        var bytes:Int64=0
+                        for url in files {
+                            guard let values=try? url.resourceValues(forKeys:[.isRegularFileKey,.fileSizeKey]), values.isRegularFile==true,let size=values.fileSize else {return nil}
+                            bytes+=Int64(size)
+                        }
+                        return ByteCountFormatter.string(fromByteCount:bytes,countStyle:.file)
+                    }
+                    guard let before=total(inputs),let after=total(results) else {return ""}
+                    return "\(before) → \(after)"
+                }.value
                 running = false; message = "All done"; detail = "\(outputs.count) file\(outputs.count == 1 ? "" : "s") saved. Originals kept."
                 record(option, status: "succeeded", inputs: inputs)
             } catch is CancellationError {
@@ -118,7 +139,7 @@ import SwiftUI
             }
         }
     }
-    func retry() { if let lastOption { selected = lastInputs; run(lastOption, parameters: lastParameters) } }
+    func retry() { if let lastOption { selected = lastInputs; if lastOption.needsPanel { select(lastOption) } else { run(lastOption, parameters: lastParameters) } } }
     func cancel() {
         task?.cancel()
         resumeQueuedJob()

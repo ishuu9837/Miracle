@@ -3,52 +3,116 @@ import SwiftUI
 struct WelcomeView: View {
     @ObservedObject var model: AppModel
     @State private var targeted = false
-    let settings: () -> Void
-    let shelf: () -> Void
+    @Binding var mode: WheelMode
+    @Binding var inputs:[URL]
+    let open:(ToolEntry)->Void
+    @AppStorage("didTour214") private var toured = false
+    private let accent = MiracleTheme.selected
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(alignment:.leading,spacing:14) {
             HStack {
-                HStack(spacing: 10) { Image("BrandLogo").resizable().scaledToFill().frame(width: 38, height: 38).clipShape(RoundedRectangle(cornerRadius: 8)); Text("miracle").font(.headline) }
+                VStack(alignment:.leading,spacing:7) {
+                    Text("Quick Actions").font(.system(size:32,weight:.bold))
+                    Text("Select an action, add your files, and let Miracle do the rest.").foregroundStyle(.secondary)
+                }
                 Spacer()
-                Label("On-device", systemImage: "lock.shield").font(.caption).foregroundStyle(.secondary)
-            }
-            VStack(spacing: 10) {
-                Image("BrandLogo").resizable().scaledToFit().frame(width: 132, height: 132).clipShape(RoundedRectangle(cornerRadius: 24)).accessibilityLabel("miracle logo")
-                Text("Your files. A shortcut away.").font(.system(size: 24, weight: .semibold))
-                Text("Select a file in Finder, then tap Shift.").foregroundStyle(.secondary)
-            }.padding(.top, 8)
-            HStack(spacing: 12) {
-                ForEach(WheelMode.allCases) { mode in
-                    VStack(spacing: 8) {
-                        Text(mode.key).font(.system(size: 27, weight: .medium)).foregroundStyle(mode.color)
-                        Text(mode.rawValue).font(.headline)
-                        Text(mode == .convert ? "Change the format" : mode == .tools ? "Make a quick edit" : "Put files to work").font(DesignTokens.caption).foregroundStyle(.secondary)
-                    }.frame(maxWidth: .infinity).padding(.vertical, 18)
-                        .background(mode.color.opacity(0.05), in: RoundedRectangle(cornerRadius: DesignTokens.radius))
+                Text("On device").font(.callout).foregroundStyle(.secondary).frame(width:136,height:32).panel(18)
+            }.padding(.bottom,4)
+            HStack(spacing:12) {
+                ForEach(WheelMode.allCases) { item in
+                    modeButton(item)
                 }
             }
-            VStack(spacing: 12) {
-                Image(systemName: "square.and.arrow.down").font(.title2).foregroundStyle(targeted ? .blue : .secondary)
-                Text(targeted ? "Release to see your options" : "Drop files here, or choose them below").font(DesignTokens.label)
-                Button("Choose files…", action: model.chooseFiles).buttonStyle(.borderedProminent).controlSize(.large)
-                    .keyboardShortcut("o", modifiers: .command)
-            }.frame(maxWidth: .infinity).padding(.vertical, 24)
-                .background(targeted ? Color.blue.opacity(0.07) : Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: DesignTokens.radius))
-                .overlay(RoundedRectangle(cornerRadius: DesignTokens.radius).strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [5, 4])).foregroundStyle(targeted ? Color.blue : Color.primary.opacity(0.15)))
-                .onDrop(of: [.fileURL], isTargeted: $targeted) { providers in
-                    receiveFiles(providers) { urls in
-                        model.selected = urls
-                        model.wheelController?.show(at: NSEvent.mouseLocation, drag: false)
+            if !inputs.isEmpty {
+                HStack {
+                    Text(inputs.count == 1 ? inputs[0].lastPathComponent : "\(inputs.count) files").font(.headline)
+                    Spacer()
+                    Button("Clear"){inputs = []}
+                }
+                LazyVGrid(columns:[GridItem(.adaptive(minimum:140))]) {
+                    if mode == .convert {
+                        ForEach(ToolEntry.relevant(inputs)) { tool in
+                            Button {open(tool)} label:{ Label(tool.title,systemImage:tool.icon).frame(maxWidth:.infinity,minHeight:42) }.buttonStyle(.bordered)
+                        }
                     }
-                    return true
+                    ForEach(ContextActionEngine.options(inputs,mode:mode).flatMap { $0.kind == .choices ? $0.children : [$0] },id:\.id) { option in
+                        Button {model.selected = inputs; model.select(option)} label:{ Label(option.title,systemImage:option.symbol).frame(maxWidth:.infinity,minHeight:42) }.buttonStyle(.bordered)
+                    }
                 }
-            HStack {
-                Text("Runs in the menu bar. Enable Finder access in Settings.").font(.caption).foregroundStyle(.secondary)
-                Spacer()
-                Button("Float shelf", action: shelf)
-                Button("Settings…", action: settings)
             }
-        }.padding(28).frame(width: 580)
+            dropZone
+            if !toured {
+                HStack {
+                    Label("Select files in Finder, press ⇧ Shift, then click an option or drop onto it.",systemImage:"shift")
+                    Spacer()
+                    Button("Got it"){ toured = true }.bold()
+                }.padding(14).panel()
+            }
+            if let output=model.outputs.first,!model.running {
+                HStack {
+                    OutputThumbnail(url:output).id(output)
+                    VStack(alignment:.leading) {
+                        Text(output.lastPathComponent).lineLimit(1).truncationMode(.middle)
+                        Text(model.sizeSummary).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("Reveal in Finder"){NSWorkspace.shared.activateFileViewerSelecting(model.outputs)}.padding(.horizontal,15).padding(.vertical,7).panel(18)
+                }.padding(9).panel()
+            }
+        }.buttonStyle(.plain).padding(22)
+    }
+
+    private func modeButton(_ item:WheelMode)->some View {
+        let active = item == mode
+        return Button { mode = item } label: {
+            HStack(spacing:16) {
+                Image(systemName:item.workspaceSymbol).font(.system(size:23)).frame(width:30)
+                VStack(alignment:.leading,spacing:8) {
+                    Text(item.workspaceTitle).font(.system(size:17,weight:.bold))
+                    Text(item.caption).font(.callout).lineLimit(2).minimumScaleFactor(0.82).opacity(active ? 1 : 0.72)
+                }
+                Spacer(minLength:0)
+            }.padding(.horizontal,16).frame(minWidth:0,maxWidth:.infinity,minHeight:86)
+                .overlay(alignment:.topTrailing) {
+                    if active {Image(systemName:"checkmark").font(.caption.bold()).padding(14)}
+                }.panel(12,active ? accent : .tile).contentShape(Rectangle())
+        }.accessibilityAddTraits(active ? .isSelected : [])
+            .animation(reduceMotion ? nil : .easeOut(duration:0.16),value:active)
+    }
+
+    private var dropZone:some View {
+        let shape = RoundedRectangle(cornerRadius:18,style:.continuous)
+        return VStack(spacing:12) {
+            Image(systemName:"arrow.down.to.line").font(.system(size:23))
+                .frame(width:60,height:60).panel(16,targeted ? accent : .tile)
+            Text(targeted ? "Release to see your options" : "Drop files here")
+                .font(.system(size:25,weight:.bold))
+            Text(mode == .convert ? "Choose an output format after adding files." : mode == .tools ? "See editing tools for the files you add." : "Copy, move or share the files you add.")
+                .foregroundStyle(.secondary)
+            Button {
+                let picker = NSOpenPanel()
+                picker.allowsMultipleSelection = true
+                picker.canChooseDirectories = true
+                if picker.runModal() == .OK {inputs = picker.urls;model.selected = inputs}
+            } label: {
+                Label("Choose files…",systemImage:"folder").font(.headline)
+                    .frame(width:180,height:42)
+                    .panel(10,.tile)
+            }.keyboardShortcut("o",modifiers:.command).padding(.top,4)
+            Text("Images · PDFs · Documents · Audio · Video · Archives · Folders").font(.caption).foregroundStyle(.secondary)
+        }.padding(.vertical,27).frame(maxWidth:.infinity)
+            .background(targeted ? accent.opacity(0.24) : Color(white:0.13),in:shape)
+            .overlay(shape.strokeBorder(accent,lineWidth:targeted ? 3 : 1.5))
+            .contentShape(shape)
+            .animation(reduceMotion ? nil : .spring(response:0.25,dampingFraction:0.85),value:targeted)
+            .onDrop(of:[.fileURL],isTargeted:$targeted) { providers in
+                receiveFiles(providers) { urls in
+                    inputs = urls;model.selected = urls
+                }
+                return true
+            }
     }
 }
 
@@ -77,5 +141,21 @@ struct HistoryView: View {
                 }.frame(height: 300)
             }
         }.padding(20).frame(width: 480)
+    }
+}
+
+private struct OutputThumbnail:View {
+    let url:URL
+    @State private var preview:NSImage?
+    var body:some View {
+        Image(nsImage:preview ?? NSWorkspace.shared.icon(forFile:url.path))
+            .resizable().scaledToFit().frame(width:34,height:34)
+            .task {
+                let image=await Task.detached { [url] in
+                    guard let src=CGImageSourceCreateWithURL(url as CFURL,nil) else {return nil as CGImage?}
+                    return CGImageSourceCreateThumbnailAtIndex(src,0,[kCGImageSourceCreateThumbnailFromImageAlways:true,kCGImageSourceThumbnailMaxPixelSize:160,kCGImageSourceCreateThumbnailWithTransform:true] as CFDictionary)
+                }.value
+                if let image {preview=NSImage(cgImage:image,size:.zero)}
+            }
     }
 }
