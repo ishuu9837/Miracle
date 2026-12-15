@@ -16,7 +16,7 @@ def array(items): return '(' + ', '.join(items) + (',' if items else '') + ')'
 def settings(values): return '{ ' + ' '.join(k+' = '+q(v)+';' for k,v in values.items()) + ' }'
 
 # Keep a stable project before fetching engines or materializing sparse assets.
-resource_folders = {'AppIcon.iconset', 'Engines', 'Licenses'}
+resource_folders = {'AppIcon.iconset', 'TeX', 'Engines', 'Licenses'}
 
 def group(path):
     children=[]
@@ -33,7 +33,7 @@ def group(path):
         if folder(item) and path == Path('Resources'):
             children.append(obj('file:'+str(rel), 'PBXFileReference', lastKnownFileType='folder', path=q(item.name), sourceTree=q('<group>')))
         elif item.is_dir(): children.append(group(rel))
-        elif item.suffix in ('.swift','.plist','.md','.txt','.png','.icns'):
+        elif item.suffix in ('.swift','.plist','.md','.txt','.png','.icns','.json'):
             typ={'.swift':'sourcecode.swift','.plist':'text.plist.xml','.png':'image.png','.icns':'image.icns'}.get(item.suffix,'text')
             children.append(obj('file:'+str(rel),'PBXFileReference',lastKnownFileType=typ,path=q(item.name),sourceTree=q('<group>')))
     return obj('group:'+str(path),'PBXGroup',children=array(children),path=q(path.name),sourceTree=q('<group>'))
@@ -63,9 +63,9 @@ def config_list(name, common):
         if mode=='Debug': values.update(ENABLE_TESTABILITY='YES',SWIFT_ACTIVE_COMPILATION_CONDITIONS='DEBUG')
         configs.append(obj(name+mode,'XCBuildConfiguration',buildSettings=settings(values),name=mode))
     return obj(name+'configs','XCConfigurationList',buildConfigurations=array(configs),defaultConfigurationIsVisible='0',defaultConfigurationName='Release')
-resource_builds = [obj('resource:'+name, 'PBXBuildFile', fileRef=ident('file:Resources/'+name)) for name in ['Engines','Licenses','AppIcon.icns','BrandLogo.png']]
+resource_builds = [obj('resource:'+name, 'PBXBuildFile', fileRef=ident('file:Resources/'+name)) for name in ['AppIcon.icns','BrandLogo.png','ContextActions.json','ToolCatalog.json','OptionProfiles.json','TeX']]
 resource_phase = obj('app-resources', 'PBXResourcesBuildPhase', buildActionMask='2147483647', files=array(resource_builds), runOnlyForDeploymentPostprocessing='0')
-project_configs=config_list('project',dict(ARCHS='arm64',SWIFT_INCLUDE_PATHS='$(SRCROOT)/Core/CArchive',MACOSX_DEPLOYMENT_TARGET='13.0',SDKROOT='macosx',SWIFT_VERSION='6.0',CLANG_ENABLE_MODULES='YES',SWIFT_STRICT_CONCURRENCY='complete'))
+project_configs=config_list('project',dict(ARCHS='arm64',SWIFT_INCLUDE_PATHS='$(SRCROOT)/Core/CArchive',MACOSX_DEPLOYMENT_TARGET='13.0',SDKROOT='macosx',SWIFT_VERSION='6.0',CLANG_ENABLE_MODULES='YES',SWIFT_STRICT_CONCURRENCY='complete',SWIFT_TREAT_WARNINGS_AS_ERRORS='YES'))
 app_configs=config_list('app',dict(PRODUCT_NAME='Miracle',PRODUCT_BUNDLE_IDENTIFIER='local.miracle.converter',INFOPLIST_FILE='Resources/Info.plist',CODE_SIGN_STYLE='Automatic',ENABLE_HARDENED_RUNTIME='YES',ENABLE_APP_SANDBOX='NO',OTHER_LDFLAGS='-lsqlite3 -larchive',LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/../Frameworks',COMBINE_HIDPI_IMAGES='YES',SWIFT_OBJC_BRIDGING_HEADER='Resources/Miracle-Bridging-Header.h',CODE_SIGN_ENTITLEMENTS='Resources/Miracle.entitlements'))
 test_configs=config_list('tests',dict(PRODUCT_NAME='$(TARGET_NAME)',PRODUCT_BUNDLE_IDENTIFIER='local.miracle.converter.tests',GENERATE_INFOPLIST_FILE='YES',CODE_SIGN_STYLE='Automatic',TEST_HOST='$(BUILT_PRODUCTS_DIR)/Miracle.app/Contents/MacOS/Miracle',BUNDLE_LOADER='$(TEST_HOST)',LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks',OTHER_LDFLAGS='-lsqlite3 -larchive'))
 app_target=obj('app-target','PBXNativeTarget',buildConfigurationList=app_configs,buildPhases=array([app_sources,resource_phase]),buildRules='()',dependencies='()',name='Miracle',productName='Miracle',productReference=app_product,productType=q('com.apple.product-type.application'))
