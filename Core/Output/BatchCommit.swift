@@ -67,11 +67,14 @@ final class BatchCommit {
             throw error
         }
         let target = directory.appendingPathComponent(name).appendingPathComponent("payload")
+        var ownsPayload = false
         var recorded = false
         defer {
             if !recorded {
                 // Only the newly created private scratch slot, never a final path.
-                _ = removefileat(staging.fd, "payload", nil, removefile_flags_t(REMOVEFILE_RECURSIVE))
+                if ownsPayload {
+                    _ = removefileat(staging.fd, "payload", nil, removefile_flags_t(REMOVEFILE_RECURSIVE))
+                }
                 unlinkat(parent.fd, name, AT_REMOVEDIR)
             }
         }
@@ -83,16 +86,31 @@ final class BatchCommit {
             // Pages documents can be packages. Copy into the private sibling,
             // then verify the entire tree through its original directory handle.
             try FileManager.default.copyItem(at: source, to: target)
+            ownsPayload = true
         } else {
             guard info.st_mode & S_IFMT == S_IFREG else { throw POSIXError(.EINVAL) }
             let src = openat(input.fd, source.lastPathComponent, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
             guard src >= 0 else { throw fileError() }
             defer { close(src) }
-            let dst = openat(staging.fd, "payload", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o600)
+            // APFS clones create a new inode without copying all data blocks.
+            // Never fall back on EEXIST, access denial, ENOSPC or other real errors.
+            let cloned = fclonefileat(src, staging.fd, "payload", UInt32(CLONE_ACL)) == 0
+            let dst: Int32
+            if cloned {
+                ownsPayload = true
+                dst = openat(staging.fd, "payload", O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+            } else {
+                let code = errno
+                guard code == EXDEV || code == ENOTSUP || code == ENOSYS || code == EINVAL else {
+                    throw fileError()
+                }
+                dst = openat(staging.fd, "payload", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o600)
+            }
             guard dst >= 0 else { throw fileError() }
             defer { close(dst) }
-            guard fcopyfile(src, dst, nil, copyfile_flags_t(COPYFILE_ALL)) == 0,
-                  fsync(dst) == 0 else { throw fileError() }
+            ownsPayload = true
+            if !cloned && fcopyfile(src, dst, nil, copyfile_flags_t(COPYFILE_ALL)) != 0 { throw fileError() }
+            guard fsync(dst) == 0 else { throw fileError() }
         }
         let identity = try OutputIdentity.read("payload", in: staging, cancellable: true)
         guard identity.bytes > 0 else {

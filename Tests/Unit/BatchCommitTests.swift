@@ -415,4 +415,23 @@ final class BatchCommitTests: XCTestCase {
         XCTAssertEqual(warnings, [])
         try s.checkClean()
     }
+
+    func testStagedFileHasIndependentIdentityAndBytes() throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        let batch = BatchCommit(root: s.journals) { event in
+            guard case .staged(_, let staged) = event else { return }
+            let target = try Scratch.checked(staged, under: s.root)
+            let id = try s.fm.attributesOfItem(atPath: target.path)[.systemFileNumber] as? NSNumber
+            let original = try s.fm.attributesOfItem(atPath: s.a.path)[.systemFileNumber] as? NSNumber
+            XCTAssertNotEqual(try XCTUnwrap(id), try XCTUnwrap(original))
+            let file = try FileHandle(forWritingTo: s.a)
+            try file.write(contentsOf: Data("other".utf8))
+            try file.close()
+        }
+        try batch.stage(s.a, in: s.root, stem: "result", ext: "md")
+        let output = try XCTUnwrap(batch.publish().first)
+        XCTAssertEqual(try Data(contentsOf: output), Data("first".utf8))
+        XCTAssertEqual(try Data(contentsOf: s.a), Data("other".utf8))
+    }
 }
