@@ -23,33 +23,13 @@ struct PDFExportEngine {
     }
     static func convert(_ input: URL, to output: URL, format: String, directory: URL) async throws {
         let document = try PDFEngine.open(input)
-        if format == "pptx" {
-            let result = try await DocumentEngine.office(input, format: "pptx", directory: directory,
-                filter: "pptx:Impress MS PowerPoint 2007 XML", inputFilter: "impress_pdf_import")
-            try FileManager.default.copyItem(at: result, to: output)
-            return
-        }
         let pages = try texts(document)
         let text = pages.joined(separator: "\n\n--- Page break ---\n\n")
         switch format {
         case "txt", "md": try text.write(to: output, atomically: true, encoding: .utf8)
         case "epub": try EPUBEngine.write(text: text, title: input.deletingPathExtension().lastPathComponent, output: output, directory: directory)
-        case "xlsx":
-            let csv = directory.appendingPathComponent("pdf-text-\(UUID().uuidString).csv")
-            let rows = pages.enumerated().flatMap { index, page in page.components(separatedBy: "\n").map { "\(index + 1),\"\($0.replacingOccurrences(of: "\"", with: "\"\""))\"" } }
-            try ("Page,Text\n" + rows.joined(separator: "\n")).write(to: csv, atomically: true, encoding: .utf8)
-            let result = try await DocumentEngine.office(csv, format: "xlsx", directory: directory)
-            try FileManager.default.copyItem(at: result, to: output)
-        case "docx", "pages":
-            let html = directory.appendingPathComponent("pdf-pages-\(UUID().uuidString).html")
-            let body = pages.enumerated().map { index, text in
-                "<section style=\"\(index > 0 ? "page-break-before:always" : "")\"><p>\(MarkupEngine.escape(text).replacingOccurrences(of: "\n", with: "<br/>"))</p></section>"
-            }.joined()
-            try "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/></head><body>\(body)</body></html>".write(to: html, atomically: true, encoding: .utf8)
-            let result = try await DocumentEngine.office(html, format: "docx", directory: directory)
-            if format == "pages" { try await PagesService.convert(result, to: output) }
-            else { try FileManager.default.copyItem(at: result, to: output) }
-        default: throw AppError.unsupported("Choose a supported PDF export format.")
+        case "docx": try DocumentEngine.docx(text, to: output, directory: directory)
+        default: throw AppError.unsupported("Unsupported PDF export.")
         }
     }
 }
