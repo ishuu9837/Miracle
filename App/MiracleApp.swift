@@ -30,15 +30,27 @@ import AppKit
             shelf.setFrameOrigin(NSPoint(x: frame.maxX - shelf.frame.width - 12, y: frame.midY - shelf.frame.height / 2))
         }
         model.showTool = { [weak self] in self?.openTool() }
-        do {
-            let preserved = try CommitJournal.recover()
-            if !preserved.isEmpty {
-                model.fail(BatchCommit.warning(preserved))
+        let recovery = CommitJournal.launchRecovery()
+        Task { [weak self] in
+            let notice: AppError
+            do {
+                let paths = try await recovery.value
+                guard !paths.isEmpty else { return }
+                notice = BatchCommit.warning(paths)
+            } catch {
+                notice = .engine("An interrupted conversion could not be checked. Its files were left in place.")
+            }
+            guard let self else { return }
+            // Never overwrite a newer job's result with a late startup notice.
+            if model.running || hudGeneration > 0 {
+                present("recovery", title: "Interrupted conversion", activate: false) {
+                    ScrollView { Text(notice.localizedDescription).textSelection(.enabled) }
+                        .padding().frame(width: 420, height: 150)
+                }
+            } else {
+                model.fail(notice)
                 openHUD()
             }
-        } catch {
-            model.fail(AppError.engine("An interrupted conversion could not be checked. Its files were left in place."))
-            openHUD()
         }
         setupMenu()
         if !model.settings.hasOpenedBefore && !CommandLine.arguments.contains("--background") {

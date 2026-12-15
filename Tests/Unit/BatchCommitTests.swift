@@ -349,4 +349,70 @@ final class BatchCommitTests: XCTestCase {
         XCTAssertFalse(s.fm.fileExists(atPath: s.out.path))
         XCTAssertFalse(try s.fm.contentsOfDirectory(atPath: s.root.path).contains { $0.hasPrefix(".miracle-") })
     }
+
+    func testOrphanCleanupSkipsLiveJobsAndUsesNoFinalName() throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        var batch: BatchCommit? = BatchCommit(root: s.journals) { _ in }
+        try batch?.stage(s.a, in: s.root, stem: "a-converted", ext: "md")
+        try Data("user".utf8).write(to: s.out, options: .withoutOverwriting)
+        XCTAssertEqual(try CommitJournal.recover(at: s.journals), [])
+        XCTAssertTrue(try s.fm.contentsOfDirectory(atPath: s.root.path).contains { $0.hasPrefix(".miracle-") })
+        batch = nil // Simulate exit before intent creation.
+        XCTAssertEqual(try CommitJournal.recover(at: s.journals), [])
+        XCTAssertEqual(try Data(contentsOf: s.out), Data("user".utf8))
+        XCTAssertFalse(try s.fm.contentsOfDirectory(atPath: s.root.path).contains { $0.hasPrefix(".miracle-") })
+        XCTAssertEqual(try s.fm.contentsOfDirectory(atPath: s.journals.path), [])
+    }
+
+    func testOrphanCleanupPreservesModifiedPayloadAndUntrackedFolders() throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        var batch: BatchCommit? = BatchCommit(root: s.journals) { event in
+            if case .staged(_, let url) = event {
+                try Data("user".utf8).write(to: Scratch.checked(url, under: s.root))
+            }
+        }
+        try batch?.stage(s.a, in: s.root, stem: "test", ext: "md")
+        batch = nil
+        let unrelated = s.root.appendingPathComponent(".miracle-" + UUID().uuidString)
+        try s.fm.createDirectory(at: unrelated, withIntermediateDirectories: false)
+        let warnings = try CommitJournal.recover(at: s.journals)
+        let item = try Scratch.checked(URL(fileURLWithPath: XCTUnwrap(warnings.first)), under: s.root)
+        XCTAssertEqual(try Data(contentsOf: item), Data("user".utf8))
+        XCTAssertTrue(s.fm.fileExists(atPath: unrelated.path))
+    }
+
+    func testStaleJournalCleanupPreservesUnknownFiles() throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        try s.fm.createDirectory(at: s.journals, withIntermediateDirectories: false,
+                                 attributes: [.posixPermissions: 0o700])
+        let bad = UUID().uuidString + ".json"
+        for (name, text) in [(UUID().uuidString + ".json.tmp", "unfinished"),
+                             (UUID().uuidString + ".json", "[]"), (UUID().uuidString + ".pending", ""),
+                             ("unrelated.json", "keep"), (bad, "corrupt")] {
+            XCTAssertTrue(s.fm.createFile(atPath: s.journals.appendingPathComponent(name).path,
+                                          contents: Data(text.utf8), attributes: [.posixPermissions: 0o600]))
+        }
+        XCTAssertEqual(try CommitJournal.recover(at: s.journals), [s.journals.appendingPathComponent(bad).path])
+        XCTAssertEqual(Set(try s.fm.contentsOfDirectory(atPath: s.journals.path)), [bad, "unrelated.json"])
+    }
+
+    @MainActor func testLaunchRecoveryDoesNotWaitOnMainThread() async throws {
+        let s = try Scratch()
+        defer { try? s.cleanup() }
+        var batch: BatchCommit? = BatchCommit(root: s.journals) { _ in }
+        try batch?.stage(s.a, in: s.root, stem: "test", ext: "md")
+        batch = nil
+        let gate = DispatchSemaphore(value: 0)
+        let work = CommitJournal.launchRecovery(at: s.journals) {
+            XCTAssertFalse(Thread.isMainThread)
+            XCTAssertEqual(gate.wait(timeout: .now() + 3), .success)
+        }
+        gate.signal()
+        let warnings = try await work.value
+        XCTAssertEqual(warnings, [])
+        try s.checkClean()
+    }
 }

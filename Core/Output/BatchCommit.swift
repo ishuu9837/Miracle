@@ -43,6 +43,7 @@ final class BatchCommit {
 
     private var entries = [Entry]()
     private var reserved = Set<String>()
+    private var pending: StagingLog?
     private let root: URL
     private let observe: Observer
 
@@ -55,6 +56,7 @@ final class BatchCommit {
     /// into a private sibling on its destination volume, then verified there.
     func stage(_ source: URL, in directory: URL, stem: String, ext: String) throws {
         try Task.checkCancellation()
+        if pending == nil { pending = try StagingLog(root: root) }
         let parent = try DirectoryHandle(directory.path)
         let name = ".miracle-" + UUID().uuidString
         guard mkdirat(parent.fd, name, 0o700) == 0 else { throw fileError() }
@@ -73,6 +75,8 @@ final class BatchCommit {
                 unlinkat(parent.fd, name, AT_REMOVEDIR)
             }
         }
+        let slot = StagingLog.Slot(directory: directory, parent: parent.id, name: name, id: staging.id)
+        try pending?.record(slot)
         let input = try DirectoryHandle(source.deletingLastPathComponent().path)
         guard let info = try input.info(source.lastPathComponent) else { throw POSIXError(.ENOENT) }
         if info.st_mode & S_IFMT == S_IFDIR {
@@ -99,6 +103,7 @@ final class BatchCommit {
         let entry = Entry(directory: directory, parentID: parent.id, stage: name, stageID: staging.id,
                           name: destination.lastPathComponent, identity: identity)
         guard entry.valid else { throw POSIXError(.EINVAL) }
+        try pending?.record(slot, verified: identity)
         entries.append(entry)
         recorded = true
         try observe(.staged(entries.count, target))
@@ -111,6 +116,7 @@ final class BatchCommit {
         let journal = try CommitJournal(root: root)
         do {
             try journal.write(entries)
+            // Keep private cleanup metadata through the journal-clear / rmdir gap.
             for (index, entry) in entries.enumerated() {
                 try Task.checkCancellation()
                 try observe(.publishing(index + 1, entry.output))
@@ -128,6 +134,7 @@ final class BatchCommit {
             let result = Self.rollback(entries)
             entries.removeAll()
             if !result.retry { try? journal.clear(journal.name) }
+            finishStaging(retry: result.retry)
             if !result.preserved.isEmpty { throw Self.warning(result.preserved) }
             throw error
         }
@@ -136,11 +143,18 @@ final class BatchCommit {
             if let (parent, _) = try? entry.open() { unlinkat(parent.fd, entry.stage, AT_REMOVEDIR) }
         }
         entries.removeAll()
+        finishStaging(retry: false)
         return outputs
+    }
+
+    private func finishStaging(retry: Bool) {
+        if !retry { pending?.clear() }
+        pending = nil
     }
 
     func discard() throws {
         let result = Self.rollback(entries)
+        finishStaging(retry: result.retry)
         entries.removeAll()
         if !result.preserved.isEmpty { throw Self.warning(result.preserved) }
     }
