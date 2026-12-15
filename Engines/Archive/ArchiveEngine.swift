@@ -19,7 +19,7 @@ struct ArchiveEngine {
             archive_write_set_format_option(writer, "zip", "compression", "store")
         case "tar": status = archive_write_set_format_pax_restricted(writer)
         case "gz", "gzip":
-            _ = archive_write_add_filter_gzip(writer)
+            guard archive_write_add_filter_gzip(writer) == ARCHIVE_OK else { archive_write_free(writer); throw AppError.unsupported("Native GZIP is unavailable.") }
             status = archive_write_set_format_pax_restricted(writer)
         default: archive_write_free(writer); throw AppError.unsupported("Choose ZIP, TAR, or GZIP.")
         }
@@ -31,7 +31,12 @@ struct ArchiveEngine {
     static func repack(_ input: URL, to output: URL, format: String) throws {
         guard let reader = archive_read_new() else { throw AppError.engine("The archive could not be opened.") }
         defer { archive_read_free(reader) }
-        archive_read_support_filter_all(reader); archive_read_support_format_all(reader)
+        guard archive_read_support_filter_gzip(reader) == ARCHIVE_OK else { throw AppError.unsupported("Native GZIP is unavailable.") }
+        archive_read_support_format_zip(reader)
+        archive_read_support_format_tar(reader)
+        archive_read_support_format_rar(reader)
+        archive_read_support_format_rar5(reader)
+        archive_read_support_format_7zip(reader)
         if ["gz", "gzip"].contains(input.pathExtension.lowercased()) { archive_read_support_format_raw(reader) }
         guard archive_read_open_filename(reader, input.path, 65536) == ARCHIVE_OK else { throw AppError.input("This archive is damaged, encrypted, or unsupported.") }
         let outputArchive = try writer(output, format: format)
@@ -72,7 +77,7 @@ struct ArchiveEngine {
     static func readEntries(_ input: URL) throws -> [String: Data] {
         guard let reader = archive_read_new() else { throw AppError.engine("The document package could not be opened.") }
         defer { archive_read_free(reader) }
-        archive_read_support_format_zip(reader); archive_read_support_filter_all(reader)
+        archive_read_support_format_zip(reader)
         guard archive_read_open_filename(reader, input.path, 65536) == ARCHIVE_OK else { throw AppError.input("This document package is damaged or encrypted.") }
         var entry: OpaquePointer?
         var result: [String: Data] = [:]
