@@ -70,3 +70,25 @@ final class InteractionTests: XCTestCase {
         model.settings.outputFolder = nil
     }
 }
+
+extension InteractionTests {
+    @MainActor func testPresetSelectionPersistsAndPreservesActions() throws {
+        let suite = "Miracle.Presets." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let settings = SettingsStore(defaults: defaults)
+        XCTAssertEqual(settings.preset, .wheel)
+        let model = AppModel(historyLocation: FileManager.default.temporaryDirectory.appendingPathComponent(suite), settings: settings)
+        model.selected = [URL(fileURLWithPath: "/tmp/sample.png")]
+        let actions = model.options.map(\.id)
+        XCTAssertFalse(actions.isEmpty)
+        XCTAssertEqual(InteractionPreset.allCases.count, 6)
+        for preset in InteractionPreset.allCases {
+            settings.preset = preset
+            XCTAssertEqual(SettingsStore(defaults: defaults).preset, preset)
+            XCTAssertEqual(model.options.map(\.id), actions)
+        }
+        defaults.set("unknown", forKey: "interaction.preset")
+        XCTAssertEqual(SettingsStore(defaults: defaults).preset, .wheel)
+    }
+}

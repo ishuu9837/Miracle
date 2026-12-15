@@ -1,83 +1,71 @@
 import AppKit
 
-/// macOS has no public global file-drag API. Observe the drag pasteboard only while a mouse drag is active.
 @MainActor final class GestureEngine {
-    private var timer: Timer?
-    private var monitor: Any?
-    private var localMonitor: Any?
-    private var dragActive = false
-    private var lastFlags: NSEvent.ModifierFlags = []
-    private var dragChangeCount = NSPasteboard(name: .drag).changeCount
-    private var lastMouseDown = false
+    private var monitors: [Any] = []
     private let model: AppModel
+    static let events: NSEvent.EventTypeMask = [.flagsChanged,.keyDown]
+    private var shifted = false
     init(model: AppModel) { self.model = model }
     func start() {
-        timer = Timer.scheduledTimer(withTimeInterval: 0.06, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.poll() }
-        }
-        monitor = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown]) { [weak self] event in
-            if event.keyCode == 53 { Task { @MainActor in self?.model.wheelController?.hide() } }
-        }
-        localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown]) { [weak self] event in
-            if event.keyCode == 53, self?.model.wheelController?.visible == true {
-                self?.model.wheelController?.hide(); return nil
-            }
-            return event
+        let mask = Self.events
+        if let global = NSEvent.addGlobalMonitorForEvents(matching: mask,handler: { [weak self] event in
+            MainActor.assumeIsolated { _ = self?.handle(event,local:false) }
+        }) { monitors.append(global) }
+        if let local = NSEvent.addLocalMonitorForEvents(matching: mask,handler: { [weak self] event in
+            MainActor.assumeIsolated { self?.handle(event,local:true) == true } ? nil : event
+        }) { monitors.append(local) }
+    }
+    func stop() { monitors.forEach { NSEvent.removeMonitor($0) }; monitors.removeAll() }
+    // Switch on the press edge only. Releasing a shortcut must not change the selection.
+    static func modeForPress(_ key:UInt16, flags:NSEvent.ModifierFlags) -> WheelMode? {
+        switch key {
+        case 55,54: return flags.contains(.command) ? .tools : nil
+        case 59,62: return flags.contains(.control) ? .actions : nil
+        case 56,60: return flags.contains(.shift) ? .convert : nil
+        default: return nil
         }
     }
-    func stop() {
-        timer?.invalidate(); timer = nil
-        if let monitor { NSEvent.removeMonitor(monitor) }
-        if let localMonitor { NSEvent.removeMonitor(localMonitor) }
-    }
-    private func poll() {
-        let mouseDown = NSEvent.pressedMouseButtons & 1 != 0
-        let board = NSPasteboard(name: .drag)
-        let flags = NSEvent.modifierFlags.intersection([.shift, .command, .control])
-        defer { lastFlags = flags; lastMouseDown = mouseDown }
-        if !mouseDown {
-            if flags == .shift, !lastFlags.contains(.shift), !model.paused, !model.running,
-               NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
-                do {
-                    let urls = try FinderSelection.read()
-                    if !urls.isEmpty {
-                        model.selected = urls; model.mode = .convert
-                        model.wheelController?.show(at: NSEvent.mouseLocation, drag: false)
-                    }
-                } catch { model.fail(error); model.showHUD?() }
+    private func handle(_ event: NSEvent,local: Bool) -> Bool {
+        let wheel = model.wheelController
+        guard !model.paused,!model.running else { return false }
+        let flags = event.modifierFlags.intersection([.shift,.command,.option,.control])
+        if event.type == .keyDown {
+            if event.keyCode == 53, wheel?.visible == true { wheel?.hide(); return true }
+            guard !event.isARepeat,local || NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return false }
+            let preset: InteractionPreset
+            switch (event.keyCode,flags) {
+            case (49,.option): preset = .bar
+            case (20,.command): preset = .bento
+            case (21,.command): preset = .notch
+            case (23,.command): preset = .shelf
+            case (49,[.command,.shift]): preset = .command
+            default: return false
             }
-            if lastMouseDown && dragActive {
-                // Allow the destination's drop callback to run first.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.model.wheelController?.hide() }
-            }
-            dragActive = false; dragChangeCount = board.changeCount
-            return
+            if preset == .shelf && !model.shelf.isEmpty { model.selected = model.shelf }
+            if model.settings.preset != preset { model.settings.preset = preset }
+            DispatchQueue.main.async { [weak self] in self?.summon(local: local) }
+            return true
         }
-        if board.changeCount != dragChangeCount {
-            dragChangeCount = board.changeCount
-            if let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
-                model.selected = urls; dragActive = true
-            }
-        }
-        if !dragActive, flags == .shift, !lastFlags.contains(.shift), !model.paused, !model.running,
-           NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
-            do {
-                let urls = try FinderSelection.read()
-                if !urls.isEmpty {
-                    model.selected = urls; model.mode = .convert
-                    model.wheelController?.show(at: NSEvent.mouseLocation, drag: false)
+        if event.type == .flagsChanged {
+            defer { shifted = flags.contains(.shift) }
+            if wheel?.visible == true {
+                if let mode = Self.modeForPress(event.keyCode,flags:flags), mode != model.mode {
+                    model.mode = mode
                 }
-            } catch { model.fail(error); model.showHUD?() }
+                return false
+            }
+            if flags == .shift, !shifted, !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
+                summon(local:false,shiftRequested:true)
+            }
         }
-        guard dragActive, flags != lastFlags, !model.paused else { return }
-        let mode: WheelMode?
-        if flags.contains(.control) { mode = .actions }
-        else if flags.contains(.command) { mode = .tools }
-        else if flags.contains(.shift) { mode = .convert }
-        else { mode = nil }
-        if let mode {
-            model.mode = mode
-            if model.wheelController?.visible != true { model.wheelController?.show(at: NSEvent.mouseLocation, drag: true) }
-        }
+        return false
+    }
+    private func summon(local: Bool,shiftRequested:Bool = false) {
+        do {
+            if !local { model.selected = try FinderSelection.read() }
+            model.mode = .convert
+            if model.selected.isEmpty && model.settings.preset != .shelf && model.settings.preset != .wheel { model.chooseFiles() }
+            else { model.wheelController?.show(at:NSEvent.mouseLocation,drag:false,shiftRequested:shiftRequested) }
+        } catch { model.fail(error); model.showHUD?() }
     }
 }
