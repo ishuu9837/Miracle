@@ -19,7 +19,14 @@ struct ProgressHUD: View {
                     .font(.title2).foregroundStyle(model.failed ? .red : model.running ? .blue : .green)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(model.message).font(.headline)
-                    Text(model.detail).font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                    if model.failed && model.detail.contains("\n") {
+                        ScrollView {
+                            Text(model.detail).font(.caption).textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }.frame(height: 96)
+                    } else {
+                        Text(model.detail).font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                    }
                 }
                 Spacer()
                 if model.running { Button("Cancel", action: model.cancel).keyboardShortcut(.cancelAction) }

@@ -30,6 +30,16 @@ import AppKit
             shelf.setFrameOrigin(NSPoint(x: frame.maxX - shelf.frame.width - 12, y: frame.midY - shelf.frame.height / 2))
         }
         model.showTool = { [weak self] in self?.openTool() }
+        do {
+            let preserved = try CommitJournal.recover()
+            if !preserved.isEmpty {
+                model.fail(BatchCommit.warning(preserved))
+                openHUD()
+            }
+        } catch {
+            model.fail(AppError.engine("An interrupted conversion could not be checked. Its files were left in place."))
+            openHUD()
+        }
         setupMenu()
         if !model.settings.hasOpenedBefore && !CommandLine.arguments.contains("--background") {
             openWelcome(); model.settings.hasOpenedBefore = true

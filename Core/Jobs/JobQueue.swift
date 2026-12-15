@@ -9,6 +9,14 @@ struct JobParameters: Sendable {
 
 /// Serial engine execution bounds memory use; cancellation is checked at every output boundary.
 actor JobQueue {
+    private let journalRoot: URL
+    private let observe: BatchCommit.Observer
+
+    init(journalRoot: URL = CommitJournal.root, observe: @escaping BatchCommit.Observer = { _ in }) {
+        self.journalRoot = journalRoot
+        self.observe = observe
+    }
+
     func run(option: FileOption, inputs: [URL], parameters: JobParameters,
              progress: @Sendable (Double) async -> Void) async throws -> [URL] {
         guard (0.1...1).contains(parameters.quality), (16...16000).contains(parameters.maxDimension) else {
@@ -24,18 +32,31 @@ actor JobQueue {
         }
         let temp = FileManager.default.temporaryDirectory.appendingPathComponent("miracle-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: temp, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        defer { try? FileManager.default.removeItem(at: temp) }
-        var outputs: [URL] = []
-        // If the batch fails or is cancelled, remove only outputs this job created.
-        var completed = false
-        defer { if !completed { for url in outputs { try? FileManager.default.removeItem(at: url) } } }
-        func publish(_ file: URL, input: URL, stem: String, ext: String) throws {
-            outputs.append(try OutputResolver.publish(file, beside: input, folder: parameters.outputFolder, stem: stem, extension: ext))
+        let batch = BatchCommit(root: journalRoot, observe: observe)
+        do {
+            do {
+                // Retire engine intermediates before the first journaled rename.
+                defer { try? FileManager.default.removeItem(at: temp) }
+                try await prepare(option, inputs, parameters, temp, batch, progress)
+            }
+            let outputs = try batch.publish()
+            await progress(1)
+            return outputs
+        } catch {
+            try batch.discard()
+            throw error
+        }
+    }
+
+    private func prepare(_ option: FileOption, _ inputs: [URL], _ parameters: JobParameters, _ temp: URL,
+                         _ batch: BatchCommit, _ progress: @Sendable (Double) async -> Void) async throws {
+        func stage(_ file: URL, input: URL, stem: String, ext: String) throws {
+            try batch.stage(file, in: parameters.outputFolder ?? input.deletingLastPathComponent(), stem: stem, ext: ext)
         }
         if option.kind == .imagePDF {
             let target = temp.appendingPathComponent("images.pdf")
             try PDFEngine.create(images: inputs, to: target)
-            try publish(target, input: inputs[0], stem: inputs[0].deletingPathExtension().lastPathComponent + "-converted", ext: "pdf")
+            try stage(target, input: inputs[0], stem: inputs[0].deletingPathExtension().lastPathComponent + "-converted", ext: "pdf")
         } else {
             for (index, input) in inputs.enumerated() {
                 try Task.checkCancellation()
@@ -45,29 +66,31 @@ actor JobQueue {
                 case .convert(let category, let format):
                     await progress(.nan)
                     let exported = try await ConversionEngine.run(input: input, category: category, format: format, directory: temp)
+                    guard !exported.isEmpty else { throw AppError.engine("No files were produced.") }
                     for (offset, file) in exported.enumerated() {
                         let suffix = exported.count > 1 ? "-page-\(offset + 1)" : "-converted"
-                        try publish(file, input: input, stem: stem + suffix, ext: category == .archive && format == "gz" ? "tar.gz" : format)
+                        try stage(file, input: input, stem: stem + suffix, ext: category == .archive && format == "gz" ? "tar.gz" : format)
                     }
                 case .image(let format):
                     let image = try ImageEngine.load(input)
                     try ImageEngine.write(image, to: target, format: format, quality: parameters.quality)
-                    try publish(target, input: input, stem: stem + "-converted", ext: format == "jpeg" ? "jpg" : format)
+                    try stage(target, input: input, stem: stem + "-converted", ext: format == "jpeg" ? "jpg" : format)
                 case .resize, .compress, .rotate:
                     var image = try ImageEngine.load(input, maxDimension: option.kind == .resize ? parameters.maxDimension : 24000)
                     if option.kind == .rotate { image = try ImageEngine.rotate(image) }
                     let format = option.kind == .compress ? "jpeg" : "png"
                     try ImageEngine.write(image, to: target, format: format, quality: parameters.quality)
-                    try publish(target, input: input, stem: stem + "-" + option.title.lowercased().replacingOccurrences(of: " ", with: "-"), ext: format == "jpeg" ? "jpg" : format)
+                    try stage(target, input: input, stem: stem + "-" + option.title.lowercased().replacingOccurrences(of: " ", with: "-"), ext: format == "jpeg" ? "jpg" : format)
                 case .pdfText:
                     let document = try PDFEngine.open(input)
                     guard let string = document.string, !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                         throw AppError.unsupported("This PDF has no selectable text. Text recognition is not included yet.")
                     }
                     try string.write(to: target, atomically: true, encoding: .utf8)
-                    try publish(target, input: input, stem: stem + "-converted", ext: "txt")
+                    try stage(target, input: input, stem: stem + "-converted", ext: "txt")
                 case .pdfImages, .pdfSplit:
                     let document = try PDFEngine.open(input)
+                    guard document.pageCount > 0 else { throw AppError.engine("No pages were produced.") }
                     for pageIndex in 0..<document.pageCount {
                         try Task.checkCancellation()
                         guard let page = document.page(at: pageIndex) else { throw AppError.engine("A PDF page could not be read.") }
@@ -77,7 +100,7 @@ actor JobQueue {
                             let single = PDFDocument(); single.insert(page, at: 0)
                             guard single.write(to: target) else { throw AppError.engine("The PDF page could not be saved.") }
                         }
-                        try publish(target, input: input, stem: stem + "-page-\(pageIndex + 1)", ext: option.kind == .pdfImages ? "png" : "pdf")
+                        try stage(target, input: input, stem: stem + "-page-\(pageIndex + 1)", ext: option.kind == .pdfImages ? "png" : "pdf")
                         await progress((Double(index) + Double(pageIndex + 1) / Double(document.pageCount)) / Double(inputs.count))
                     }
                 default: throw AppError.unsupported("Choose a conversion or editing tool.")
@@ -86,8 +109,5 @@ actor JobQueue {
             }
         }
         try Task.checkCancellation()
-        completed = true
-        await progress(1)
-        return outputs
     }
 }
