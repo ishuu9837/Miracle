@@ -5,9 +5,13 @@ struct SettingsView: View {
     @ObservedObject var settings: SettingsStore
     var body: some View {
         TabView {
+            PresetStudio(model: model,settings: settings,store: model.presets).tabItem { Label("Preset Studio",systemImage:"slider.horizontal.3") }
             Form {
                 BackgroundSettings(model: model)
                 Section("General") {
+                    Picker("Interaction preset", selection: $settings.preset) {
+                        ForEach(InteractionPreset.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    }
                     Picker("Terminal app", selection: $settings.terminalApp) {
                         Text("Terminal").tag("com.apple.Terminal")
                         Text("iTerm2").tag("com.googlecode.iterm2")
@@ -23,6 +27,12 @@ struct SettingsView: View {
                 }
             }.formStyle(.grouped).tabItem { Label("General", systemImage: "gearshape") }
             Form {
+                Section("Preset shortcuts") {
+                    ForEach(InteractionPreset.allCases,id: \.self) { preset in
+                        LabeledContent(preset.rawValue,value:preset.shortcut)
+                    }
+                    Text("Finder shortcuts depend on macOS input permissions and can overlap system shortcuts. Shift opens the selected layout.").font(.caption)
+                }
                 Section("During a file drag") {
                     LabeledContent("Convert", value: "⇧ Shift")
                     LabeledContent("Tools", value: "⌘ Command")
@@ -52,12 +62,12 @@ struct SettingsView: View {
             }.formStyle(.grouped).tabItem { Label("Output", systemImage: "folder") }
             Form {
                 Section("Offline conversion formats") {
-                    Text("Images: JPG, PNG, WebP, HEIC, TIFF, AVIF; PDF export. SVG and BMP input only.\n\nAudio: MP3, M4A, WAV, FLAC, OGG, Opus, AIFF; WMA input only.\n\nVideo: MP4, MOV, MKV, WebM, GIF; MP3 export. AVI and WMV input only.\n\nPDF: DOCX, Pages*, PPTX, XLSX, JPG, PNG, EPUB, TXT, MD. Every page, with images at 300 DPI.\n\nDocuments: DOCX, Pages*, Markdown, TXT, EPUB; RTF, RTFD and text clippings input, HTML export.\n\nSlides: PPT/PPTX to PDF, JPG, PNG.\n\nSpreadsheets: XLSX, ODS, CSV, TSV; PDF export. XLS input only.\n\nSubtitles: SRT, VTT; TXT export.\n\nArchives and folders: ZIP, TAR, GZIP (.tar.gz); RAR input only.")
+                    Text("Images · JPG, PNG, HEIC, TIFF, BMP and PDF.\\n\\nAudio · WAV, AIFF, M4A and FLAC. Video · MOV, MP4 and M4A audio extraction. Codec support depends on macOS.\\n\\nPDF · DOCX, JPG, PNG, EPUB, TXT and MD. Documents · DOCX, Markdown, TXT, EPUB, HTML and PDF output.\\n\\nTables · CSV and TSV. Subtitles · SRT, VTT and TXT output. Archives · ZIP, TAR and GZIP.")
                 }
                 Section("Conversion notes") {
-                    Text("*Native Pages export requires Apple Pages to be installed. PDF text exports use local OCR where needed. DOCX uses reflowed text, XLSX uses Page/Text columns, and PPTX imports a slide per page. Complex layouts and embedded media may change in text-first document conversions. CSV/TSV export uses the first sheet. Originals are kept. Archives have a 4 GB expanded-data limit.").font(.caption).foregroundStyle(.secondary)
+                    Text("Miracle converts files locally using macOS frameworks. Document exports reflow plain text and omit embedded media. PDF text extraction uses local OCR when needed.").font(.caption).foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("Formats", systemImage: "doc.on.doc") }
-        }.padding(DesignTokens.spacing).frame(width: 600, height: 520)
+        }.padding(DesignTokens.spacing).frame(width: 860, height: 560)
     }
 }
