@@ -1,0 +1,64 @@
+import SwiftUI
+
+struct FileControls:View {
+    let id:Int
+    @Binding var option:String
+    @State private var fields=["0","0","640","480"]
+    @State private var text=""
+    @State private var amount=1.0
+    @State private var second=1.0
+    static let sliders:[Int:(String,Double,Double,Double,Double)] = [
+        536:("Peak %",1,100,1,98),549:("Grid thumbnails",2,36,1,9),519:("Fade in · seconds",0,20,0.1,1),526:("Playback speed",0.25,4,0.05,1),
+        527:("Volume multiplier",0,5,0.05,1),528:("Tempo",0.25,4,0.05,1),
+        529:("Playback speed",0.25,4,0.05,1),537:("Semitones",-12,12,1,2),
+        539:("Silence threshold",0,0.25,0.001,0.01),103:("Margin · pt",0,200,1,20),
+        110:("Crop · pt",0,200,1,12),135:("Page",1,5000,1,1),547:("Time · seconds",0,3600,0.1,0)]
+    static let choices=[530:["Medium","Low","720p","1080p"],544:["Mono","Stereo","Swap","Left","Right"],138:["rotate","reverse","duplicate","clean","flatten"],542:["90","180","270","horizontal","vertical"],20:["1","2","3"],21:["1","2","3"]]
+    static let boxes=[15:["Left","Bottom","Width","Height"],84:["Left","Bottom","Width","Height"],149:["Left","Bottom","Width","Height"],531:["Left","Top","Width","Height"],540:["Width","Height"],154:["Width","Height"],128:["Left","Bottom"]]
+    private func update() {
+        if let config=Self.sliders[id] {
+            option=config.3==1 ? String(Int(amount)):String(amount)
+            if id==519 {option+=" "+String(second)}
+        } else if let labels=Self.boxes[id] {
+            option=fields.prefix(labels.count).joined(separator:" ")+(id==128 ? " "+text:"")
+        }
+    }
+    var body:some View {
+        VStack(alignment:.leading,spacing:9) {
+            if let config=Self.sliders[id] {
+                HStack {
+                    Text(config.0).frame(width:145,alignment:.leading)
+                    Slider(value:$amount,in:config.1...config.2,step:config.3)
+                    TextField("Value",value:$amount,format:.number.grouping(.never)).frame(width:76)
+                }
+                if id==519 {
+                    HStack {
+                        Text("Fade out · seconds").frame(width:145,alignment:.leading)
+                        Slider(value:$second,in:0...20,step:0.1)
+                        TextField("Seconds",value:$second,format:.number.grouping(.never)).frame(width:76)
+                    }
+                }
+            } else if let list=Self.choices[id] {
+                Picker("Mode",selection:$option){ForEach(list,id:\.self){choice in
+                    Text(["1":"Protanopia","2":"Deuteranopia","3":"Tritanopia"][choice] ?? choice.capitalized).tag(choice)
+                }}.pickerStyle(.segmented)
+            } else if let labels=Self.boxes[id] {
+                HStack {
+                    ForEach(labels.indices,id:\.self) { i in
+                        VStack(alignment:.leading){Text(labels[i]);TextField(labels[i],text:$fields[i])}
+                    }
+                    if id==128 {TextField("Text",text:$text)}
+                }
+            } else if [107,155,161].contains(id) {SecureField("Password",text:$option)}
+            else {TextField([102:"Date prefix",104:"Page prefix",105:"Watermark",106:"Bates prefix",124:"Note",130:"Header or footer",158:"Signature",88:"Window title"][id] ?? "Options",text:$option)}
+        }.padding(10).panel()
+        .onAppear {
+            if let config=Self.sliders[id] {amount=config.4}
+            if let list=Self.choices[id] {option=list[0]}
+            if [540,154].contains(id) {fields=["1280","720","0","0"]}
+            update()
+        }
+        .onChange(of:amount){_ in update()}.onChange(of:second){_ in update()}
+        .onChange(of:fields){_ in update()}.onChange(of:text){_ in update()}
+    }
+}
