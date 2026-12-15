@@ -5,6 +5,18 @@ import CoreGraphics
 import UniformTypeIdentifiers
 
 struct ImageEngine {
+    // ImageIO may advertise HEIC even when this Mac has no working HEVC session.
+    static let canWriteHEIC: Bool = {
+        guard let context = CGContext(data: nil, width: 128, height: 128, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue),
+              let image = context.makeImage() else { return false }
+        let bytes = NSMutableData()
+        guard let target = CGImageDestinationCreateWithData(bytes, UTType.heic.identifier as CFString, 1, nil) else { return false }
+        CGImageDestinationAddImage(target, image, nil)
+        return CGImageDestinationFinalize(target) && bytes.length > 0
+    }()
+
     static func load(_ url: URL, maxDimension: Int = 24000) throws -> CGImage {
         if url.pathExtension.lowercased() == "svg" {
             let data = try Data(contentsOf: url)
@@ -36,10 +48,25 @@ struct ImageEngine {
     }
 
     static func write(_ image: CGImage, to url: URL, format: String, quality: Double, dpi: Double? = nil) throws {
+        if format == "icns" {
+            let tmp=url.deletingLastPathComponent().appendingPathComponent(UUID().uuidString+".png")
+            defer {try? FileManager.default.removeItem(at:tmp)}
+            let c=try PictureTools.canvas(512,512)
+            c.draw(image,in:CGRect(x:0,y:0,width:512,height:512))
+            guard let icon=c.makeImage() else {throw AppError.input("Cannot export icon.")}
+            try write(icon,to:tmp,format:"png",quality:1)
+            let data=try Data(contentsOf:tmp)
+            func size(_ n:Int)->Data {withUnsafeBytes(of:UInt32(n).bigEndian){Data($0)}}
+            var out=Data("icns".utf8)+size(data.count+16)
+            out.append(Data("ic09".utf8)+size(data.count+8));out.append(data)
+            try out.write(to:url);return
+        }
+        if format == "webp" { try WebPWriter.write(image,to:url); return }
         let type: UTType
         switch format {
         case "jpeg": type = .jpeg
         case "heic": type = .heic
+        case "ico": type = .ico
         case "tiff": type = .tiff
         case "bmp": type = .bmp
         case "gif": type = .gif
