@@ -87,8 +87,9 @@ BB122BA11C93E7D291245306 = { isa = PBXFileReference; lastKnownFileType = text; p
 63AC94337A3533F7BA72E743 = { isa = PBXFileReference; lastKnownFileType = text; path = "COVERAGE.md"; sourceTree = "<group>"; };
 1FE82EF84422E1B9F5BF5365 = { isa = PBXFileReference; lastKnownFileType = text; path = "IMPLEMENTATION.md"; sourceTree = "<group>"; };
 28A23A691D5452651160E710 = { isa = PBXFileReference; lastKnownFileType = text; path = "INSTALL.txt"; sourceTree = "<group>"; };
+8FC8B4555C38EA24EEEF862F = { isa = PBXFileReference; lastKnownFileType = text; path = "M01_FOLLOWUP.md"; sourceTree = "<group>"; };
 641229B9E1985CD09A4FC146 = { isa = PBXFileReference; lastKnownFileType = text; path = "THIRD_PARTY.md"; sourceTree = "<group>"; };
-C9740FDFA314A18420334661 = { isa = PBXGroup; children = (BB122BA11C93E7D291245306, 63AC94337A3533F7BA72E743, 1FE82EF84422E1B9F5BF5365, 28A23A691D5452651160E710, 641229B9E1985CD09A4FC146,); path = "Docs"; sourceTree = "<group>"; };
+C9740FDFA314A18420334661 = { isa = PBXGroup; children = (BB122BA11C93E7D291245306, 63AC94337A3533F7BA72E743, 1FE82EF84422E1B9F5BF5365, 28A23A691D5452651160E710, 8FC8B4555C38EA24EEEF862F, 641229B9E1985CD09A4FC146,); path = "Docs"; sourceTree = "<group>"; };
 681C948D238C526E9E3424E0 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Miracle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 F739566ED5280322FF98A798 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiracleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 0A3E27B8CA818264D75C8D81 = { isa = PBXGroup; children = (681C948D238C526E9E3424E0, F739566ED5280322FF98A798,); name = Products; sourceTree = "<group>"; };
