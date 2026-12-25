@@ -19,6 +19,10 @@ for p in App Core Engines Features Persistence Services Shared Tests Package.swi
     [[ -z "$(find "$p" -type l -print -quit)" ]] || exit 94
     cp -R "$p" "$work/src/"
 done
+for resource in Resources/{TeX,OptionProfiles.json,ToolCatalog.json,ContextActions.json}; do
+    [[ -z "$(find "$resource" -type l -print -quit)" ]] || exit 94
+    cp -R "$resource" "$work/src/Resources/"
+done
 cd "$work/src"
 mkdir Docs Scripts Miracle.xcodeproj
 touch CHANGELOG.md README.md

@@ -1,4 +1,4 @@
-Miracle 2.1 preview • Offline typesetting
+Miracle 1.5 preview • Offline typesetting
 
 SwiftLaTeX v20022022, GNU Affero General Public License v3 (see LICENSE).
 https://github.com/SwiftLaTeX/SwiftLaTeX/releases/tag/v20022022

@@ -2,6 +2,34 @@ import AppKit
 import CoreText
 
 struct DocumentEngine {
+    static func office(_ input: URL, format: String, directory: URL, filter: String? = nil, inputFilter: String? = nil) async throws -> URL {
+        let profile = directory.appendingPathComponent("profile-\(UUID().uuidString)")
+        let user = profile.appendingPathComponent("user")
+        try FileManager.default.createDirectory(at: user, withIntermediateDirectories: true)
+        let config = """
+        <?xml version="1.0" encoding="UTF-8"?><oor:items xmlns:oor="http://openoffice.org/2001/registry"><item oor:path="/org.openoffice.Office.Common/Security/Scripting"><prop oor:name="MacroSecurityLevel" oor:op="fuse"><value>3</value></prop><prop oor:name="DisableMacrosExecution" oor:op="fuse"><value>true</value></prop></item></oor:items>
+        """
+        try config.write(to: user.appendingPathComponent("registrymodifications.xcu"), atomically: true, encoding: .utf8)
+        let destination = directory.appendingPathComponent("office-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+        let defaultFilter: String
+        switch format {
+        case "docx": defaultFilter = "docx:Office Open XML Text"
+        case "xlsx": defaultFilter = "xlsx:Calc MS Excel 2007 XML"
+        case "ods": defaultFilter = "ods:calc8"
+        default: defaultFilter = format
+        }
+        var args = ["-env:UserInstallation=\(profile.absoluteString)", "--headless", "--nologo", "--nodefault", "--nofirststartwizard", "--norestore", "--convert-to", filter ?? defaultFilter, "--outdir", destination.path, input.path]
+        if let inputFilter { args.insert("--infilter=\(inputFilter)", at: 1) }
+        else if input.pathExtension.lowercased() == "docx" { args.insert("--infilter=Office Open XML Text", at: 1) }
+        else if input.pathExtension.lowercased() == "html" { args.insert("--infilter=HTML (StarWriter)", at: 1) }
+        try await ProcessRunner.run(EngineLocator.office, arguments: args, directory: directory)
+        let result = destination.appendingPathComponent(input.deletingPathExtension().lastPathComponent).appendingPathExtension(format)
+        guard FileManager.default.fileExists(atPath: result.path) else {
+            throw AppError.unsupported("This document could not be exported as \(format.uppercased()). Check that it is not encrypted or damaged.")
+        }
+        return result
+    }
     static func text(_ input: URL, directory: URL) async throws -> String {
         switch input.pathExtension.lowercased() {
         case "txt", "md", "markdown":
@@ -17,6 +45,9 @@ struct DocumentEngine {
             let pages = EPUBEngine.readingOrder(entries)
             guard !pages.isEmpty else { throw AppError.input("This EPUB has no readable chapters, or is protected by DRM.") }
             return try pages.compactMap { entries[$0] }.map(MarkupEngine.plainXML).joined(separator: "\n\n")
+        case "pages":
+            let result = try await office(input,format:"txt",directory:directory,filter:"txt:Text (encoded):UTF8")
+            return try String(contentsOf:result, encoding:.utf8)
         default: throw AppError.unsupported("Unsupported document input.")
         }
     }
@@ -26,7 +57,7 @@ struct DocumentEngine {
         func write(_ path: String, _ xml: String) throws {
             let url = root.appendingPathComponent(path)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try xml.write(to: url, atomically: true, encoding: .utf8)
+            try ("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"+xml).write(to: url, atomically: true, encoding: .utf8)
         }
         try write("[Content_Types].xml", """
         <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>
@@ -44,6 +75,58 @@ struct DocumentEngine {
     }
 
     static func convert(_ input: URL, to output: URL, format: String, category: FileCategory, directory: URL) async throws {
+        let sourceType = input.pathExtension.lowercased()
+        if category == .document && format == "pages" {
+            guard await PagesService.available else { throw AppError.unsupported("Install Apple Pages to export native Pages documents.") }
+            var doc = input
+            if sourceType != "docx" {
+                doc = directory.appendingPathComponent(UUID().uuidString+".docx")
+                try await convert(input,to:doc,format:"docx",category:.document,directory:directory)
+            }
+            try await PagesService.convert(doc,to:output)
+            return
+        }
+        if category == .document && ["docx","html","epub","pdf"].contains(format) {
+            var rich: URL?
+            switch sourceType {
+            case "docx","rtf","pages": rich = input
+            case "rtfd","textclipping":
+                let attr: NSAttributedString
+                if sourceType == "rtfd" {
+                    attr = try NSAttributedString(url:input,options:[.documentType:NSAttributedString.DocumentType.rtfd],documentAttributes:nil)
+                } else { attr = NSAttributedString(string:try RichTextReader.read(input)) }
+                let doc = directory.appendingPathComponent(UUID().uuidString+".docx")
+                try attr.data(from:NSRange(location:0,length:attr.length),documentAttributes:[.documentType:NSAttributedString.DocumentType.officeOpenXML]).write(to:doc)
+                rich = doc
+            case "epub":
+                let html = directory.appendingPathComponent(UUID().uuidString+".html")
+                try EPUBEngine.html(input).write(to:html,atomically:true,encoding:.utf8)
+                rich = html
+            case "md","markdown":
+                let html = directory.appendingPathComponent(UUID().uuidString+".html")
+                try MarkupEngine.html(try String(contentsOf:input,encoding:.utf8),markdown:true).write(to:html,atomically:true,encoding:.utf8)
+                rich = html
+            default: break
+            }
+            if let rich {
+                let result:URL
+                if rich.pathExtension.lowercased() == format { result = rich }
+                else {
+                    result = try await office(rich,format:format,directory:directory,filter:format == "html" ? "html:HTML (StarWriter):EmbedImages" : nil)
+                }
+                try FileManager.default.copyItem(at:result,to:output)
+                return
+            }
+        }
+        if category == .spreadsheet && !(["csv","tsv"].contains(input.pathExtension.lowercased()) && ["csv","tsv"].contains(format)) {
+            let ext = input.pathExtension.lowercased()
+            let separator = ext == "tsv" ? 9 : 44
+            let source = ["csv","tsv"].contains(ext) ? "Text - txt - csv (StarCalc):\(separator),34,76,1" : nil
+            let filter = ["csv","tsv"].contains(format) ? "csv:Text - txt - csv (StarCalc):\(format == "tsv" ? 9 : 44),34,76,1,,0,false,true,true" : nil
+            let result = try await office(input,format:filter == nil ? format : "csv",directory:directory,filter:filter,inputFilter:source)
+            try FileManager.default.copyItem(at:result,to:output)
+            return
+        }
         if category == .spreadsheet {
             let ext = input.pathExtension.lowercased()
             guard ["csv","tsv"].contains(ext), ["csv","tsv"].contains(format) else { throw AppError.unsupported("Only CSV and TSV are supported.") }

@@ -5,7 +5,7 @@ enum FileCategory: String, CaseIterable, Sendable {
     static func resolve(_ url: URL) -> FileCategory {
         let ext = url.pathExtension.lowercased()
         if ["gif", "mp4", "mov", "mkv", "webm", "avi", "wmv", "m4v"].contains(ext) { return .video }
-        if ["jpg", "jpeg", "png", "webp", "heic", "heif", "tif", "tiff", "avif", "svg", "bmp"].contains(ext) { return .image }
+        if ["jpg", "jpeg", "png", "webp", "heic", "heif", "tif", "tiff", "avif", "svg", "bmp","dng","cr2","cr3","nef","arw","raf","orf","rw2","pef","srw","nrw"].contains(ext) { return .image }
         if ["mp3", "m4a", "wav", "flac", "ogg", "opus", "aiff", "aif", "wma"].contains(ext) { return .audio }
         if ext == "pdf" { return .pdf }
         if ["docx", "pages", "md", "markdown", "txt", "epub", "rtf", "rtfd", "textclipping"].contains(ext) { return .document }

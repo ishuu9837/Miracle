@@ -5,7 +5,7 @@ import SwiftUI
 enum WheelHitTesting {
     static let size: CGFloat = 340
     static func index(at point: CGPoint, count: Int, size: CGFloat = 340, hub: CGFloat? = nil) -> Int? {
-        guard count > 0, count <= 8 else { return nil }
+        guard count > 0, count <= 10 else { return nil }
         let bounds = CGRect(x: 0, y: 0, width: size, height: size)
         let dx = point.x-size/2, dy = point.y-size/2
         let r = hypot(dx,dy)

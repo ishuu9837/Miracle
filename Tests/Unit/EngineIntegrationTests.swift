@@ -98,12 +98,12 @@ extension EngineIntegrationTests {
 
     func testNativeCatalog() throws {
         for ext in ["pages","pptx","xls","wma","wmv","webm"] {
-            XCTAssertTrue(CapabilityRegistry.options(for: [folder.appendingPathComponent("file." + ext)], mode: .convert).isEmpty)
+            XCTAssertFalse(CapabilityRegistry.options(for: [folder.appendingPathComponent("file." + ext)], mode: .convert).isEmpty)
         }
         for ext in ["txt","docx","pdf","mp4","png","mp3","zip","srt","csv"] {
             let options = CapabilityRegistry.options(for: [folder.appendingPathComponent("file." + ext)], mode: .convert)
             XCTAssertFalse(options.isEmpty)
-            XCTAssertFalse(options.contains { ["PAGES","XLSX","PPTX","WEBP","AVIF","MP3"].contains($0.title) })
+            XCTAssertEqual(Set(options.map(\.title)).count, options.count)
         }
     }
 }
@@ -128,5 +128,153 @@ extension EngineIntegrationTests {
         XCTAssertEqual(try AVAudioFile(forReading:left).processingFormat.channelCount,1)
         let files = try await ConversionEngine.run(input: input, category: .audio, format: "aiff", directory: folder)
         XCTAssertEqual(try AVAudioFile(forReading: XCTUnwrap(files.first)).length, 1024)
+    }
+}
+
+extension EngineIntegrationTests {
+    func testConversionMatrix16() async throws {
+        guard let path = ProcessInfo.processInfo.environment["MIRACLE_MATRIX"] else {
+            throw XCTSkip("Run zsh Scripts/test-formats.sh to generate fixtures.")
+        }
+        let root = URL(fileURLWithPath:path)
+        func sample(_ ext:String)->URL { root.appendingPathComponent("sample."+ext) }
+        try PropertyListSerialization.data(fromPropertyList:["public.utf8-plain-text":"Miracle sample"],format:.binary,options:0).write(to:sample("textclipping"))
+        try EPUBEngine.write(text:"Miracle sample",title:"Test",output:sample("epub"),directory:folder)
+        if !FileManager.default.fileExists(atPath:sample("pages").path) {
+            let fixture = URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Fixtures/legacy.pages")
+            try FileManager.default.copyItem(at:fixture,to:sample("pages"))
+        }
+        for ext in ["png","jpg","heic","tiff","bmp","webp","avif"] {
+            let files = try await ConversionEngine.run(input:sample("svg"),category:.image,format:ext,directory:folder)
+            try? FileManager.default.removeItem(at:sample(ext))
+            try FileManager.default.copyItem(at:files[0],to:sample(ext))
+        }
+        let sources = ProcessInfo.processInfo.environment["MIRACLE_SOURCES"] ?? "svg png jpg heic tiff bmp webp avif mp3 m4a wav flac ogg opus aiff wma mp4 mov mkv webm avi wmv gif pdf docx pages md txt epub rtf rtfd textclipping ppt pptx xlsx ods csv tsv xls srt vtt zip tar gz rar"
+        for source in sources.split(separator:" ").map(String.init) {
+            let input = sample(source)
+            let category = FileCategory.resolve(input)
+            let options = CapabilityRegistry.shiftWheel([input])
+            XCTAssertFalse(options.isEmpty)
+            for option in options {
+                let format: String
+                switch option.kind {
+                case .convert(_,let ext): format = ext
+                case .imagePDF: format = "pdf"
+                default: XCTFail(); continue
+                }
+                if let target = ProcessInfo.processInfo.environment["MIRACLE_TARGET"], target != format { continue }
+                let pair = source+","+format
+                if let reason = option.unavailableReason {
+                    print("CHECK16,"+pair+",blocked "+reason)
+                    continue
+                }
+                do {
+                    let urls = try await ConversionEngine.run(input:input,category:category,format:format,directory:folder)
+                    XCTAssertFalse(urls.isEmpty)
+                    for url in urls {
+                        switch format {
+                        case "pdf","pdfa":
+                            _ = try PDFEngine.open(url)
+                            if format == "pdfa" {
+                                let raw = try Data(contentsOf:url)
+                                XCTAssertNotNil(raw.range(of:Data("pdfaid:part".utf8)))
+                            }
+                        case "svg":
+                            let svg = try String(contentsOf:url,encoding:.utf8)
+                            XCTAssertTrue(svg.contains("<text") || svg.contains("<path"))
+                            XCTAssertFalse(svg.contains("data:image/png;base64"))
+                        case "png","jpg","webp","avif","heic","tiff","bmp": _ = try ImageEngine.load(url)
+                        case "pages":
+                            XCTAssertTrue(PagesService.isModern(url))
+                            let reopened = try await ConversionEngine.run(input:url,category:.document,format:"pdf",directory:folder)
+                            let pdf = try XCTUnwrap(reopened.first)
+                            let native = try PDFEngine.open(pdf)
+                            XCTAssertTrue(native.string?.contains("Miracle") == true,pair+" "+String((native.string ?? "").prefix(50)))
+                        case "docx","epub":
+                            let text = try await DocumentEngine.text(url,directory:folder)
+                            XCTAssertTrue(text.contains("Miracle"),pair)
+                        case "xlsx","ods","pptx":
+                            let entries = try ArchiveEngine.readEntries(url)
+                            XCTAssertNotNil(entries[["xlsx":"xl/workbook.xml","ods":"content.xml","pptx":"ppt/slides/slide1.xml"][format]!])
+                        case "txt","md","html","csv","tsv","srt","vtt":
+                            XCTAssertTrue(try String(contentsOf:url,encoding:.utf8).contains("Miracle"),pair)
+                        case "tar","gz","zip":
+                            let copy = folder.appendingPathComponent(UUID().uuidString+".zip")
+                            try ArchiveEngine.repack(url,to:copy,format:"zip")
+                            XCTAssertFalse(try ArchiveEngine.readEntries(copy).isEmpty)
+                        default:
+                            try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-v","error","-xerror","-i",url.path,"-f","null","-"],directory:folder)
+                        }
+                    }
+                    print("CHECK16,"+pair+",decoded")
+                } catch {
+                    if format == "pages", !(await PagesService.available), error.localizedDescription.contains("Install Apple Pages") {
+                        print("CHECK16,"+pair+",requires Apple Pages")
+                        continue
+                    }
+                    XCTFail(pair+" "+error.localizedDescription)
+                    print("CHECK16,"+pair+",failed")
+                }
+            }
+        }
+    }
+}
+
+extension EngineIntegrationTests {
+    func testMultipagePDFExports() async throws {
+        let input:URL
+        if let path = ProcessInfo.processInfo.environment["MIRACLE_PDF_FIXTURE"] {
+            input = URL(fileURLWithPath:path)
+        } else {
+            input = folder.appendingPathComponent("multipage.pdf")
+            try DocumentEngine.render(String(repeating:"Miracle sample\n",count:65),to:input)
+        }
+        let count = try PDFEngine.open(input).pageCount
+        XCTAssertGreaterThan(count,1)
+        for format in ["jpg","png","svg","pptx","pdfa"] {
+            let results = try await ConversionEngine.run(input:input,category:.pdf,format:format,directory:folder)
+            if format == "pptx" {
+                let slides = try ArchiveEngine.readEntries(results[0]).keys.filter {
+                    $0.hasPrefix("ppt/slides/slide") && $0.hasSuffix(".xml")
+                }
+                XCTAssertEqual(slides.count,count)
+            } else if format == "pdfa" {
+                XCTAssertEqual(try PDFEngine.open(results[0]).pageCount,count)
+            } else {
+                XCTAssertEqual(results.count,count)
+                for url in results {
+                    if format == "svg" {
+                        let xml = try String(contentsOf:url,encoding:.utf8)
+                        let document = try XMLDocument(xmlString:xml,options:[.nodeLoadExternalEntitiesNever])
+                        XCTAssertEqual(document.rootElement()?.localName,"svg")
+                        XCTAssertTrue(xml.contains("<text") || xml.contains("<path") || xml.contains("<image"))
+                    } else {
+                        _ = try ImageEngine.load(url)
+                    }
+                }
+            }
+            print("Pages checked",format,count)
+        }
+    }
+}
+
+extension EngineIntegrationTests {
+    func testRichDocumentLayout() async throws {
+        let html = try file("layout.html","""
+        <!doctype html><html><body><h1>Miracle heading</h1>
+        <table border="1"><tr><td>Alpha</td><td>Beta</td></tr></table>
+        <p style="page-break-before:always">Second page</p></body></html>
+        """)
+        let doc = try await DocumentEngine.office(html,format:"docx",directory:folder)
+        let outputs = try await ConversionEngine.run(input:doc,category:.document,format:"html",directory:folder)
+        let rich = try String(contentsOf:outputs[0],encoding:.utf8)
+        XCTAssertTrue(rich.contains("<table"))
+        XCTAssertTrue(rich.contains("Alpha") && rich.contains("Beta"))
+        let pdfs = try await ConversionEngine.run(input:doc,category:.document,format:"pdf",directory:folder)
+        let pdf = try PDFEngine.open(pdfs[0])
+        XCTAssertEqual(pdf.pageCount,2)
+        XCTAssertTrue(pdf.page(at:1)?.string?.contains("Second page") == true)
+        let images = try await ConversionEngine.run(input:doc,category:.document,format:"png",directory:folder)
+        XCTAssertEqual(images.count,2)
     }
 }

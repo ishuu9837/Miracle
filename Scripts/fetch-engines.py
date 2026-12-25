@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / 'Resources/Engines/arm64'
 WHEEL_URL = 'https://files.pythonhosted.org/packages/40/5c/f3d8a657d362cc93b81aab8feda487317da5b5d31c0e1fdfd5e986e55d17/imageio_ffmpeg-0.6.0-py3-none-macosx_11_0_arm64.whl'
 WHEEL_SHA = 'b1ae3173414b5fc5f538a726c4e48ea97edc0d2cdc11f103afee655c463fa742'
-OFFICE_URL = 'https://download.documentfoundation.org/libreoffice/stable/26.2.6/mac/aarch64/LibreOffice_26.2.6_MacOS_aarch64.dmg'
-OFFICE_SHA = '94bb3248df074c225490a8a6d1d9dc87c7d6783dbb7a8e9f0d0c3d94348552af'
+OFFICE_URL = 'https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg'
+OFFICE_SHA = '58601808ae2b919c82dc7c4d6a26389de0e167f344ca48e5b6c9189218eb95ae'
 
 
 def digest(path):
@@ -67,7 +67,7 @@ def install_office(cache):
     if destination.exists():
         print('LibreOffice already present; keeping the local copy.')
         return
-    image = download(OFFICE_URL, cache / 'LibreOffice-26.2.6-arm64.dmg', OFFICE_SHA)
+    image = download(OFFICE_URL, cache / 'LibreOffice-26.2.7-arm64.dmg', OFFICE_SHA)
     with tempfile.TemporaryDirectory(prefix='miracle-office-', dir=cache) as work:
         mount = Path(work) / 'mounted'
         subprocess.run(['hdiutil', 'attach', str(image), '-readonly', '-nobrowse',

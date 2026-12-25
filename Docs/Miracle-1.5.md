@@ -1,4 +1,4 @@
-# Miracle 2.1 native preview
+# Miracle 1.5 native preview
 
 Open Miracle.xcodeproj, choose the Miracle scheme and My Mac, then run. The app lives in the menu bar. Use Settings → Preset Studio to edit a layout, test its target feedback with the sample chip, and save. Each layout has its own style in Application Support/Miracle/presets.json.
 
@@ -19,7 +19,7 @@ Use copies for evaluation. The shortcuts are event monitors, so existing macOS s
 
 The matrix represents the desired toolset. MP3 and WebP output are omitted. MKV, WebM, OGG and other media inputs depend on available system decoders. GIF export accepts videos up to 30 seconds. Animated image edits use frame one. HEIC availability is probed locally. Background removal requires macOS 14 and PDF compression requires 13.4. Data formatting is structural for JSON, XML and delimited tables. Other source files receive line-ending normalization only. Minification is restricted to supported structured formats. YAML output uses YAML 1.2 flow syntax. Encryption and data utilities are bounded to 64 MiB. Browse and Inspect produce text reports. Extract inherits the document archive reader limits of 64 MiB per entry and 256 MiB total. Batch Rename creates numbered copies. See Docs/INSTALL.txt for installation.
 
-## Verification
+## Previous preview verification (2.1 only)
 
 The local arm64 Release build enabled complete Swift concurrency checking and treated Swift warnings as errors. No Swift compiler warnings occurred. Xcode separately reported that it skipped optional App Intents metadata extraction. The native suite had 62 passes, 2 skips and 0 failures. The cross-volume test requires a second volume. The standalone HEIC probe found no usable video encoder. These tests do not establish every format combination.
 

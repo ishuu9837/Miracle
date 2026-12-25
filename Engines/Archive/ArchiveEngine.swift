@@ -10,13 +10,13 @@ struct ArchiveEngine {
         !path.isEmpty && !path.hasPrefix("/") && !path.contains("\\") && !path.contains(":") &&
         !path.split(separator: "/").contains("..") && !path.contains("\0")
     }
-    private static func writer(_ output: URL, format: String) throws -> OpaquePointer {
+    private static func writer(_ output: URL, format: String, stored: Bool = false) throws -> OpaquePointer {
         guard let writer = archive_write_new() else { throw AppError.engine("The archive engine could not start.") }
         let status: Int32
         switch format {
         case "zip":
             status = archive_write_set_format_zip(writer)
-            archive_write_set_format_option(writer, "zip", "compression", "store")
+            if stored { archive_write_set_format_option(writer, "zip", "compression", "store") }
         case "tar": status = archive_write_set_format_pax_restricted(writer)
         case "gz", "gzip":
             guard archive_write_add_filter_gzip(writer) == ARCHIVE_OK else { archive_write_free(writer); throw AppError.unsupported("Native GZIP is unavailable.") }
@@ -108,7 +108,7 @@ struct ArchiveEngine {
         try packDirectory(directory, to: output, format: "zip", epub: epub)
     }
     static func packDirectory(_ directory: URL, to output: URL, format: String, epub: Bool = false) throws {
-        let writer = try writer(output, format: format)
+        let writer = try writer(output, format: format, stored: epub)
         defer { archive_write_free(writer) }
         // Stored entries make the EPUB mimetype entry conformant and keep packaging deterministic.
         let resolvedDirectory = directory.resolvingSymlinksInPath()

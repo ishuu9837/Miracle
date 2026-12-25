@@ -52,7 +52,7 @@ struct WheelView: View {
                                 .frame(width: min(78,distance*5/Double(options.count)))
                                 .position(x: size/2+cos(angle)*distance,y: size/2+sin(angle)*distance)
                         }.contentShape(wedge)
-                }.buttonStyle(.plain).contentShape(wedge).accessibilityLabel(option.title)
+                }.buttonStyle(.plain).contentShape(wedge).accessibilityLabel(option.title).help(option.unavailableReason ?? option.note ?? option.title)
             }
             Button(action: hub) {
                 VStack(spacing: 2) {

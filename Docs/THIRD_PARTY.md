@@ -1,4 +1,4 @@
-# Third-party notices — Miracle 0.3.0 test builds
+# Third-party notices — Miracle 1.6
 
 Miracle uses bundled external converter executables. They remain separate programs invoked with argument arrays. The application does not upload user files or download engines at runtime.
 
@@ -17,13 +17,13 @@ This FFmpeg binary is a GPL-enabled build, including libx264, libx265, libvpx, l
 
 Before a public distribution, assemble and offer the complete corresponding source and build instructions for the exact FFmpeg builds and linked components, satisfying the applicable GPL terms. Source URLs alone do not establish that all redistribution requirements have been met. These installers are evaluation builds, not a declaration of distribution compliance.
 
-## LibreOffice 26.2.6.3
+## LibreOffice 26.2.7
 
 Official Apple Silicon installer downloaded from The Document Foundation. Program code, filters, fonts and Python are retained; unused help, optional dictionary/extensions and alternate icon packs are removed for headless packaging. The modified outer office bundle and PDF-import helper are ad-hoc signed with their required execution permissions; conversion program code remains intact:
 
-- Apple Silicon: https://download.documentfoundation.org/libreoffice/stable/26.2.6/mac/aarch64/LibreOffice_26.2.6_MacOS_aarch64.dmg
-- SHA-256: `94bb3248df074c225490a8a6d1d9dc87c7d6783dbb7a8e9f0d0c3d94348552af`
-- Source: https://download.documentfoundation.org/libreoffice/src/26.2.6/
+- Apple Silicon: https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg
+- SHA-256: `58601808ae2b919c82dc7c4d6a26389de0e167f344ca48e5b6c9189218eb95ae`
+- Source: https://download.documentfoundation.org/libreoffice/src/26.2.7/
 - Licensing: https://www.libreoffice.org/about-us/licenses/
 
 The trimmed headless LibreOffice app is included for offline operation. Its MPL and component licenses/notices remain in its Resources directory; copies of LICENSE and NOTICE are also included in Miracle's Licenses directory. Preserve the licenses, notices and applicable source availability when redistributing.

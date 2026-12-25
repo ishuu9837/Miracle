@@ -25,10 +25,15 @@ import AppKit
         default: return nil
         }
     }
+    nonisolated static func startsShiftShortcut(_ key: UInt16, flags: NSEvent.ModifierFlags, wasShifted: Bool) -> Bool {
+        (key == 56 || key == 60) && flags == .shift && !wasShifted
+    }
     private func handle(_ event: NSEvent,local: Bool) -> Bool {
         let wheel = model.wheelController
-        guard !model.paused,!model.running else { return false }
         let flags = event.modifierFlags.intersection([.shift,.command,.option,.control])
+        let wasShifted = shifted
+        if event.type == .flagsChanged { shifted = flags.contains(.shift) }
+        guard !model.paused,!model.running else { return false }
         if event.type == .keyDown {
             if event.keyCode == 53, wheel?.visible == true { wheel?.hide(); return true }
             guard !event.isARepeat,local || NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else { return false }
@@ -47,14 +52,26 @@ import AppKit
             return true
         }
         if event.type == .flagsChanged {
-            defer { shifted = flags.contains(.shift) }
+            if Self.startsShiftShortcut(event.keyCode,flags:flags,wasShifted:wasShifted),
+               NSEvent.pressedMouseButtons & 1 != 0 {
+                let drag = NSPasteboard(name:.drag)
+                var urls = (drag.readObjects(forClasses:[NSURL.self], options:[.urlReadingFileURLsOnly:true]) as? [URL]) ?? []
+                if urls.isEmpty, !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
+                    urls = (try? FinderSelection.read()) ?? []
+                }
+                if !urls.isEmpty {
+                    model.selected = urls
+                    wheel?.show(at:NSEvent.mouseLocation,drag:true,shiftRequested:true)
+                    return false
+                }
+            }
             if wheel?.visible == true {
                 if let mode = Self.modeForPress(event.keyCode,flags:flags), mode != model.mode {
                     model.mode = mode
                 }
                 return false
             }
-            if flags == .shift, !shifted, !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
+            if Self.startsShiftShortcut(event.keyCode, flags: flags, wasShifted: wasShifted), !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
                 summon(local:false,shiftRequested:true)
             }
         }

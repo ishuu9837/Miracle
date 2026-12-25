@@ -60,7 +60,7 @@ import Combine
         guard !model.paused,!model.running,let screen = NSScreen.screens.first(where: { $0.frame.contains(point) }) ?? NSScreen.main else { return }
         hide()
         model.mode = .convert
-        let preset = Self.presentation(model.settings.preset,shiftRequested:shiftRequested)
+        let preset: InteractionPreset = drag && shiftRequested ? .wheel : Self.presentation(model.settings.preset,shiftRequested:shiftRequested)
         if preset == .shelf && !model.shelf.isEmpty {
             var seen = Set<URL>()
             model.selected = (model.shelf + model.selected).filter { seen.insert($0).inserted }
@@ -108,10 +108,19 @@ import Combine
         panel.contentView = host
         panel.setFrame(frame,display:true)
         transient = drag
+        if drag {
+            Task { @MainActor [weak self, weak panel] in
+                while let panel, self?.panel === panel, self?.transient == true {
+                    if NSEvent.pressedMouseButtons & 1 == 0 { self?.endDrag(); break }
+                    try? await Task.sleep(for:.milliseconds(60))
+                }
+            }
+        }
         self.panel = panel
         if drag { panel.orderFrontRegardless() } else { panel.makeKeyAndOrderFront(nil) }
     }
     func hide() {
+        transient = false
         panel?.orderOut(nil)
         panel?.contentView = nil
         panel = nil

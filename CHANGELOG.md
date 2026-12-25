@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.6.0 (macOS build 220)
+
+- Tap Shift while dragging files to show direct conversion targets clockwise from the top, including ten PDF sectors.
+- Save modern documents with Apple Pages. Native export requires Automation access.
+- Export PDF pages as SVG using Draw, and build fixed-layout EPUBs from those vectors.
+- Route rich documents through format-aware importers to retain page breaks, tables and embedded content where possible.
+- See [Shift wheel results](Docs/Shift-wheel-220.csv) for the per-format sample checks.
+
+## 1.6.0 (macOS build 219)
+
+- Expand the existing Convert menus for media, camera RAW, documents, PDF, presentations and spreadsheets.
+- Bundle FFmpeg and LibreOffice for offline conversions. Export text to legacy Pages ’09 packages.
+- Use compressed ZIP entries for Office compatibility while keeping EPUB mimetype stored.
+- Apply the supplied Miracle app icon and library logo.
+
+## 1.5.0 (unreleased, macOS build 218)
+
+- Bring the 2.1 preview’s library, Preset Studio, offline TeX workspace and batch recovery into Miracle 1.5.
+- Require a fresh Shift press for the Finder shortcut and track modifier changes during jobs and pauses.
+- Fix strict SwiftPM builds by excluding documentation artwork and source icons.
+- Derive the installer filename from the built app’s version and build number.
+
 ## 0.3.0
 
 - Rename the Apple Silicon app and installer to Miracle.

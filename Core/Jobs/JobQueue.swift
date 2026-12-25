@@ -118,7 +118,7 @@ actor JobQueue {
                     guard !exported.isEmpty else { throw AppError.engine("No files were produced.") }
                     for (offset, file) in exported.enumerated() {
                         let suffix = exported.count > 1 ? "-page-\(offset + 1)" : "-converted"
-                        try stage(file, input: input, stem: stem + suffix, ext: category == .archive && format == "gz" ? "tar.gz" : format)
+                        try stage(file, input: input, stem: stem + suffix, ext: format == "pdfa" ? "pdf" : category == .archive && format == "gz" ? "tar.gz" : format)
                     }
                 case .image(let format):
                     let image = try ImageEngine.load(input)

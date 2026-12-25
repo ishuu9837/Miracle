@@ -109,7 +109,7 @@ card("card-engines.svg", "BUILT TO WORK LOCALLY", "Native apps. Bundled conversi
     "Windows Pages export and OCR are unavailable; fidelity limits apply.",
     "App source: MIT. Third-party engines retain their own licenses."])
 card("card-contributing.svg", "SOURCE / ARTIFACTS / VERIFICATION", "Reproducible steps, honest release notes.", [
-    "Mac test DMG: 246.9 MB. Apple Silicon only. Not notarized.",
+    "Mac DMG: 288.9 MB. Apple Silicon only. Not notarized.",
     "Windows 0.3.2: x64 275.7 MB / ARM64 240.9 MB downloads.",
     "Windows packages include offline engines and expand to about 1.3 GB.",
     "Compare checksums and report reproducible, nonsensitive examples."])

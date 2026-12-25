@@ -23,12 +23,39 @@ struct PDFExportEngine {
     }
     static func convert(_ input: URL, to output: URL, format: String, directory: URL) async throws {
         let document = try PDFEngine.open(input)
+        if format == "epub" {
+            let vectors = try await ConversionEngine.run(input:input,category:.pdf,format:"svg",directory:directory)
+            try EPUBEngine.fixedLayout(vectors,title:input.deletingPathExtension().lastPathComponent,output:output,directory:directory)
+            return
+        }
+        if ["docx","pages"].contains(format) {
+            let result = try await DocumentEngine.office(input,format:"docx",
+                directory:directory, inputFilter:"writer_pdf_import")
+            if format == "pages" { try await PagesService.convert(result,to:output) }
+            else { try FileManager.default.copyItem(at:result,to:output) }
+            return
+        }
+        if format == "pptx" {
+            let result = try await DocumentEngine.office(input, format: "pptx", directory: directory,
+                filter: "pptx:Impress MS PowerPoint 2007 XML", inputFilter: "impress_pdf_import")
+            try FileManager.default.copyItem(at: result, to: output)
+            return
+        }
+        if format == "pdfa" {
+            let pdf = try await DocumentEngine.office(input,format:"pdf",directory:directory,filter:#"pdf:draw_pdf_Export:{"SelectPdfVersion":{"type":"long","value":"2"}}"#,inputFilter:"draw_pdf_import")
+            try FileManager.default.copyItem(at:pdf,to:output)
+            return
+        }
         let pages = try texts(document)
         let text = pages.joined(separator: "\n\n--- Page break ---\n\n")
         switch format {
         case "txt", "md": try text.write(to: output, atomically: true, encoding: .utf8)
-        case "epub": try EPUBEngine.write(text: text, title: input.deletingPathExtension().lastPathComponent, output: output, directory: directory)
-        case "docx": try DocumentEngine.docx(text, to: output, directory: directory)
+        case "xlsx":
+            let csv = directory.appendingPathComponent("pdf-text-\(UUID().uuidString).csv")
+            let rows = pages.enumerated().flatMap { index, page in page.components(separatedBy: "\n").map { "\(index + 1),\"\($0.replacingOccurrences(of: "\"", with: "\"\""))\"" } }
+            try ("Page,Text\n" + rows.joined(separator: "\n")).write(to: csv, atomically: true, encoding: .utf8)
+            let result = try await DocumentEngine.office(csv, format: "xlsx", directory: directory)
+            try FileManager.default.copyItem(at: result, to: output)
         default: throw AppError.unsupported("Unsupported PDF export.")
         }
     }

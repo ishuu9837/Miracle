@@ -1,6 +1,6 @@
-# Miracle 2.1 All Tools preview
+# Miracle 1.5 All Tools preview
 
-Miracle 2.1 • All Tools preview for Apple Silicon
+Miracle 1.5 • All Tools preview for Apple Silicon
 macOS 13 or later
 
 Drag Miracle into Applications. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.

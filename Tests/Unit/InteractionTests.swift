@@ -3,6 +3,15 @@ import SwiftUI
 @testable import Miracle
 
 final class InteractionTests: XCTestCase {
+    func testShiftShortcutRequiresFreshShiftPress() {
+        for key: UInt16 in [56, 60] {
+            XCTAssertTrue(GestureEngine.startsShiftShortcut(key, flags: .shift, wasShifted: false))
+            XCTAssertFalse(GestureEngine.startsShiftShortcut(key, flags: .shift, wasShifted: true))
+            XCTAssertFalse(GestureEngine.startsShiftShortcut(key, flags: [.shift, .command], wasShifted: false))
+        }
+        XCTAssertFalse(GestureEngine.startsShiftShortcut(55, flags: .shift, wasShifted: false))
+    }
+
     func testDropTargetsFollowPointerForEveryWheelLayout() {
         for count in 1...6 {
             for index in 0..<count {
@@ -90,5 +99,19 @@ extension InteractionTests {
         }
         defaults.set("unknown", forKey: "interaction.preset")
         XCTAssertEqual(SettingsStore(defaults: defaults).preset, .wheel)
+    }
+}
+
+extension InteractionTests {
+    func testClockwiseDragFormats() {
+        let expected = ["jpg":"PNG WEBP HEIC TIFF AVIF BMP PDF","mov":"MP4 MKV WEBM AVI WMV GIF MP3","mp3":"M4A WAV FLAC OGG OPUS AIFF WMA","pdf":"DOCX PAGES PPTX XLSX JPG PNG SVG EPUB TXT MD","docx":"PAGES PDF TXT MD HTML EPUB PNG JPG","pptx":"JPG PNG PDF","xlsx":"ODS CSV TSV PDF","epub":"PDF DOCX PAGES TXT MD HTML","srt":"VTT TXT","zip":"TAR GZIP","vtt":"SRT TXT","mp4":"MOV MKV WEBM AVI WMV GIF MP3","png":"JPG WEBP HEIC TIFF AVIF BMP PDF","wav":"M4A MP3 FLAC OGG OPUS AIFF WMA"]
+        for (ext,names) in expected {
+            let choices = CapabilityRegistry.shiftWheel([URL(fileURLWithPath:"/tmp/file."+ext)])
+            XCTAssertEqual(choices.map(\.title).joined(separator:" "),names)
+            for i in choices.indices {
+                let angle = 2 * Double.pi * Double(i)/Double(choices.count) - Double.pi/2
+                XCTAssertEqual(WheelHitTesting.index(at:CGPoint(x:170+110*cos(angle),y:170+110*sin(angle)),count:choices.count),i)
+            }
+        }
     }
 }

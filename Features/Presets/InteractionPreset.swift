@@ -34,7 +34,14 @@ struct PresetPanel: View {
 
     var files: [URL] { sample ? [URL(fileURLWithPath:"/Sample.png")] : model.selected }
     var mode: WheelMode { sample ? sampleMode : model.mode }
-    var count: Int { preset == .bar || preset == .shelf ? min(6,Int(style.slots)) : Int(style.slots) }
+    func routes(_ inputs:[URL], _ currentMode:WheelMode) -> [FileOption] {
+        if preset == .wheel && currentMode == .convert {
+            let direct = CapabilityRegistry.shiftWheel(inputs)
+            if !direct.isEmpty { return direct }
+        }
+        return ContextActionEngine.options(inputs,mode:currentMode)
+    }
+    var count: Int { preset == .wheel && mode == .convert ? 10 : preset == .bar || preset == .shelf ? min(6,Int(style.slots)) : Int(style.slots) }
     var columns: Int {
         switch preset {
         case .command: 1
@@ -44,7 +51,7 @@ struct PresetPanel: View {
         }
     }
     var options: [FileOption] {
-        let source = sample ? ContextActionEngine.options(files,mode:mode) : model.options
+        let source = preset == .wheel || sample ? routes(files,mode) : model.options
         var list = parent?.children ?? source
         if preset == .command && parent == nil && !query.isEmpty {
             list += list.flatMap { $0.children }
@@ -77,7 +84,7 @@ struct PresetPanel: View {
         receiveFiles(providers) { urls in
             let inputs = preset == .shelf ? accumulated(urls) : urls
             if preset == .shelf { model.shelf = inputs }
-            let current = ContextActionEngine.options(inputs,mode: dropMode)
+            let current = routes(inputs,dropMode)
             let items = parentID.flatMap { id in current.first { $0.id == id }?.children } ?? current
             model.mode = dropMode
             model.selected = inputs

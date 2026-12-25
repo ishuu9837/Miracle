@@ -56,31 +56,26 @@ struct CapabilityRegistry {
         }
         let formats: [String]
         switch category {
-        case .image: formats = ["jpg", "png", "heic", "tiff", "bmp", "pdf"]
-        case .audio:
-            guard urls.allSatisfy({ ["wav","mp3","m4a","flac","aif","aiff"].contains($0.pathExtension.lowercased()) }) else { return [] }
-            formats = ["m4a", "wav", "flac", "aiff"]
+        case .image: formats = ["jpg","png","webp","heic","tiff","avif","bmp","pdf"]
+        case .audio: formats = ["mp3","m4a","wav","flac","ogg","opus","aiff","wma"]
         case .video:
-            guard urls.allSatisfy({ ["mp4","mov","m4v"].contains($0.pathExtension.lowercased()) }) else { return [] }
-            formats = ["mp4", "mov", "m4a"]
-        case .pdf: formats = ["docx", "jpg", "png", "epub", "txt", "md"]
+            formats = ["mp4","mov","mkv","webm","avi","wmv","gif"] +
+                (urls.contains { $0.pathExtension.lowercased() == "gif" } ? [] : ["mp3","m4a"])
+        case .pdf: formats = ["docx","pages","pptx","xlsx","jpg","png","svg","epub","txt","md","pdfa"]
         case .document:
-            guard !urls.contains(where: { $0.pathExtension.lowercased() == "pages" }) else { return [] }
-            formats = ["docx", "md", "txt", "epub", "html", "pdf"]
-        case .slides: formats = []
-        case .spreadsheet:
-            guard urls.allSatisfy({ ["csv", "tsv"].contains($0.pathExtension.lowercased()) }) else { return [] }
-            formats = ["csv", "tsv"]
+            formats = ["docx","pages","md","txt","epub","html","pdf"] +
+                (urls.contains { $0.pathExtension.lowercased() == "epub" } ? [] : ["jpg","png"])
+        case .slides: formats = ["pdf","jpg","png"]
+        case .spreadsheet: formats = ["xlsx","ods","csv","tsv","pdf"]
         case .subtitle: formats = ["srt", "vtt", "txt"]
         case .archive: formats = ["zip", "tar", "gz"]
         case .other: formats = []
         }
         return formats.filter { format in
-            if format == "heic", !ImageEngine.canWriteHEIC { return false }
             return !urls.allSatisfy { canonical($0.pathExtension) == format }
         }.map { format in
             let imagePDF = category == .image && format == "pdf"
-            var result = FileOption(id: "\(category.rawValue).convert.\(format)", title: format == "gz" ? "GZIP" : format.uppercased(),
+            var result = FileOption(id: "\(category.rawValue).convert.\(format)", title: format == "webp" ? "WebP" : format == "pdfa" ? "PDF/A-2b" : format == "gz" ? "GZIP" : format.uppercased(),
                 symbol: symbol(for: category), kind: imagePDF ? .imagePDF : .convert(category, format))
             if category == .pdf {
                 if ["docx", "pages", "md", "epub", "txt"].contains(format) { result.note = "All pages · text reflow, with OCR for scanned pages" }
@@ -92,9 +87,46 @@ struct CapabilityRegistry {
         }
     }
     private static func canonical(_ ext: String) -> String {
-        switch ext.lowercased() { case "jpeg": return "jpg"; case "tif": return "tiff"; case "aif": return "aiff"; case "markdown": return "md"; case "gzip", "tgz": return "gz"; default: return ext.lowercased() }
+        switch ext.lowercased() { case "heif": return "heic"; case "jpeg": return "jpg"; case "tif": return "tiff"; case "aif": return "aiff"; case "markdown": return "md"; case "gzip", "tgz": return "gz"; default: return ext.lowercased() }
     }
     private static func symbol(for category: FileCategory) -> String {
         switch category { case .audio: return "waveform"; case .video: return "film"; case .image: return "photo"; case .archive: return "archivebox"; default: return "doc" }
+    }
+}
+
+extension CapabilityRegistry {
+    static func shiftWheel(_ urls: [URL]) -> [FileOption] {
+        guard let first = urls.first else { return [] }
+        let category = FileCategory.resolve(first)
+        guard urls.allSatisfy({ FileCategory.resolve($0) == category }) else { return [] }
+        let sources = Set(urls.map { canonical($0.pathExtension) })
+        let targets: String
+        let alternate: String
+        switch category {
+        case .image: (targets, alternate) = ("png webp heic tiff avif bmp pdf","jpg")
+        case .video: (targets, alternate) = ("mp4 mkv webm avi wmv gif mp3","mov")
+        case .audio: (targets, alternate) = ("m4a wav flac ogg opus aiff wma","mp3")
+        case .pdf: (targets, alternate) = ("docx pages pptx xlsx jpg png svg epub txt md","")
+        case .document where sources == ["epub"]: (targets, alternate) = ("pdf docx pages txt md html","")
+        case .document: (targets, alternate) = ("pages pdf txt md html epub png jpg","docx")
+        case .slides: (targets, alternate) = ("jpg png pdf","")
+        case .spreadsheet: (targets, alternate) = ("ods csv tsv pdf","xlsx")
+        case .subtitle: (targets, alternate) = ("vtt txt","srt")
+        case .archive: (targets, alternate) = ("tar gz","zip")
+        case .other: return []
+        }
+        var used = Set<String>()
+        return targets.split(separator:" ").compactMap { token -> FileOption? in
+            let target = sources.contains(String(token)) ? alternate : String(token)
+            guard !target.isEmpty, !sources.contains(target), used.insert(target).inserted else { return nil }
+            var option = FileOption(id:"\(category.rawValue).convert.\(target)",
+                title:target == "gz" ? "GZIP" : target.uppercased(), symbol:symbol(for:category),
+                kind:category == .image && target == "pdf" ? .imagePDF : .convert(category,target))
+            if target == "pages" { option.note = "Requires Apple Pages and Automation permission." }
+            if target == "mp3" && sources.contains("gif") {
+                option.unavailableReason = "GIF has no audio track to extract as MP3."
+            }
+            return option
+        }
     }
 }

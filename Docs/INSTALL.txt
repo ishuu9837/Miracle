@@ -1,19 +1,19 @@
-Miracle 2.1 • All Tools preview • Build 217 for Apple Silicon
+Miracle 1.6 • All Tools preview • Build 220 for Apple Silicon
 macOS 13 or later
 
-Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 217. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
+Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 220. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
 
 Launch Miracle from Applications. It starts in the menu bar. Click its icon and choose Open Miracle to show Quick Actions and the Dock icon. Close the main window to return to menu bar mode. Minimizing keeps the window in the Dock.
 
 The library includes up to 604 registered tools. Counts follow search and Favorites. Tools that require a newer macOS version are hidden. Check the workspace for supported options. The CSS preview styles one block. The LaTeX editor imports .tex files and ZIP projects with UTF-8 .tex sources. Compile locally with pdfLaTeX or XeLaTeX and preview, copy or save the PDF. Capture tools need device permissions. Screen recording supports an optional microphone and omits system audio.
 
- In Settings → Preset Studio, choose Wagon Wheel, Bar, Bento, Notch, Shelf or Command HUD. The optional Finder shortcut reads your selection when you tap Shift.
+ In Settings → Preset Studio, choose Wagon Wheel, Bar, Bento, Notch, Shelf or Command HUD. Tap Shift during a file drag to open the format wheel. Release Shift and drop on the desired format.
 
 Drag Sample.png inside Preset Studio to check the glow. Save preset applies the controls to that layout. To see the other tools, use the dots button or arrow keys. Shift opens the selected preset in Finder. Shortcuts may need macOS input permissions and can conflict with existing shortcuts.
 
 Hash creates a SHA-256 text file. Encrypt creates a .miracle file. Select that file and choose Decrypt to recover a copy using the same password. Passwords cannot be recovered. Text and encryption tools accept files up to 64 MiB. Batch Rename makes numbered copies. Document exports reflow the text. Background removal requires macOS 14. PDF compression requires macOS 13.4.
 
-Conversions run inside Miracle using macOS frameworks and system libraries. No additional converter apps or downloads are needed. Check Settings → Formats for available outputs. Media support depends on the codecs on your Mac. Document conversions reflow text without preserving images or complex layouts. PPTX and first-sheet XLSX text can be exported to PDF. Pages documents are unsupported.
+Conversions run locally with macOS frameworks, FFmpeg and LibreOffice. Check Settings → Formats for outputs. Camera RAW and HEIC support depends on macOS. Audio extraction requires an audio track. Native Pages export requires Apple Pages and Automation permission. Rich document conversions use Office import filters. Text formats cannot retain full page layout or embedded media. PDF to spreadsheet exports page numbers and text. SVG exports vector elements and keeps original bitmap content rasterized. CSV and TSV export the first worksheet. PDF/A output requires independent validation for archival use.
 
 This is a local ad-hoc signed build without Apple notarization. macOS may block it. Keep system security protections enabled.
 
@@ -28,7 +28,7 @@ macOS 26 with installed assets is required for speech transcription, translation
 
 Not included in this preview
 
-Whisper, speaker identification, generative image inpainting, multi-turn document chat, PDF to PowerPoint, PDF/A certification, PDF linearization, JPEG XL encoding, RAW output, MP3 encoding, bcrypt, Argon2, Parquet, PGP and secure file shredding. No secure erasure guarantee is made for SSD or snapshot storage. No external converter is invoked.
+Whisper, speaker identification, generative image inpainting, multi-turn document chat, PDF/A certification, PDF linearization, JPEG XL encoding, RAW output, bcrypt, Argon2, Parquet, PGP and secure file shredding. No secure erasure guarantee is made for SSD or snapshot storage.
 
 Manual checks still needed
 
