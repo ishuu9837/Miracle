@@ -200,6 +200,7 @@ extension ContextActionEngineTests {
 
 extension SurfaceTests {
     @MainActor func testLibrarySurfaces() throws {
+        AppDelegate.registerFonts()
         _ = NSApplication.shared
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at:root) }
@@ -291,5 +292,124 @@ extension SurfaceTests {
                 XCTAssertNil(GestureEngine.modeForPress(code,flags:[]))
             }
         }
+    }
+}
+
+extension SurfaceTests {
+    @MainActor func testWheelPersistenceAndFileDrops() throws {
+        let suite=UUID().uuidString
+        let defaults=try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer {defaults.removePersistentDomain(forName:suite)}
+        let store=SettingsStore(defaults:defaults)
+        XCTAssertFalse(store.wheel.replace)
+        XCTAssertFalse(store.wheel.assign(.command,to:.convert))
+        XCTAssertEqual(store.wheel.key(.convert),.shift)
+        XCTAssertTrue(store.wheel.assign(.option,to:.convert))
+        store.wheel.scale=1.5
+        store.wheel.menu=false
+        store.wheel.folders["image"]=FileManager.default.temporaryDirectory
+        for family in WheelPreferences.families {
+            let titles=WheelPreferences.defaults(family)
+            store.wheel.orders[family]=Array(titles.reversed())
+            store.wheel.hidden[family]=[try XCTUnwrap(titles.first)]
+        }
+        XCTAssertEqual(SettingsStore(defaults:defaults).wheel,store.wheel)
+        let board=NSPasteboard.withUniqueName()
+        defer {board.releaseGlobally()}
+        let urls=["a.png","b.pdf"].map{URL(fileURLWithPath:"/tmp/"+$0)}
+        XCTAssertTrue(board.writeObjects(urls as [NSURL]))
+        XCTAssertEqual(MenuFileDrop.files(board),urls)
+        let icon=AppDelegate.templateIcon()
+        XCTAssertTrue(icon.isTemplate)
+        XCTAssertEqual(icon.size,NSSize(width:18,height:18))
+        XCTAssertEqual(icon.representations.map{$0.pixelsWide}.sorted(),[18,36])
+    }
+
+    @MainActor func testSetupAndPreferences() throws {
+        _=NSApplication.shared
+        AppDelegate.registerFonts()
+        let model=AppModel(historyLocation:FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        for name in ["General","Formats","Compatibility","Folders","About","0","1","2","Compact"] {
+            let window=FloatingHUDPanel()
+            let view:AnyView
+            if let step=Int(name) {
+                let manifest=try ProcessInfo.processInfo.environment["MIRACLE_PACK_TEST"].map { path in
+                    try JSONDecoder().decode(OfficePack.self,from:Data(contentsOf:URL(fileURLWithPath:path).appendingPathComponent("Office.json")))
+                }
+                view=AnyView(Entrance(done:{},manifest:manifest,step:step,appeared:true))
+            }
+            else if name=="Compact" {view=AnyView(ToolLibrary(model:model,settings:{},history:{},close:{},minimize:{},tab:"Home"))}
+            else {view=AnyView(SettingsView(model:model,settings:model.settings,pane:name))}
+            let host=NSHostingView(rootView:view)
+            window.contentView=host
+            let size=Int(name) != nil || name=="Compact" ? NSSize(width:780,height:620):NSSize(width:460,height:560)
+            window.setContentSize(size)
+            host.layoutSubtreeIfNeeded()
+            XCTAssertLessThanOrEqual(host.fittingSize.width,size.width,name)
+            let bitmap=try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in:host.bounds))
+            host.cacheDisplay(in:host.bounds,to:bitmap)
+            if let path=ProcessInfo.processInfo.environment["LIBRARY_PREVIEW"] {
+                try XCTUnwrap(bitmap.representation(using:.png,properties:[:])).write(to:URL(fileURLWithPath:path+name+".png"))
+            }
+        }
+    }
+}
+
+extension SurfaceTests {
+    @MainActor func testDropRoutingAndWheelOrder() throws {
+        func files(_ ext:String)->[URL] { ["first","second"].map {URL(fileURLWithPath:"/tmp/"+$0+"."+ext)} }
+        for (ext,id) in [("mov",704),("png",43),("pdf",109),("mp3",524),("zip",392),("xlsx",113),("pptx",147),("docx",162)] {
+            let entry=try XCTUnwrap(ToolEntry.available.first{$0.id==id})
+            XCTAssertTrue(entry.matchesDrop(files(ext)),entry.title)
+            XCTAssertFalse(entry.matchesDrop(files("unknown")),entry.title)
+        }
+        var preferences=WheelPreferences()
+        let options=CapabilityRegistry.shiftWheel(files("jpg"))
+        preferences.orders["image"]=["PDF","BMP","JPG","PNG"]
+        preferences.hidden["image"]=["BMP"]
+        let titles=preferences.ordered(options,family:"image").map(\.title)
+        XCTAssertEqual(Array(titles.prefix(2)),["PDF","PNG"])
+        XCTAssertFalse(titles.contains("JPG"))
+        XCTAssertFalse(titles.contains("BMP"))
+    }
+
+    func testReplacementRejectsCorruptOutput() async throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:root)}
+        let source=root.appendingPathComponent("original.jpg")
+        let result=root.appendingPathComponent("result.png")
+        try Data("original".utf8).write(to:source)
+        try Data("not an image".utf8).write(to:result)
+        let action=try XCTUnwrap(CapabilityRegistry.shiftWheel([source]).first{$0.title=="PNG"})
+        let snapshot=await OriginalPolicy.snapshot([source],option:action,enabled:true)
+        let policy=try XCTUnwrap(snapshot)
+        let removed=await policy.retire(after:[result])
+        XCTAssertFalse(removed)
+        XCTAssertEqual(try Data(contentsOf:source),Data("original".utf8))
+    }
+}
+
+extension SurfaceTests {
+    @MainActor func testEntranceReturnKey() async throws {
+        _=NSApplication.shared
+        var finished=false
+        let window=NSWindow(contentRect:NSRect(x:0,y:0,width:780,height:550),styleMask:.titled,backing:.buffered,defer:false)
+        window.isReleasedWhenClosed=false
+        defer {window.close()}
+        window.contentView=NSHostingView(rootView:Entrance(done:{finished=true}))
+        window.alphaValue=0
+        window.makeKeyAndOrderFront(nil)
+        func pressReturn() throws {
+            let event=try XCTUnwrap(NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:window.windowNumber,context:nil,characters:"\r",charactersIgnoringModifiers:"\r",isARepeat:false,keyCode:36))
+            if !window.performKeyEquivalent(with:event) {window.sendEvent(event)}
+        }
+        try await Task.sleep(for:.milliseconds(250))
+        try pressReturn()
+        try await Task.sleep(for:.milliseconds(2400))
+        XCTAssertFalse(finished)
+        try pressReturn()
+        try await Task.sleep(for:.milliseconds(300))
+        XCTAssertTrue(finished)
     }
 }
