@@ -1,6 +1,6 @@
 # Miracle website
 
-Static HTML, CSS, and browser JavaScript. The app artwork comes from `Resources/AppIcon.iconset` in this repository. The interactive conversion wheel is an illustrative demo and does not process visitor files.
+Static HTML, CSS, and browser JavaScript. The app artwork comes from `app-files/Resources/AppIcon.iconset` in this repository. The interactive conversion wheel is an illustrative demo and does not process visitor files.
 
 ## Deploy to Vercel
 
