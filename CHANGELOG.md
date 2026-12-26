@@ -3,6 +3,15 @@
 ## Miracle 2.0 for Apple Silicon
 Build 223 · macOS 13 or later · no activation key
 
+### Updated 2.0 installer
+Already on build 223? Download **miracle.dmg** again and replace the app to get these fixes. The version number stays the same. Keep your existing Office pack.
+
+- Home and All Tools now share one sidebar, category counts and card layout.
+- Settings groups less-used controls under expandable sections. Open Presets → Preset Studio to adjust the selected layout.
+- Choose a size from −5 to +5 in 5% steps. Zero restores the default size. The wheel now respects your saved size.
+
+[Updated app source](https://github.com/ishuu9837/Miracle/tree/b6fd1828b140f49c9177172e68764414c00e3822) · The original v2.0 source tag is unchanged.
+
 ### What’s new
 - Search the redesigned Tool Library with Command-K, star frequently used tools and drop files directly onto Home.
 - Queue mixed files and folders, track individual results, retry failures and save naming recipes.
@@ -16,11 +25,11 @@ Quit Miracle, open **miracle.dmg** and drag Miracle into Applications. Replace t
 **Office pack** is optional for Word, Excel and PowerPoint conversions. Install from Optional downloads or select **Install Office ZIP** and choose the intact ZIP below. Revision 222 is the compatible engine for app build 223. Existing matching installations can be reused. Video tools are included. Native Pages export requires Apple Pages and Automation permission.
 
 ### Verification and limits
-116 automated tests passed including a separate cross-volume run. The conversion matrix decoded 270 outputs. GIF has no audio for MP3 extraction. Searchable PDF creation renders pages and overlays recognized text, so retain vector originals. Windows remains on its separate preview release.
+The updated interface passed 18 targeted tests. At the original 2.0 release, 116 automated tests passed including a separate cross-volume run. The conversion matrix decoded 270 outputs. GIF has no audio for MP3 extraction. Searchable PDF creation renders pages and overlays recognized text, so retain vector originals. Windows remains on its separate preview release.
 
 ### SHA-256
 ```
-52dd217e7b6b2371d90aa89941ecd7e2393b4bf71d4a7a90f2c5c02d3795a20c  miracle.dmg
+1c89f27900161fb480bc5e2ab0b72b0f5b09e962645f52093402ffa76e50ece7  miracle.dmg
 246dbbce0f8cd4e56f565d0d53677ebfd55a808a6bc9ee7406118d312d0ce34f  Miracle-Office-26.2.7-222-arm64.zip
 ```
 
