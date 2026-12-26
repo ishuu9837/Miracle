@@ -65,7 +65,7 @@ struct SettingsView: View {
                     Text("Images · JPG, PNG, WebP, HEIC, TIFF, AVIF, BMP and PDF. SVG and supported camera RAW files are input only.\n\nAudio · MP3, M4A, WAV, FLAC, OGG, Opus, AIFF and WMA. Video · MP4, MOV, MKV, WebM, AVI, WMV, GIF and audio extraction.\n\nPDF · DOCX, Pages, PPTX, XLSX, JPG, PNG, SVG, EPUB, TXT, MD and PDF/A-2b. Documents · DOCX, Pages, Markdown, TXT, EPUB, HTML, PDF and page images.\n\nPPT and PPTX · PDF, JPG and PNG. Sheets · XLSX, ODS, CSV, TSV and PDF. Subtitles · SRT, VTT and TXT. Archives · ZIP, TAR and GZIP.")
                 }
                 Section("Conversion notes") {
-                    Text("Miracle converts files locally using macOS frameworks, FFmpeg and LibreOffice. Native Pages export requires Apple Pages and Automation permission. PDF to SVG keeps vector content. Plain text cannot preserve page layout. PDF text extraction uses local OCR when needed.").font(.caption).foregroundStyle(.secondary)
+                    Text("Miracle converts files locally using macOS frameworks, FFmpeg and the optional Office pack. Native Pages export requires Apple Pages and Automation permission. PDF to SVG keeps vector content. Plain text cannot preserve page layout. PDF text extraction uses local OCR when needed.").font(.caption).foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("Formats", systemImage: "doc.on.doc") }
         }.padding(DesignTokens.spacing).frame(width: 860, height: 560)

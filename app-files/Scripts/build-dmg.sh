@@ -14,13 +14,32 @@ ditto "$derived/Build/Products/Release/Miracle.app" "$app"
 
 [[ $(find "$app" -type f -perm -111 | wc -l) -eq 1 ]]
 python3 Scripts/fetch-engines.py --check
-ditto Resources/Engines/arm64 "$app/Contents/Resources/Engines/arm64"
+pack="$temp/Office"
+mkdir -p "$pack" "$app/Contents/Resources/Engines/arm64"
+ditto Resources/Engines/arm64/ffmpeg "$app/Contents/Resources/Engines/arm64/ffmpeg"
+ditto Resources/Engines/arm64/LibreOffice.app "$pack/LibreOffice.app"
+cp Resources/Licenses/LibreOffice-* "$pack/"
 ditto Resources/Licenses "$app/Contents/Resources/Licenses"
 workers="$app/Contents/Resources/Engines/arm64"
 codesign --force --sign - --timestamp=none "$workers/ffmpeg"
-for binary in "$workers/LibreOffice.app/Contents/MacOS/xpdfimport" "$workers/LibreOffice.app"; do
+for binary in "$pack/LibreOffice.app/Contents/MacOS/xpdfimport" "$pack/LibreOffice.app"; do
   codesign --force --sign - --timestamp=none --options runtime --entitlements Resources/OfficeEngine.entitlements "$binary"
 done
+codesign --verify --deep --strict "$pack/LibreOffice.app"
+[[ $(lipo -archs "$pack/LibreOffice.app/Contents/MacOS/soffice") == arm64 ]]
+packName="Miracle-Office-26.2.7-222-arm64.zip"
+ditto -c -k --norsrc "$pack" "$temp/$packName"
+python3 - "$temp/$packName" "$pack" "$app/Contents/Resources/Office.json" <<'PYTHON'
+import hashlib, json, subprocess, sys
+from pathlib import Path
+archive, folder, descriptor = map(Path, sys.argv[1:])
+with archive.open('rb') as stream:
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: stream.read(1048576), b''):
+        digest.update(chunk)
+descriptor.write_text(json.dumps(dict(version='26.2.7-222', sha256=digest.hexdigest(),
+    bytes=archive.stat().st_size, installedKB=int(subprocess.check_output(['du','-sk',folder]).split()[0]))))
+PYTHON
 cmp Resources/ToolCatalog.json "$app/Contents/Resources/ToolCatalog.json"
 for part in 1 2 3; do
   cmp "Resources/TeX/packages-$part.zip" "$app/Contents/Resources/TeX/packages-$part.zip"
@@ -30,7 +49,7 @@ cmp Resources/ContextActions.json "$app/Contents/Resources/ContextActions.json"
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - --timestamp=none --options runtime --entitlements Resources/Miracle.entitlements "$app"
 bytes=$(du -sk "$app" | awk '{print $1 * 1024}')
-(( bytes <= 900000000 )) || { echo "App exceeds 900 MB"; exit 1; }
+(( bytes < 150000 * 1024 )) || { echo "App must be below 150000 KB"; exit 1; }
 echo "Installed size $bytes bytes"
 codesign --verify --deep --strict --verbose "$app"
 ln -s /Applications "$stage/Applications"
@@ -48,6 +67,7 @@ SetFile -a C "$temp/volume"
 hdiutil detach "$temp/volume"
 trap - EXIT
 hdiutil convert "$temp/writable.dmg" -format UDZO -o "$temp/$image"
+(( $(stat -f%z "$temp/$image") < 150000000 && $(du -sk "$temp/$image" | awk '{print $1}') < 150000 )) || { echo "DMG must be below 150 MB"; exit 1; }
 hdiutil verify "$temp/$image"
 mountdir="$temp/check"
 mkdir "$mountdir"
@@ -59,6 +79,7 @@ cmp Resources/AppIcon.icns "$mountdir/.VolumeIcon.icns"
 cmp "$app/Contents/Info.plist" "$mountdir/Miracle.app/Contents/Info.plist"
 hdiutil detach "$mountdir"
 trap - EXIT
+mv "$temp/$packName" output/
 mv "$temp/$image" output/
 shasum -a 256 "output/$image"
 print "$temp"

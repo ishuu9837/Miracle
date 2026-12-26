@@ -316,3 +316,40 @@ extension EngineIntegrationTests {
         }
     }
 }
+
+extension EngineIntegrationTests {
+    func testRejectsDamagedOfficeArchive() async throws {
+        let archive = try file("bad.zip","bad")
+        let pack = OfficePack(version:"test",sha256:String(repeating:"0",count:64),bytes:3,installedKB:10)
+        let root = folder.appendingPathComponent("Packs")
+        do {
+            try await pack.install(archive,at:root.appendingPathComponent("Office"))
+            XCTFail("Installed incorrect data")
+        } catch { XCTAssertTrue(error.localizedDescription.contains("checksum mismatch"),error.localizedDescription) }
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath:root.path),[])
+    }
+
+    #if DEBUG
+    func testInstallBuiltOfficePack() async throws {
+        guard let path = ProcessInfo.processInfo.environment["MIRACLE_PACK_TEST"] else {
+            throw XCTSkip("Set MIRACLE_PACK_TEST to the staged app resource directory")
+        }
+        let manifest = URL(fileURLWithPath:path).appendingPathComponent("Office.json")
+        let pack = try JSONDecoder().decode(OfficePack.self,from:Data(contentsOf:manifest))
+        let archive = URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("output/Miracle-Office-26.2.7-222-arm64.zip")
+        let target = folder.appendingPathComponent("Office")
+        try await pack.install(archive,at:target)
+        let source = try file("sample.txt","Miracle office pack")
+        let work = folder.appendingPathComponent("conversion")
+        try FileManager.default.createDirectory(at:work,withIntermediateDirectories:true)
+        let binary = target.appendingPathComponent(OfficePack.binary)
+        let output = try await EngineLocator.$testOffice.withValue(binary) {
+            try await DocumentEngine.office(source,format:"pdf",directory:work)
+        }
+        let result = try PDFEngine.open(output)
+        XCTAssertTrue(result.string?.contains("Miracle office pack")==true)
+        try FileManager.default.removeItem(at:target)
+        XCTAssertFalse(FileManager.default.fileExists(atPath:binary.path))
+    }
+    #endif
+}

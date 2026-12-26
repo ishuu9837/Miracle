@@ -21,7 +21,7 @@ for p in App Core ../backend/Engines Features ../backend/Persistence ../backend/
     [[ -z "$(find "$p" -type l -print -quit)" ]] || exit 94
     cp -R "$p" "$work/src/app-files/$(dirname "$p")/"
 done
-for resource in Resources/{TeX,OptionProfiles.json,ToolCatalog.json,ContextActions.json}; do
+for resource in Resources/{BrandLogo.png,TeX,OptionProfiles.json,ToolCatalog.json,ContextActions.json}; do
     [[ -z "$(find "$resource" -type l -print -quit)" ]] || exit 94
     cp -R "$resource" "$work/src/app-files/Resources/"
 done

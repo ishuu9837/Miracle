@@ -1,7 +1,7 @@
-Miracle 1.7.5 • All Tools preview • Build 221 for Apple Silicon
+Miracle 1.8.1 • All Tools preview • Build 222 for Apple Silicon
 macOS 13 or later
 
-Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 221. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
+Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 222. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
 
 Launch Miracle from Applications. It starts in the menu bar. Click its icon and choose Open Miracle to show Quick Actions and the Dock icon. Close the main window to return to menu bar mode. Minimizing keeps the window in the Dock.
 
@@ -13,7 +13,7 @@ Drag Sample.png inside Preset Studio to check the glow. Save preset applies the 
 
 Hash creates a SHA-256 text file. Encrypt creates a .miracle file. Select that file and choose Decrypt to recover a copy using the same password. Passwords cannot be recovered. Text and encryption tools accept files up to 64 MiB. Batch Rename makes numbered copies. Document exports reflow the text. Background removal requires macOS 14. PDF compression requires macOS 13.4.
 
-Conversions run locally with macOS frameworks, FFmpeg and LibreOffice. Check Settings → Formats for outputs. Camera RAW and HEIC support depends on macOS. Audio extraction requires an audio track. Native Pages export requires Apple Pages and Automation permission. Rich document conversions use Office import filters. Text formats cannot retain full page layout or embedded media. PDF to spreadsheet exports page numbers and text. SVG exports vector elements and keeps original bitmap content rasterized. CSV and TSV export the first worksheet. PDF/A output requires independent validation for archival use.
+Conversions run locally with macOS frameworks, FFmpeg and the optional Office pack. Check Settings → Formats for outputs. Camera RAW and HEIC support depends on macOS. Audio extraction requires an audio track. Native Pages export requires Apple Pages and Automation permission. Rich document conversions use Office import filters. Text formats cannot retain full page layout or embedded media. PDF to spreadsheet exports page numbers and text. SVG exports vector elements and keeps original bitmap content rasterized. CSV and TSV export the first worksheet. PDF/A output requires independent validation for archival use.
 
 This is a local ad-hoc signed build without Apple notarization. macOS may block it. Keep system security protections enabled.
 
@@ -45,3 +45,6 @@ Build 217 option coverage
 Search the reference inside each workspace to see the supplied requirements. The 549 entries map to 542 workspaces after merging duplicates. Reference text includes options that are still in development. Only the interactive controls run processing. This preview includes new PDF page tools, batch image output, audio adjustments, document forms and text transforms.
 
 The SwiftLaTeX engine runs locally in JavaScriptCore. Its source accompanies the Xcode project. See Resources/TeX/NOTICE.txt and LICENSE in the app resources for details. The editor accepts UTF-8 TeX up to 200 KB per source and up to 32 MB of project assets. Place included files beside or below the selected root document.
+
+Office pack preview
+For Office documents, slides, spreadsheets and some PDF exports, open Optional Downloads in the library and select the matching Miracle Office ZIP. Miracle checks it before installation. Keep the ZIP for reinstalling offline.

@@ -1,0 +1,92 @@
+# Miracle 1.8.1 · first size checkpoint
+
+Measured on Apple Silicon with `du -sk` and `stat -f%z`. The original app was mounted from the public DMG. The preview app was measured in its signed staging directory.
+
+| Component | 1.7.5 (221) | 1.8.1 preview (222) |
+| --- | ---: | ---: |
+| DMG bytes | 293,074,854 | 59,390,506 |
+| DMG allocated KB | 286,208 | 58,000 |
+| Base app KB | 721,456 | 95,060 |
+| Optional Office ZIP bytes | bundled | 218,517,237 |
+| Office installed KB | 623,172 without separate licences | 623,548 including licences |
+
+The build checks the base app against 150,000 KB and checks both the disk image byte count and allocated KB. The archive and Office.json descriptor are paired per build. Keep them together. The archive includes LibreOffice 26.2.7 for arm64 and the licence and notice. No 1.8.1 assets have been published.
+
+## Reproduce
+
+1. Run `zsh app-files/Scripts/build-dmg.sh` with the pinned engines available. The last line prints the staging folder.
+2. Run `MIRACLE_PACK_TEST="<staging folder>/stage/Miracle.app/Contents/Resources" zsh app-files/Scripts/test.sh` to exercise the local ZIP install, a document export and rejection of corrupt data.
+3. In the app, open Optional Downloads and choose the matching ZIP in app-files/output. Check a DOCX export and remove the pack after the job finishes. This UI sequence still needs manual validation.
+
+FFmpeg remains unchanged. No format entries were removed. Without Office, operations using DocumentEngine.office require installation, including rich document layout conversion, presentation rendering, spreadsheet conversion and vector PDF export. Apple Pages remains a separate requirement for native Pages output. The complete 1.7.5 matrix has not been repeated against this preview.
+
+## Largest paths before
+
+```
+705M	mount/Miracle.app/Contents
+705M	mount/Miracle.app
+692M	mount/Miracle.app/Contents/Resources
+655M	mount/Miracle.app/Contents/Resources/Engines/arm64
+655M	mount/Miracle.app/Contents/Resources/Engines
+609M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents
+609M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app
+429M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks
+174M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources
+133M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/libmergedlo.dylib
+ 84M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.12
+ 84M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions
+ 84M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework
+ 75M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.12/lib/python3.12
+ 75M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.12/lib
+ 53M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/fonts/truetype
+ 53M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/fonts
+ 47M	mount/Miracle.app/Contents/Resources/Engines/arm64/ffmpeg
+ 41M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/config
+ 36M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/config/soffice.cfg
+ 34M	mount/Miracle.app/Contents/Resources/TeX
+ 32M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/libicudata.dylib.78
+ 28M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/config/soffice.cfg/modules
+ 20M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/libswlo.dylib
+ 20M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/libsclo.dylib
+ 18M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.12/lib/python3.12/lib-dynload
+ 15M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Frameworks/LibreOfficePython.framework/Versions/3.12/lib/python3.12/__pycache__
+ 13M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/xpdfimport/poppler_data
+ 13M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/xpdfimport
+ 13M	mount/Miracle.app/Contents/Resources/Engines/arm64/LibreOffice.app/Contents/Resources/gallery
+
+```
+
+## Largest paths after
+
+```
+ 93M	Miracle.app/Contents
+ 93M	Miracle.app
+ 84M	Miracle.app/Contents/Resources
+ 47M	Miracle.app/Contents/Resources/Engines/arm64/ffmpeg
+ 47M	Miracle.app/Contents/Resources/Engines/arm64
+ 47M	Miracle.app/Contents/Resources/Engines
+ 34M	Miracle.app/Contents/Resources/TeX
+9.4M	Miracle.app/Contents/Resources/TeX/packages-3.zip
+9.4M	Miracle.app/Contents/Resources/TeX/packages-2.zip
+9.4M	Miracle.app/Contents/Resources/TeX/packages-1.zip
+9.1M	Miracle.app/Contents/MacOS/Miracle
+9.1M	Miracle.app/Contents/MacOS
+2.9M	Miracle.app/Contents/Resources/TeX/swiftlatexxetex.wasm
+2.1M	Miracle.app/Contents/Resources/AppIcon.icns
+1.7M	Miracle.app/Contents/Resources/TeX/swiftlatexpdftex.wasm
+688K	Miracle.app/Contents/Resources/TeX/swiftlatexdvipdfm.wasm
+552K	Miracle.app/Contents/Resources/Licenses
+472K	Miracle.app/Contents/Resources/Licenses/LibreOffice-LICENSE
+184K	Miracle.app/Contents/Resources/OptionProfiles.json
+ 92K	Miracle.app/Contents/Resources/ToolCatalog.json
+ 92K	Miracle.app/Contents/Resources/TeX/swiftlatexxetex.js
+ 88K	Miracle.app/Contents/Resources/TeX/swiftlatexpdftex.js
+ 76K	Miracle.app/Contents/Resources/TeX/swiftlatexdvipdfm.js
+ 68K	Miracle.app/Contents/Resources/BrandLogo.png
+ 36K	Miracle.app/Contents/Resources/TeX/LICENSE
+ 36K	Miracle.app/Contents/Resources/Licenses/FFmpeg-COPYING.GPLv3
+ 20K	Miracle.app/Contents/Resources/Licenses/FFmpeg-COPYING.GPLv2
+ 12K	Miracle.app/Contents/_CodeSignature/CodeResources
+ 12K	Miracle.app/Contents/_CodeSignature
+8.0K	Miracle.app/Contents/Resources/ContextActions.json
+```

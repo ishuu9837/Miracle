@@ -202,7 +202,7 @@ struct ToolLibrary: View {
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("Miracle 1.7.5")
+                Text("Miracle 1.8.1")
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
         .background(Color(white:0.035)).environment(\.colorScheme,.dark)

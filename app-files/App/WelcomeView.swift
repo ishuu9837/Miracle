@@ -1,3 +1,4 @@
+import UniformTypeIdentifiers
 import SwiftUI
 
 struct WelcomeView: View {
@@ -163,11 +164,29 @@ private struct OutputThumbnail:View {
 struct OptionalDownloads:View {
     @Environment(\.dismiss) private var dismiss
     @State private var pages = PagesService.available
+    @State private var ready = OfficePack.bundled?.installed ?? false
+    @State private var busy = false
+    @State private var issue = ""
+    @State private var removing = false
+    private func choose(_ pack:OfficePack) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.zip]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        busy = true
+        issue = ""
+        Task {
+            defer { busy = false }
+            do {
+                try await pack.install(url,at:pack.directory)
+                ready = pack.installed
+            } catch { issue = error.localizedDescription }
+        }
+    }
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
             HStack {
                 Image(nsImage:MiracleTheme.logo).resizable().frame(width:62,height:62)
-                Text("Welcome to Miracle 1.7.5").font(.title.bold())
+                Text("Welcome to Miracle 1.8.1").font(.title.bold())
             }
             Text("Drag a file in Finder and tap Shift to convert or Command to edit. Keep dragging until you reach the tool you want.")
             Divider()
@@ -178,15 +197,26 @@ struct OptionalDownloads:View {
                 else { Link("Get Pages ↗",destination:URL(string:"https://apps.apple.com/app/id361309726")!) }
             }
             Text("Optional for native .pages export. Install Pages from the App Store and allow Miracle to control Pages when macOS asks. You can continue without it.").foregroundStyle(.secondary)
-            ForEach([EngineLocator.ffmpeg,EngineLocator.office],id:\.self) { url in
+            Label("FFmpeg · Audio and video included",systemImage:"waveform")
+            if let pack = OfficePack.bundled {
                 HStack {
-                    Text(url == EngineLocator.ffmpeg ? "FFmpeg · Audio and video" : "LibreOffice · Documents and slides")
+                    Label("Office · Documents and slides",systemImage:"doc.text").font(.headline)
                     Spacer()
-                    Text(FileManager.default.isExecutableFile(atPath:url.path) ? "Included" : "Missing from build")
+                    if busy { ProgressView().controlSize(.small) }
+                    else if ready { Button("Remove"){ removing = true } }
+                    else { Button("Install ZIP…"){ choose(pack) } }
+                }.confirmationDialog("Remove Office from this Mac?",isPresented:$removing) {
+                    Button("Remove Office",role:.destructive) {
+                        do { try FileManager.default.removeItem(at:pack.directory); ready = false; issue = "" }
+                        catch { issue = error.localizedDescription }
+                    }
                 }
+                Text("Office \(pack.version) · \(ByteCountFormatter.string(fromByteCount:pack.bytes,countStyle:.file)) download · \(ByteCountFormatter.string(fromByteCount:pack.installedKB * 1024,countStyle:.file)) installed").foregroundStyle(.secondary)
+                if !ready { Text("Select the matching ZIP for rich documents, spreadsheets, slides and some PDF exports. You can skip this step.") }
+                if !issue.isEmpty { Text(issue).foregroundStyle(.red) }
             }
             HStack {
-                Button("Check again"){ pages=PagesService.available }
+                Button("Check again"){ pages=PagesService.available; ready=OfficePack.bundled?.installed ?? false }
                 Spacer()
                 Button("Continue"){dismiss()}.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
             }

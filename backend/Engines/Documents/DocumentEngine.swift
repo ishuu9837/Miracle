@@ -3,6 +3,7 @@ import CoreText
 
 struct DocumentEngine {
     static func office(_ input: URL, format: String, directory: URL, filter: String? = nil, inputFilter: String? = nil) async throws -> URL {
+        guard FileManager.default.isExecutableFile(atPath:EngineLocator.office.path) else { throw AppError.unsupported("This conversion needs Office. Open Optional Downloads in Miracle and install the matching Office pack.") }
         let profile = directory.appendingPathComponent("profile-\(UUID().uuidString)")
         let user = profile.appendingPathComponent("user")
         try FileManager.default.createDirectory(at: user, withIntermediateDirectories: true)
