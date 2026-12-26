@@ -1,6 +1,11 @@
 @preconcurrency import AVFoundation
 
 struct MediaEngine {
+    #if DEBUG
+    @TaskLocal static var hardwareEncoder="h264_videotoolbox"
+    #else
+    private static let hardwareEncoder="h264_videotoolbox"
+    #endif
     static func convert(_ input: URL, to output: URL, format: String, category: FileCategory, directory: URL) async throws {
         var args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-threads", "2", "-protocol_whitelist", "file,pipe,crypto", "-i", input.path, "-map_metadata", "-1"]
         if input.pathExtension.lowercased() == "gif" { args.insert(contentsOf: ["-ignore_loop","1"], at: 0) }
@@ -40,7 +45,7 @@ struct MediaEngine {
         // Preserve every mapped audio track and the software path for unsupported hardware.
         if ["mp4","mov","mkv"].contains(format), let encoder=args.firstIndex(of:"libx264") {
             var accelerated=args
-            accelerated.replaceSubrange(encoder...encoder+4,with:["h264_videotoolbox","-allow_sw","0","-q:v","65"])
+            accelerated.replaceSubrange(encoder...encoder+4,with:[hardwareEncoder,"-allow_sw","0","-q:v","65"])
             let candidate = directory.appendingPathComponent(UUID().uuidString+"."+format)
             defer { try? FileManager.default.removeItem(at:candidate) }
             do {

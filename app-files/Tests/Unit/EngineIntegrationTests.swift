@@ -380,3 +380,18 @@ extension EngineIntegrationTests {
         XCTAssertEqual(try Data(contentsOf:partial),Data("abcdef".utf8))
     }
 }
+
+#if DEBUG
+extension EngineIntegrationTests {
+    func testVideoEncoderFallback() async throws {
+        guard let path=ProcessInfo.processInfo.environment["MIRACLE_MATRIX"] else {throw XCTSkip("Requires the video fixture")}
+        let input=URL(fileURLWithPath:path).appendingPathComponent("sample.mov")
+        let output=folder.appendingPathComponent("fallback.mp4")
+        try await MediaEngine.$hardwareEncoder.withValue("unavailable_test_encoder") {
+            try await MediaEngine.convert(input,to:output,format:"mp4",category:.video,directory:folder)
+        }
+        try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-v","error","-xerror","-i",output.path,"-f","null","-"],directory:folder,timeout:30)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath:folder.path),["fallback.mp4"])
+    }
+}
+#endif
