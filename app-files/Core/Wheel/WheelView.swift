@@ -32,10 +32,11 @@ struct WheelView: View {
     let drop: ([NSItemProvider],FileOption) -> Void
     let hub: () -> Void
     let hubText: String
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     private var size: Double { style.outer*2+16 }
     var body: some View {
         ZStack {
-            Glass(shape: Circle(),style: style)
+            Glass(shape: Circle(),style: style).opacity(reduceTransparency ? 1 : 0.5)
             ForEach(Array(options.enumerated()),id: \.element.id) { i, option in
                 let wedge = WheelSector(index: i,count: options.count,hub: style.inner)
                 let selected = option.id == active
@@ -56,7 +57,7 @@ struct WheelView: View {
             }
             Button(action: hub) {
                 VStack(spacing: 2) {
-                    Image(nsImage: NSImage(named: "BrandLogo") ?? NSApp.applicationIconImage)
+                    Image(nsImage: MiracleTheme.logo)
                         .resizable().scaledToFit().frame(width: 30, height: 30).accessibilityHidden(true)
                     Text(hubText).font(.caption).lineLimit(1)
                 }.frame(width: style.inner*2-6,height: style.inner*2-6)

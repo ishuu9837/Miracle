@@ -41,7 +41,7 @@ struct PresetPanel: View {
         }
         return ContextActionEngine.options(inputs,mode:currentMode)
     }
-    var count: Int { preset == .wheel && mode == .convert ? 10 : preset == .bar || preset == .shelf ? min(6,Int(style.slots)) : Int(style.slots) }
+    var count: Int { preset == .wheel && mode != .actions ? 10 : preset == .bar || preset == .shelf ? min(6,Int(style.slots)) : Int(style.slots) }
     var columns: Int {
         switch preset {
         case .command: 1

@@ -53,7 +53,7 @@ struct ToolEntry: Codable, Identifiable, Sendable {
                        ("video","film"),("calculator","plus.forwardslash.minus"),("convert","arrow.triangle.2.circlepath")]
         return symbols.first { terms.contains($0.0) }?.1 ?? Self.icons[category] ?? "square.grid.2x2"
     }
-    var ready: Bool { [118,220].contains(id) || CaptureDesk.ids.contains(id) || LiveDesk.ids.contains(id) || CreativeDesk.ids.contains(id) || FileTools.ids.contains(id) || TextTools.ids.contains(id) }
+    var ready: Bool { ImageRecipe.ids.contains(id) || PagePlan.modes[id] != nil ||  [118,220].contains(id) || CaptureDesk.ids.contains(id) || LiveDesk.ids.contains(id) || CreativeDesk.ids.contains(id) || FileTools.ids.contains(id) || TextTools.ids.contains(id) }
 }
 
 struct LibraryResults {
@@ -85,6 +85,9 @@ struct ToolLibrary: View {
     let settings,history,close,minimize: () -> Void
     @State var tab = "Quick Actions"
     @State private var subgroup = ""
+    @AppStorage("intro175") private var finishedIntro=false
+    @State private var setup=false
+    @State private var session=UUID()
     @State private var palette = false
     @State private var inputs:[URL] = []
     @AppStorage("library.recents") private var recents = ""
@@ -126,7 +129,7 @@ struct ToolLibrary: View {
     }
     private var header:some View {
         HStack(spacing:12) {
-            Image(nsImage: NSImage(named:"BrandLogo") ?? NSApp.applicationIconImage).resizable().scaledToFit().frame(width:29,height:29)
+            Image(nsImage: MiracleTheme.logo).resizable().scaledToFit().frame(width:29,height:29)
             Text("Miracle").font(.headline)
             Spacer()
             Button {palette = true} label:{Text("⌘ K").frame(width:74,height:30).panel(16)}.keyboardShortcut("k")
@@ -174,7 +177,7 @@ struct ToolLibrary: View {
             Divider()
             Group {
                 if let tool = selected {
-                    ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:tab == "Quick Actions" ? inputs:[],openRelated:openTool).id(tool.id)
+                    ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:tab == "Quick Actions" ? inputs:[],openRelated:openTool).id(tool.id).id(session)
                 } else if tab == "Presets" {
                     PresetGallery(preferences:model.settings,customize:settings)
                 } else {
@@ -196,13 +199,24 @@ struct ToolLibrary: View {
             HStack {
                 Label("On-device  ·  Originals protected",systemImage:"lock.shield")
                 Spacer()
+                Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("Miracle 1.6")
+                Text("Miracle 1.7.5")
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
         .background(Color(white:0.035)).environment(\.colorScheme,.dark)
         .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers,completion:receive); return true }
+        .onAppear { if !finishedIntro && model.editorRequest == nil { setup=true } }
+        .task(id:model.editorRequest?.id) {
+            guard let request=model.editorRequest else {return}
+            setup=false
+            receive(request.files)
+            session=request.id
+            openTool(request.tool)
+            model.editorRequest=nil
+        }
+        .sheet(isPresented:$setup,onDismiss:{finishedIntro=true}) { OptionalDownloads() }
         .sheet(isPresented:$palette) {
             CommandSearch(recent:recent,pinned:pinned,open:openTool,action:{ name in palette=false;navigate(name) })
         }
@@ -262,7 +276,7 @@ struct ToolLibrary: View {
                                 .panel(12,.black)
                                 .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searching ? crimson : .clear).allowsHitTesting(false))
                         }.padding(.horizontal,2)
-                        ScrollView {
+                        GeometryReader { bounds in ScrollView { VStack {
                             if tab == "All Tools" && query.isEmpty && category == LibraryResults.everything {
                                 ToolStrip(label:"Pinned",tools:pinned,open:openTool)
                                 ToolStrip(label:"Recently used",tools:Array(recent.prefix(4)),open:openTool)
@@ -279,7 +293,7 @@ struct ToolLibrary: View {
                                         Button("Catalog order"){alphabetical = false}
                                     }.menuStyle(.borderlessButton).fixedSize()
                                 }.foregroundStyle(.secondary).padding(.vertical,8)
-                                LazyVGrid(columns:[GridItem(.adaptive(minimum:190),spacing:10)],spacing:8) {
+                                LazyVGrid(columns:[GridItem(.adaptive(minimum:242),spacing:14)],spacing:14) {
                                 ForEach(alphabetical ? entries.sorted{$0.title.localizedStandardCompare($1.title) == .orderedAscending}:entries) { entry in
                                     ToolCard(entry:entry,pinned:saved.contains(entry.id),open:{ openTool(entry) }) {
                                         var values = favorites
@@ -289,7 +303,7 @@ struct ToolLibrary: View {
                                 }
                                 }.padding(.bottom,15)
                             }
-                        }.id(category+tab+query+subgroup)
+                        }.frame(width:bounds.size.width) }.id(category+tab+query+subgroup) }
                     }.padding(22)
         }
     }
@@ -325,17 +339,30 @@ private struct ToolCard: View {
     let open,pin: () -> Void
     @State private var hover = false
     var body: some View {
-        ZStack(alignment:.trailing) {
+        ZStack(alignment:.topTrailing) {
             Button(action:open) {
-                HStack(spacing:9) {
-                    Image(systemName:entry.icon).foregroundStyle(hover ? MiracleTheme.text : .secondary).font(.title3).frame(width:22)
-                    Text(entry.title).font(.system(size:12,weight:.semibold)).lineLimit(2)
+                VStack(alignment:.leading,spacing:10) {
+                    Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).foregroundStyle(.white)
+                        .frame(width:36,height:36)
+                        .background(RadialGradient(colors:[Color(rgb:0x96CECE),Color(rgb:0x263AA1),Color(rgb:0x101444)],center:.top,startRadius:0,endRadius:40),in:Circle())
+                        .overlay(Circle().stroke(.white.opacity(0.24)))
+                    Text(entry.title).font(.system(size:15,weight:.medium)).foregroundStyle(Color(rgb:0x6380FF)).lineLimit(2)
+                    Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.66)).lineLimit(3)
                     Spacer(minLength:0)
-                }.multilineTextAlignment(.leading).padding(.leading,10).padding(.trailing,32).frame(height:70).contentShape(Rectangle())
+                    Divider()
+                    HStack {
+                        Text(entry.category).font(.caption).foregroundStyle(.white.opacity(0.65)).padding(.horizontal,7).padding(.vertical,4).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:6))
+                        Spacer()
+                        Text("Run")
+                        Image(systemName:"chevron.right").font(.caption)
+                    }.foregroundStyle(Color(rgb:0x6380FF))
+                }.multilineTextAlignment(.leading).padding(15).frame(maxWidth:.infinity,alignment:.leading).frame(height:210).contentShape(Rectangle())
             }.help(entry.summary)
-            Button(action:pin) { Image(systemName:pinned ? "star.fill" : "star").foregroundStyle(hover ? MiracleTheme.text : pinned ? crimson : .secondary).padding(9) }.help("Toggle favorite")
-        }.background(hover ? crimson : Color.tile,in:RoundedRectangle(cornerRadius:12,style:.continuous))
-        .overlay(RoundedRectangle(cornerRadius:12,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.09)).allowsHitTesting(false))
+            Button(action:pin) {
+                Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
+            }.help("Toggle favorite")
+        }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x141B39),Color(rgb:0x0B0B0C)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:22,style:.continuous))
+        .overlay(RoundedRectangle(cornerRadius:22,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
         .animation(.easeOut(duration:0.14),value:hover)
         .onHover { hover = $0 }
     }

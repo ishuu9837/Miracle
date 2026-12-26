@@ -13,9 +13,9 @@ enum FileTools {
     ]
     static let panel = [148:"pdf_protect",382:"gen_rename",383:"decrypt",385:"gen_encrypt",524:"aud_trim",545:"vid_trim"]
     static let choices = [613:["png","tiff","jpg","icns"],9:["png","jpg","tiff","bmp","webp","pdf"],44:["png","jpg","tiff","bmp","webp","pdf"],546:["mp4","mov"]]
-    static let options:Set<Int> = Set([530,536,544,549,641,643,637,638,639,602,605,608,610,611,615,616,617,621,623,624,633,635]).union(Set(PhotoLab.notes.keys).union(PaperLab.info.keys).union(AudioLab.notes.keys).union(VideoLab.notes.keys).union([1,2,3,10,14,16,32,40,45,49,59,67,76,77,81,90,102,103,104,105,106,107,110,111,112,114,115,123,130,150,153,154,161,497,498,500,501,505,507,508,509,510]))
+    static let options:Set<Int> = Set([701,702,703,530,536,544,549,641,643,637,638,639,602,605,608,610,611,615,616,617,621,623,624,633,635]).union(Set(PhotoLab.notes.keys).union(PaperLab.info.keys).union(AudioLab.notes.keys).union(VideoLab.notes.keys).union([1,2,3,10,14,16,32,40,45,49,59,67,76,77,81,90,102,103,104,105,106,107,110,111,112,114,115,123,130,150,153,154,161,497,498,500,501,505,507,508,509,510]))
     static let grouped = Set([642,604,612,616,624,626,634,24,34,41,93,94,95,108,120,384,386,388,521,535].map { "library_\($0)" })
-    static let ids = Set(600...639).union([641,642,643]).union(direct.keys).union(PaperLab.info.keys).union(AudioLab.notes.keys).union(VideoLab.notes.keys).union(PhotoLab.notes.keys).union(choices.keys).union(PictureTools.ids).union(PageTools.ids).union([56,235,384,386,388,389,390,420,520,548])
+    static let ids = Set(701...703).union(600...639).union([641,642,643]).union(direct.keys).union(PaperLab.info.keys).union(AudioLab.notes.keys).union(VideoLab.notes.keys).union(PhotoLab.notes.keys).union(choices.keys).union(PictureTools.ids).union(PageTools.ids).union([56,235,384,386,388,389,390,420,520,548])
     static func action(_ tool:ToolEntry,format:String) -> FileOption {
         let n = tool.id
         var kind = direct[n] ?? .context("library_\(n)")
@@ -59,6 +59,7 @@ enum FileTools {
             guard #available(macOS 26,*) else {throw AppError.unsupported("Requires macOS 26.")}
             return try await OnDevice.run(n,file,p.toolValue,target)
         }
+        if (701...703).contains(n) {return try await MediaEngine.edit(n,input:file,value:p.toolValue,target:target)}
         if n>=600 {return try await LocalLab.run(n,file,files,p.toolValue,target)}
         if VideoLab.notes[n] != nil {return try await VideoLab.run(n,file,p.toolValue,target)}
         if AudioLab.notes[n] != nil {return try AudioLab.run(n,file,files,p.toolValue,target)}

@@ -45,6 +45,35 @@ enum ContextActionEngine {
         guard !urls.isEmpty else { return [] }
         if mode == .actions { return CapabilityRegistry.options(for:urls,mode:mode) }
         if mode == .tools {
+            if let first=urls.first, urls.allSatisfy({FileCategory.resolve($0)==FileCategory.resolve(first)}) {
+                func editor(_ id:Int,_ title:String,_ icon:String)->FileOption {
+                    FileOption(id:id==159 ? "pdf.split":"edit.\(id)",title:title,symbol:icon,kind:.context("library_\(id)"),editorID:id)
+                }
+                let compress="arrow.down.right.and.arrow.up.left", meta="tag", trim="scissors"
+                switch FileCategory.resolve(first) {
+                case .image:
+                    var list = [editor(51,"Compress",compress),editor(50,"Metadata",meta),editor(74,"Edit","slider.horizontal.3"),
+                        editor(2,"Annotate","pencil.tip"),editor(1,"Add BG","photo"),editor(45,"Crop","crop"),
+                        editor(52,"Resize","arrow.up.left.and.arrow.down.right"),editor(15,"Redact","eye.slash")]
+                    if urls.count>1 {list.append(editor(612,"Collage","square.grid.2x2"))}
+                    return list
+                case .video:
+                    return [editor(530,"Compress",compress),editor(548,"Metadata",meta),editor(538,"Mute","speaker.slash"),
+                        editor(545,"Trim",trim),editor(531,"Crop","crop"),editor(529,"Speed","speedometer"),
+                        editor(547,"Snapshot","camera"),editor(701,"Split","film"),editor(702,"Redact","eye.slash")]
+                case .audio:
+                    return [FileOption(id:"aud_compress",title:"Compress",symbol:compress,kind:.convert(.audio,"m4a")),
+                        editor(520,"Metadata",meta),editor(536,"Normalize","waveform"),editor(552,"Visualize","waveform.path"),
+                        editor(524,"Trim",trim),editor(544,"Channels","hifispeaker.2"),editor(703,"Bleep","waveform")]
+                case .pdf:
+                    return [editor(109,"Compress",compress),editor(131,"Metadata",meta),editor(128,"Edit","square.and.pencil"),
+                        editor(159,"Split","rectangle.split.2x1"),editor(123,"Organize","square.grid.2x2"),
+                        FileOption(id:"pdf.convert.pdfa",title:"PDF/A-2b",symbol:"checkmark.seal",kind:.convert(.pdf,"pdfa"))]
+                case .archive:
+                    return [FileOption(id:"arc_extract",title:"Extract",symbol:"archivebox",kind:.context("arc_extract"))]
+                default: break
+                }
+            }
             let edits = options(urls,mode:.convert).filter {
                 $0.kind != .choices && !["pdf_to_images","img_to_pdf","vid_extract_audio"].contains($0.id)
             }

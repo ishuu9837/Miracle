@@ -184,13 +184,13 @@ extension UpdateTests {
         store.save(old,for:.notch)
         old.highlight=0xD97757
         store.save(old,for:.wheel)
-        XCTAssertEqual(PresetStore(file:file).style(.wheel).highlight,0xC51E3A)
+        XCTAssertEqual(PresetStore(file:file).style(.wheel).highlight,0x4864FF)
         let loaded=PresetStore(file:file).style(.notch)
-        XCTAssertEqual(loaded.highlight,0xC51E3A)
+        XCTAssertEqual(loaded.highlight,0x4864FF)
         XCTAssertEqual(loaded.tint,0x101010)
         XCTAssertEqual(loaded.scale,1.2)
         XCTAssertEqual(ToolEntry.all.prefix(5).map(\.id),[74,88,43,44,52])
-        XCTAssertEqual(ToolEntry.all.count,604)
+        XCTAssertEqual(ToolEntry.all.count,607)
     }
     func testSocialSizes() throws {
         XCTAssertEqual(SocialCanvas.formats.count,13)

@@ -28,6 +28,13 @@ import SwiftUI
     var dismissHUD: (() -> Void)?
     var showShelf: (() -> Void)?
     var pinShelf: (() -> Void)?
+    struct EditorRequest:Identifiable {
+        let id=UUID()
+        let tool:ToolEntry
+        let files:[URL]
+    }
+    @Published var editorRequest:EditorRequest?
+    var showLibrary:(()->Void)?
     var showTool: (() -> Void)?
     private var lastOption: FileOption?
     private var lastParameters = JobParameters()
@@ -57,6 +64,14 @@ import SwiftUI
     func select(_ option: FileOption) {
         if let reason = option.unavailableReason { fail(AppError.unsupported(reason)); showHUD?(); return }
         wheelController?.hide()
+        if let id=option.editorID {
+            guard let tool=ToolEntry.available.first(where:{$0.id==id}) else {
+                fail(AppError.unsupported("This editor is unavailable on this version of macOS.")); showHUD?(); return
+            }
+            editorRequest=EditorRequest(tool:tool,files:selected)
+            showLibrary?()
+            return
+        }
         if option.needsPanel { pendingOption = option; showTool?(); return }
         run(option)
     }

@@ -159,3 +159,38 @@ private struct OutputThumbnail:View {
             }
     }
 }
+
+struct OptionalDownloads:View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var pages = PagesService.available
+    var body:some View {
+        VStack(alignment:.leading,spacing:18) {
+            HStack {
+                Image(nsImage:MiracleTheme.logo).resizable().frame(width:62,height:62)
+                Text("Welcome to Miracle 1.7.5").font(.title.bold())
+            }
+            Text("Drag a file in Finder and tap Shift to convert or Command to edit. Keep dragging until you reach the tool you want.")
+            Divider()
+            HStack {
+                Label("Apple Pages",systemImage:"doc.richtext").font(.headline)
+                Spacer()
+                if pages { Label("Installed",systemImage:"checkmark.circle") }
+                else { Link("Get Pages ↗",destination:URL(string:"https://apps.apple.com/app/id361309726")!) }
+            }
+            Text("Optional for native .pages export. Install Pages from the App Store and allow Miracle to control Pages when macOS asks. You can continue without it.").foregroundStyle(.secondary)
+            ForEach([EngineLocator.ffmpeg,EngineLocator.office],id:\.self) { url in
+                HStack {
+                    Text(url == EngineLocator.ffmpeg ? "FFmpeg · Audio and video" : "LibreOffice · Documents and slides")
+                    Spacer()
+                    Text(FileManager.default.isExecutableFile(atPath:url.path) ? "Included" : "Missing from build")
+                }
+            }
+            HStack {
+                Button("Check again"){ pages=PagesService.available }
+                Spacer()
+                Button("Continue"){dismiss()}.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+            }
+        }.padding(28).frame(width:500).fixedSize(horizontal:false,vertical:true).tint(MiracleTheme.selected).preferredColorScheme(.dark)
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in pages=PagesService.available}
+    }
+}

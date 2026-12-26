@@ -1,9 +1,15 @@
 import SwiftUI
 
 enum MiracleTheme {
+    @MainActor static let logo:NSImage = {
+        #if SWIFT_PACKAGE
+        if let url=Bundle.module.url(forResource:"BrandLogo",withExtension:"png"),let image=NSImage(contentsOf:url) {return image}
+        #endif
+        return NSImage(named:"BrandLogo") ?? NSApp.applicationIconImage
+    }()
     static let canvas = Color(rgb:0x000000)
     static let glass = Color(rgb:0x101010)
-    static let selected = Color(rgb:0xC51E3A)
+    static let selected = Color(rgb:0x4864FF)
     static let text = Color(rgb:0xF5F5F7)
 }
 
@@ -12,7 +18,7 @@ struct PresetStyle: Codable, Equatable {
     var mask = Mask.squircle
     var radius = 26.0, outer = 164.0, inner = 42.0, padding = 12.0, gap = 10.0
     var scale = 1.0, expansion = 400.0, slots = 6.0
-    var highlight = 0xC51E3A, tint = 0x101010
+    var highlight = 0x4864FF, tint = 0x101010
     var opacity = 0.79, glow = 0.65, border = 0.45, contrast = 0.95
     var active: Color { Color(rgb: highlight) }
     var onActive:Color {
@@ -39,7 +45,7 @@ extension Color {
         self.init(.sRGB, red: Double(rgb >> 16 & 255)/255, green: Double(rgb >> 8 & 255)/255, blue: Double(rgb & 255)/255)
     }
     var rgb: Int {
-        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return 0xC51E3A }
+        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return 0x4864FF }
         return [c.redComponent,c.greenComponent,c.blueComponent].reduce(0) { $0 * 256 + Int((min(1,max(0,$1))*255).rounded()) }
     }
 }
@@ -57,7 +63,7 @@ extension Color {
             let saved = try JSONDecoder().decode([String:PresetStyle].self, from: data)
             styles = saved.filter { InteractionPreset(rawValue: $0.key) != nil && $0.value.valid }.mapValues { original in
                 var style = original
-                if style.highlight == 0xFFA94D || style.highlight == 0xD97757 {style.highlight = 0xC51E3A}
+                if style.highlight == 0xC51E3A || style.highlight == 0xFFA94D || style.highlight == 0xD97757 {style.highlight = 0x4864FF}
                 if style.tint == 0x141418 {style.tint = 0x101010}
                 return style
             }

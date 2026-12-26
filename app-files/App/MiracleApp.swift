@@ -54,7 +54,9 @@ import AppKit
                 openHUD()
             }
         }
+        model.showLibrary = { [weak self] in self?.openLibrary() }
         setupMenu()
+        if !UserDefaults.standard.bool(forKey:"intro175") { openLibrary() }
     }
     private var mainWindow: LibraryWindow?
     func windowWillClose(_ notification: Notification) {
@@ -90,7 +92,7 @@ import AppKit
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     private func setupMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let logo: NSImage = NSImage(named: "BrandLogo") ?? NSApp.applicationIconImage
+        let logo: NSImage = MiracleTheme.logo
         let menuIcon = logo.copy() as? NSImage
         menuIcon?.size = NSSize(width: 21, height: 21)
         menuIcon?.isTemplate = false

@@ -6,6 +6,18 @@ import CommonCrypto
 
 enum NativeTools {
     static func run(_ id: String,input: URL,all: [URL],parameters p: JobParameters,root: URL) async throws -> URL {
+        // AVFoundation cannot open every format accepted by the wheel.
+        // Stage only native editing operations, leaving metadata inspection on the source.
+        let ext=input.pathExtension.lowercased()
+        let audioEdit=["aud_mono","aud_trim","aud_normalize","library_552"].contains(id)
+        let videoEdit=["vid_compress","vid_mute","vid_trim","library_529","library_531","library_547"].contains(id)
+        if (audioEdit && ["ogg","opus","wma"].contains(ext)) || (videoEdit && ["mkv","webm","avi","wmv","gif"].contains(ext)) {
+            let format=audioEdit ? "wav":"mp4"
+            let copy=root.appendingPathComponent(UUID().uuidString).appendingPathExtension(format)
+            defer {try? FileManager.default.removeItem(at:copy)}
+            try await MediaEngine.convert(input,to:copy,format:format,category:audioEdit ? .audio:.video,directory:root)
+            return try await run(id,input:copy,all:[copy],parameters:p,root:root)
+        }
         if id.hasPrefix("library_"), let number = Int(id.dropFirst(8)) { return try await FileTools.run(number,input,all,p,root) }
         let fm = FileManager.default
         let target = root.appendingPathComponent(UUID().uuidString)

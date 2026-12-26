@@ -4,14 +4,21 @@ import CoreText
 
 struct ImageRecipe: Equatable, Sendable {
     static let effects = ["None","Grayscale","Sepia","Invert","Threshold","Pixelate","Posterize","Blur","Sharpen","Edges","Vignette","Hue","Chrome","Fade","Instant","Noir","Mono"]
-    static let crops = ["Original","1:1","4:5","4:3","3:2","16:9","9:16","2:3","21:9","Circle"]
+    static let crops = ["Free","1:1","16:9","9:16","4:3","3:4","Original","4:5","3:2","2:3","21:9","Circle"]
     static let ids:Set<Int> = [1,2,3,5,6,8,9,10,11,12,13,14,16,17,19,27,35,36,39,40,43,44,45,47,48,49,51,52,53,59,61,62,63,74,76,79,80,81,86,87,89,90,96,97,99,100]
+    var cropWidth=100.0,cropHeight=100.0,cropX=50.0,cropY=50.0
+    private func region(_ width:Double,_ height:Double)->CGRect {
+        let r=ratio(Int(rotation%180==0 ? width:height),Int(rotation%180==0 ? height:width))
+        let cw=crop=="Free" ? width*cropWidth/100 : min(width,height*r)
+        let ch=crop=="Free" ? height*cropHeight/100 : cw/r
+        return CGRect(x:(width-cw)*cropX/100,y:(height-ch)*(1-cropY/100),width:cw,height:ch)
+    }
     var format="png",effect="None",crop="Original",caption="",suffix="-edited"
     var quality=82.0,strength=55.0,brightness=0.0,contrast=1.0,saturation=1.0
     var rotation=0, width=0,height=0,percent=100.0
     var sizing="Original",locked=true,flipX=false,flipY=false
     var radius=0.0,border=0.0,padding=0.0,shadow=0.0
-    var transparent=true,background=0xFFFFFF,stroke=0xC51E3A,ink=0xFFFFFF
+    var transparent=true,background=0xFFFFFF,stroke=0x4864FF,ink=0xFFFFFF
     var textSize=5.0,position="Bottom",outline=true,uppercase=false
     var tone=PhotoTone(),layers=[PhotoLayer](),marks=[PhotoMark]()
     var straighten=0.0
@@ -22,15 +29,20 @@ struct ImageRecipe: Equatable, Sendable {
         if [63,80].contains(id) {format="webp"}
         if [13,53].contains(id) {rotation=90}
         if [12,52].contains(id) {sizing="Max size";width=1920;suffix="-resized"}
-        if [10,45].contains(id) {crop="1:1"}
+        if id==10 {crop="1:1"}
+        if id==45 {crop="Free"}
         if id==19 {crop="Circle"}
         if id==49 {flipX=true}
         if id==87 {radius=12}
-        if id==1 {border=2;padding=4;radius=4}
+        if id==1 {padding=8;radius=4;transparent=false;background=0x4864FF}
         if id==59 {position="Center"}
         effect = [14:"Threshold",16:"Blur",27:"Edges",36:"Grayscale",40:"Hue",47:"Chrome",48:"Fade",61:"Invert",76:"Pixelate",81:"Posterize",89:"Sepia",90:"Sharpen",97:"Vignette"][id] ?? "None"
     }
     func ratio(_ w:Int,_ h:Int)->Double {
+        if crop=="Free" {
+            let size=rotation%180==0 ? (w,h):(h,w)
+            return Double(max(1,size.0))*cropWidth/(Double(max(1,size.1))*cropHeight)
+        }
         if crop=="Circle" {return 1}
         let pair=crop.split(separator:":").compactMap{Double($0)}
         if pair.count==2 {return pair[0]/pair[1]}
@@ -38,7 +50,9 @@ struct ImageRecipe: Equatable, Sendable {
     }
     func dimensions(_ w:Int,_ h:Int)throws->(Int,Int) {
         let r=ratio(w,h)
-        var x=min(Double(rotation%180==0 ? w:h),Double(rotation%180==0 ? h:w)*r)
+        var x=region(Double(rotation%180==0 ? w:h),Double(rotation%180==0 ? h:w)).width
+        if sizing=="Match height" {x=Double(height)*r}
+        if sizing=="Match width" {x=Double(width)}
         if sizing=="Max size" {x=min(x,Double(width)*min(1,r))}
         if sizing=="Percent" {x *= percent/100}
         if sizing=="Exact" {x=Double(width)}
@@ -73,8 +87,8 @@ struct ImageRecipe: Equatable, Sendable {
         let rotated=CIImage(cgImage:input).oriented(rotation==90 ? .right:rotation==180 ? .down:rotation==270 ? .left:.up)
         let area=rotated.extent
         let r=ratio(input.width,input.height)
-        let cw=min(area.width,area.height*r),ch=cw/r
-        let cropped=CGRect(x:area.midX-cw/2,y:area.midY-ch/2,width:cw,height:ch)
+        let cropped=region(area.width,area.height)
+        let cw=cropped.width,ch=cropped.height
         let scaled=rotated.cropped(to:cropped).transformed(by:CGAffineTransform(translationX:-cropped.minX,y:-cropped.minY)).transformed(by:CGAffineTransform(scaleX:Double(w)/cw,y:Double(h)/ch))
         let rect=CGRect(x:0,y:0,width:w,height:h)
         let applied=filtered(scaled)
@@ -134,11 +148,11 @@ extension ImageRecipe {
     private func fallback(_ input:CGImage,_ w:Int,_ h:Int,_ ratio:Double)throws->CGImage {
         var src=input
         for _ in 0..<((360-rotation)%360/90) {src=try ImageEngine.rotate(src)}
-        let cw=min(Double(src.width),Double(src.height)*ratio)
-        let ch=cw/ratio
+        let box=region(Double(src.width),Double(src.height))
+        let cw=box.width,ch=box.height
         let ctx=try PictureTools.canvas(w,h)
         ctx.interpolationQuality = .high
-        ctx.draw(src,in:CGRect(x:Double(w)*(1-Double(src.width)/cw)/2,y:Double(h)*(1-Double(src.height)/ch)/2,width:Double(src.width)*Double(w)/cw,height:Double(src.height)*Double(h)/ch))
+        ctx.draw(src,in:CGRect(x:-box.minX*Double(w)/cw,y:-box.minY*Double(h)/ch,width:Double(src.width)*Double(w)/cw,height:Double(src.height)*Double(h)/ch))
         guard let raw=ctx.data else {throw AppError.engine("Cannot allocate filter pixels.")}
         let pixels=raw.assumingMemoryBound(to:UInt8.self)
         let t=strength/100

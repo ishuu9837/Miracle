@@ -59,3 +59,33 @@ struct MediaEngine {
 private struct ExportCancellation: @unchecked Sendable {
     let session: AVAssetExportSession
 }
+
+extension MediaEngine {
+    static func edit(_ id:Int,input:URL,value:String,target:URL) async throws -> URL {
+        let parts=value.split(separator:" ").map(String.init)
+        let root=target.deletingLastPathComponent()
+        let output=target.appendingPathExtension(id==701 ? "zip" : id==702 ? "mp4":"wav")
+        var args=["-nostdin","-v","error","-xerror","-protocol_whitelist","file,pipe","-i",input.path,"-map_metadata","-1"]
+        switch id {
+        case 701:
+            guard let interval=Int(value),(1...3600).contains(interval) else { throw AppError.input("Enter an interval of 1 to 3600 seconds.") }
+            try FileManager.default.createDirectory(at:target,withIntermediateDirectories:false)
+            args += ["-map","0:v:0","-map","0:a:0?","-c:v","libx264","-c:a","aac","-forced-idr","1","-segment_time_delta","0.05","-force_key_frames","expr:gte(t,n_forced*\(interval))","-f","segment","-segment_time",value,"-reset_timestamps","1",target.appendingPathComponent("clip-%05d.mp4").path]
+        case 702:
+            let box=parts.compactMap(Int.init)
+            guard parts.count==4,box.count==4,box.allSatisfy({(0...32768).contains($0)}),box[2]>0,box[3]>0 else {throw AppError.input("Enter left, top, width and height in pixels.")}
+            let frame=target.appendingPathExtension("png")
+            try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:args+["-frames:v","1","-update","1",frame.path],directory:root)
+            let size=try ImageEngine.load(frame)
+            guard box[0]+box[2]<=size.width,box[1]+box[3]<=size.height else {throw AppError.input("Choose a rectangle within the video frame.")}
+            args += ["-map","0:v:0","-map","0:a:0?","-vf","drawbox=\(box[0]):\(box[1]):\(box[2]):\(box[3]):black:fill","-c:v","libx264","-c:a","aac",output.path]
+        case 703:
+            guard parts.count==2,let start=Double(parts[0]),let length=Double(parts[1]),start>=0,length>0,(start+length).isFinite else {throw AppError.input("Enter a start time and a positive duration.")}
+            args += ["-map","0:a:0","-af","aeval=if(between(t\\,\(start)\\,\(start+length))\\,0.18*sin(2*PI*880*t)\\,val(ch)):c=same","-c:a","pcm_s16le",output.path]
+        default: throw AppError.input("Unknown edit.")
+        }
+        try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:args,directory:root,timeout:3600)
+        if id==701 {try ArchiveEngine.zipDirectory(target,to:output)}
+        return output
+    }
+}

@@ -278,3 +278,41 @@ extension EngineIntegrationTests {
         XCTAssertEqual(images.count,2)
     }
 }
+
+extension EngineIntegrationTests {
+    func testCommandEditors175() throws {
+        let expected=["png":"Compress Metadata Edit Annotate Add_BG Crop Resize Redact",
+                      "pdf":"Compress Metadata Edit Split Organize PDF/A-2b",
+                      "mov":"Compress Metadata Mute Trim Crop Speed Snapshot Split Redact",
+                      "mp3":"Compress Metadata Normalize Visualize Trim Channels Bleep","zip":"Extract"]
+        for (ext,list) in expected {
+            let items=ContextActionEngine.options([folder.appendingPathComponent("source."+ext)],mode:.tools)
+            XCTAssertEqual(items.map{$0.title.replacingOccurrences(of:" ",with:"_")}.joined(separator:" "),list)
+            for id in items.compactMap(\.editorID) {
+                XCTAssertTrue(ToolEntry.available.contains{$0.id==id},"Missing editor \(id)")
+            }
+        }
+        var recipe=ImageRecipe(id:74)
+        for (crop,w,h) in [("1:1",900,900),("16:9",1600,900),("9:16",506,900),("4:3",1200,900),("3:4",675,900)] {
+            recipe.crop=crop
+            let result=try recipe.dimensions(1600,900)
+            XCTAssertEqual(result.0,w);XCTAssertEqual(result.1,h)
+        }
+        recipe.crop="Free";recipe.cropWidth=50;recipe.cropHeight=25
+        XCTAssertEqual(try recipe.dimensions(1600,900).0,800)
+        XCTAssertEqual(try recipe.dimensions(1600,900).1,225)
+    }
+
+    func testMediaEdits175() async throws {
+        guard FileManager.default.isExecutableFile(atPath:EngineLocator.ffmpeg.path) else { throw XCTSkip("Requires bundled FFmpeg") }
+        let movie=folder.appendingPathComponent("source.mp4")
+        try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-v","error","-f","lavfi","-i","color=white:size=160x120:rate=12","-f","lavfi","-i","sine=frequency=440","-t","2","-c:v","libx264","-c:a","aac",movie.path],directory:folder)
+        for (id,value) in [(701,"1"),(702,"10 10 60 40"),(703,"0.3 0.7")] {
+            let out=try await NativeTools.run("library_\(id)",input:movie,all:[movie],parameters:JobParameters(toolValue:value),root:folder)
+            if id==701 { XCTAssertEqual(try ArchiveEngine.readEntries(out).count,2) }
+            else {
+                try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-v","error","-xerror","-i",out.path,"-f","null","-"],directory:folder)
+            }
+        }
+    }
+}

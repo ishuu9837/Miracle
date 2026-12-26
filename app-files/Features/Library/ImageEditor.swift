@@ -6,6 +6,45 @@ struct ImageEditor:View {
     @Binding var files:[URL]
     @State var recipe:ImageRecipe
     @State private var index=0
+    @State private var individual=false
+    @State private var shared:ImageRecipe?
+    @State private var overrides:[URL:ImageRecipe]=[:]
+    private func move(to next:Int) {
+        guard files.indices.contains(next) else {return}
+        if individual,let source {
+            overrides[source]=recipe
+            recipe=overrides[files[next]] ?? shared ?? recipe
+        }
+        index=next
+        undoStack=[];redoStack=[]
+    }
+    private var presetBar:some View {
+        VStack(alignment:.leading,spacing:10) {
+            HStack {
+                Picker("Crop",selection:$recipe.crop) {
+                    ForEach(ImageRecipe.crops.prefix(6),id:\.self){Text($0).tag($0)}
+                    if !ImageRecipe.crops.prefix(6).contains(recipe.crop) {Text(recipe.crop).tag(recipe.crop)}
+                }.pickerStyle(.segmented)
+                Menu("Long edge") {
+                    ForEach([640,1024,1280,1920,2048,2560,3840],id:\.self){ size in
+                        Button(String(size)+" px"){recipe.sizing="Max size";recipe.width=size}
+                    }
+                }.frame(width:116)
+            }
+            if recipe.crop=="Free" {
+                HStack {
+                    slider("Width %",$recipe.cropWidth,1...100)
+                    slider("Height %",$recipe.cropHeight,1...100)
+                }
+            }
+            if !["Original","Circle"].contains(recipe.crop) {
+                HStack {
+                    slider("Horizontal position",$recipe.cropX,0...100)
+                    slider("Vertical position",$recipe.cropY,0...100)
+                }
+            }
+        }.padding(12).panel()
+    }
     @State private var zipImages=false
     @State private var undoStack=[ImageRecipe]()
     @State private var redoStack=[ImageRecipe]()
@@ -102,12 +141,15 @@ struct ImageEditor:View {
                 }
             }
             select("Crop aspect",$recipe.crop,ImageRecipe.crops)
-            select("Resize",$recipe.sizing,["Original","Max size","Percent","Exact"])
+            select("Resize",$recipe.sizing,["Original","Max size","Percent","Exact","Match width","Match height"])
                 .onChange(of:recipe.sizing) { value in
-                    if value=="Max size" && recipe.width==0 {recipe.width=1920}
+                    if value=="Match height" && recipe.height==0 {recipe.height=1080}
+                    if ["Max size","Match width"].contains(value) && recipe.width==0 {recipe.width=1920}
                     if value=="Exact" && recipe.width==0 {recipe.width=recipe.sourceWidth;recipe.height=recipe.sourceHeight}
                 }
             if recipe.sizing=="Percent" {slider("Scale %",$recipe.percent,1...400)}
+            else if recipe.sizing=="Match height" {control("Height for all (px)"){TextField("Pixels",value:$recipe.height,format:.number.grouping(.never))}}
+            else if recipe.sizing=="Match width" {control("Width for all (px)"){TextField("Pixels",value:$recipe.width,format:.number.grouping(.never))}}
             else if recipe.sizing=="Max size" {
                 control("Longest side (px)"){TextField("Pixels",value:$recipe.width,format:.number.grouping(.never))}
             } else {control("Filename suffix"){TextField("-edited",text:$recipe.suffix)}}
@@ -156,6 +198,11 @@ struct ImageEditor:View {
         HStack(spacing:10) {
             Button {
                 var config=params;config.zipImages=zipImages && files.count>1
+                if individual,let source {
+                    config.imageRecipe=shared ?? recipe
+                    config.photoOverrides=overrides
+                    config.photoOverrides[source]=recipe
+                }
                 model.selected=files; model.run(action,parameters:config)
             } label: {
                 Text(files.count>1 ? "Export \(files.count) images":"Export image").bold().padding(.horizontal,15).frame(height:36).contentShape(Rectangle())
@@ -183,10 +230,15 @@ struct ImageEditor:View {
                 if let source {
                     if files.count>1 {
                         HStack {
-                            Button("Previous"){index-=1}.disabled(index==0)
+                            Button("Previous"){move(to:index-1)}.disabled(index==0)
                             Text("\(index+1) of \(files.count)  ·  "+source.lastPathComponent)
-                            Button("Next"){index+=1}.disabled(index+1>=files.count)
-                            Toggle("ZIP output",isOn:$zipImages);Spacer();Text("Settings apply to every image.").foregroundStyle(.secondary)
+                            Button("Next"){move(to:index+1)}.disabled(index+1>=files.count)
+                            Toggle("ZIP output",isOn:$zipImages);Spacer()
+                            if individual {
+                                Button("Apply current to all"){individual=false;shared=nil;overrides=[:]}
+                            } else {
+                                Button("Edit individually"){shared=recipe;individual=true}
+                            }
                         }
                     }
                     HStack(spacing:14) {
@@ -204,6 +256,7 @@ struct ImageEditor:View {
                         Button("Choose images…",action:choose).buttonStyle(.borderedProminent).controlSize(.large)
                     }.frame(maxWidth:.infinity,minHeight:150).panel(14,.tile)
                 }
+                presetBar
                 controls
                 stats
                 actions
@@ -215,10 +268,10 @@ struct ImageEditor:View {
                 }
                 details
             }.padding(3)
-        }.onAppear {advanced=[1,2,3,59,87].contains(tool.id)}
+        }.onAppear {advanced=[1,2,3,59,74,87].contains(tool.id)}
         .overlay(RoundedRectangle(cornerRadius:16).strokeBorder(targeted ? MiracleTheme.selected:.clear,lineWidth:2).allowsHitTesting(false))
         .onDrop(of:[.fileURL],isTargeted:$targeted){ providers in receiveFiles(providers){index=0;files=$0};return true }
-        .onChange(of:files){_ in index=0;undoStack=[];redoStack=[]}
+        .onChange(of:files){_ in index=0;undoStack=[];redoStack=[];individual=false;shared=nil;overrides=[:]}
         .onChange(of:recipe){ [recipe] next in
             if restoring {restoring=false;return}
             guard recipe.sourceWidth==next.sourceWidth,recipe.sourceHeight==next.sourceHeight else {undoStack=[];redoStack=[];return}
@@ -230,7 +283,7 @@ struct ImageEditor:View {
     }
     private func update(_ key:Request) async {
         preview=nil;error=""
-        guard let url=key.source else {reset();recipe.sourceWidth=0;recipe.sourceHeight=0;originalSize=0;return}
+        guard let url=key.source else {recipe.sourceWidth=0;recipe.sourceHeight=0;originalSize=0;return}
         do {
             let meta=try await Task.detached {try Self.metadata(url)}.value
             try Task.checkCancellation()

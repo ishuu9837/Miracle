@@ -33,7 +33,9 @@ private struct InlineFile: NSViewRepresentable {
         view.previewItem = url as NSURL
         return view
     }
-    func updateNSView(_ view:QLPreviewView,context:Context) {}
+    func updateNSView(_ view:QLPreviewView,context:Context) {
+        if (view.previewItem as? NSURL) != url as NSURL {view.previewItem=url as NSURL}
+    }
     static func dismantleNSView(_ view:QLPreviewView,coordinator:()) {view.previewItem=nil;view.close()}
 }
 

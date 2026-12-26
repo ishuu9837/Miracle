@@ -105,7 +105,7 @@ final class NotchGeometryProviderTests: XCTestCase {
         let url = root.appendingPathComponent("presets.json")
         let store = PresetStore(file:url)
         var style = PresetStyle()
-        XCTAssertEqual(style.highlight,0xC51E3A)
+        XCTAssertEqual(style.highlight,0x4864FF)
         style.highlight = 0xABCD11; style.slots = 8
         for preset in InteractionPreset.allCases { store.save(style,for:preset) }
         XCTAssertEqual(PresetStore(file:url).style(.bar),style)

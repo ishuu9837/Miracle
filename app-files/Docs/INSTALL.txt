@@ -1,7 +1,7 @@
-Miracle 1.6 • All Tools preview • Build 220 for Apple Silicon
+Miracle 1.7.5 • All Tools preview • Build 221 for Apple Silicon
 macOS 13 or later
 
-Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 220. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
+Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 221. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
 
 Launch Miracle from Applications. It starts in the menu bar. Click its icon and choose Open Miracle to show Quick Actions and the Dock icon. Close the main window to return to menu bar mode. Minimizing keeps the window in the Dock.
 

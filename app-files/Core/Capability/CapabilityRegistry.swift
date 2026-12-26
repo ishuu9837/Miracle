@@ -23,6 +23,7 @@ struct FileOption: Identifiable, Sendable {
     var unavailableReason: String? = nil
     var note: String? = nil
     var children: [FileOption] = []
+    var editorID: Int? = nil
     var needsPanel: Bool { kind == .resize || kind == .compress || ["decrypt","pdf_protect","gen_encrypt","data_encrypt","aud_trim","vid_trim","gen_rename","aud_mono"].contains(id) }
 }
 

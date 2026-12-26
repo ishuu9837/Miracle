@@ -12,6 +12,7 @@ struct JobParameters: Sendable {
     var channels = 1
     var toolValue = ""
     var imageRecipe: ImageRecipe?
+    var photoOverrides:[URL:ImageRecipe]=[:]
     var pagePlan: PagePlan?
     var zipImages=false
 }
@@ -74,6 +75,8 @@ actor JobQueue {
             if parameters.zipImages {try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:false)}
             for (index,input) in inputs.enumerated() {
                 try Task.checkCancellation()
+                let recipe=parameters.photoOverrides[input] ?? recipe
+                guard !recipe.suffix.contains("/"),!recipe.suffix.contains(":"),recipe.suffix.utf8.count<=80 else {throw AppError.input("Invalid image suffix.")}
                 let target=temp.appendingPathComponent(UUID().uuidString)
                 try autoreleasepool {try recipe.render(input,to:target)}
                 let stem=input.deletingPathExtension().lastPathComponent+recipe.suffix

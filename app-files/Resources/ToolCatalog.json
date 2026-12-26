@@ -3622,5 +3622,8 @@
     "category": "Developer",
     "title": "JS & TS Minifier",
     "summary": "Trim whitespace and remove blank and comment-only lines. Single-line strings only."
-  }
+  },
+  {"id":701,"category":"Media","title":"Split Video","summary":"Save separate MP4 clips at a fixed interval in a ZIP archive."},
+  {"id":702,"category":"Media","title":"Redact Video","summary":"Cover a rectangle throughout the video. Enter left, top, width and height in pixels."},
+  {"id":703,"category":"Media","title":"Bleep Audio","summary":"Replace the selected interval with a tone in a new WAV file."}
 ]
