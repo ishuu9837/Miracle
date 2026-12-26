@@ -17,6 +17,10 @@ struct PresetStyle: Codable, Equatable {
     enum Mask: String, CaseIterable, Codable { case pill, squircle, softCircle, compact }
     var mask = Mask.squircle
     var radius = 26.0, outer = 164.0, inner = 42.0, padding = 12.0, gap = 10.0
+    var sizeLevel:Double {
+        get { min(5,max(-5,((scale-1)*20).rounded())) }
+        set { scale = 1 + min(5,max(-5,newValue.rounded()))/20 }
+    }
     var scale = 1.0, expansion = 400.0, slots = 6.0
     var highlight = 0x4864FF, tint = 0x101010
     var opacity = 0.79, glow = 0.65, border = 0.45, contrast = 0.95

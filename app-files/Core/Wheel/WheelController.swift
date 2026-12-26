@@ -67,7 +67,6 @@ import Combine
         }
         var style = model.presets.style(preset)
         if preset == .wheel {
-            style.scale=model.settings.wheel.scale
             if model.settings.wheel.solid { style.opacity=1 }
         }
         let geometry = NotchGeometryProvider(screen)

@@ -88,6 +88,7 @@ struct ToolLibrary: View {
     @AppStorage("intro200") private var finishedIntro=false
     @State private var setup=false
     private var batchSession:BatchSession {model.batchSession}
+    @State private var studioOpen=false
     @State private var batchOpen=false
     @State private var session=UUID()
     @State private var palette = false
@@ -162,25 +163,44 @@ struct ToolLibrary: View {
             }.padding(2).panel(19,.black)
         }.background(Color(rgb:0x0b0c16))
     }
+    private func workspaceIcon(_ name:String)->String {
+        ["Favorites":"star","Notes":"note.text","Vault":"lock","Studios":"folder","Pipeline":"arrow.triangle.2.circlepath"][name] ?? "arrow.counterclockwise"
+    }
     private var sidebar:some View {
-        let names = ["Home","All Tools","Favorites","Quick Actions","Presets","Pipeline","Studios","History","Settings"]
-        let icons = ["house","square.grid.2x2","star","bolt","square.3.layers.3d","arrow.triangle.2.circlepath","folder","clock","gearshape"]
-        return ScrollView {
-            VStack(alignment:.leading,spacing:4) {
-                Text("WORKSPACE").font(.system(size:10,weight:.bold)).foregroundStyle(.secondary).padding(9)
-                ForEach(names.indices,id:\.self) { i in
-                    Button {navigate(names[i])} label:{
-                        HStack(spacing:9) {
-                            Image(systemName:icons[i]).frame(width:17).opacity(tab == names[i] ? 1:0.7)
-                            Text(names[i]).font(.system(size:12,weight:tab == names[i] ? .bold:.medium))
-                            Spacer()
-                        }.padding(.horizontal,12).frame(height:34)
-                            .background(tab == names[i] ? crimson:.clear,in:RoundedRectangle(cornerRadius:9))
-                            .contentShape(Rectangle())
-                    }
-                }
-            }.padding(11)
-        }.frame(width:204).background(Color(white:0.048))
+        let results = LibraryResults(query:tab == "All Tools" ? query : "",favorites:nil)
+        let matches = results.entries(in:category)
+        return
+                    ScrollView {
+                        VStack(alignment:.leading,spacing:4) {
+                            Text("CATEGORIES").font(.system(size:10,weight:.bold)).tracking(1.2)
+                                .foregroundStyle(.secondary).padding(.leading,12).padding(.vertical,10)
+                            ForEach([LibraryResults.everything]+ToolEntry.categories,id:\.self) { group in
+                                CategoryRow(name:group,count:results.counts[group,default:0],selected:tab == "All Tools" && category == group) {
+                                    if tab != "All Tools" { navigate("All Tools") }; category = group; subgroup = ""
+                                }
+                                if tab == "All Tools" && group == category && ["Images","Developer"].contains(group) {
+                                    ForEach(Set(matches.map(\.section)).sorted(),id:\.self) { section in
+                                        Button { subgroup = subgroup == section ? "" : section } label: {
+                                            HStack {Text(section); Spacer(); Text(String(matches.filter{$0.section == section}.count))}
+                                                .padding(.leading,38).padding(.trailing,15).frame(height:24).contentShape(Rectangle())
+                                                .foregroundStyle(subgroup == section ? crimson : .secondary)
+                                        }
+                                    }
+                                }
+                                if group == LibraryResults.everything { Divider().padding(.vertical,5).padding(.horizontal,8) }
+                            }
+                            Divider().padding(8)
+                            ForEach(["Favorites","Notes","Vault","Studios","Pipeline","Replay Intro"],id:\.self) { name in
+                                Button { navigate(name) } label: {
+                                    Label(name,systemImage:workspaceIcon(name))
+                                        .font(.system(size:12,weight:.medium)).padding(.horizontal,12)
+                                        .frame(maxWidth:.infinity,minHeight:34,alignment:.leading)
+                                        .background(tab == name ? crimson:.clear,in:RoundedRectangle(cornerRadius:9))
+                                        .contentShape(Rectangle())
+                                }
+                            }
+                        }.padding(12)
+                    }.frame(width:204).background(Color(white:0.048))
     }
     var body: some View {
         let recent = recents.split(separator:",").compactMap { id in ToolEntry.available.first { String($0.id) == id } }
@@ -191,17 +211,24 @@ struct ToolLibrary: View {
             } else {
             header
             Divider()
-            Group {
-                if tab=="Home" && selected==nil {
-                HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin)
+            HStack(spacing:0) {
+                if selected == nil {sidebar;Divider()}
+                if ["Home","Notes","Vault"].contains(tab) && selected==nil {
+                HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin,current:tab).id(tab)
                     .background(Button("Search"){palette=true}.keyboardShortcut("k").opacity(0))
                 } else if let tool = selected {
                     ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:inputs,openRelated:openTool).id(tool.id).id(session)
                 } else if tab == "Presets" {
-                    PresetGallery(preferences:model.settings,customize:settings)
+                    PresetGallery(preferences:model.settings,customize:{studioOpen=true})
+                        .sheet(isPresented:$studioOpen) {
+                            VStack {
+                                PresetStudio(model:model,settings:model.settings,store:model.presets)
+                                Button("Done"){studioOpen=false}
+                            }.padding().frame(width:860,height:560)
+                        }
                 } else {
                     HStack(spacing:0) {
-                        if tab != "All Tools" {sidebar;Divider()}
+
                         switch tab {
                         case "Quick Actions":
                             GeometryReader { area in ScrollView {WelcomeView(model:model,mode:$quickMode,inputs:$inputs,open:openTool).frame(width:area.size.width)} }
@@ -258,30 +285,6 @@ struct ToolLibrary: View {
         let matching = subgroup.isEmpty ? matches : matches.filter { $0.section == subgroup }
         let groups = Dictionary(grouping:matching,by:\.category)
         return HStack(spacing:0) {
-            if tab == "All Tools" {
-                    ScrollView {
-                        VStack(alignment:.leading,spacing:4) {
-                            Text("WORKSPACE").font(.system(size:10,weight:.bold)).tracking(1.2)
-                                .foregroundStyle(.secondary).padding(.leading,12).padding(.vertical,10)
-                            ForEach([LibraryResults.everything]+ToolEntry.categories,id:\.self) { group in
-                                CategoryRow(name:group,count:results.counts[group,default:0],selected:category == group) {
-                                    category = group; subgroup = ""
-                                }
-                                if group == category && ["Images","Developer"].contains(group) {
-                                    ForEach(Set(matches.map(\.section)).sorted(),id:\.self) { section in
-                                        Button { subgroup = subgroup == section ? "" : section } label: {
-                                            HStack {Text(section); Spacer(); Text(String(matches.filter{$0.section == section}.count))}
-                                                .padding(.leading,38).padding(.trailing,15).frame(height:24).contentShape(Rectangle())
-                                                .foregroundStyle(subgroup == section ? crimson : .secondary)
-                                        }
-                                    }
-                                }
-                                if group == LibraryResults.everything { Divider().padding(.vertical,5).padding(.horizontal,8) }
-                            }
-                        }.padding(12)
-                    }.frame(width:204).background(Color(white:0.048))
-                    Divider()
-            }
                     VStack(spacing:16) {
                         HStack(spacing:12) {
                             VStack(alignment:.leading,spacing:4) {
@@ -301,7 +304,7 @@ struct ToolLibrary: View {
                                 Button("⌘ F") { searching = true }.keyboardShortcut("f").font(.caption)
                                     .foregroundStyle(.secondary).padding(4).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:6))
                             }.padding(.horizontal,13).frame(maxWidth:380,minHeight:46)
-                                .panel(12,.black)
+                                .panel(12,Color(rgb:0x0b0c16))
                                 .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searching ? crimson : .clear).allowsHitTesting(false))
                         }.padding(.horizontal,2)
                         GeometryReader { bounds in ScrollView { VStack {
@@ -481,60 +484,21 @@ private struct HomeDesk:View {
     let run:(ToolEntry,[URL])->Void
     let navigate:(String)->Void
     let pin:(ToolEntry)->Void
-    @State private var current="All Tools"
+    @FocusState private var searchFocus:Bool
+    let current:String
     @State private var query=""
     @State private var hover=false
-    static let sections=["PDF & Docs","Images","Video & Audio","Files & Data"]
     static let everyday=[109,121,601,128,158,60,600,39,43,88,607,530,704,435]
-    @ObservedObject private var downloads=OfficeDownloads.shared
-    private var groups:[[Int]] {
-        let office=downloads.ready || FileManager.default.isExecutableFile(atPath:EngineLocator.office.path)
-        return [[121,159,123,109,72,142,601,128,158,149,148,60,600]+(office ? [162,113,147]:[]),
-                        [44,39,43,52,45,53,15,607,59,612,50,88,4,535],
-                        [546,530,545,550,704,538,523,524,521,536,543],
-                        [391,392,382,384,388,385,226,387,200,435,600,212]]
-    }
     private func entries(_ ids:[Int])->[ToolEntry] {
         ids.compactMap {id in ToolEntry.available.first{$0.id==id}}
     }
     private func choose(_ urls:[URL]){
-        files=urls;query="";current="All Tools"
+        files=urls;query=""
     }
     private func pick(){
         let panel=NSOpenPanel()
         panel.allowsMultipleSelection=true
         if panel.runModal() == .OK {choose(panel.urls)}
-    }
-    private func nav(_ name:String,_ label:String)->some View {
-        Button {
-            query=""
-            if ["Settings","Quick Actions","Presets","History","Catalog","Replay Intro"].contains(name) {
-                navigate(name=="Catalog" ? "All Tools":name)
-            } else { current=name;files=[] }
-        } label:{
-            Text(label).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal,12).padding(.vertical,8)
-                .background(current==name ? crimson:Color.clear,in:RoundedRectangle(cornerRadius:10))
-                .contentShape(Rectangle())
-        }.accessibilityAddTraits(current==name ? .isSelected:[])
-    }
-    private var navigation:some View {
-        ScrollView {
-            VStack(alignment:.leading,spacing:4) {
-                Text("CATEGORIES").font(.custom("Doto",size:12).bold()).padding(10)
-                nav("All Tools","Home")
-                nav("Catalog","All Tools · "+String(ToolEntry.available.count))
-                ForEach(Self.sections.indices,id:\.self) { i in
-                    nav(Self.sections[i],Self.sections[i]+" · "+String(entries(groups[i]).count))
-                }
-                ForEach(["Notes","Vault","Settings"],id:\.self){nav($0,$0)}
-                Divider().padding(.vertical,10)
-                Text("SYSTEM").font(.custom("Doto",size:12).bold()).padding(10)
-                nav("Settings","On-device Engine")
-                nav("Replay Intro","Replay Intro   ↺")
-
-                ForEach(["Favorites","Quick Actions","Presets","History"],id:\.self){nav($0,$0)}
-            }.padding(.horizontal,10).padding(.vertical,16)
-        }.frame(width:200)
     }
     private var hero:some View {
         HStack(spacing:20) {
@@ -567,7 +531,7 @@ private struct HomeDesk:View {
                 Spacer()
                 if title=="Everyday tools" { Button("All \(ToolEntry.all.count) tools ›"){navigate("All Tools")}.foregroundStyle(Color(rgb:0x8fa0ff)) }
             }
-            LazyVGrid(columns:[GridItem(.adaptive(minimum:252),spacing:16)],spacing:16) {
+            LazyVGrid(columns:[GridItem(.adaptive(minimum:242),spacing:14)],spacing:14) {
                 ForEach(items) { item in
                     ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)})
                     .onDrop(of:[.fileURL],isTargeted:nil){ providers in
@@ -583,13 +547,15 @@ private struct HomeDesk:View {
             Text("Vault (Beta)").font(.title.bold())
             Text("Protect a file with a password or decrypt a Miracle file. Keep your password safe.").foregroundStyle(.secondary).padding(.vertical,12)
             tiles("File protection",entries([385,383]))
-        } else if current=="Favorites" {
-            if pinned.isEmpty { Text("Use a tile’s context menu or star a catalog card to add favorites.") }
-            tiles("Favorites",pinned)
-        } else if let i=Self.sections.firstIndex(of:current) { tiles(current,entries(groups[i])) }
+        }
         else {
             hero
-            TextField("Search tools",text:$query).textFieldStyle(.plain).padding(12)
+            HStack {
+                Image(systemName:"magnifyingglass").foregroundStyle(.secondary)
+                TextField("Search tools",text:$query).textFieldStyle(.plain).focused($searchFocus)
+                if !query.isEmpty {Button {query=""} label:{Image(systemName:"xmark.circle.fill")}}
+                Button("⌘ F"){searchFocus=true}.keyboardShortcut("f").font(.caption).foregroundStyle(.secondary)
+            }.padding(.horizontal,13).frame(minHeight:46)
                 .background(Color(rgb:0x0b0c16),in:RoundedRectangle(cornerRadius:12))
                 .overlay(RoundedRectangle(cornerRadius:12).stroke(Color(rgb:0x262a4d))).padding(.vertical,16)
             if !files.isEmpty {
@@ -613,17 +579,12 @@ private struct HomeDesk:View {
         }
     }
     var body:some View {
-        HStack(spacing:0) {
-            navigation
-            Divider()
             GeometryReader { area in
                 ScrollView {
-                    LazyVStack(alignment:.leading,spacing:0){content}.padding(20).frame(width:area.size.width,alignment:.leading)
+                    LazyVStack(alignment:.leading,spacing:0){content}.padding(22).frame(width:area.size.width,alignment:.leading)
                 }.id(current)
             }
-        }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))
-        .background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x141a5c),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing))
-        .onChange(of:files){if !$0.isEmpty {current="All Tools";query=""}}
+        .onChange(of:files){if !$0.isEmpty {query=""}}
     }
 }
 

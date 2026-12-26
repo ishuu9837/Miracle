@@ -34,11 +34,14 @@ struct PresetStudio: View {
             VStack {
                 ScrollView {
                     VStack(spacing: 12) {
+                        slider("Size",$draft.sizeLevel,-5...5)
+                        Text("−5 smaller   ·   0 default   ·   +5 larger").font(.caption).foregroundStyle(.secondary)
+                        color("Active highlight",$draft.highlight)
+                        DisclosureGroup("Advanced styling") {
                         Picker("Shape",selection:$draft.mask) {
                             ForEach(PresetStyle.Mask.allCases,id:\.self) { Text($0.rawValue.capitalized).tag($0) }
                         }
                         slider("Corners",$draft.radius,12...40)
-                        slider("Scale",$draft.scale,0.75...1.25,0.05)
                         slider("Slots",$draft.slots,4...8)
                         if preset == .wheel {
                             slider("Inner radius",$draft.inner,34...62)
@@ -49,12 +52,12 @@ struct PresetStudio: View {
                         }
                         if preset == .notch { slider("Expansion",$draft.expansion,350...490) }
                         Divider()
-                        color("Active highlight",$draft.highlight)
                         color("Glass tint",$draft.tint)
                         slider("Opacity",$draft.opacity,0.45...1,0.01)
                         slider("Glow",$draft.glow,0...1,0.05)
                         slider("Border",$draft.border,0...1,0.05)
                         slider("Contrast",$draft.contrast,0.5...1,0.05)
+                        }
                     }.padding(8)
                 }
                 if let error = store.error { Text(error).foregroundStyle(.red).font(.caption) }

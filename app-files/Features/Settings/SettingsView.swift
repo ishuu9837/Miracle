@@ -26,25 +26,24 @@ struct SettingsView:View {
                 Picker("Style",selection:$settings.wheel.solid) {
                     Text("Glass").tag(false);Text("Solid").tag(true)
                 }.pickerStyle(.segmented)
-                HStack { Slider(value:$settings.wheel.scale,in:1...1.5,step:0.05){Text("Wheel size")}
-                    Text(settings.wheel.scale,format:.percent.precision(.fractionLength(0))).monospacedDigit()
-                }
-                Button("Preset Studio…"){studio=true}
+                Button("Preset size and style…"){studio=true}
             }
             group("General") {
                 BackgroundSettings(model:model)
                 Toggle("Show Miracle in menu bar",isOn:$settings.wheel.menu)
-                Toggle("Sound feedback",isOn:$settings.wheel.sound)
-                Toggle("Haptic feedback",isOn:$settings.wheel.haptic)
+                DisclosureGroup("Feedback and updates") {
+                    Toggle("Show What’s New after updates",isOn:$settings.wheel.whatsNew)
+                    Toggle("Sound feedback",isOn:$settings.wheel.sound)
+                    Toggle("Haptic feedback",isOn:$settings.wheel.haptic)
+                }
                 Toggle("Show Desktop results in Finder",isOn:$settings.wheel.revealDesktop)
                 Toggle("Replace original files",isOn:$settings.wheel.replace)
                 Text("For individual image conversions, Miracle checks the new image before moving the original to Trash. Other jobs keep originals.").font(.caption).foregroundStyle(.secondary)
-                Toggle("Show What’s New after updates",isOn:$settings.wheel.whatsNew)
                 Toggle("Pause drag shortcuts",isOn:$model.paused)
                 Toggle("Keep recent job history",isOn:$settings.historyEnabled)
                 Button("Clear history",action:model.clearHistory)
             }
-            group("Drag Modifiers") {
+            DisclosureGroup("Customize drag shortcuts") {
                 ForEach(WheelMode.allCases) { mode in
                     Picker(mode == .convert ? "Conversion wheel":"\(mode.rawValue) wheel",selection:Binding(
                         get:{settings.wheel.key(mode)},set:{ value in
@@ -55,13 +54,6 @@ struct SettingsView:View {
                 }
                 if !conflict.isEmpty {Text(conflict).foregroundStyle(.orange)}
                 Button("Reset modifiers"){ settings.wheel.shortcuts=WheelPreferences().shortcuts;conflict="" }
-            }
-            group("Defaults") {
-                Picker("Terminal app",selection:$settings.terminalApp) {
-                    Text("Terminal").tag("com.apple.Terminal");Text("iTerm2").tag("com.googlecode.iterm2")
-                }
-                Slider(value:$settings.quality,in:0.1...1){Text("JPEG / HEIC quality")}
-                Text(settings.quality,format:.percent)
             }
         }.toggleStyle(.checkbox)
     }

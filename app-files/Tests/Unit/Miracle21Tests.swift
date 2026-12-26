@@ -296,6 +296,16 @@ extension SurfaceTests {
 }
 
 extension SurfaceTests {
+    func testPresetSizeLevels() {
+        var style=PresetStyle()
+        for level in -6...6 {
+            style.sizeLevel=Double(level)
+            let expected=Double(min(5,max(-5,level)))
+            XCTAssertEqual(style.sizeLevel,expected)
+            XCTAssertEqual(style.scale,1+expected/20)
+            XCTAssertTrue(style.valid)
+        }
+    }
     @MainActor func testWheelPersistenceAndFileDrops() throws {
         let suite=UUID().uuidString
         let defaults=try XCTUnwrap(UserDefaults(suiteName:suite))
