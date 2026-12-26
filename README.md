@@ -12,7 +12,7 @@
 
 | Platform | Current build | Download | Requirements |
 |---|---|---|---|
-| Mac | 1.6.0 · build 220 | [DMG · **288.9 MB**](https://github.com/ishuu9837/Miracle/releases/download/v1.6.0/miracle.dmg) | Apple Silicon, macOS 13+ |
+| Mac | 1.7.5 · build 221 | [DMG · **293.1 MB**](https://github.com/ishuu9837/Miracle/releases/download/v1.7.5/miracle.dmg) | Apple Silicon, macOS 13+ |
 | Windows · Intel / AMD | 0.3.2 preview | [x64 · **275.7 MB**](https://github.com/ishuu9837/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-x64-v0.3.2-compact.7z) | Windows 11 x64 |
 | Windows · Snapdragon / ARM VM | 0.3.2 preview | [ARM64 · **240.9 MB**](https://github.com/ishuu9837/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-ARM64-v0.3.2-compact.7z) | Windows 11 ARM64 |
 
@@ -20,7 +20,7 @@
 
 Windows downloads include the .NET runtime and offline engines and expand to approximately **1.3 GB**. Extract the entire `.7z` using Windows 11 24H2+ **Extract All** or current 7-Zip. Keep `Miracle.exe`, `Engines`, and companion files together. If required, install the matching official Microsoft C++ runtime from `Prerequisites`; that installer can request UAC. The app itself runs with standard-user privileges.
 
-[Mac release & setup](https://github.com/ishuu9837/Miracle/releases/tag/v1.6.0) · [Windows release, SHA-256 files & checks](https://github.com/ishuu9837/Miracle/releases/tag/windows-v0.3.2-preview)
+[Mac release & setup](https://github.com/ishuu9837/Miracle/releases/tag/v1.7.5) · [Windows release, SHA-256 files & checks](https://github.com/ishuu9837/Miracle/releases/tag/windows-v0.3.2-preview)
 
 <img src="readme/title-overview.svg" width="100%" alt="Overview — Local power. Two native desktops.">
 <img src="readme/card-overview.svg" width="100%" alt="Mac uses Swift, SwiftUI and AppKit. Windows uses C#, WPF and .NET 10. Both run local conversion engines; support differs by platform.">
@@ -34,7 +34,7 @@ The [documentation](web-frontend/documentation.html) covers installation, conver
 
 ### Mac
 
-Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. See the [1.6 guide](app-files/Docs/Miracle-1.6.md) and [conversion results](app-files/Docs/Shift-wheel-220.csv). Native Pages export requires Apple Pages and Automation permission.
+Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. Tap **Command** during a drag for editing tools. See the [1.7.5 notes](https://github.com/ishuu9837/Miracle/releases/tag/v1.7.5) and [conversion results](app-files/Docs/Shift-wheel-221.csv). Native Pages export requires Apple Pages and Automation permission.
 
 ### Windows 0.3.2
 
@@ -115,7 +115,7 @@ Use `win-arm64` for ARM64. Building the project alone does not package engines. 
 The static frontend is in [`web-frontend/`](web-frontend/). Import this repository with **Root Directory `./`** and framework preset **Other**. [`vercel.json`](vercel.json) serves `web-frontend/` without a build step. See the [deployment guide](web-frontend/README.md). The existing [Sites preview](https://miracle-for-mac.just-hill-8226.chatgpt.site/) retains owner-only access; the repository and release downloads are public.
 
 <img src="readme/title-contributing.svg" width="100%" alt="Contributing — Build it. Check it. Make it better.">
-<img src="readme/card-contributing.svg" width="100%" alt="Mac DMG 288.9 MB; Windows x64 275.7 MB and ARM64 240.9 MB. Compare checksums and report reproducible, nonsensitive examples.">
+<img src="readme/card-contributing.svg" width="100%" alt="Mac DMG 293.1 MB; Windows x64 275.7 MB and ARM64 240.9 MB. Compare checksums and report reproducible, nonsensitive examples.">
 
 Report bugs with the platform, app version, input extension, target format, and a small nonsensitive reproduction. GitHub issues are public: do not upload private files, secrets or unredacted personal paths. State exactly which build and hardware you tested, and distinguish implementation from a passing conversion.
 

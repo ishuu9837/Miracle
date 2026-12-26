@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.5 (macOS build 221)
+
+Start dragging a file and tap **Command** to open tools for that file. Drop on a tool to open its editor or run the action. Tap **Shift** for format conversion.
+
+- **Photos** — Crop freely or choose 1:1, 16:9, 9:16, 4:3 or 3:4. Resize by width, height or long edge. Apply a common crop to a batch or adjust photos individually.
+- **Video and audio** — Split a video into clips, cover a fixed area throughout a video, or bleep a selected time range. Video redaction does not track moving subjects.
+- **Library** — Find tools on redesigned dark cards with blue accents, favourite shortcuts and clearer Run controls. The wheel background uses half its previous opacity when Reduce Transparency is off.
+- **Setup** — Check bundled FFmpeg and LibreOffice availability in Optional Downloads. Native Pages export requires Apple Pages and macOS Automation permission.
+
 ## 1.6.0 (macOS build 220)
 
 - Tap Shift while dragging files to show direct conversion targets clockwise from the top, including ten PDF sectors.
