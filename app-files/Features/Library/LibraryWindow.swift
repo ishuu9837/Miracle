@@ -66,7 +66,7 @@ struct LibraryResults {
         let matches = ToolEntry.available.filter { tool in
             guard favorites?.contains(tool.id) ?? true else { return false }
             if terms.isEmpty { return true }
-            let text = "\(tool.title) \(tool.summary) \(tool.category)".lowercased()
+            let text = "\(tool.title) \(tool.homeTitle) \(tool.summary) \(tool.category)".lowercased()
             return terms.allSatisfy { text.contains($0) }
         }
         tools = matches
@@ -83,9 +83,9 @@ private let crimson = MiracleTheme.selected
 struct ToolLibrary: View {
     @ObservedObject var model: AppModel
     let settings,history,close,minimize: () -> Void
-    @State var tab = "Quick Actions"
+    @State var tab = "Home"
     @State private var subgroup = ""
-    @AppStorage("intro175") private var finishedIntro=false
+    @AppStorage("intro181") private var finishedIntro=false
     @State private var setup=false
     @State private var session=UUID()
     @State private var palette = false
@@ -94,15 +94,25 @@ struct ToolLibrary: View {
     private func openTool(_ tool:ToolEntry) {
         selected = tool
         let ids = recents.split(separator:",").compactMap { Int($0) }.filter { $0 != tool.id }
-        recents = ([tool.id]+ids.prefix(11)).map(String.init).joined(separator:",")
+        recents = ([tool.id]+ids.prefix(4)).map(String.init).joined(separator:",")
         palette = false
+    }
+    private func togglePin(_ item:ToolEntry) {
+        var values=favorites
+        if !values.insert(item.id).inserted {values.remove(item.id)}
+        pins=values.sorted().map(String.init).joined(separator:",")
+    }
+    private func runTool(_ entry:ToolEntry,_ urls:[URL]){
+        inputs=urls;model.selected=urls
+        session=UUID()
+        openTool(entry)
     }
     private func receive(_ urls:[URL]) {
         guard !urls.isEmpty else {return}
         inputs = urls
         model.selected = urls
         selected = nil
-        tab = "Quick Actions"
+        tab = "Home"
     }
     @State private var category = "All categories"
     @State private var query = ""
@@ -173,11 +183,17 @@ struct ToolLibrary: View {
         let recent = recents.split(separator:",").compactMap { id in ToolEntry.available.first { String($0.id) == id } }
         let pinned = ToolEntry.available.filter { favorites.contains($0.id) }
         VStack(spacing:0) {
+            if model.showIntro {
+                Entrance { finishedIntro=true;model.showIntro=false;tab="Home" }
+            } else if tab=="Home" && selected==nil {
+                HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin)
+                    .background(Button("Search"){palette=true}.keyboardShortcut("k").opacity(0))
+            } else {
             header
             Divider()
             Group {
                 if let tool = selected {
-                    ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:tab == "Quick Actions" ? inputs:[],openRelated:openTool).id(tool.id).id(session)
+                    ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:inputs,openRelated:openTool).id(tool.id).id(session)
                 } else if tab == "Presets" {
                     PresetGallery(preferences:model.settings,customize:settings)
                 } else {
@@ -204,10 +220,18 @@ struct ToolLibrary: View {
                 Divider().frame(height:11)
                 Text("Miracle 1.8.1")
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
+            }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
         .background(Color(white:0.035)).environment(\.colorScheme,.dark)
         .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers,completion:receive); return true }
-        .onAppear { if !finishedIntro && model.editorRequest == nil { setup=true } }
+        .onReceive(model.$incoming) { urls in
+            guard !urls.isEmpty else {return}
+            receive(urls)
+            DispatchQueue.main.async {model.incoming=[]}
+        }
+        .alert("What’s new in Miracle 1.8.1",isPresented:$model.showChanges) {
+            Button("OK"){}
+        } message:{ Text("Choose tools from the new home screen, customize drag shortcuts and install Office only when needed.") }
         .task(id:model.editorRequest?.id) {
             guard let request=model.editorRequest else {return}
             setup=false
@@ -216,7 +240,7 @@ struct ToolLibrary: View {
             openTool(request.tool)
             model.editorRequest=nil
         }
-        .sheet(isPresented:$setup,onDismiss:{finishedIntro=true}) { OptionalDownloads() }
+        .sheet(isPresented:$setup) { OptionalDownloads() }
         .sheet(isPresented:$palette) {
             CommandSearch(recent:recent,pinned:pinned,open:openTool,action:{ name in palette=false;navigate(name) })
         }
@@ -279,7 +303,7 @@ struct ToolLibrary: View {
                         GeometryReader { bounds in ScrollView { VStack {
                             if tab == "All Tools" && query.isEmpty && category == LibraryResults.everything {
                                 ToolStrip(label:"Pinned",tools:pinned,open:openTool)
-                                ToolStrip(label:"Recently used",tools:Array(recent.prefix(4)),open:openTool)
+                                ToolStrip(label:"Recently used",tools:Array(recent.prefix(5)),open:openTool)
                             }
                             if matching.isEmpty { Text(tab == "Favorites" && saved.isEmpty ? "Star a tool to keep it here." : "No matching tools.").padding(32) }
                             ForEach(ToolEntry.categories.filter {groups[$0] != nil},id: \.self) { group in
@@ -296,9 +320,9 @@ struct ToolLibrary: View {
                                 LazyVGrid(columns:[GridItem(.adaptive(minimum:242),spacing:14)],spacing:14) {
                                 ForEach(alphabetical ? entries.sorted{$0.title.localizedStandardCompare($1.title) == .orderedAscending}:entries) { entry in
                                     ToolCard(entry:entry,pinned:saved.contains(entry.id),open:{ openTool(entry) }) {
-                                        var values = favorites
-                                        if !values.insert(entry.id).inserted { values.remove(entry.id) }
-                                        pins = values.sorted().map(String.init).joined(separator:",")
+                                        togglePin(entry)
+                                    }.onDrop(of:[.fileURL],isTargeted:nil){ providers in
+                                        receiveFiles(providers){runTool(entry,$0)};return true
                                     }
                                 }
                                 }.padding(.bottom,15)
@@ -346,7 +370,7 @@ private struct ToolCard: View {
                         .frame(width:36,height:36)
                         .background(RadialGradient(colors:[Color(rgb:0x96CECE),Color(rgb:0x263AA1),Color(rgb:0x101444)],center:.top,startRadius:0,endRadius:40),in:Circle())
                         .overlay(Circle().stroke(.white.opacity(0.24)))
-                    Text(entry.title).font(.system(size:15,weight:.medium)).foregroundStyle(Color(rgb:0x6380FF)).lineLimit(2)
+                    Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color(rgb:0x5468ff)).lineLimit(2)
                     Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.66)).lineLimit(3)
                     Spacer(minLength:0)
                     Divider()
@@ -355,14 +379,14 @@ private struct ToolCard: View {
                         Spacer()
                         Text("Run")
                         Image(systemName:"chevron.right").font(.caption)
-                    }.foregroundStyle(Color(rgb:0x6380FF))
-                }.multilineTextAlignment(.leading).padding(15).frame(maxWidth:.infinity,alignment:.leading).frame(height:210).contentShape(Rectangle())
+                    }.foregroundStyle(Color(rgb:0x5468ff))
+                }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:246).contentShape(Rectangle())
             }.help(entry.summary)
             Button(action:pin) {
                 Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
             }.help("Toggle favorite")
-        }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x141B39),Color(rgb:0x0B0B0C)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:22,style:.continuous))
-        .overlay(RoundedRectangle(cornerRadius:22,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
+        }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x161a3a),Color(rgb:0x0a0a0c)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:28,style:.continuous))
+        .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
         .animation(.easeOut(duration:0.14),value:hover)
         .onHover { hover = $0 }
     }
@@ -442,5 +466,196 @@ struct CommandSearch:View {
                 }
             }.id(text)
         }.buttonStyle(.plain).padding(20).frame(width:540,height:450).background(MiracleTheme.glass).foregroundStyle(MiracleTheme.text).tint(crimson).preferredColorScheme(.dark).onAppear {focus = true}
+    }
+}
+
+private struct HomeDesk:View {
+    let recent:[ToolEntry]
+    let pinned:[ToolEntry]
+    @Binding var files:[URL]
+    let run:(ToolEntry,[URL])->Void
+    let navigate:(String)->Void
+    let pin:(ToolEntry)->Void
+    @State private var current="All Tools"
+    @State private var query=""
+    @State private var hover=false
+    static let sections=["PDF & Docs","Images","Video & Audio","Files & Data"]
+    static let everyday=[109,121,601,128,158,60,600,39,43,88,607,530,704,435]
+    @ObservedObject private var downloads=OfficeDownloads.shared
+    private var groups:[[Int]] {
+        let office=downloads.ready || FileManager.default.isExecutableFile(atPath:EngineLocator.office.path)
+        return [[121,159,123,109,72,142,601,128,158,149,148,60,600]+(office ? [162,113,147]:[]),
+                        [44,39,43,52,45,53,15,607,59,612,50,88,4,535],
+                        [546,530,545,550,704,538,523,524,521,536,543],
+                        [391,392,382,384,388,385,226,387,200,435,600,212]]
+    }
+    private func entries(_ ids:[Int])->[ToolEntry] {
+        ids.compactMap {id in ToolEntry.available.first{$0.id==id}}
+    }
+    private func choose(_ urls:[URL]){
+        files=urls;query="";current="All Tools"
+    }
+    private func pick(){
+        let panel=NSOpenPanel()
+        panel.allowsMultipleSelection=true
+        if panel.runModal() == .OK {choose(panel.urls)}
+    }
+    private func nav(_ name:String,_ label:String)->some View {
+        Button {
+            query=""
+            if ["Settings","Quick Actions","Presets","History","Catalog"].contains(name) {
+                navigate(name=="Catalog" ? "All Tools":name)
+            } else { current=name;files=[] }
+        } label:{
+            Text(label).frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal,12).padding(.vertical,8)
+                .background(current==name ? crimson:Color.clear,in:RoundedRectangle(cornerRadius:10))
+                .contentShape(Rectangle())
+        }.accessibilityAddTraits(current==name ? .isSelected:[])
+    }
+    private var navigation:some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:4) {
+                nav("All Tools","All Tools · "+String(Set(groups.flatMap{entries($0).map(\.id)}).count))
+                ForEach(Self.sections.indices,id:\.self) { i in
+                    nav(Self.sections[i],Self.sections[i]+" · "+String(entries(groups[i]).count))
+                }
+                ForEach(["Notes","Vault","Settings"],id:\.self){nav($0,$0)}
+                Divider().padding(.vertical,10)
+                nav("Catalog","Full catalog")
+                ForEach(["Favorites","Quick Actions","Presets","History"],id:\.self){nav($0,$0)}
+            }.padding(.horizontal,10).padding(.top,38)
+        }.frame(width:200)
+    }
+    private var hero:some View {
+        HStack(spacing:20) {
+            VStack(alignment:.leading,spacing:4) {
+                Text("Drop a file. Pick what’s next.").font(.custom("Manrope",size:24).bold())
+                Text("Converted on your Mac.").foregroundStyle(Color(rgb:0x9b9faf))
+            }
+            Spacer()
+            Button(action:pick) {
+                Text("Drop a file or click to choose").padding(30)
+                    .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:20))
+                    .overlay(RoundedRectangle(cornerRadius:20).stroke(crimson,style:StrokeStyle(lineWidth:hover ? 3:1,dash:[5])))
+            }
+        }.padding(28).background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x1b2275),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:28))
+        .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
+    }
+    private func tiles(_ title:String,_ items:[ToolEntry])->some View {
+        VStack(alignment:.leading,spacing:8) {
+            Text(title).font(.custom("Manrope",size:19).bold())
+            LazyVGrid(columns:[GridItem(.adaptive(minimum:180),spacing:10)],spacing:10) {
+                ForEach(items) { item in
+                    Button {run(item,files)} label:{
+                        HStack(spacing:10) {
+                            Text(String(item.homeTitle.prefix(1))).bold().frame(width:40,height:40)
+                                .background(LinearGradient(stops:[.init(color:Color(rgb:0x86aeb0),location:0),.init(color:Color(rgb:0x27359c),location:0.6),.init(color:Color(rgb:0x151c58),location:1)],startPoint:.top,endPoint:.bottom),in:Circle())
+                            Text(item.homeTitle).lineLimit(2).minimumScaleFactor(0.84)
+                            Spacer(minLength:0)
+                        }.padding(10).frame(maxWidth:.infinity,minHeight:62)
+                        .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:18))
+                        .overlay(RoundedRectangle(cornerRadius:18).stroke(Color(rgb:0x222228)))
+                    }.help(item.summary).contextMenu {
+                        Button(pinned.contains{$0.id==item.id} ? "Remove favorite":"Add favorite"){pin(item)}
+                    }.onDrop(of:[.fileURL],isTargeted:nil){ providers in
+                        receiveFiles(providers){run(item,$0)};return true
+                    }
+                }
+            }
+        }.padding(.bottom,24)
+    }
+    @ViewBuilder private var content:some View {
+        if current=="Notes" { MarkdownNote() }
+        else if current=="Vault" {
+            Text("Vault (Beta)").font(.title.bold())
+            Text("Protect a file with a password or decrypt a Miracle file. Keep your password safe.").foregroundStyle(.secondary).padding(.vertical,12)
+            tiles("File protection",entries([385,383]))
+        } else if current=="Favorites" {
+            if pinned.isEmpty { Text("Use a tile’s context menu or star a catalog card to add favorites.") }
+            tiles("Favorites",pinned)
+        } else if let i=Self.sections.firstIndex(of:current) { tiles(current,entries(groups[i])) }
+        else {
+            hero
+            TextField("Search tools",text:$query).textFieldStyle(.plain).padding(12)
+                .background(Color(rgb:0x0b0c16),in:RoundedRectangle(cornerRadius:12))
+                .overlay(RoundedRectangle(cornerRadius:12).stroke(Color(rgb:0x262a4d))).padding(.vertical,16)
+            if !files.isEmpty {
+                HStack {
+                    Text(files.count==1 ? files[0].lastPathComponent:"\(files.count) files").lineLimit(1)
+                    Button("Clear"){files=[]}.foregroundStyle(crimson)
+                    Spacer()
+                    Button("Quick Actions"){navigate("Quick Actions")}.foregroundStyle(crimson)
+                }.padding(.bottom,12)
+            }
+            if !query.isEmpty || !files.isEmpty {
+                let matching=LibraryResults(query:query,favorites:nil).tools
+                let list=files.isEmpty ? matching:matching.filter{ $0.matchesDrop(files) }
+                if list.isEmpty {Text("No matching tools.")}
+                else {tiles(files.isEmpty ? "Results":"Suggested tools",list)}
+            } else {
+                tiles("Everyday",entries(Self.everyday))
+                if !recent.isEmpty {tiles("Recently used",Array(recent.prefix(5)))}
+                ForEach(Self.sections.indices,id:\.self) { i in tiles(Self.sections[i],entries(groups[i])) }
+            }
+        }
+    }
+    var body:some View {
+        HStack(spacing:0) {
+            navigation
+            Divider()
+            GeometryReader { area in
+                ScrollView {
+                    LazyVStack(alignment:.leading,spacing:0){content}.padding(20).frame(width:area.size.width,alignment:.leading)
+                }.id(current)
+            }
+        }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))
+        .background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x141a5c),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing))
+        .onChange(of:files){if !$0.isEmpty {current="All Tools";query=""}}
+    }
+}
+
+extension ToolEntry {
+    var homeTitle:String {
+        [123:"Organize Pages",128:"Edit PDF",600:"OCR",43:"Compress Image",52:"Resize Image",45:"Crop Image",53:"Rotate Image",607:"Remove Background",59:"Watermark",612:"Combine Images",50:"Metadata Remover",88:"Mark Up Screenshot",4:"Icon Maker",535:"GIF Maker",546:"Convert Video",538:"Mute Video",524:"Trim Audio",521:"Join Audio",388:"Size Analyzer",226:"Checksum",435:"QR Code"][id] ?? title
+    }
+    func matchesDrop(_ files:[URL])->Bool {
+        let kinds=Set(files.map(FileCategory.resolve))
+        if [226,382,385,391].contains(id) {return true}
+        if kinds.count != 1 {return false}
+        switch kinds.first {
+        case .image:return [44,39,43,52,45,53,15,607,59,612,50,88,4,535,60,600].contains(id) && (id != 39 || files.allSatisfy{["heic","heif"].contains($0.pathExtension.lowercased())})
+        case .pdf:return [121,159,123,109,72,142,601,128,158,149,148,600,606].contains(id)
+        case .video:return [546,530,545,550,704,538,533,531,547,529,701,702].contains(id)
+        case .audio:return [523,524,521,536,520,544,703,628,629].contains(id)
+        case .archive:return [381,392].contains(id)
+        case .slides:return id==147
+        case .document:return id==162 && files.allSatisfy{["docx","doc"].contains($0.pathExtension.lowercased())} || id==119 && files.allSatisfy{["md","markdown"].contains($0.pathExtension.lowercased())}
+        case .spreadsheet:return id==113 || (id==619 && files.allSatisfy{$0.pathExtension.lowercased()=="xlsx"})
+        default:return Self.relevant(files).contains{$0.id==id}
+        }
+    }
+}
+
+private struct MarkdownNote:View {
+    @State private var text=""
+    @State private var loaded=false
+    @State private var issue=""
+    private var file:URL {FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("Miracle/Notes/Note.md")}
+    var body:some View {
+        Text("Notes").font(.title.bold())
+        TextEditor(text:$text).scrollContentBackground(.hidden).frame(minHeight:360).padding(12)
+            .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:12)).disabled(!loaded)
+            .onAppear {
+                do {
+                    try FileManager.default.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true)
+                    if FileManager.default.fileExists(atPath:file.path) {text=try String(contentsOf:file,encoding:.utf8)}
+                    loaded=true
+                }catch{issue=error.localizedDescription}
+            }.onChange(of:text){ value in
+                guard loaded else {return}
+                do {try value.write(to:file,atomically:true,encoding:.utf8);issue=""}catch{issue=error.localizedDescription}
+            }
+        if !issue.isEmpty {Text(issue).foregroundStyle(.orange)}
+        Button("Show note in Finder"){NSWorkspace.shared.activateFileViewerSelecting([file])}
     }
 }
