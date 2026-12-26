@@ -5,7 +5,7 @@ const steps={mac:[
  ['Install Miracle.','Open miracle.dmg and drag Miracle into the Applications folder.','install'],
  ['Open it once.','Open Miracle from Applications. If blocked, review the Mac setup guide below. Miracle then lives in your menu bar.','launch'],
  ['Pick your file.','Select an image in Finder. Your original stays where it is.','file'],
- ['Give it a Shift.','Tap Shift to open the conversion wheel, then choose JPG.','format'],
+ ['Give it a Shift.','Start dragging the file, tap Shift, then drop it on JPG.','format'],
  ['Meet the new file.','Miracle saves the converted copy beside your original. Open the result in Finder.','done']
 ],windows:[
  ['Unpack the magic.','Choose x64 for Intel/AMD or ARM64 for Snapdragon. Extract the entire .7z into a local folder. Keep the Engines folder and companion files together.','install'],
