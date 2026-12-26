@@ -105,7 +105,9 @@ actor JobQueue {
             let grouped = ["pdf_merge","gen_zip"].contains(id) || FileTools.grouped.contains(id)
             for (i,input) in inputs.enumerated() {
                 try Task.checkCancellation()
-                let output = try await NativeTools.run(id, input: input, all: inputs, parameters: parameters, root: temp)
+                let output:URL
+                if id.hasPrefix("batch_") {output=try await BatchExports.run(id,input,temp,parameters)}
+                else {output=try await NativeTools.run(id, input: input, all: inputs, parameters: parameters, root: temp)}
                 let stem = id == "gen_rename" ? parameters.prefix + String(format:"-%03d",i+1) : input.deletingPathExtension().lastPathComponent + "-" + id.split(separator:"_").dropFirst().joined(separator:"-")
                 try stage(output,input:input,stem:stem,ext:output.pathExtension)
                 try FileManager.default.removeItem(at:output)

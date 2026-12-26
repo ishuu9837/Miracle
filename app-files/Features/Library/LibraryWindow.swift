@@ -87,7 +87,7 @@ struct ToolLibrary: View {
     @State private var subgroup = ""
     @AppStorage("intro200") private var finishedIntro=false
     @State private var setup=false
-    @StateObject private var batchSession=BatchSession()
+    private var batchSession:BatchSession {model.batchSession}
     @State private var batchOpen=false
     @State private var session=UUID()
     @State private var palette = false
@@ -521,6 +521,7 @@ private struct HomeDesk:View {
         ScrollView {
             VStack(alignment:.leading,spacing:4) {
                 Text("CATEGORIES").font(.custom("Doto",size:12).bold()).padding(10)
+                nav("All Tools","Home")
                 nav("Catalog","All Tools · "+String(ToolEntry.available.count))
                 ForEach(Self.sections.indices,id:\.self) { i in
                     nav(Self.sections[i],Self.sections[i]+" · "+String(entries(groups[i]).count))

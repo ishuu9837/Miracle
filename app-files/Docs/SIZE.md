@@ -114,3 +114,7 @@ Build-specific SHA-256 values
 
 - DMG `e4355105d57b9261b3013037ec5d1d412db3380d1dbc3c7c60a46505d9caf1c8`
 - Office ZIP `246dbbce0f8cd4e56f565d0d53677ebfd55a808a6bc9ee7406118d312d0ce34f`
+
+## Miracle 2.0 preview (223)
+
+Apple Silicon staged app measured 60,520 KiB with `du -sk`. The DMG is 43,697,195 bytes. The optional Office engine remains a separate 218,517,237-byte ZIP. Its revision 222 identifies the compatible engine payload independently of the app build.

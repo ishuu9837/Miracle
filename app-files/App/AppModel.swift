@@ -17,6 +17,8 @@ import SwiftUI
     @Published var pendingOption: FileOption?
     let settings: SettingsStore
     let presets = PresetStore()
+    let batchSession=BatchSession()
+    var canStartBatch:Bool { !recovering && !running }
     let queue: JobQueue
     private var recovering = false
     private var queuedJob: CheckedContinuation<Void, Never>?
@@ -93,6 +95,7 @@ import SwiftUI
 
     func run(_ option: FileOption, parameters: JobParameters? = nil) {
         guard !running, !selected.isEmpty else { return }
+        if batchSession.busy {fail(AppError.input("Wait for your batch to finish or cancel it first."));showHUD?();return}
         var params = parameters ?? JobParameters(quality: settings.quality)
         let preference=settings.wheel
         params.outputFolder = preference.folders[WheelPreferences.family(selected[0])] ?? settings.outputFolder

@@ -154,3 +154,26 @@ final class MiracleTests: XCTestCase {
         XCTAssertFalse(SettingsStore(defaults: defaults).historyEnabled)
     }
 }
+
+extension MiracleTests {
+    func testLocationAndCameraMetadataRemoved() async throws {
+        let image=try ImageEngine.load(fixture())
+        let source=folder.appendingPathComponent("tagged.jpg")
+        let dest=try XCTUnwrap(CGImageDestinationCreateWithURL(source as CFURL,UTType.jpeg.identifier as CFString,1,nil))
+        let gps:[CFString:Any]=[kCGImagePropertyGPSLatitude:12.25,kCGImagePropertyGPSLatitudeRef:"N",kCGImagePropertyGPSLongitude:34.5,kCGImagePropertyGPSLongitudeRef:"E"]
+        let tags:[CFString:Any]=[kCGImagePropertyGPSDictionary:gps,kCGImagePropertyTIFFDictionary:[kCGImagePropertyTIFFMake:"Fixture Camera"]]
+        CGImageDestinationAddImage(dest,image,tags as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(dest))
+        func metadata(_ file:URL)throws->[CFString:Any] {
+            let src=try XCTUnwrap(CGImageSourceCreateWithURL(file as CFURL,nil))
+            return try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(src,0,nil) as? [CFString:Any])
+        }
+        XCTAssertNotNil(try metadata(source)[kCGImagePropertyGPSDictionary])
+        let result=try await NativeTools.run("img_remove_exif",input:source,all:[source],parameters:JobParameters(),root:folder)
+        let clean=try metadata(result)
+        XCTAssertNil(clean[kCGImagePropertyGPSDictionary])
+        XCTAssertNil((clean[kCGImagePropertyTIFFDictionary] as? [CFString:Any])?[kCGImagePropertyTIFFMake])
+        XCTAssertEqual(try ImageEngine.load(result).width,image.width)
+        XCTAssertNotNil(try metadata(source)[kCGImagePropertyGPSDictionary])
+    }
+}

@@ -89,9 +89,13 @@ import CoreText
         NSApp.activate(ignoringOtherApps: true)
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        guard model.running else { return .terminateNow }
+        model.batchSession.stopWatching()
+        guard model.running || model.batchSession.busy else { return .terminateNow }
+        let batch=model.batchSession.task
+        batch?.cancel()
         model.cancel()
         Task { [model] in
+            await batch?.value
             await model.task?.value
             sender.reply(toApplicationShouldTerminate: true)
         }

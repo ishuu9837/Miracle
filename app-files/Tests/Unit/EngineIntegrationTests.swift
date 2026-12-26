@@ -453,3 +453,51 @@ extension EngineIntegrationTests {
         XCTAssertFalse(FileManager.default.fileExists(atPath:empty.path))
     }
 }
+
+import PDFKit
+import CoreText
+extension EngineIntegrationTests {
+    func testBatchScanProtectionAndSize() async throws {
+        let ctx=try XCTUnwrap(CGContext(data:nil,width:1100,height:240,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
+        ctx.setFillColor(CGColor(gray:1,alpha:1))
+        ctx.fill(CGRect(x:0,y:0,width:1100,height:240))
+        ctx.textPosition=CGPoint(x:40,y:80)
+        let line=NSAttributedString(string:"Miracle Studio",attributes:[.font:NSFont.systemFont(ofSize:110),.foregroundColor:NSColor.black])
+        CTLineDraw(CTLineCreateWithAttributedString(line),ctx)
+        let src=folder.appendingPathComponent("scan.png")
+        try ImageEngine.write(XCTUnwrap(ctx.makeImage()),to:src,format:"png",quality:1)
+        let pdf=try await BatchExports.run("batch_ocr",src,folder,JobParameters())
+        XCTAssertTrue(try PDFEngine.open(pdf).string?.contains("Miracle")==true)
+        let params=JobParameters(secret:"temporary test password")
+        let locked=try await NativeTools.run("pdf_protect",input:pdf,all:[pdf],parameters:params,root:folder)
+        XCTAssertTrue(try XCTUnwrap(PDFDocument(url:locked)).isLocked)
+        do {_=try await BatchExports.run("batch_unlock",locked,folder,JobParameters(secret:"incorrect")); XCTFail()}catch{}
+        let unlocked=try await BatchExports.run("batch_unlock",locked,folder,params)
+        XCTAssertTrue(try PDFEngine.open(unlocked).string?.contains("Miracle")==true)
+        let jpeg=try await BatchExports.run("batch_image",src,folder,JobParameters(toolValue:"100"))
+        XCTAssertTrue(try BatchExports.fits(jpeg,100000))
+        do {_=try await BatchExports.run("batch_image",src,folder,JobParameters(toolValue:"1"));XCTFail()}catch{}
+        if let path=ProcessInfo.processInfo.environment["MIRACLE_MATRIX"] {
+            let mov=URL(fileURLWithPath:path).appendingPathComponent("sample.mov")
+            let output=try await BatchExports.run("batch_video",mov,folder,JobParameters(toolValue:"500"))
+            XCTAssertTrue(try BatchExports.fits(output,500000))
+            try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-v","error","-xerror","-i",output.path,"-f","null","-"],directory:folder,timeout:30)
+        }
+    }
+}
+
+extension EngineIntegrationTests {
+    func testWatchIgnoresExistingAndGeneratedFiles() throws {
+        _=try file("before.txt","existing")
+        var scan=try WatchScan(folder)
+        let incoming=try file("new.txt","one")
+        XCTAssertTrue(try scan.poll().isEmpty)
+        try "two more".write(to:incoming,atomically:true,encoding:.utf8)
+        XCTAssertTrue(try scan.poll().isEmpty)
+        XCTAssertEqual(try scan.poll().map{$0.resolvingSymlinksInPath()},[incoming.resolvingSymlinksInPath()])
+        try FileManager.default.createDirectory(at:folder.appendingPathComponent("Miracle Results"),withIntermediateDirectories:false)
+        _=try file("Miracle Results/output.txt","generated")
+        XCTAssertTrue(try scan.poll().isEmpty)
+        XCTAssertTrue(try scan.poll().isEmpty)
+    }
+}
