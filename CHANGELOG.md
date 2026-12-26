@@ -1,5 +1,29 @@
 # Changelog
 
+## Miracle 2.0 for Apple Silicon
+Build 223 · macOS 13 or later · no activation key
+
+### What’s new
+- Search the redesigned Tool Library with Command-K, star frequently used tools and drop files directly onto Home.
+- Queue mixed files and folders, track individual results, retry failures and save naming recipes.
+- Watch a folder while the batch panel is open. New files go through your selected workflow and outputs land in Miracle Results.
+- Create searchable PDFs with on-device OCR, protect PDFs with a password or remove protection using the current password. Set target sizes for JPEG and MP4 exports and remove photo metadata.
+- Choose optional engines during setup. Empty or unavailable downloads no longer show a misleading Resume action.
+
+### Install or upgrade
+Quit Miracle, open **miracle.dmg** and drag Miracle into Applications. Replace the previous app when prompted. The app is ad hoc signed and has not been notarized by Apple. macOS may block first launch. Verify the checksums below before opening.
+
+**Office pack** is optional for Word, Excel and PowerPoint conversions. Install from Optional downloads or select **Install Office ZIP** and choose the intact ZIP below. Revision 222 is the compatible engine for app build 223. Existing matching installations can be reused. Video tools are included. Native Pages export requires Apple Pages and Automation permission.
+
+### Verification and limits
+116 automated tests passed including a separate cross-volume run. The conversion matrix decoded 270 outputs. GIF has no audio for MP3 extraction. Searchable PDF creation renders pages and overlays recognized text, so retain vector originals. Windows remains on its separate preview release.
+
+### SHA-256
+```
+52dd217e7b6b2371d90aa89941ecd7e2393b4bf71d4a7a90f2c5c02d3795a20c  miracle.dmg
+246dbbce0f8cd4e56f565d0d53677ebfd55a808a6bc9ee7406118d312d0ce34f  Miracle-Office-26.2.7-222-arm64.zip
+```
+
 ## 1.7.5 (macOS build 221)
 
 Start dragging a file and tap **Command** to open tools for that file. Drop on a tool to open its editor or run the action. Tap **Shift** for format conversion.
