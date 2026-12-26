@@ -16,7 +16,7 @@ const steps={mac:[
 ]};
 let platform='mac',index=0,paused=false,inView=false,timer;
 const panel=root.querySelector('[role=tabpanel]'),scene=root.querySelector('.tour-scene'),title=root.querySelector('#tour-title'),copy=root.querySelector('#tour-copy'),stepButtons=[...root.querySelectorAll('[data-tour-step]')],platformTabs=[...root.querySelectorAll('[data-tour-platform]')],pause=root.querySelector('.tour-pause');
-const logo='<img src="assets/app-icon.png?v=16" alt="" width="60" height="60">';
+const logo='<img src="assets/app-icon.png?v=175" alt="" width="60" height="60">';
 const file=(name,cls='')=>`<div class="tour-file ${cls}"><span>▧</span><b>${name}</b><small>Image file</small></div>`;
 function art(kind){
  if(kind==='install')return platform==='mac'?`<div class="tour-window"><div class="tour-titlebar">miracle.dmg</div><div class="tour-install"><div class="tour-app moving-app">${logo}<b>Miracle</b></div><span class="tour-dashes">→ → →</span><div class="tour-app"><span class="tour-folder">▰</span><b>Applications</b></div></div><div class="tour-mini-caption">Drag to Applications</div></div>`:`<div class="tour-window"><div class="tour-titlebar">Downloads / Miracle-Windows.7z</div><div class="tour-install"><div class="tour-app"><span class="tour-folder zip-folder">7Z</span><b>Miracle.7z</b></div><span class="tour-dashes">→ → →</span><div class="tour-app moving-app">${logo}<b>Extract all</b></div></div><div class="tour-mini-caption">Miracle.exe + Engines + companion files</div></div>`;
