@@ -162,6 +162,8 @@ private struct OutputThumbnail:View {
 }
 
 struct OptionalDownloads:View {
+    var finish:(()->Void)? = nil
+    var manifest:OfficePack?=OfficePack.bundled
     @Environment(\.dismiss) private var dismiss
     @State private var pages = PagesService.available
     @ObservedObject private var manager=OfficeDownloads.shared
@@ -175,44 +177,117 @@ struct OptionalDownloads:View {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         manager.start(pack,archive:url)
     }
+    @State private var selected=false
+    private func row<Content:View>(_ title:String,_ detail:String,@ViewBuilder control:()->Content)->some View {
+        HStack {
+            VStack(alignment:.leading,spacing:4){
+                Text(title).bold()
+                Text(detail).font(.custom("Manrope",size:12)).foregroundStyle(Color(rgb:0x9b9faf))
+            }
+            Spacer()
+            control()
+        }.padding(14).background(Color(rgb:0x0a0a0d),in:RoundedRectangle(cornerRadius:14))
+        .overlay(RoundedRectangle(cornerRadius:14).stroke(Color(rgb:0x262a4d)))
+    }
     var body:some View {
-        VStack(alignment:.leading,spacing:18) {
-            HStack {
-                Image(nsImage:MiracleTheme.logo).resizable().frame(width:62,height:62)
-                Text("Welcome to Miracle 1.8.1").font(.title.bold())
-            }
-            Text("Drag a file in Finder and tap Shift to convert or Command to edit. Keep dragging until you reach the tool you want.")
-            Divider()
-            HStack {
-                Label("Apple Pages",systemImage:"doc.richtext").font(.headline)
-                Spacer()
-                if pages { Label("Installed",systemImage:"checkmark.circle") }
-                else { Link("Get Pages ↗",destination:URL(string:"https://apps.apple.com/app/id361309726")!) }
-            }
-            Text("Optional for native .pages export. Install Pages from the App Store and allow Miracle to control Pages when macOS asks. You can continue without it.").foregroundStyle(.secondary)
-            Label("FFmpeg · Audio and video included",systemImage:"waveform")
-            if let pack = OfficePack.bundled {
-                HStack {
-                    Label("Office · Documents and slides",systemImage:"doc.text").font(.headline)
-                    Spacer()
-                    if busy { ProgressView(value:manager.progress); Button("Pause"){manager.pause()} }
-                    else if ready { Button("Remove"){ removing = true } }
-                    else { Button("Install ZIP…"){ choose(pack) }; Button(FileManager.default.fileExists(atPath:pack.partial.path) ? "Resume":"Download"){manager.start(pack)} }
+        VStack(spacing:12) {
+            Text("Unlock more conversions").font(.custom("Manrope",size:26).bold())
+            Text("Optional. Pick packs now or skip.").foregroundStyle(.secondary)
+            if let pack=manifest {
+                row("Office pack","Word, Excel, PowerPoint") {
+                    if busy { Button("Pause"){manager.pause()} }
+                    else if ready { Button("Remove"){removing=true} }
+                    else { Toggle("Office",isOn:$selected).labelsHidden().toggleStyle(.checkbox) }
                 }.confirmationDialog("Remove Office from this Mac?",isPresented:$removing) {
-                    Button("Remove Office",role:.destructive) {
-                        manager.remove(pack)
-                    }
+                    Button("Remove Office",role:.destructive){manager.remove(pack)}
                 }
-                Text("Office \(pack.version) · \(ByteCountFormatter.string(fromByteCount:pack.bytes,countStyle:.file)) download · \(ByteCountFormatter.string(fromByteCount:pack.installedKB * 1024,countStyle:.file)) installed").foregroundStyle(.secondary)
-                if !ready { Text("Select the matching ZIP for rich documents, spreadsheets, slides and some PDF exports. You can skip this step.") }
-                if !issue.isEmpty { Text(issue).foregroundStyle(.red) }
+                Text("\(ByteCountFormatter.string(fromByteCount:pack.bytes,countStyle:.file)) download · \(ByteCountFormatter.string(fromByteCount:pack.installedKB*1024,countStyle:.file)) installed").font(.caption).foregroundStyle(.secondary)
+                if busy {ProgressView(value:manager.progress)}
+                if !issue.isEmpty {Text(issue).foregroundStyle(.red).font(.caption)}
+            } else {Text("Office pack manifest unavailable").font(.caption)}
+            row("Video pack","FFmpeg · Audio and video"){Label("Included",systemImage:"checkmark")}
+            row("Apple Pages","Native .pages export"){
+                if pages {Text("Installed")}
+                else {Link("Get Pages ↗",destination:URL(string:"https://apps.apple.com/app/id361309726")!)}
             }
-            HStack {
-                Button("Check again"){ pages=PagesService.available }
-                Spacer()
-                Button("Continue"){dismiss()}.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+            if let pack=manifest,!busy,!ready {
+                Button {manager.start(pack)} label:{
+                    Text(FileManager.default.fileExists(atPath:pack.partial.path) ? "Resume":"Download selected")
+                        .frame(maxWidth:.infinity).padding(12).background(Color(rgb:0x5468ff),in:Capsule())
+                }.buttonStyle(.plain).disabled(!selected).opacity(selected ? 1:0.5)
+                Button("Install ZIP…"){choose(pack)}.buttonStyle(.link)
             }
-        }.padding(28).frame(width:500).fixedSize(horizontal:false,vertical:true).tint(MiracleTheme.selected).preferredColorScheme(.dark)
+            Button(finish == nil ? "Done":(busy || ready ? "Continue":"Skip for now")){
+                if let finish {finish()} else {dismiss()}
+            }.keyboardShortcut(.defaultAction).buttonStyle(.plain)
+        }.font(.custom("Manrope",size:14)).frame(width:380).padding(24).fixedSize(horizontal:false,vertical:true)
+        .tint(Color(rgb:0x5468ff)).preferredColorScheme(.dark)
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in pages=PagesService.available}
+    }
+}
+
+struct MiracleSpark:Shape {
+    func path(in rect:CGRect)->Path {
+        var p=Path()
+        p.move(to:CGPoint(x:512,y:232))
+        func quad(_ a:CGFloat,_ b:CGFloat,_ x:CGFloat,_ y:CGFloat) {
+            p.addQuadCurve(to:CGPoint(x:x,y:y),control:CGPoint(x:a,y:b))
+        }
+        quad(552,472,792,512);quad(552,552,512,792);quad(472,552,232,512);quad(472,472,512,232)
+        p.closeSubpath()
+        p.move(to:CGPoint(x:745,y:225))
+        quad(756,292,823,303);quad(756,315,745,382);quad(734,315,667,303);quad(734,292,745,225)
+        p.closeSubpath()
+        let scale=min(rect.width/620,rect.height/620)
+        return p.applying(CGAffineTransform(translationX:rect.midX-542*scale,y:rect.midY-500*scale).scaledBy(x:scale,y:scale))
+    }
+}
+
+struct Entrance:View {
+    let done:()->Void
+    var manifest:OfficePack?=OfficePack.bundled
+    @State var step=0
+    @State private var offset:CGFloat=0
+    @State var appeared=false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    private func enter(){ if step==0 {step=1} }
+    var body:some View {
+        VStack(spacing:16) {
+            if step==2 { OptionalDownloads(finish:done,manifest:manifest) }
+            else {
+                Group {
+                    if step==0 { MiracleSpark().fill(Color(rgb:0xc3ceff)) }
+                    else { Image(systemName:"checkmark").resizable().scaledToFit().foregroundStyle(Color(rgb:0xc3ceff)) }
+                }.frame(width:120,height:120)
+                    .rotationEffect(.degrees(appeared || reduce ? 0:-120))
+                    .scaleEffect(appeared || reduce ? 1:0.01)
+                Text(step==0 ? "Miracle":"Welcome").font(.custom("Manrope",size:72).bold())
+                Text(step==0 ? "A little file magic.":"Miracle is ready.").foregroundStyle(Color(rgb:0x9b9faf))
+                if step==0 {
+                    ZStack(alignment:.leading) {
+                        Capsule().fill(Color(rgb:0x39393c))
+                        Text("SLIDE TO ENTER").font(.custom("Doto",size:20).bold()).tracking(2)
+                            .frame(maxWidth:.infinity).padding(.leading,70).opacity(1-offset/268)
+                        Circle().fill(.white).frame(width:60,height:60)
+                            .overlay(Image(systemName:"chevron.right").font(.system(size:23,weight:.bold)).foregroundStyle(.black))
+                            .padding(6).offset(x:offset)
+                            .gesture(DragGesture(minimumDistance:1).onChanged { drag in
+                                offset=min(268,max(0,drag.translation.width))
+                                if offset>254.6 { enter() }
+                            }.onEnded { _ in withAnimation(reduce ? nil:.easeOut){offset=0} })
+                    }.frame(width:340,height:72)
+                    .accessibilityElement(children:.ignore).accessibilityLabel("Slide to enter")
+                    .accessibilityAddTraits(.isButton).accessibilityAction { enter() }
+                    .background(Button("Enter",action:enter).keyboardShortcut(.defaultAction).opacity(0).accessibilityHidden(true))
+                }
+            }
+        }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))
+        .frame(maxWidth:.infinity,maxHeight:.infinity)
+        .background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x141a5c),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing))
+        .onAppear {withAnimation(reduce ? nil:.easeOut(duration:1)){appeared=true}}
+        .animation(reduce ? nil:.easeOut(duration:0.6),value:step)
+        .task(id:step) {
+            if step==1 {try? await Task.sleep(for:.milliseconds(1500)); if !Task.isCancelled {step=2}}
+        }
     }
 }
