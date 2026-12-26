@@ -90,3 +90,11 @@ FFmpeg remains unchanged. No format entries were removed. Without Office, operat
  12K	Miracle.app/Contents/_CodeSignature
 8.0K	Miracle.app/Contents/Resources/ContextActions.json
 ```
+
+## M1 media checkpoint
+
+The slim build measured 43,256,128 bytes for the DMG and 58,560 KB for the staged app before first-run typography was added. FFmpeg is now built from pinned archives with the enabled codec, format and filter list in Scripts/build-media.sh. Its executable is about 12 MB. The arm64 image excludes unused Intel assets and debug symbols. The existing ImageIO, PDFKit and AVFoundation paths remain in place. Neither worker starts at launch. MediaEngine tries VideoToolbox for H.264, then uses libx264 on failure. Unsupported container/codec combinations outside the test set may still fail.
+
+The Office ZIP is tied to the exact app build by its SHA-256. Publish the matching ZIP under v1.8.1 alongside the final DMG. A fresh rebuild can change the hash. Before release use Install ZIP for local testing. Resume uses complete HTTP ranges only. The range response was tested with a URLProtocol fixture. GitHub delivery cannot be checked until the asset exists.
+
+The M1 test run passed 104 tests with one cross-volume test skipped. All 270 applicable matrix outputs decoded. GIF to MP3 has no audio source. The matrix used the development Office tree. testInstallBuiltOfficePack separately exercised the packaged worker.

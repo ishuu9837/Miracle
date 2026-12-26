@@ -19,8 +19,12 @@ mkdir -p "$pack" "$app/Contents/Resources/Engines/arm64"
 ditto Resources/Engines/arm64/ffmpeg "$app/Contents/Resources/Engines/arm64/ffmpeg"
 ditto Resources/Engines/arm64/LibreOffice.app "$pack/LibreOffice.app"
 cp Resources/Licenses/LibreOffice-* "$pack/"
-ditto Resources/Licenses "$app/Contents/Resources/Licenses"
+mkdir -p "$app/Contents/Resources/Licenses"
+cp Resources/Licenses/{FFmpeg-*,arm64-LICENSE,libarchive-COPYING} "$app/Contents/Resources/Licenses/"
+strip -S "$app/Contents/MacOS/Miracle"
 workers="$app/Contents/Resources/Engines/arm64"
+[[ $(lipo -archs "$workers/ffmpeg") == arm64 ]]
+"$workers/ffmpeg" -version | grep -- '--disable-everything' >/dev/null || { echo "Run bash Scripts/build-media.sh first"; exit 1; }
 codesign --force --sign - --timestamp=none "$workers/ffmpeg"
 for binary in "$pack/LibreOffice.app/Contents/MacOS/xpdfimport" "$pack/LibreOffice.app"; do
   codesign --force --sign - --timestamp=none --options runtime --entitlements Resources/OfficeEngine.entitlements "$binary"

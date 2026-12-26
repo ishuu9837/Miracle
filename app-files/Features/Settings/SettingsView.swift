@@ -23,7 +23,7 @@ struct SettingsView: View {
                 }
                 Section("Privacy") {
                     Label("Works entirely offline", systemImage: "lock.shield")
-                    Text("No account, analytics, or file uploads. This build makes no network requests.").foregroundStyle(.secondary)
+                    Text("No account, analytics, or file uploads. Optional pack downloads contact GitHub only when requested.").foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("General", systemImage: "gearshape") }
             Form {

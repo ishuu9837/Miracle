@@ -37,6 +37,19 @@ struct MediaEngine {
             default: throw AppError.unsupported("Choose a supported video format.")
             }
         }
+        // Preserve every mapped audio track and the software path for unsupported hardware.
+        if ["mp4","mov","mkv"].contains(format), let encoder=args.firstIndex(of:"libx264") {
+            var accelerated=args
+            accelerated.replaceSubrange(encoder...encoder+4,with:["h264_videotoolbox","-allow_sw","0","-q:v","65"])
+            let candidate = directory.appendingPathComponent(UUID().uuidString+"."+format)
+            defer { try? FileManager.default.removeItem(at:candidate) }
+            do {
+                try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:accelerated+[candidate.path],directory:directory,timeout:3600)
+                try Task.checkCancellation()
+                try FileManager.default.moveItem(at:candidate,to:output)
+                return
+            } catch { try Task.checkCancellation() }
+        }
         args.append(output.path)
         try await ProcessRunner.run(EngineLocator.ffmpeg, arguments: args, directory: directory, timeout: 3600)
     }

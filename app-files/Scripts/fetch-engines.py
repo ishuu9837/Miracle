@@ -10,13 +10,10 @@ import shutil
 import subprocess
 import tempfile
 import urllib.request
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / 'Resources/Engines/arm64'
-WHEEL_URL = 'https://files.pythonhosted.org/packages/40/5c/f3d8a657d362cc93b81aab8feda487317da5b5d31c0e1fdfd5e986e55d17/imageio_ffmpeg-0.6.0-py3-none-macosx_11_0_arm64.whl'
-WHEEL_SHA = 'b1ae3173414b5fc5f538a726c4e48ea97edc0d2cdc11f103afee655c463fa742'
 OFFICE_URL = 'https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg'
 OFFICE_SHA = '58601808ae2b919c82dc7c4d6a26389de0e167f344ca48e5b6c9189218eb95ae'
 
@@ -48,18 +45,9 @@ def download(url, destination, expected):
 
 def install_ffmpeg(cache):
     destination = ENGINE / 'ffmpeg'
-    if destination.is_file():
-        print('FFmpeg already present; keeping the local copy.')
+    if destination.is_file() and b'--disable-everything' in subprocess.check_output([destination, '-version']):
         return
-    wheel = download(WHEEL_URL, cache / 'imageio-ffmpeg-0.6.0-arm64.whl', WHEEL_SHA)
-    with zipfile.ZipFile(wheel) as archive:
-        candidates = [name for name in archive.namelist()
-                      if '/binaries/ffmpeg-' in name and not name.endswith('/')]
-        if len(candidates) != 1:
-            raise RuntimeError('The pinned wheel does not contain exactly one FFmpeg executable.')
-        with archive.open(candidates[0]) as source, destination.open('wb') as output:
-            shutil.copyfileobj(source, output)
-    destination.chmod(0o755)
+    subprocess.run(['bash', ROOT / 'Scripts/build-media.sh'], check=True)
 
 
 def install_office(cache):

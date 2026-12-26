@@ -164,23 +164,16 @@ private struct OutputThumbnail:View {
 struct OptionalDownloads:View {
     @Environment(\.dismiss) private var dismiss
     @State private var pages = PagesService.available
-    @State private var ready = OfficePack.bundled?.installed ?? false
-    @State private var busy = false
-    @State private var issue = ""
+    @ObservedObject private var manager=OfficeDownloads.shared
+    private var ready:Bool { manager.ready }
+    private var busy:Bool { manager.busy }
+    private var issue:String { manager.issue }
     @State private var removing = false
     private func choose(_ pack:OfficePack) {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.zip]
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        busy = true
-        issue = ""
-        Task {
-            defer { busy = false }
-            do {
-                try await pack.install(url,at:pack.directory)
-                ready = pack.installed
-            } catch { issue = error.localizedDescription }
-        }
+        manager.start(pack,archive:url)
     }
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
@@ -202,13 +195,12 @@ struct OptionalDownloads:View {
                 HStack {
                     Label("Office · Documents and slides",systemImage:"doc.text").font(.headline)
                     Spacer()
-                    if busy { ProgressView().controlSize(.small) }
+                    if busy { ProgressView(value:manager.progress); Button("Pause"){manager.pause()} }
                     else if ready { Button("Remove"){ removing = true } }
-                    else { Button("Install ZIP…"){ choose(pack) } }
+                    else { Button("Install ZIP…"){ choose(pack) }; Button(FileManager.default.fileExists(atPath:pack.partial.path) ? "Resume":"Download"){manager.start(pack)} }
                 }.confirmationDialog("Remove Office from this Mac?",isPresented:$removing) {
                     Button("Remove Office",role:.destructive) {
-                        do { try FileManager.default.removeItem(at:pack.directory); ready = false; issue = "" }
-                        catch { issue = error.localizedDescription }
+                        manager.remove(pack)
                     }
                 }
                 Text("Office \(pack.version) · \(ByteCountFormatter.string(fromByteCount:pack.bytes,countStyle:.file)) download · \(ByteCountFormatter.string(fromByteCount:pack.installedKB * 1024,countStyle:.file)) installed").foregroundStyle(.secondary)
@@ -216,7 +208,7 @@ struct OptionalDownloads:View {
                 if !issue.isEmpty { Text(issue).foregroundStyle(.red) }
             }
             HStack {
-                Button("Check again"){ pages=PagesService.available; ready=OfficePack.bundled?.installed ?? false }
+                Button("Check again"){ pages=PagesService.available }
                 Spacer()
                 Button("Continue"){dismiss()}.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
             }

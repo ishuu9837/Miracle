@@ -353,3 +353,30 @@ extension EngineIntegrationTests {
     }
     #endif
 }
+
+private final class RangeFixture: URLProtocol, @unchecked Sendable {
+    override class func canInit(with request:URLRequest)->Bool { true }
+    override class func canonicalRequest(for request:URLRequest)->URLRequest { request }
+    override func startLoading() {
+        guard let url=request.url, url.scheme=="https", request.value(forHTTPHeaderField:"Range")=="bytes=3-5",
+              let response=HTTPURLResponse(url:url,statusCode:206,httpVersion:nil,headerFields:["Content-Range":"bytes 3-5/6"]) else {
+            client?.urlProtocol(self,didFailWithError:URLError(.badServerResponse)); return
+        }
+        client?.urlProtocol(self,didReceive:response,cacheStoragePolicy:.notAllowed)
+        client?.urlProtocol(self,didLoad:Data("def".utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+extension EngineIntegrationTests {
+    func testPackResumesAtSavedOffset() async throws {
+        let sessionConfig=URLSessionConfiguration.ephemeral
+        sessionConfig.protocolClasses=[RangeFixture.self]
+        let session=URLSession(configuration:sessionConfig)
+        defer { session.invalidateAndCancel() }
+        let pack=OfficePack(version:"test",sha256:"",bytes:6,installedKB:1)
+        let partial=try file("test.part","abc")
+        try await pack.fetch(to:partial,session:session){_ in}
+        XCTAssertEqual(try Data(contentsOf:partial),Data("abcdef".utf8))
+    }
+}
