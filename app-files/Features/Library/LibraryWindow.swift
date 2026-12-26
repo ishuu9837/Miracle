@@ -87,6 +87,8 @@ struct ToolLibrary: View {
     @State private var subgroup = ""
     @AppStorage("intro200") private var finishedIntro=false
     @State private var setup=false
+    @StateObject private var batchSession=BatchSession()
+    @State private var batchOpen=false
     @State private var session=UUID()
     @State private var palette = false
     @State private var inputs:[URL] = []
@@ -212,6 +214,10 @@ struct ToolLibrary: View {
             HStack {
                 Label("On-device  ·  Local processing",systemImage:"lock.shield")
                 Spacer()
+                Button("Batch conversions"){
+                    if !inputs.isEmpty {batchSession.add(inputs)}
+                    batchOpen=true
+                }
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
@@ -237,6 +243,7 @@ struct ToolLibrary: View {
             openTool(request.tool)
             model.editorRequest=nil
         }
+        .sheet(isPresented:$batchOpen){BatchDesk(model:model,session:batchSession)}
         .sheet(isPresented:$setup) { OptionalDownloads() }
         .sheet(isPresented:$palette) {
             CommandSearch(recent:recent,pinned:pinned,open:openTool,action:{ name in palette=false;navigate(name) })
@@ -514,7 +521,7 @@ private struct HomeDesk:View {
         ScrollView {
             VStack(alignment:.leading,spacing:4) {
                 Text("CATEGORIES").font(.custom("Doto",size:12).bold()).padding(10)
-                nav("All Tools","All Tools · "+String(Set(groups.flatMap{entries($0).map(\.id)}).count))
+                nav("Catalog","All Tools · "+String(ToolEntry.available.count))
                 ForEach(Self.sections.indices,id:\.self) { i in
                     nav(Self.sections[i],Self.sections[i]+" · "+String(entries(groups[i]).count))
                 }
@@ -523,7 +530,7 @@ private struct HomeDesk:View {
                 Text("SYSTEM").font(.custom("Doto",size:12).bold()).padding(10)
                 nav("Settings","On-device Engine")
                 nav("Replay Intro","Replay Intro   ↺")
-                nav("Catalog","Full catalog")
+
                 ForEach(["Favorites","Quick Actions","Presets","History"],id:\.self){nav($0,$0)}
             }.padding(.horizontal,10).padding(.vertical,16)
         }.frame(width:200)

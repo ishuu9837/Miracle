@@ -15,6 +15,7 @@ struct JobParameters: Sendable {
     var photoOverrides:[URL:ImageRecipe]=[:]
     var pagePlan: PagePlan?
     var zipImages=false
+    var outputStem:String?
 }
 
 /// Serial engine execution bounds memory use; cancellation is checked at every output boundary.
@@ -61,7 +62,13 @@ actor JobQueue {
     private func prepare(_ option: FileOption, _ inputs: [URL], _ parameters: JobParameters, _ temp: URL,
                          _ batch: BatchCommit, _ progress: @Sendable (Double) async -> Void) async throws {
         func stage(_ file: URL, input: URL, stem: String, ext: String) throws {
-            try batch.stage(file, in: parameters.outputFolder ?? input.deletingLastPathComponent(), stem: stem, ext: ext)
+            let outputName:String
+            if let custom=parameters.outputStem,inputs.count==1 {
+                let original=input.deletingPathExtension().lastPathComponent
+                let suffix=String(stem.dropFirst(original.count))
+                outputName=custom+(suffix.hasPrefix("-page-") ? suffix:"")
+            } else {outputName=stem}
+            try batch.stage(file, in: parameters.outputFolder ?? input.deletingLastPathComponent(), stem: outputName, ext: ext)
         }
         if let plan=parameters.pagePlan {
             for file in try plan.write(inputs,root:temp) {

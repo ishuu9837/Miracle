@@ -410,3 +410,46 @@ extension EngineIntegrationTests {
     }
 }
 #endif
+
+extension EngineIntegrationTests {
+    @MainActor func testMixedBatchRetryAndNaming() async throws {
+        let defaults=try XCTUnwrap(UserDefaults(suiteName:UUID().uuidString))
+        let model=AppModel(historyLocation:folder.appendingPathComponent("history"),settings:SettingsStore(defaults:defaults))
+        let input=folder.appendingPathComponent("in")
+        try FileManager.default.createDirectory(at:input,withIntermediateDirectories:true)
+        let srt=try file("in/one.srt","1\n00:00:01,000 --> 00:00:02,000\nHello\n")
+        let image=try file("in/two.jpg","invalid")
+        let existing=try file("one-vtt-001.vtt","Keep")
+        model.settings.outputFolder=folder
+        let session=BatchSession()
+        session.add([input,srt])
+        await session.task?.value
+        XCTAssertEqual(session.rows.count,2)
+        session.run(model)
+        await session.task?.value
+        let first=try XCTUnwrap(session.rows.first?.outputs.first)
+        XCTAssertNotEqual(first,existing)
+        XCTAssertEqual(try String(contentsOf:existing,encoding:.utf8),"Keep")
+        XCTAssertTrue(session.rows[1].failed)
+        let context=try XCTUnwrap(CGContext(data:nil,width:48,height:48,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
+        try FileManager.default.removeItem(at:image)
+        try ImageEngine.write(XCTUnwrap(context.makeImage()),to:image,format:"jpeg",quality:1)
+        session.run(model,retry:true)
+        await session.task?.value
+        XCTAssertEqual(session.rows.first?.outputs,[first])
+        XCTAssertEqual(session.rows[1].outputs.first?.lastPathComponent,"two-png-002.png")
+        XCTAssertThrowsError(try BatchRecipe(pattern:"../oops").stem(srt,format:"VTT",index:1))
+        XCTAssertEqual(try JSONDecoder().decode(BatchRecipe.self,from:JSONEncoder().encode(session.recipe)),session.recipe)
+    }
+    func testOfficePreviewNoPhantomResume() async throws {
+        let config=URLSessionConfiguration.ephemeral
+        config.protocolClasses=[RangeFixture.self]
+        let session=URLSession(configuration:config)
+        defer {session.invalidateAndCancel()}
+        let pack=OfficePack(version:"test",sha256:"",bytes:6,installedKB:1)
+        XCTAssertTrue(pack.remote.path.contains("/v2.0/"))
+        let empty=folder.appendingPathComponent("empty.part")
+        do {try await pack.fetch(to:empty,session:session){_ in};XCTFail("Expected range failure")} catch {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath:empty.path))
+    }
+}
