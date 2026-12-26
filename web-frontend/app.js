@@ -13,7 +13,7 @@ const output=document.getElementById('demo-output');
 const status=document.getElementById('demo-file-status');
 const filename=document.getElementById('demo-filename');
 let chosen='JPG',conversionTimer,conversionRun=0;
-function resetPreview(){clearTimeout(conversionTimer);conversionRun++;demo.classList.remove('is-converting','is-complete');center.removeAttribute('aria-busy');filename.textContent='something-good.png';status.textContent='Drag me onto a format.';output.textContent='PNG → '+chosen+' ↗';}
+function resetPreview(){clearTimeout(conversionTimer);conversionRun++;demo.classList.remove('is-converting','is-complete');center.removeAttribute('aria-busy');filename.textContent='sunset.png';status.textContent='Drag me onto a format.';output.textContent='PNG → '+chosen+' ↗';}
 function selectFormat(button){resetPreview();chosen=button.dataset.format;formatButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));formatButtons.forEach(b=>b.classList.toggle('active',b===button));document.getElementById('selected-format').textContent=chosen;center.setAttribute('aria-label','Play sample conversion to '+chosen);output.textContent='PNG → '+chosen+' ↗';if(!motionPaused)document.getElementById('selected-format').animate([{transform:'translateY(8px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:250,easing:'ease-out'});}
 formatButtons.forEach(button=>{button.setAttribute('aria-pressed',String(button.classList.contains('active')));button.addEventListener('click',()=>selectFormat(button))});
 function playConversion(){resetPreview();const run=conversionRun;demo.classList.add('is-converting');center.setAttribute('aria-busy','true');status.textContent='A little file magic…';output.textContent='PREVIEWING PNG → '+chosen+'…';conversionTimer=setTimeout(()=>{if(run!==conversionRun)return;demo.classList.remove('is-converting');demo.classList.add('is-complete');center.removeAttribute('aria-busy');filename.textContent='something-good.'+chosen.toLowerCase();status.textContent='New format. Same good stuff.';output.textContent='✓ '+chosen+' PREVIEW COMPLETE';},motionPaused?150:1150)}
@@ -89,3 +89,34 @@ const families={images:{symbol:'▧',caption:'A NEW LOOK FOR EVERY IMAGE.',forma
 const tabs=[...document.querySelectorAll('[data-family]')];
 function selectTab(tab){document.getElementById('format-panel').getAnimations().forEach(a=>a.cancel());if(!motionPaused)document.getElementById('format-panel').animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});const f=families[tab.dataset.family];document.querySelector('.format-symbol').textContent=f.symbol;document.getElementById('family-caption').textContent=f.caption;document.getElementById('family-formats').innerHTML=f.formats;document.getElementById('family-note').textContent=f.note;document.getElementById('format-panel').setAttribute('aria-labelledby',tab.id)}
 tabs.forEach((tab,index)=>{tab.id=`tab-${tab.dataset.family}`;tab.setAttribute('aria-controls','format-panel');tab.tabIndex=index===0?0:-1;tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%tabs.length;if(e.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();selectTab(tabs[next]);tabs[next].focus()}})});selectTab(tabs[0]);
+
+// Use the same angular positions for the visible sectors and drag targets.
+const point = (radius, angle) => [150 + radius*Math.sin(angle), 150 - radius*Math.cos(angle)];
+const slice = 2*Math.PI/formatButtons.length;
+formatButtons.forEach((button,index)=>{
+  const angle = index*slice;
+  const [x,y] = point(104,angle);
+  button.style.left = x-32+'px';
+  button.style.top = y-21+'px';
+  const start = angle-slice/2, end = angle+slice/2;
+  const sector = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  sector.setAttribute('aria-hidden','true');
+  sector.setAttribute('viewBox','0 0 300 300');
+  sector.style.left = 32-x+'px';
+  sector.style.top = 21-y+'px';
+  const path = document.createElementNS(sector.namespaceURI,'path');
+  path.setAttribute('d',`M${point(141,start+.03)} A141 141 0 0 1 ${point(141,end-.03)}
+    L${point(64,end-.066)} A64 64 0 0 0 ${point(64,start+.066)} Z`);
+  sector.append(path);
+  button.prepend(sector);
+});
+
+function positionPreview(){
+  const travel = demo.getBoundingClientRect().top / innerHeight;
+  demo.style.setProperty('--tilt', motionPaused ? '0deg' : Math.max(0, travel - .36)*24+'deg');
+}
+window.addEventListener('scroll',positionPreview,{passive:true});
+window.addEventListener('resize',positionPreview);
+motionToggle.addEventListener('click',positionPreview);
+reduceMotion.addEventListener('change',positionPreview);
+positionPreview();
