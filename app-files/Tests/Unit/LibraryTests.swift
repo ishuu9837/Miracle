@@ -190,7 +190,7 @@ extension UpdateTests {
         XCTAssertEqual(loaded.tint,0x101010)
         XCTAssertEqual(loaded.scale,1.2)
         XCTAssertEqual(ToolEntry.all.prefix(5).map(\.id),[74,88,43,44,52])
-        XCTAssertEqual(ToolEntry.all.count,607)
+        XCTAssertEqual(ToolEntry.all.count,608)
     }
     func testSocialSizes() throws {
         XCTAssertEqual(SocialCanvas.formats.count,13)

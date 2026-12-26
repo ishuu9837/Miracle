@@ -348,6 +348,21 @@ extension EngineIntegrationTests {
         }
         let result = try PDFEngine.open(output)
         XCTAssertTrue(result.string?.contains("Miracle office pack")==true)
+        if let samples=ProcessInfo.processInfo.environment["MIRACLE_MATRIX"] {
+            for (id,ext) in [(162,"docx"),(147,"pptx"),(113,"xlsx")] {
+                let item=try XCTUnwrap(ToolEntry.available.first{$0.id==id})
+                let input=URL(fileURLWithPath:samples).appendingPathComponent("sample."+ext)
+                XCTAssertTrue(item.matchesDrop([input,input]))
+                guard case let .convert(category,format)=FileTools.action(item,format:"pdf").kind else {return XCTFail(item.title)}
+                XCTAssertEqual(format,"pdf")
+                let dest=folder.appendingPathComponent(ext)
+                try FileManager.default.createDirectory(at:dest,withIntermediateDirectories:true)
+                let result=try await EngineLocator.$testOffice.withValue(binary) {
+                    try await ConversionEngine.run(input:input,category:category,format:format,directory:dest)
+                }
+                XCTAssertGreaterThan(try PDFEngine.open(XCTUnwrap(result.first)).pageCount,0)
+            }
+        }
         try FileManager.default.removeItem(at:target)
         XCTAssertFalse(FileManager.default.fileExists(atPath:binary.path))
     }

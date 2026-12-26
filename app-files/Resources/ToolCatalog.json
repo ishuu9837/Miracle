@@ -831,19 +831,19 @@
     "id": 162,
     "category": "PDF",
     "title": "Word to PDF",
-    "summary": "Convert a DOCX Word document to a PDF with selectable text"
+    "summary": "Render Word documents to PDF with the Office pack."
   },
   {
     "id": 147,
     "category": "PDF",
     "title": "PowerPoint to PDF",
-    "summary": "Export slide text to a reflowed PDF."
+    "summary": "Render slides to PDF with the Office pack."
   },
   {
     "id": 113,
     "category": "PDF",
     "title": "Excel to PDF",
-    "summary": "Export the first worksheet’s text to a PDF."
+    "summary": "Export worksheets to PDF using the Office pack."
   },
   {
     "id": 117,
@@ -3625,5 +3625,11 @@
   },
   {"id":701,"category":"Media","title":"Split Video","summary":"Save separate MP4 clips at a fixed interval in a ZIP archive."},
   {"id":702,"category":"Media","title":"Redact Video","summary":"Cover a rectangle throughout the video. Enter left, top, width and height in pixels."},
-  {"id":703,"category":"Media","title":"Bleep Audio","summary":"Replace the selected interval with a tone in a new WAV file."}
+  {"id":703,"category":"Media","title":"Bleep Audio","summary":"Replace the selected interval with a tone in a new WAV file."},
+  {
+    "id": 704,
+    "category": "Media",
+    "title": "Video to MP3",
+    "summary": "Save the first audio track of a video as an MP3 file."
+  }
 ]

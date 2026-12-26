@@ -6,7 +6,7 @@ import ImageIO
 import UniformTypeIdentifiers
 
 enum FileTools {
-    static let direct: [Int:OperationKind] = [607:.context("img_remove_bg"),629:.convert(.audio,"flac"),
+    static let direct: [Int:OperationKind] = [704:.convert(.video,"mp3"),113:.convert(.spreadsheet,"pdf"),147:.convert(.slides,"pdf"),607:.context("img_remove_bg"),629:.convert(.audio,"flac"),
         63:.image("webp"),80:.image("webp"),143:.convert(.pdf,"webp"),5:.image("jpeg"),6:.image("png"),8:.compress,12:.resize,13:.rotate,17:.image("png"),35:.image("png"),39:.image("jpeg"),43:.compress,51:.compress,52:.resize,53:.rotate,57:.convert(.image,"ico"),60:.imagePDF,62:.image("png"),72:.pdfImages,79:.image("jpeg"),82:.context("img_remove_exif"),87:.context("img_rounded"),96:.image("png"),99:.image("jpeg"),100:.image("png"),
         109:.context("pdf_compress"),119:.convert(.document,"pdf"),121:.context("pdf_merge"),140:.convert(.pdf,"jpg"),141:.pdfImages,142:.convert(.pdf,"txt"),148:.context("pdf_protect"),151:.context("pdf_strip_meta"),157:.context("pdf_rotate"),159:.pdfSplit,160:.convert(.document,"pdf"),162:.convert(.document,"pdf"),
         171:.context("data_json"),173:.convert(.spreadsheet,"tsv"),184:.context("data_csv"),199:.convert(.spreadsheet,"csv"),226:.context("gen_hash"),381:.context("arc_inspect"),382:.context("gen_rename"),383:.context("decrypt"),385:.context("gen_encrypt"),387:.context("gen_inspect"),391:.context("gen_zip"),392:.context("arc_extract"),511:.context("img_remove_exif"),523:.convert(.audio,"wav"),524:.context("aud_trim"),530:.context("vid_compress"),533:.context("vid_extract_audio"),536:.context("aud_normalize"),538:.context("vid_mute"),544:.context("aud_mono"),545:.context("vid_trim"),549:.context("vid_frames"),550:.context("vid_gif")
@@ -23,6 +23,7 @@ enum FileTools {
         return FileOption(id:panel[n] ?? "tool.\(n)",title:tool.title,symbol:tool.icon,kind:kind)
     }
     static func hint(_ n:Int) -> String {
+        if [113,147,162].contains(n) {return "Install the Office pack in Settings → Compatibility for layout-aware PDF export."}
         if n>=600 {return ToolEntry.all.first{$0.id==n}?.summary ?? ""}
         if n==50 {return "Inspect metadata or create a new PNG without EXIF."}
         if let hint=VideoLab.notes[n] {return hint}
@@ -45,7 +46,7 @@ enum FileTools {
         case 536:return "Normalize the highest audio peak to the selected percentage of full scale."
         case 549:return "Create a PNG contact sheet from evenly spaced frames."
         case 546:return "Native MOV or MP4 export, depending on source codec."
-        case 119,160,162:return "Text-first export. Complex formatting and embedded media are omitted."
+        case 119,160:return "Text-first export. Complex formatting and embedded media are omitted."
         case 384,386:return "Select two or more files for a SHA-256 content comparison."
         case 34,535:return "Choose a sequence of still images for a looping GIF."
         case 497,498,500,501,507,508,509,510:return "Choose an image to crop to the platform dimensions. Optional caption."
