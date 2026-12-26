@@ -1,15 +1,16 @@
 .build/
 .DS_Store
 /output/
+/app-files/output/
 .swiftpm/
 
 xcuserdata/
 *.xcuserstate
 
-/Resources/Engines/
+/app-files/Resources/Engines/
 
 # Private product reference supplied during development
-Docs/SOURCE_REQUIREMENTS.txt
+app-files/Docs/SOURCE_REQUIREMENTS.txt
 
 # Local credentials and generated deliverables
 .env
@@ -26,6 +27,6 @@ __pycache__/
 *.py[cod]
 
 # Windows / .NET build output
-Windows/**/bin/
-Windows/**/obj/
-Windows/artifacts/
+app-files/Windows/**/bin/
+app-files/Windows/**/obj/
+app-files/Windows/artifacts/

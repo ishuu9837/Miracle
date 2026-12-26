@@ -6,7 +6,7 @@ struct EngineLocator {
         let bundled = (Bundle.main.resourceURL ?? Bundle.main.bundleURL).appendingPathComponent("Engines")
         if FileManager.default.fileExists(atPath: bundled.path) { return bundled }
         #if DEBUG
-        return URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Engines")
+        return URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("app-files/Resources/Engines")
         #else
         return bundled
         #endif

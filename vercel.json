@@ -3,6 +3,6 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "website",
+  "outputDirectory": "web-frontend",
   "cleanUrls": true
 }

@@ -1,10 +1,12 @@
 <div align="center">
-  <img src="assets/readme/hero-banner.svg" width="100%" alt="Miracle — local file conversion for Apple Silicon Macs and Windows x64 / ARM64.">
+  <img src="readme/hero-banner.svg" width="100%" alt="Miracle — local file conversion for Apple Silicon Macs and Windows x64 / ARM64.">
 </div>
 
 <p align="center">
-  <a href="LICENSE"><img src="assets/readme/platform-badges.svg" width="90%" alt="macOS 13+ and Windows 11; Apple Silicon and Windows x64 / ARM64; Swift 6 and .NET 10; local conversion; app source licensed MIT."></a>
+  <a href="LICENSE"><img src="readme/platform-badges.svg" width="90%" alt="macOS 13+ and Windows 11; Apple Silicon and Windows x64 / ARM64; Swift 6 and .NET 10; local conversion; app source licensed MIT."></a>
 </p>
+
+[Web frontend](web-frontend/) · [Local backend](backend/) · [App files](app-files/) · [README graphics](readme/)
 
 ## Download
 
@@ -20,19 +22,19 @@ Windows downloads include the .NET runtime and offline engines and expand to app
 
 [Mac release & setup](https://github.com/ishuu9837/Miracle/releases/tag/v1.6.0) · [Windows release, SHA-256 files & checks](https://github.com/ishuu9837/Miracle/releases/tag/windows-v0.3.2-preview)
 
-<img src="assets/readme/title-overview.svg" width="100%" alt="Overview — Local power. Two native desktops.">
-<img src="assets/readme/card-overview.svg" width="100%" alt="Mac uses Swift, SwiftUI and AppKit. Windows uses C#, WPF and .NET 10. Both run local conversion engines; support differs by platform.">
+<img src="readme/title-overview.svg" width="100%" alt="Overview — Local power. Two native desktops.">
+<img src="readme/card-overview.svg" width="100%" alt="Mac uses Swift, SwiftUI and AppKit. Windows uses C#, WPF and .NET 10. Both run local conversion engines; support differs by platform.">
 
 Miracle converts files on your computer, without a Miracle account or cloud conversion service. The Mac app lives in the menu bar; Windows lives in the system tray after its main window closes. Quit from the icon's menu to stop the background app and shortcut.
 
-The [documentation](website/documentation.html) covers installation, conversion, troubleshooting and limits. The [Privacy Policy](website/privacy.html) describes local history, permissions, website hosting, Google Fonts and GitHub downloads. Website demos use fictional files and do not process visitor uploads.
+The [documentation](web-frontend/documentation.html) covers installation, conversion, troubleshooting and limits. The [Privacy Policy](web-frontend/privacy.html) describes local history, permissions, website hosting, Google Fonts and GitHub downloads. Website demos use fictional files and do not process visitor uploads.
 
-<img src="assets/readme/title-workflow.svg" width="100%" alt="Interaction — Choose a file. Find its next form.">
-<img src="assets/readme/card-workflow.svg" width="100%" alt="Mac: Finder selection plus Shift. Windows: colorful buttons, or drag from Explorer and tap Shift to open and cycle wheel sets.">
+<img src="readme/title-workflow.svg" width="100%" alt="Interaction — Choose a file. Find its next form.">
+<img src="readme/card-workflow.svg" width="100%" alt="Mac: Finder selection plus Shift. Windows: colorful buttons, or drag from Explorer and tap Shift to open and cycle wheel sets.">
 
 ### Mac
 
-Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. See the [1.6 guide](Docs/Miracle-1.6.md) and [conversion results](Docs/Shift-wheel-220.csv). Native Pages export requires Apple Pages and Automation permission.
+Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. See the [1.6 guide](app-files/Docs/Miracle-1.6.md) and [conversion results](app-files/Docs/Shift-wheel-220.csv). Native Pages export requires Apple Pages and Automation permission.
 
 ### Windows 0.3.2
 
@@ -42,8 +44,8 @@ Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the
 
 The Windows shortcut does not support desktop selections or arbitrary drag sources in other apps. It observes Shift without recording typed content or swallowing key events. The Mac's six file actions are not implemented in the Windows preview.
 
-<img src="assets/readme/title-coverage.svg" width="100%" alt="Coverage — Evidence before big numbers.">
-<img src="assets/readme/card-coverage.svg" width="100%" alt="Windows 0.3.2: x64 passed 303 feature checks and 47 regressions under ARM emulation. ARM64 passed 47 regressions. Both local Defender scans found no threats. Manual Explorer drag, native Intel/AMD hardware and reputation checks remain pending.">
+<img src="readme/title-coverage.svg" width="100%" alt="Coverage — Evidence before big numbers.">
+<img src="readme/card-coverage.svg" width="100%" alt="Windows 0.3.2: x64 passed 303 feature checks and 47 regressions under ARM emulation. ARM64 passed 47 regressions. Both local Defender scans found no threats. Manual Explorer drag, native Intel/AMD hardware and reputation checks remain pending.">
 
 | Windows 0.3.2 evidence | Scope |
 |---|---|
@@ -56,75 +58,75 @@ The Windows shortcut does not support desktop selections or arbitrary drag sourc
 
 Wheel tests exercise native WPF focus preservation, page wrapping, stale-selection rejection, drop payload/geometry, tool commitment, and Shift gesture sequences. They do **not** replace a manual end-to-end Explorer drag check. Defender results do not establish reputation or guarantee the absence of vulnerabilities.
 
-[Windows evidence](Windows/Verification/README.md) · [Detailed Windows formats & fidelity](Windows/FEATURES.md) · [Historical Mac coverage audit](Docs/COVERAGE.md)
+[Windows evidence](app-files/Windows/Verification/README.md) · [Detailed Windows formats & fidelity](app-files/Windows/FEATURES.md) · [Historical Mac coverage audit](app-files/Docs/COVERAGE.md)
 
 Windows implements **28 category-specific tool entries** across images, video, audio, PDF and archives. Repeated names are counted separately. Test counts, conversion-pair counts and tool counts are different measures; this README does not claim 249 verified conversions or equal Mac/Windows coverage.
 
-<img src="assets/readme/title-engines.svg" width="100%" alt="Architecture — Local engines. Clear boundaries.">
-<img src="assets/readme/card-engines.svg" width="100%" alt="Native platform code with bundled conversion engines. Windows has no genuine Pages export or OCR. App source is MIT; engines retain their licenses.">
+<img src="readme/title-engines.svg" width="100%" alt="Architecture — Local engines. Clear boundaries.">
+<img src="readme/card-engines.svg" width="100%" alt="Native platform code with bundled conversion engines. Windows has no genuine Pages export or OCR. App source is MIT; engines retain their licenses.">
 
 | Platform | Implementation | Engine and license details |
 |---|---|---|
-| Mac | Swift / SwiftUI / AppKit, Apple frameworks, local FFmpeg, LibreOffice and system libarchive | [Mac third-party documentation](Docs/THIRD_PARTY.md), [notices](NOTICE.md) |
-| Windows | C# / WPF / .NET 10; local media, image, PDF, document and archive libraries | [Windows third-party documentation](Windows/THIRD_PARTY.md), [security scope](Windows/SECURITY.md) |
+| Mac | Swift / SwiftUI / AppKit, Apple frameworks, local FFmpeg, LibreOffice and system libarchive | [Mac third-party documentation](app-files/Docs/THIRD_PARTY.md), [notices](NOTICE.md) |
+| Windows | C# / WPF / .NET 10; local media, image, PDF, document and archive libraries | [Windows third-party documentation](app-files/Windows/THIRD_PARTY.md), [security scope](app-files/Windows/SECURITY.md) |
 
 **Fidelity limits:** Windows cannot export genuine Apple Pages files; use DOCX. OCR is unavailable. PDF → PPTX produces page images; PDF → XLSX extracts page text rather than reconstructing tables. Native document conversions reflow text. PDF image exports use all pages at 300 DPI within documented resource limits. Check complex layouts, redactions, metadata and timing before sharing results. Mac capabilities and verification are separate.
 
-<img src="assets/readme/title-build.svg" width="100%" alt="Build — Xcode on Mac. .NET on Windows.">
+<img src="readme/title-build.svg" width="100%" alt="Build — Xcode on Mac. .NET on Windows.">
 
 ### Mac / Xcode
 
 ```sh
-python3 Scripts/fetch-engines.py
-python3 Scripts/generate_xcode_project.py
-open Miracle.xcodeproj
+python3 app-files/Scripts/fetch-engines.py
+python3 app-files/Scripts/generate_xcode_project.py
+open app-files/Miracle.xcodeproj
 ```
 
 Choose the **Miracle** scheme and **My Mac** in Xcode, then run. Build scripts fetch pinned, checksum-verified engines; runtime conversions use local engines. Intel Macs are outside the Mac build's supported scope.
 
 ```sh
-bash Scripts/test-native.sh
-bash Scripts/test-native.sh heic
-bash Scripts/test-packaged.sh recovery
+bash app-files/Scripts/test-native.sh
+bash app-files/Scripts/test-native.sh heic
+bash app-files/Scripts/test-packaged.sh recovery
 # Run the following from normal Terminal with Miracle.app installed.
 export MIRACLE_APP="/Applications/Miracle.app"
-bash Scripts/test-packaged.sh containment
-bash Scripts/test-packaged.sh workers
-bash Scripts/test-packaged.sh matrix
-bash Scripts/test-cross-volume.sh
+bash app-files/Scripts/test-packaged.sh containment
+bash app-files/Scripts/test-packaged.sh workers
+bash app-files/Scripts/test-packaged.sh matrix
+bash app-files/Scripts/test-cross-volume.sh
 # Ad-hoc signed test DMG, with a strict <270 MB download gate:
-Scripts/build-dmg.sh
+zsh app-files/Scripts/build-dmg.sh
 ```
 
-The native suite uses in-process tests. HEIC has a separate diagnostic. Recovery launches disposable XCTest children. Packaged workers and the matrix require a successful inside write followed by an explicit outside denial under the production sandbox. Both paths are in a temporary test directory. Exit 78 means infrastructure prevented verification. A skipped test never satisfies a script gate. The matrix prints its CSV before removing the temporary checkout. See [the verification notes](Docs/COVERAGE.md).
+The native suite uses in-process tests. HEIC has a separate diagnostic. Recovery launches disposable XCTest children. Packaged workers and the matrix require a successful inside write followed by an explicit outside denial under the production sandbox. Both paths are in a temporary test directory. Exit 78 means infrastructure prevented verification. A skipped test never satisfies a script gate. The matrix prints its CSV before removing the temporary checkout. See [the verification notes](app-files/Docs/COVERAGE.md).
 
 ### Windows / .NET
 
 On Windows with the .NET 10 SDK:
 
 ```powershell
-dotnet build .\Windows\Miracle.Windows\Miracle.Windows.csproj -c Release -p:RuntimeIdentifier=win-x64
+dotnet build .\app-files\Windows\Miracle.Windows\Miracle.Windows.csproj -c Release -p:RuntimeIdentifier=win-x64
 ```
 
-Use `win-arm64` for ARM64. Building the project alone does not package engines. Follow the [Windows build and packaging guide](Windows/README.md) for engine preparation, prerequisites, self-contained publication, regression commands and the strict <300 MB archive gate.
+Use `win-arm64` for ARM64. Building the project alone does not package engines. Follow the [Windows build and packaging guide](app-files/Windows/README.md) for engine preparation, prerequisites, self-contained publication, regression commands and the strict <300 MB archive gate.
 
 ### Website / Vercel
 
-The static frontend is in [`website/`](website/). Import this repository with **Root Directory `./`** and framework preset **Other**. [`vercel.json`](vercel.json) serves `website/` without a build step. See the [deployment guide](website/README.md). The existing [Sites preview](https://miracle-for-mac.just-hill-8226.chatgpt.site/) retains owner-only access; the repository and release downloads are public.
+The static frontend is in [`web-frontend/`](web-frontend/). Import this repository with **Root Directory `./`** and framework preset **Other**. [`vercel.json`](vercel.json) serves `web-frontend/` without a build step. See the [deployment guide](web-frontend/README.md). The existing [Sites preview](https://miracle-for-mac.just-hill-8226.chatgpt.site/) retains owner-only access; the repository and release downloads are public.
 
-<img src="assets/readme/title-contributing.svg" width="100%" alt="Contributing — Build it. Check it. Make it better.">
-<img src="assets/readme/card-contributing.svg" width="100%" alt="Mac DMG 288.9 MB; Windows x64 275.7 MB and ARM64 240.9 MB. Compare checksums and report reproducible, nonsensitive examples.">
+<img src="readme/title-contributing.svg" width="100%" alt="Contributing — Build it. Check it. Make it better.">
+<img src="readme/card-contributing.svg" width="100%" alt="Mac DMG 288.9 MB; Windows x64 275.7 MB and ARM64 240.9 MB. Compare checksums and report reproducible, nonsensitive examples.">
 
 Report bugs with the platform, app version, input extension, target format, and a small nonsensitive reproduction. GitHub issues are public: do not upload private files, secrets or unredacted personal paths. State exactly which build and hardware you tested, and distinguish implementation from a passing conversion.
 
 Regenerate these self-contained SVG graphics from any directory:
 
 ```sh
-python3 Scripts/generate_readme_assets.py
+python3 app-files/Scripts/generate_readme_assets.py
 ```
 
 The generator uses only Python's standard library. Update its release copy alongside this README when versions or evidence change. Readable Markdown accompanies the graphics for accessibility and mobile use.
 
 App source is licensed under [MIT](LICENSE). Bundled engines and libraries retain their own licenses and notices.
 
-<img src="assets/readme/footer-signature.svg" width="100%" alt="Miracle — local files, open source, two native desktops.">
+<img src="readme/footer-signature.svg" width="100%" alt="Miracle — local files, open source, two native desktops.">

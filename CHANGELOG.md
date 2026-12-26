@@ -6,7 +6,7 @@
 - Save modern documents with Apple Pages. Native export requires Automation access.
 - Export PDF pages as SVG using Draw, and build fixed-layout EPUBs from those vectors.
 - Route rich documents through format-aware importers to retain page breaks, tables and embedded content where possible.
-- See [Shift wheel results](Docs/Shift-wheel-220.csv) for the per-format sample checks.
+- See [Shift wheel results](app-files/Docs/Shift-wheel-220.csv) for the per-format sample checks.
 
 ## 1.6.0 (macOS build 219)
 

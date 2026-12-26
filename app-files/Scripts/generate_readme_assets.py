@@ -9,7 +9,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "assets" / "readme"
+OUT = ROOT.parent / "readme"
 OUT.mkdir(parents=True, exist_ok=True)
 DEFS = '''<defs>
 <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07080A"/><stop offset=".5" stop-color="#121824"/><stop offset="1" stop-color="#080A0F"/></linearGradient>

@@ -12,19 +12,21 @@ cleanup_workspace() {
     rm -rf -- "$work"
 }
 trap cleanup_workspace EXIT
-mkdir -p "$work"/{home,tmp,cache,src/Resources,src/output}
+mkdir -p "$work"/{home,tmp,cache,src/app-files/Resources,src/output}
 export TMPDIR="$work/tmp/" HOME="$work/home" CFFIXED_USER_HOME="$work/home" CLANG_MODULE_CACHE_PATH="$work/cache"
 unset MIRACLE_FULL_MATRIX_REPORT MIRACLE_CRASH_TEST_ID
-for p in App Core Engines Features Persistence Services Shared Tests Package.swift; do
+cp ../Package.swift "$work/src/"
+mkdir "$work/src/backend"
+for p in App Core ../backend/Engines Features ../backend/Persistence ../backend/Services Shared Tests; do
     [[ -z "$(find "$p" -type l -print -quit)" ]] || exit 94
-    cp -R "$p" "$work/src/"
+    cp -R "$p" "$work/src/app-files/$(dirname "$p")/"
 done
 for resource in Resources/{TeX,OptionProfiles.json,ToolCatalog.json,ContextActions.json}; do
     [[ -z "$(find "$resource" -type l -print -quit)" ]] || exit 94
-    cp -R "$resource" "$work/src/Resources/"
+    cp -R "$resource" "$work/src/app-files/Resources/"
 done
 cd "$work/src"
-mkdir Docs Scripts Miracle.xcodeproj
+mkdir app-files/{Docs,Scripts,Miracle.xcodeproj}
 touch CHANGELOG.md README.md
 # Foundation may return Darwin's per-user T directory even with TMPDIR set.
 effective=$(swift -e 'import Foundation

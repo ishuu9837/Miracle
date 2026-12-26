@@ -14,7 +14,7 @@ if [[ "$mode" != containment ]]; then
     engines="${MIRACLE_APP:-/Applications/Miracle.app}/Contents/Resources/Engines"
     [[ "$engines" == /* && -x "$engines/arm64/ffmpeg" && -x "$engines/arm64/LibreOffice.app/Contents/MacOS/soffice" ]] ||
         { echo "INFRASTRUCTURE — missing packaged arm64 engines at $engines" >&2; exit 78; }
-    cp -R "$engines" Resources/
+    cp -R "$engines" app-files/Resources/
 fi
 # A failed sandbox launch cannot count as either containment or conversion.
 checked_suite 1 --filter 'EngineIntegrationTests[./]testWorkerWriteBoundary$'

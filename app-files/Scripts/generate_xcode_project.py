@@ -36,8 +36,8 @@ def group(path):
         elif item.suffix in ('.swift','.plist','.md','.txt','.png','.icns','.json'):
             typ={'.swift':'sourcecode.swift','.plist':'text.plist.xml','.png':'image.png','.icns':'image.icns'}.get(item.suffix,'text')
             children.append(obj('file:'+str(rel),'PBXFileReference',lastKnownFileType=typ,path=q(item.name),sourceTree=q('<group>')))
-    return obj('group:'+str(path),'PBXGroup',children=array(children),path=q(path.name),sourceTree=q('<group>'))
-app_folders = ['App','Core','Engines','Services','Features','Persistence','Shared']
+    return obj('group:'+str(path),'PBXGroup',children=array(children),path=q(str(path) if path.parent == Path('../backend') else path.name),sourceTree=q('<group>'))
+app_folders = ['App','Core','../backend/Engines','../backend/Services','Features','../backend/Persistence','Shared']
 folders = app_folders + ['Resources','Tests','Docs']
 groups=[group(Path(x)) for x in folders]
 app_product=obj('app-product','PBXFileReference',explicitFileType='wrapper.application',includeInIndex='0',path='Miracle.app',sourceTree='BUILT_PRODUCTS_DIR')

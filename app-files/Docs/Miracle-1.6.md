@@ -4,7 +4,7 @@ Build 220 keeps the existing presets. Start dragging a file and tap Shift. Relea
 
 ## Build and check
 
-Run these commands from the repository root on an Apple Silicon Mac with Xcode installed.
+Run these commands from the app-files directory on an Apple Silicon Mac with Xcode installed.
 
 ```sh
 python3 Scripts/fetch-engines.py

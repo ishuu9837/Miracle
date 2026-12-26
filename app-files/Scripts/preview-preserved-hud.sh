@@ -6,7 +6,7 @@ preview) export MIRACLE_HUD_PREVIEW_SECONDS=30 ;;
 --check) export MIRACLE_HUD_PREVIEW_SECONDS=1 ;;
 *) echo "Usage: bash Scripts/preview-preserved-hud.sh [--check]" >&2; exit 64 ;;
 esac
-cat >> Tests/Unit/BatchCommitTests.swift <<'SWIFT'
+cat >> app-files/Tests/Unit/BatchCommitTests.swift <<'SWIFT'
 
 import AppKit
 
