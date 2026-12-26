@@ -63,9 +63,9 @@ import CoreText
         setupMenu()
         menuObserver=model.settings.$wheel.sink { [weak self] preference in self?.statusItem?.isVisible=preference.menu }
         let defaults=UserDefaults.standard
-        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.8.1"
+        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0"
         let previous=defaults.string(forKey:"lastRunVersion")
-        model.showIntro = !defaults.bool(forKey:"intro181")
+        model.showIntro = !defaults.bool(forKey:"intro200")
         model.showChanges = !model.showIntro && previous != nil && previous != version && model.settings.wheel.whatsNew
         defaults.set(version,forKey:"lastRunVersion")
         if model.showIntro || model.showChanges { openLibrary() }

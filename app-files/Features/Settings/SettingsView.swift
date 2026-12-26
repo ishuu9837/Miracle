@@ -134,7 +134,7 @@ struct SettingsView:View {
                             Button("Manage optional downloads…"){packs=true}
                         }
                     default:
-                        group("Miracle 1.8.1"){
+                        group("Miracle 2.0"){
                             Image(nsImage:MiracleTheme.logo).resizable().frame(width:72,height:72)
                             Text("Your files are processed on this Mac. Pack downloads contact GitHub only when requested.")
                             Link("Release notes",destination:URL(string:"https://github.com/ishuu9837/Miracle/releases")!)

@@ -1,11 +1,11 @@
-Miracle 1.8.1 • All Tools preview • Build 222 for Apple Silicon
+Miracle 2.0 • All Tools preview • Build 223 for Apple Silicon
 macOS 13 or later
 
-Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 222. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
+Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 223. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
 
 Launch Miracle from Applications. It starts in the menu bar. Click its icon and choose Open Miracle to show Quick Actions and the Dock icon. Close the main window to return to menu bar mode. Minimizing keeps the window in the Dock.
 
-The library includes up to 604 registered tools. Counts follow search and Favorites. Tools that require a newer macOS version are hidden. Check the workspace for supported options. The CSS preview styles one block. The LaTeX editor imports .tex files and ZIP projects with UTF-8 .tex sources. Compile locally with pdfLaTeX or XeLaTeX and preview, copy or save the PDF. Capture tools need device permissions. Screen recording supports an optional microphone and omits system audio.
+The library includes up to 608 registered tools. Counts follow search and Favorites. Tools that require a newer macOS version are hidden. Check the workspace for supported options. The CSS preview styles one block. The LaTeX editor imports .tex files and ZIP projects with UTF-8 .tex sources. Compile locally with pdfLaTeX or XeLaTeX and preview, copy or save the PDF. Capture tools need device permissions. Screen recording supports an optional microphone and omits system audio.
 
  In Settings → Preset Studio, choose Wagon Wheel, Bar, Bento, Notch, Shelf or Command HUD. Tap Shift during a file drag to open the format wheel. Release Shift and drop on the desired format.
 

@@ -32,6 +32,11 @@ struct OfficePack: Codable, Sendable {
     let sha256: String
     let bytes: Int64
     let installedKB: Int64
+    var online:Bool? = nil
+    var canResume:Bool {
+        guard let size=try? partial.resourceValues(forKeys:[.fileSizeKey]).fileSize else {return false}
+        return size>0 && Int64(size)<=bytes
+    }
 
     static let bundled: OfficePack? = {
         guard let file = Bundle.main.url(forResource: "Office", withExtension: "json"),
@@ -86,7 +91,7 @@ struct OfficePack: Codable, Sendable {
 
 extension OfficePack {
     var remote: URL {
-        URL(string:"https://github.com/ishuu9837/Miracle/releases/download/v1.8.1/Miracle-Office-\(version)-arm64.zip")!
+        URL(string:"https://github.com/ishuu9837/Miracle/releases/download/v2.0/Miracle-Office-\(version)-arm64.zip")!
     }
     var partial: URL { directory.appendingPathExtension("part") }
 
@@ -103,7 +108,11 @@ extension OfficePack {
         let attrs = try cache.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey])
         guard attrs.isRegularFile == true, attrs.isSymbolicLink != true else { throw AppError.input("Invalid download cache.") }
         let handle = try FileHandle(forWritingTo:cache)
-        defer { try? handle.close() }
+        defer {
+            let empty = (try? handle.offset()) == 0
+            try? handle.close()
+            if empty {try? fm.removeItem(at:cache)}
+        }
         var start = Int64(try handle.seekToEnd())
         if start > bytes { try handle.truncate(atOffset:0); start=0 }
         guard let space = try parent.resourceValues(forKeys:[.volumeAvailableCapacityKey]).volumeAvailableCapacity,
@@ -121,7 +130,7 @@ extension OfficePack {
             guard let http=response as? HTTPURLResponse, http.url?.scheme=="https",
                   http.statusCode==206, http.value(forHTTPHeaderField:"Content-Range")=="bytes \(start)-\(end)/\(bytes)",
                   data.count==end-start+1 else {
-                throw AppError.engine("The matching Office pack is unavailable. Resume later or choose its release ZIP.")
+                throw AppError.engine("Office could not be downloaded. Check your connection or select the matching Office ZIP.")
             }
             try Task.checkCancellation()
             try handle.write(contentsOf:data)
@@ -152,6 +161,7 @@ private final class SecurePackRedirect: NSObject, URLSessionTaskDelegate {
             defer { busy=false; task=nil; ready=pack.installed }
             do {
                 if archive==nil {
+                    guard pack.online==true else {throw AppError.input("Choose the Office ZIP supplied with this preview.")}
                     let session=URLSession(configuration:.ephemeral,delegate:SecurePackRedirect(),delegateQueue:nil)
                     defer { session.invalidateAndCancel() }
                     try await pack.fetch(to:pack.partial,session:session) { fraction in

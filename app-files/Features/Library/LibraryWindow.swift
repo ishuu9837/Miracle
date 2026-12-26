@@ -85,7 +85,7 @@ struct ToolLibrary: View {
     let settings,history,close,minimize: () -> Void
     @State var tab = "Home"
     @State private var subgroup = ""
-    @AppStorage("intro181") private var finishedIntro=false
+    @AppStorage("intro200") private var finishedIntro=false
     @State private var setup=false
     @State private var session=UUID()
     @State private var palette = false
@@ -124,6 +124,7 @@ struct ToolLibrary: View {
     @AppStorage("library.sortByName") private var alphabetical = true
     private func navigate(_ name:String) {
         switch name {
+        case "Replay Intro":model.showIntro=true
         case "Settings":settings()
         case "History":history()
         case "Float Shelf":model.showShelf?()
@@ -157,7 +158,7 @@ struct ToolLibrary: View {
                     }
                 }
             }.padding(2).panel(19,.black)
-        }.background(Color(white:0.115))
+        }.background(Color(rgb:0x0b0c16))
     }
     private var sidebar:some View {
         let names = ["Home","All Tools","Favorites","Quick Actions","Presets","Pipeline","Studios","History","Settings"]
@@ -185,14 +186,14 @@ struct ToolLibrary: View {
         VStack(spacing:0) {
             if model.showIntro {
                 Entrance { finishedIntro=true;model.showIntro=false;tab="Home" }
-            } else if tab=="Home" && selected==nil {
-                HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin)
-                    .background(Button("Search"){palette=true}.keyboardShortcut("k").opacity(0))
             } else {
             header
             Divider()
             Group {
-                if let tool = selected {
+                if tab=="Home" && selected==nil {
+                HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin)
+                    .background(Button("Search"){palette=true}.keyboardShortcut("k").opacity(0))
+                } else if let tool = selected {
                     ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:inputs,openRelated:openTool).id(tool.id).id(session)
                 } else if tab == "Presets" {
                     PresetGallery(preferences:model.settings,customize:settings)
@@ -200,10 +201,6 @@ struct ToolLibrary: View {
                     HStack(spacing:0) {
                         if tab != "All Tools" {sidebar;Divider()}
                         switch tab {
-                        case "Home":
-                            WorkspaceHome(recent:recent,pinned:pinned,open:openTool,navigate:navigate,choose:{ mode in
-                                quickMode = mode; navigate("Quick Actions")
-                            },search:{palette=true})
                         case "Quick Actions":
                             GeometryReader { area in ScrollView {WelcomeView(model:model,mode:$quickMode,inputs:$inputs,open:openTool).frame(width:area.size.width)} }
                         default:catalog(recent,pinned)
@@ -213,23 +210,23 @@ struct ToolLibrary: View {
             }.frame(maxWidth:.infinity,maxHeight:.infinity)
             Divider()
             HStack {
-                Label("On-device  ·  Originals protected",systemImage:"lock.shield")
+                Label("On-device  ·  Local processing",systemImage:"lock.shield")
                 Spacer()
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("Miracle 1.8.1")
+                Text("MIRACLE 2.0").font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
-        .background(Color(white:0.035)).environment(\.colorScheme,.dark)
+        .background(Color(rgb:0x050610)).environment(\.colorScheme,.dark)
         .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers,completion:receive); return true }
         .onReceive(model.$incoming) { urls in
             guard !urls.isEmpty else {return}
             receive(urls)
             DispatchQueue.main.async {model.incoming=[]}
         }
-        .alert("What’s new in Miracle 1.8.1",isPresented:$model.showChanges) {
+        .alert("What’s new in Miracle 2.0",isPresented:$model.showChanges) {
             Button("OK"){}
         } message:{ Text("Choose tools from the new home screen, customize drag shortcuts and install Office only when needed.") }
         .task(id:model.editorRequest?.id) {
@@ -367,7 +364,7 @@ private struct ToolCard: View {
             Button(action:open) {
                 VStack(alignment:.leading,spacing:10) {
                     Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).foregroundStyle(.white)
-                        .frame(width:36,height:36)
+                        .frame(width:52,height:52)
                         .background(RadialGradient(colors:[Color(rgb:0x96CECE),Color(rgb:0x263AA1),Color(rgb:0x101444)],center:.top,startRadius:0,endRadius:40),in:Circle())
                         .overlay(Circle().stroke(.white.opacity(0.24)))
                     Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color(rgb:0x5468ff)).lineLimit(2)
@@ -380,13 +377,14 @@ private struct ToolCard: View {
                         Text("Run")
                         Image(systemName:"chevron.right").font(.caption)
                     }.foregroundStyle(Color(rgb:0x5468ff))
-                }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:246).contentShape(Rectangle())
+                }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:264).contentShape(Rectangle())
             }.help(entry.summary)
             Button(action:pin) {
                 Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
             }.help("Toggle favorite")
         }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x161a3a),Color(rgb:0x0a0a0c)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:28,style:.continuous))
         .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
+        .offset(y:hover ? -2:0)
         .animation(.easeOut(duration:0.14),value:hover)
         .onHover { hover = $0 }
     }
@@ -503,7 +501,7 @@ private struct HomeDesk:View {
     private func nav(_ name:String,_ label:String)->some View {
         Button {
             query=""
-            if ["Settings","Quick Actions","Presets","History","Catalog"].contains(name) {
+            if ["Settings","Quick Actions","Presets","History","Catalog","Replay Intro"].contains(name) {
                 navigate(name=="Catalog" ? "All Tools":name)
             } else { current=name;files=[] }
         } label:{
@@ -515,49 +513,56 @@ private struct HomeDesk:View {
     private var navigation:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:4) {
+                Text("CATEGORIES").font(.custom("Doto",size:12).bold()).padding(10)
                 nav("All Tools","All Tools · "+String(Set(groups.flatMap{entries($0).map(\.id)}).count))
                 ForEach(Self.sections.indices,id:\.self) { i in
                     nav(Self.sections[i],Self.sections[i]+" · "+String(entries(groups[i]).count))
                 }
                 ForEach(["Notes","Vault","Settings"],id:\.self){nav($0,$0)}
                 Divider().padding(.vertical,10)
+                Text("SYSTEM").font(.custom("Doto",size:12).bold()).padding(10)
+                nav("Settings","On-device Engine")
+                nav("Replay Intro","Replay Intro   ↺")
                 nav("Catalog","Full catalog")
                 ForEach(["Favorites","Quick Actions","Presets","History"],id:\.self){nav($0,$0)}
-            }.padding(.horizontal,10).padding(.top,38)
+            }.padding(.horizontal,10).padding(.vertical,16)
         }.frame(width:200)
     }
     private var hero:some View {
         HStack(spacing:20) {
-            VStack(alignment:.leading,spacing:4) {
-                Text("Drop a file. Pick what’s next.").font(.custom("Manrope",size:24).bold())
-                Text("Converted on your Mac.").foregroundStyle(Color(rgb:0x9b9faf))
-            }
-            Spacer()
+            VStack(alignment:.leading,spacing:10) {
+                Text("● \(ToolEntry.all.count) TOOLS · ZERO UPLOADS").font(.custom("Doto",size:11).bold())
+                    .padding(.horizontal,12).padding(.vertical,5).background(crimson.opacity(0.14),in:Capsule())
+                VStack(alignment:.leading,spacing:0) {
+                    Text("Drop a file.")
+                    Text("Pick what’s next.").foregroundStyle(Color(rgb:0xc3ceff))
+                }.font(.custom("Manrope",size:40).weight(.heavy)).tracking(-1.4).lineLimit(1).minimumScaleFactor(0.55)
+                Text("Every conversion, OCR scan, and compression runs privately on your Mac.").font(.custom("Manrope",size:14)).foregroundStyle(Color(rgb:0x9b9faf))
+            }.frame(maxWidth:.infinity,alignment:.leading)
             Button(action:pick) {
-                Text("Drop a file or click to choose").padding(30)
-                    .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:20))
-                    .overlay(RoundedRectangle(cornerRadius:20).stroke(crimson,style:StrokeStyle(lineWidth:hover ? 3:1,dash:[5])))
+                VStack(spacing:8) {
+                    Image(systemName:"arrow.up.to.line").frame(width:48,height:48)
+                        .background(LinearGradient(colors:[Color(rgb:0x86aeb0),Color(rgb:0x27359c),Color(rgb:0x151c58)],startPoint:.top,endPoint:.bottom),in:Circle())
+                    Text("Drop any file here").font(.custom("Manrope",size:14).bold())
+                    Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(.secondary)
+                }.frame(maxWidth:.infinity,minHeight:164)
+                    .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:22))
+                    .overlay(RoundedRectangle(cornerRadius:22).stroke(hover ? crimson:Color(rgb:0x3a418a),style:StrokeStyle(lineWidth:1.5,dash:[5])))
             }
         }.padding(28).background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x1b2275),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:28))
         .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
     }
     private func tiles(_ title:String,_ items:[ToolEntry])->some View {
         VStack(alignment:.leading,spacing:8) {
-            Text(title).font(.custom("Manrope",size:19).bold())
-            LazyVGrid(columns:[GridItem(.adaptive(minimum:180),spacing:10)],spacing:10) {
+            HStack {
+                Text(title).font(.custom("Manrope",size:20).bold())
+                Spacer()
+                if title=="Everyday tools" { Button("All \(ToolEntry.all.count) tools ›"){navigate("All Tools")}.foregroundStyle(Color(rgb:0x8fa0ff)) }
+            }
+            LazyVGrid(columns:[GridItem(.adaptive(minimum:252),spacing:16)],spacing:16) {
                 ForEach(items) { item in
-                    Button {run(item,files)} label:{
-                        HStack(spacing:10) {
-                            Text(String(item.homeTitle.prefix(1))).bold().frame(width:40,height:40)
-                                .background(LinearGradient(stops:[.init(color:Color(rgb:0x86aeb0),location:0),.init(color:Color(rgb:0x27359c),location:0.6),.init(color:Color(rgb:0x151c58),location:1)],startPoint:.top,endPoint:.bottom),in:Circle())
-                            Text(item.homeTitle).lineLimit(2).minimumScaleFactor(0.84)
-                            Spacer(minLength:0)
-                        }.padding(10).frame(maxWidth:.infinity,minHeight:62)
-                        .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:18))
-                        .overlay(RoundedRectangle(cornerRadius:18).stroke(Color(rgb:0x222228)))
-                    }.help(item.summary).contextMenu {
-                        Button(pinned.contains{$0.id==item.id} ? "Remove favorite":"Add favorite"){pin(item)}
-                    }.onDrop(of:[.fileURL],isTargeted:nil){ providers in
+                    ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)})
+                    .onDrop(of:[.fileURL],isTargeted:nil){ providers in
                         receiveFiles(providers){run(item,$0)};return true
                     }
                 }
@@ -593,9 +598,9 @@ private struct HomeDesk:View {
                 if list.isEmpty {Text("No matching tools.")}
                 else {tiles(files.isEmpty ? "Results":"Suggested tools",list)}
             } else {
-                tiles("Everyday",entries(Self.everyday))
+                tiles("Everyday tools",entries(Self.everyday))
                 if !recent.isEmpty {tiles("Recently used",Array(recent.prefix(5)))}
-                ForEach(Self.sections.indices,id:\.self) { i in tiles(Self.sections[i],entries(groups[i])) }
+
             }
         }
     }

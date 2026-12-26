@@ -191,13 +191,14 @@ struct OptionalDownloads:View {
     }
     var body:some View {
         VStack(spacing:12) {
+            Text("OPTIONAL PACKS").font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
             Text("Unlock more conversions").font(.custom("Manrope",size:26).bold())
-            Text("Optional. Pick packs now or skip.").foregroundStyle(.secondary)
+            Text(finish == nil ? "Manage local conversion engines.":"Pick extra local engine packs now, or skip and open Miracle.").foregroundStyle(.secondary)
             if let pack=manifest {
                 row("Office pack","Word, Excel, PowerPoint") {
                     if busy { Button("Pause"){manager.pause()} }
                     else if ready { Button("Remove"){removing=true} }
-                    else { Toggle("Office",isOn:$selected).labelsHidden().toggleStyle(.checkbox) }
+                    else if pack.online == true { Toggle("Office",isOn:$selected).labelsHidden().toggleStyle(.checkbox) }
                 }.confirmationDialog("Remove Office from this Mac?",isPresented:$removing) {
                     Button("Remove Office",role:.destructive){manager.remove(pack)}
                 }
@@ -211,16 +212,22 @@ struct OptionalDownloads:View {
                 else {Link("Get Pages ↗",destination:URL(string:"https://apps.apple.com/app/id361309726")!)}
             }
             if let pack=manifest,!busy,!ready {
+                if pack.online == true {
                 Button {manager.start(pack)} label:{
-                    Text(FileManager.default.fileExists(atPath:pack.partial.path) ? "Resume":"Download selected")
+                    Text(pack.canResume ? "Resume":"Download selected")
                         .frame(maxWidth:.infinity).padding(12).background(Color(rgb:0x5468ff),in:Capsule())
                 }.buttonStyle(.plain).disabled(!selected).opacity(selected ? 1:0.5)
-                Button("Install ZIP…"){choose(pack)}.buttonStyle(.link)
+                } else {
+                    Text("Select "+pack.remote.lastPathComponent+" from the preview files.").font(.caption).foregroundStyle(.secondary)
+                }
+                Button("Install Office ZIP…"){choose(pack)}.buttonStyle(.borderedProminent)
             }
             Button(finish == nil ? "Done":(busy || ready ? "Continue":"Skip for now")){
                 if let finish {finish()} else {dismiss()}
             }.keyboardShortcut(.defaultAction).buttonStyle(.plain)
-        }.font(.custom("Manrope",size:14)).frame(width:380).padding(24).fixedSize(horizontal:false,vertical:true)
+        }.font(.custom("Manrope",size:14)).frame(width:420).padding(24).fixedSize(horizontal:false,vertical:true)
+        .background(Color(rgb:0x090b19),in:RoundedRectangle(cornerRadius:28))
+        .overlay(RoundedRectangle(cornerRadius:28).stroke(Color(rgb:0x262a4d)))
         .tint(Color(rgb:0x5468ff)).preferredColorScheme(.dark)
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in pages=PagesService.available}
     }
@@ -253,7 +260,7 @@ struct Entrance:View {
     private func enter(){ if step==0 {step=1} }
     var body:some View {
         VStack(spacing:16) {
-            if step==2 { OptionalDownloads(finish:done,manifest:manifest) }
+            if step==2 { ViewThatFits(in:.vertical) { OptionalDownloads(finish:done,manifest:manifest); ScrollView {OptionalDownloads(finish:done,manifest:manifest)} } }
             else {
                 Group {
                     if step==0 { MiracleSpark().fill(Color(rgb:0xc3ceff)) }
@@ -279,6 +286,11 @@ struct Entrance:View {
                     .accessibilityElement(children:.ignore).accessibilityLabel("Slide to enter")
                     .accessibilityAddTraits(.isButton).accessibilityAction { enter() }
                     .background(Button("Enter",action:enter).keyboardShortcut(.defaultAction).opacity(0).accessibilityHidden(true))
+                    HStack(spacing:10) {
+                        ForEach(["100% ON-DEVICE","\(ToolEntry.all.count) TOOLS","macOS"],id:\.self) { title in
+                            Text(title).font(.custom("Doto",size:12).bold()).padding(.horizontal,10).padding(.vertical,5).background(.white.opacity(0.06),in:Capsule())
+                        }
+                    }
                 }
             }
         }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))

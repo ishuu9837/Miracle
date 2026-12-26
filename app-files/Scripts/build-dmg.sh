@@ -32,16 +32,21 @@ done
 codesign --verify --deep --strict "$pack/LibreOffice.app"
 [[ $(lipo -archs "$pack/LibreOffice.app/Contents/MacOS/soffice") == arm64 ]]
 packName="Miracle-Office-26.2.7-222-arm64.zip"
-ditto -c -k --norsrc "$pack" "$temp/$packName"
+# Keep already verified Office installs usable across app-only rebuilds.
+if [[ -f "output/$packName" && $(shasum -a 256 "output/$packName" | cut -d' ' -f1) == 246dbbce0f8cd4e56f565d0d53677ebfd55a808a6bc9ee7406118d312d0ce34f ]]; then
+  cp "output/$packName" "$temp/$packName"
+else
+  ditto -c -k --norsrc "$pack" "$temp/$packName"
+fi
 python3 - "$temp/$packName" "$pack" "$app/Contents/Resources/Office.json" <<'PYTHON'
-import hashlib, json, subprocess, sys
+import hashlib, json, os, subprocess, sys
 from pathlib import Path
 archive, folder, descriptor = map(Path, sys.argv[1:])
 with archive.open('rb') as stream:
     digest = hashlib.sha256()
     for chunk in iter(lambda: stream.read(1048576), b''):
         digest.update(chunk)
-descriptor.write_text(json.dumps(dict(version='26.2.7-222', sha256=digest.hexdigest(),
+descriptor.write_text(json.dumps(dict(version='26.2.7-222', online=os.getenv('MIRACLE_OFFICE_ONLINE')=='1', sha256=digest.hexdigest(),
     bytes=archive.stat().st_size, installedKB=int(subprocess.check_output(['du','-sk',folder]).split()[0]))))
 PYTHON
 cmp Resources/ToolCatalog.json "$app/Contents/Resources/ToolCatalog.json"
@@ -60,7 +65,7 @@ ln -s /Applications "$stage/Applications"
 cp Docs/INSTALL.txt "$stage/Read Me.txt"
 version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
 build=$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")
-image="Miracle-${version%.0}-Library-${build}-arm64.dmg"
+image="Miracle-${version}-Library-${build}-arm64.dmg"
 # Finder reads a mounted volume's custom icon from its root.
 cp "$app/Contents/Resources/AppIcon.icns" "$stage/.VolumeIcon.icns"
 hdiutil create -srcfolder "$stage" -volname Miracle -fs HFS+ -format UDRW "$temp/writable.dmg"
