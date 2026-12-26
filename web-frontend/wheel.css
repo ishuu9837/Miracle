@@ -1,0 +1,44 @@
+.hero #conversion-demo{max-width:940px;background:radial-gradient(ellipse at 86% 115%,#963512,transparent 60%),linear-gradient(125deg,#131213,#30191c);text-align:left}
+.sim-title{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid #ffffff1c;font-weight:550}
+.sim-title span{margin-left:auto;color:#ebd8ce;font-size:13px;font-weight:400}
+.sim-body{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:32px 5%}
+.sim-input h2{font:550 clamp(26px,3vw,40px)/1.1 'Google Sans Flex',sans-serif;letter-spacing:-.05em;margin:0}
+.sim-input p{font-size:16px;color:#e5d7d0;line-height:1.55;margin:16px 0 24px}
+.sim-input small{display:block;color:#cfbbb2;font-size:12px;margin-top:12px}
+.sim-controls{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.sim-controls label{font-size:13px;color:#efcbb8;min-width:0}
+.sim-controls select,#sample-file{display:flex;width:100%;min-width:0;align-items:center;gap:10px;margin-top:7px;background:#ffffff10;color:white;min-height:46px;padding:0 10px;border:1px solid #ffffff2e;border-radius:12px;font:500 15px system-ui;cursor:pointer;color-scheme:dark}
+.sim-controls select:disabled{opacity:.85;cursor:default}
+.sim-controls option{background:#281b18;color:white}
+#sample-file{margin-top:18px;min-height:64px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff4ec;color:#271410}
+#sample-file:active{cursor:grabbing}
+#sample-file kbd{margin-left:auto;background:#fff;border:1px solid #291b1333;border-bottom-width:3px;border-radius:7px;padding:5px 7px;font:500 13px system-ui;white-space:nowrap}
+#sample-symbol{display:flex}
+#sample-name{overflow-wrap:anywhere}
+.sim-ghost{position:fixed;left:0;top:0;transform:translate(-200%,-200%);z-index:99;pointer-events:none;padding:9px 13px;border-radius:10px;background:#fff4ec;color:#251710;box-shadow:0 6px 25px #0004}
+.sim-preview{min-width:0;text-align:center}
+#sample-wheel{width:min(100%,344px);margin:auto}
+.mac-wheel{display:block;width:100%;aspect-ratio:1;background:#101010ca;backdrop-filter:blur(20px);border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff38,0 16px 35px #0004;font:500 11px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#f5f5f7;user-select:none}
+.mac-wheel text{fill:currentColor;text-anchor:middle}
+.mac-wheel .slice,.mac-wheel .hub{outline:none;cursor:pointer}
+.slice>g,.hub image,.hub text{pointer-events:none}
+.surface{fill:#ffffff10;stroke:#ffffff25;transition:fill .22s,filter .22s}
+.hot .surface{fill:#c51e3a;stroke:#ffffff38;filter:drop-shadow(0 0 6px #c51e3aa6)}
+.mac-wheel g:focus-visible>.surface,.hub:focus-visible circle{stroke:white;stroke-width:2}
+.mac-wheel .slice[aria-disabled=true]{opacity:.57;cursor:not-allowed}
+.hub:hover circle{fill:#000b}
+#sample-result{display:block;min-height:42px;margin-top:16px;font:500 14px/1.45 system-ui;color:#fff2eb}
+.tour-native{width:265px;flex-shrink:0;pointer-events:none}
+.tour-desktop-bar img{vertical-align:middle}
+@media(max-width:760px){
+  .hero #conversion-demo{transform:none;max-width:450px}
+  .sim-body{display:block;padding:24px 5% 12px}
+  .sim-preview{margin-top:20px}
+  .sim-title{padding:10px 14px}
+  .sim-input p{margin:10px 0 16px;font-size:15px}
+  .sim-controls select{font-size:16px}
+  .tour-native{width:220px}
+}
+#sample-wheel.await-shift{position:relative}
+.await-shift .mac-wheel{opacity:.12;pointer-events:none}
+#sample-wheel.await-shift::after{content:'Tap ⇧ Shift';position:absolute;inset:0;display:grid;place-items:center;font:500 22px system-ui}

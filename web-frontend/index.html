@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="walkthrough.css">
 <link rel="stylesheet" href="refresh.css">
-<link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script><link rel="stylesheet" href="wheel.css"></head>
 <body>
 <header class="nav"><a href="#" class="wordmark" aria-label="Miracle home"><img src="assets/app-icon.png?v=16" alt="" width="46" height="46"><span class="brand-name">miracle</span></a><nav aria-label="Main navigation"><a href="#magic">How it works</a><a href="#walkthrough">Walkthrough</a><a href="documentation.html">Docs</a><a href="privacy.html">Privacy</a><a href="https://github.com/ishuu9837/Miracle" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="motion-toggle" type="button" aria-pressed="true" aria-label="Pause motion">Ⅱ <span>Motion on</span></button><a class="nav-download" href="#download">Download <span>↓</span></a></header>
 <main id="miracle">
@@ -22,7 +22,19 @@
 <p>Drag a file, tap Shift, and choose a format. Convert images, video, audio, and documents locally on Mac and Windows.</p>
 <div class="actions"><a class="button yellow" href="#download">Download Miracle <span>↓</span></a><a class="watch-tour-link" href="#walkthrough">Watch demo &nbsp; ↗</a></div>
 <div class="hero-note">Free and open source &nbsp; · &nbsp; No uploads or accounts</div></div>
-<div class="hero-demo" id="conversion-demo"><div class="demo-label"><span class="dot"></span> TRY THE WHEEL <span>SAMPLE FILE</span></div><div class="demo-stage"><div class="file-chip" role="button" tabindex="0" aria-label="Drag the sample file onto a format, or press Enter to preview the selected format"><span class="file-icon">▧</span><span><span id="demo-filename">sunset.png</span><small id="demo-file-status">Drag me onto a format.</small></span><span class="small-arrow">↘</span></div><div class="wheel" aria-label="Interactive conversion wheel"><div class="wheel-orbit"></div><button class="format active f0" data-format="JPG">JPG</button><button class="format f1" data-format="WebP">WebP</button><button class="format f2" data-format="HEIC">HEIC</button><button class="format f3" data-format="TIFF">TIFF</button><button class="format f4" data-format="AVIF">AVIF</button><button class="format f5" data-format="BMP">BMP</button><button class="format f6" data-format="PDF">PDF</button><button class="wheel-center" type="button" aria-label="Play sample conversion to JPG"><span>PNG</span><span class="convert-arrow">↓</span><strong id="selected-format">JPG</strong><small class="center-hint">TRY IT ↗</small></button><span class="orbit-dot" aria-hidden="true"></span><div class="magic-burst" aria-hidden="true"><span style="--i:0">✦</span><span style="--i:1">✦</span><span style="--i:2">✦</span><span style="--i:3">✦</span><span style="--i:4">✦</span><span style="--i:5">✦</span><span style="--i:6">✦</span><span style="--i:7">✦</span></div></div><div class="demo-caption"><kbd>⇧</kbd><span>Tap Shift to preview<small>Or drag the sample onto a format.</small></span></div></div><div class="demo-bottom"><span>SIMULATION ONLY</span><span id="demo-output" aria-live="polite">PNG → JPG ↗</span></div></div>
+<section class="hero-demo" id="conversion-demo" aria-label="Mac Shift wheel simulator">
+  <div class="sim-title"><img src="assets/app-icon.png?v=16" alt="" width="34" height="34">Miracle <span>Mac wheel preview</span></div>
+  <div class="sim-body">
+    <div class="sim-input">
+      <h2>Try the Shift wheel</h2>
+      <p>Drag the sample, tap Shift, then drop it on a format. You can also tap any slice.</p>
+      <div class="sim-controls"><label>File type<select id="sample-family"></select></label><label>Format<select id="sample-ext"></select></label></div>
+      <button type="button" id="sample-file"><span id="sample-symbol"></span><span id="sample-name"></span><kbd>⇧ Shift</kbd></button>
+      <small>Simulation only. No files are uploaded or converted.</small>
+    </div>
+    <div class="sim-preview"><div id="sample-wheel"></div><output aria-live="polite" id="sample-result"></output></div>
+  </div>
+</section>
 <div class="hero-bottom"><span>MADE FOR THE FILES IN YOUR EVERYDAY.</span><a href="#magic">SCROLL TO EXPLORE ↓</a></div>
 </section>
 <div class="ticker" aria-hidden="true"><div>CHANGE THE FORMAT. KEEP THE FLOW. ✳ CHANGE THE FORMAT. KEEP THE FLOW. ✳ CHANGE THE FORMAT. KEEP THE FLOW. ✳ </div></div>
@@ -33,7 +45,7 @@
 <div class="tour-heading"><h2 id="walkthrough-heading">Your first conversion</h2><p>Choose your desktop to follow along, from installation to your first saved file.</p></div>
 <div class="tour-platforms" role="tablist" aria-label="Walkthrough platform"><button role="tab" id="tour-mac" data-tour-platform="mac" aria-selected="true" aria-controls="tour-panel">Mac <span>Finder + Shift</span></button><button role="tab" id="tour-windows" data-tour-platform="windows" aria-selected="false" aria-controls="tour-panel" tabindex="-1">Windows <span>Drag + Shift + slide</span></button></div>
 <div id="tour-panel" role="tabpanel" aria-labelledby="tour-mac" class="tour-panel">
-<div class="tour-theater"><div class="tour-desktop-bar"><span>✦ Miracle</span><span>YOUR FILES. ALL LOCAL.</span></div><div class="tour-scene" role="img" aria-label="Illustrative installation walkthrough"></div><div class="tour-theater-bottom"><span>ILLUSTRATIVE ANIMATION · NO FILES PROCESSED</span><span class="tour-counter">01 / 05</span></div></div>
+<div class="tour-theater"><div class="tour-desktop-bar"><span><img src="assets/app-icon.png?v=16" alt="" width="22" height="22"> Miracle</span><span>YOUR FILES. ALL LOCAL.</span></div><div class="tour-scene" role="img" aria-label="Illustrative installation walkthrough"></div><div class="tour-theater-bottom"><span>ILLUSTRATIVE ANIMATION · NO FILES PROCESSED</span><span class="tour-counter">01 / 05</span></div></div>
 <div class="tour-story"><div class="tour-step-caption"><h3 id="tour-title">Install Miracle.</h3><p id="tour-copy">Open miracle.dmg and drag Miracle into Applications.</p></div><div class="tour-controls"><button type="button" class="tour-pause" aria-pressed="true">Ⅱ Pause walkthrough</button><button type="button" class="tour-replay">↺ Replay</button></div></div>
 <div class="tour-timeline" aria-label="Walkthrough steps"><button type="button" data-tour-step="0" aria-current="step"><span>01</span><small>Install Miracle.</small><i></i></button><button type="button" data-tour-step="1" aria-current="false"><span>02</span><small>Open it once.</small><i></i></button><button type="button" data-tour-step="2" aria-current="false"><span>03</span><small>Pick your file.</small><i></i></button><button type="button" data-tour-step="3" aria-current="false"><span>04</span><small>Give it a Shift.</small><i></i></button><button type="button" data-tour-step="4" aria-current="false"><span>05</span><small>Meet the new file.</small><i></i></button></div>
 </div><div class="tour-footnote"><span>Mac: Apple Silicon · Windows: Intel/AMD x64 or ARM64</span><button type="button" data-mac-setup>Need help opening the Mac app? ↗</button></div>
@@ -55,5 +67,6 @@
 <p class="setup-trust">Use only the official Miracle release you trust. If macOS reports malware or an altered app, stop and check the release or report the issue.</p><div class="setup-links"><a href="https://github.com/ishuu9837/Miracle/releases/tag/v1.6.0" target="_blank" rel="noopener">Release &amp; README ↗</a><a href="https://github.com/ishuu9837/Miracle/releases/download/v1.6.0/miracle.dmg">Download again ↓</a></div><button type="button" class="setup-done" data-close-setup>Got it ↗</button><small class="setup-already">Already copied Miracle? Start at step 2. No account or license key required.</small>
 </dialog>
 <script src="app.js"></script>
+<script src="wheel.js"></script>
 <script src="walkthrough.js"></script>
 </body></html>

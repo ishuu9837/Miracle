@@ -56,7 +56,8 @@ struct WheelView: View {
             }
             Button(action: hub) {
                 VStack(spacing: 2) {
-                    Image(systemName: "circle.hexagongrid.fill").foregroundStyle(style.active)
+                    Image(nsImage: NSImage(named: "BrandLogo") ?? NSApp.applicationIconImage)
+                        .resizable().scaledToFit().frame(width: 30, height: 30).accessibilityHidden(true)
                     Text(hubText).font(.caption).lineLimit(1)
                 }.frame(width: style.inner*2-6,height: style.inner*2-6)
                     .background(.black.opacity(0.45),in: Circle()).contentShape(Circle())

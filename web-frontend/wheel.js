@@ -1,0 +1,176 @@
+// Single-file presets from FileCategory.resolve and CapabilityRegistry.shiftWheel.
+const wheelSamples = {
+  Images: ['sunset','png jpg jpeg webp heic heif tif tiff avif svg bmp dng cr2 cr3 nef arw raf orf rw2 pef srw nrw','png webp heic tiff avif bmp pdf','jpg'],
+  Video: ['weekend','mov mp4 mkv webm avi wmv gif m4v','mp4 mkv webm avi wmv gif mp3','mov'],
+  Audio: ['voice-note','mp3 m4a wav flac ogg opus aiff aif wma','m4a wav flac ogg opus aiff wma','mp3'],
+  PDF: ['portfolio','pdf','docx pages pptx xlsx jpg png svg epub txt md'],
+  Documents: ['draft','docx pages md markdown txt rtf rtfd textclipping','pages pdf txt md html epub png jpg','docx'],
+  Slides: ['pitch','pptx ppt','jpg png pdf'],
+  Spreadsheets: ['budget','xlsx xls ods csv tsv','ods csv tsv pdf','xlsx'],
+  EPUB: ['chapter','epub','pdf docx pages txt md html'],
+  Subtitles: ['captions','srt vtt','vtt txt','srt'],
+  Archives: ['project','zip tar gz gzip tgz rar','tar gz','zip']
+};
+const wheelIcons = {
+  Images:'M2 6Q2 4 4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18Z M3 17L9 11L14 16L17 13L22 18 M16 9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+  Audio:'M2 10v4M6 6v12M10 2v20M14 7v10M18 5v14M22 10v4',
+  Video:'M2 4H22V20H2Z M6 4V20M18 4V20M2 9H6M2 15H6M18 9H22M18 15H22M6 12H18',
+  Archives:'M2 4H22V8H2Z M4 8V20H20V8M10 12H14',
+  Documents:'M6 2H14L19 7V22H6Z M14 2V7H19'
+};
+function wheelIcon(family){
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${wheelIcons[family] || wheelIcons.Documents}"/></svg>`;
+}
+
+// WheelSector.swift, using the default PresetStyle radii and corner insets.
+function macWheel(family,ext,illustration=false){
+  const source = ({heif:'heic',jpeg:'jpg',tif:'tiff',aif:'aiff',markdown:'md',gzip:'gz',tgz:'gz'})[ext] || ext;
+  const [, , formats, alternate] = wheelSamples[family];
+  const targets = formats.split(' ').map(f=>f===source ? alternate : f);
+  const step = 2*Math.PI/targets.length;
+  const point = (r,a) => [172+r*Math.cos(a),172+r*Math.sin(a)];
+  const inner=42, outer=164, corner=inner*.24;
+  const oi=corner/outer, ii=corner/inner;
+  const interactive = label => illustration ? '' : `role="button" tabindex="0" aria-label="${label}"`;
+  const sectors = targets.map((format,i)=>{
+    const angle = i*step-Math.PI/2;
+    const a=angle-step/2+.018, b=angle+step/2-.018;
+    const path = `M${point(outer,a+oi)} A164 164 0 0 1 ${point(outer,b-oi)}
+      Q${point(outer,b)} ${point(outer-corner,b)} L${point(inner+corner,b)}
+      Q${point(inner,b)} ${point(inner,b-ii)} A42 42 0 0 0 ${point(inner,a+ii)}
+      Q${point(inner,a)} ${point(inner+corner,a)} L${point(outer-corner,a)}
+      Q${point(outer,a)} ${point(outer,a+oi)}Z`;
+    const [x,y]=point(103,angle);
+    const label=format==='gz'?'GZIP':format.toUpperCase();
+    const disabled=source==='gif' && format==='mp3';
+    return `<g class="slice${illustration && !i?' hot':''}" data-target="${format}" ${interactive(label)} aria-disabled="${disabled}">
+      <path class="surface" d="${path}"/>
+      <g transform="translate(${x} ${y})"><g transform="translate(-9 -17)">${wheelIcon(family)}</g><text y="16">${label}</text></g>
+    </g>`;
+  }).join('');
+  return `<svg class="mac-wheel" viewBox="0 0 344 344" aria-label="Shift wheel">
+    ${sectors}<g class="hub" ${interactive('Cancel')}><circle cx="172" cy="172" r="39" fill="#0008"/>
+    <image href="assets/app-icon.png?v=16" x="157" y="148" width="30" height="30"/><text x="172" y="191">Cancel</text></g></svg>`;
+}
+
+(() => {
+  const family=document.querySelector('#sample-family');
+  const ext=document.querySelector('#sample-ext');
+  const wheel=document.querySelector('#sample-wheel');
+  const file=document.querySelector('#sample-file');
+  const result=document.querySelector('#sample-result');
+  const name=document.querySelector('#sample-name');
+  let drag, selected, timer;
+  const hint='Choose a format or drag the sample.';
+  function reset(message=hint){
+    clearTimeout(timer);
+    selected?.classList.remove('hot');
+    selected=null;
+    result.textContent=message;
+  }
+  function select(slice){
+    if(selected===slice) return;
+    reset();
+    selected=slice;
+    if(!slice) return;
+    slice.classList.add('hot');
+    result.textContent=slice.getAttribute('aria-disabled')==='true' ? 'GIF has no audio track for MP3.' :
+      slice.dataset.target==='pages' ? 'Pages requires Apple Pages and Automation permission.' :
+      ext.value.toUpperCase()+' → '+slice.querySelector('text').textContent;
+  }
+  function play(slice){
+    if(!slice) return reset('Cancelled. Try another format.');
+    select(slice);
+    if(slice.getAttribute('aria-disabled')==='true') return;
+    clearTimeout(timer);
+    const output=wheelSamples[family.value][0]+'.'+slice.dataset.target;
+    result.textContent='Previewing '+output+'…';
+    timer=setTimeout(()=>{
+      result.textContent='Preview: '+output+(slice.dataset.target==='pages'?' · Requires Pages and Automation permission.':'');
+    },motionPaused ? 0 : 420);
+  }
+  function render(){
+    reset();
+    const type=family.value;
+    name.textContent=wheelSamples[type][0]+'.'+ext.value;
+    document.querySelector('#sample-symbol').innerHTML=wheelIcon(type);
+    wheel.innerHTML=macWheel(type,ext.value);
+    if(!motionPaused) wheel.animate([{opacity:.35,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{duration:220,easing:'ease-out'});
+  }
+  function populate(){
+    ext.replaceChildren(...wheelSamples[family.value][1].split(' ').map(f=>new Option(f.toUpperCase(),f)));
+    ext.disabled=ext.options.length===1;
+    render();
+  }
+  for(const type of Object.keys(wheelSamples)) family.add(new Option(type,type));
+  family.onchange=populate;
+  ext.onchange=render;
+  populate();
+
+  // Hit-test painted paths at release, including on touch with pointer capture.
+  function hit(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('#sample-wheel .slice') || null;}
+  function move(e){
+    if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved && Math.hypot(dx,dy)<5) return;
+    drag.moved=true;
+    drag.ghost.style.transform=`translate(${e.clientX+12}px,${e.clientY+12}px)`;
+    if(drag.open) select(hit(e));
+  }
+  function finish(e,cancel=false){
+    if(!drag || (e && e.pointerId!==drag.id)) return;
+    const current=drag;
+    drag=null;
+    wheel.classList.remove("await-shift");
+    current.ghost.remove();
+    if(file.hasPointerCapture(current.id)) file.releasePointerCapture(current.id);
+    if(!cancel && current.moved && !current.open) reset('Tap Shift while dragging to open the wheel.');
+    else if(cancel || current.moved) play(cancel ? null : hit(e));
+    else wheel.querySelector('.slice').focus();
+  }
+  file.onpointerdown=e=>{
+    if(drag || e.button!==0 || !e.isPrimary) return;
+    reset('Tap Shift, then release on a format.');
+    const ghost=document.createElement('span');
+    ghost.className='sim-ghost';
+    ghost.textContent=name.textContent;
+    document.body.append(ghost);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,ghost,open:e.shiftKey || e.pointerType!=='mouse'};
+    wheel.classList.toggle('await-shift',!drag.open);
+    if(drag.open) result.textContent='Drop on a format.';
+    file.setPointerCapture(e.pointerId);
+  };
+  file.onpointermove=move;
+  file.onpointerup=e=>finish(e);
+  file.onpointercancel=file.onlostpointercapture=e=>finish(e,true);
+  window.addEventListener('blur',()=>finish(null,true));
+  file.onclick=e=>{if(!e.detail) wheel.querySelector('.slice').focus();};
+  wheel.onpointerover=e=>{if(!drag && e.target.closest('.slice')) select(e.target.closest('.slice'));};
+  wheel.onfocusin=e=>select(e.target.closest('.slice'));
+  wheel.onclick=e=>{
+    if(e.target.closest('.hub')) play(null);
+    else if(e.target.closest('.slice')) play(e.target.closest('.slice'));
+  };
+  document.addEventListener('keydown',e=>{
+    if(!drag && !demo.contains(e.target)) return;
+    if(e.key==='Escape') return drag ? finish(null,true) : play(null);
+    if(e.key==='Shift' && !e.repeat){
+      if(drag){
+        drag.open=true;
+        wheel.classList.remove('await-shift');
+        if(!selected) result.textContent='Wheel open. Drop on a format.';
+        if(!motionPaused) wheel.animate([{opacity:.35},{opacity:1}],180);
+      }else if(e.target===file) wheel.querySelector('.slice').focus();
+    }
+    if(!wheel.contains(e.target)) return;
+    const items=[...wheel.querySelectorAll('.slice')];
+    if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){
+      e.preventDefault();
+      const delta=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+      items[(items.indexOf(e.target)+delta+items.length)%items.length].focus();
+    }else if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      play(e.target.closest('.slice'));
+    }
+  });
+})();

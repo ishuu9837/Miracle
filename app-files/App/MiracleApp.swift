@@ -90,7 +90,12 @@ import AppKit
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     private func setupMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "circle.hexagongrid", accessibilityDescription: "miracle file converter")
+        let logo: NSImage = NSImage(named: "BrandLogo") ?? NSApp.applicationIconImage
+        let menuIcon = logo.copy() as? NSImage
+        menuIcon?.size = NSSize(width: 21, height: 21)
+        menuIcon?.isTemplate = false
+        item.button?.image = menuIcon
+        item.button?.setAccessibilityLabel("Miracle file converter")
         let build = Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "Development"
         item.button?.toolTip = "Miracle • Build \(build)"
         let menu = NSMenu()
