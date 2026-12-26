@@ -37,7 +37,11 @@ struct PresetPanel: View {
     func routes(_ inputs:[URL], _ currentMode:WheelMode) -> [FileOption] {
         if preset == .wheel && currentMode == .convert {
             let direct = CapabilityRegistry.shiftWheel(inputs)
-            if !direct.isEmpty { return direct }
+            if !direct.isEmpty,let first=inputs.first {
+                let visible=model.settings.wheel.ordered(direct,family:WheelPreferences.family(first))
+                if !visible.isEmpty { return visible }
+                return [FileOption(id:"hidden",title:"Hidden",symbol:"eye.slash",kind:.choices,unavailableReason:"Enable more outputs in Settings → Formats.")]
+            }
         }
         return ContextActionEngine.options(inputs,mode:currentMode)
     }
@@ -263,7 +267,7 @@ struct PresetPanel: View {
     var modes: some View {
         HStack(spacing: preset == .notch ? 3 : 14) {
             ForEach(WheelMode.allCases) { m in
-                Text("\(m.key) \(m.rawValue)").lineLimit(1).minimumScaleFactor(0.8)
+                Text("\(model.settings.wheel.key(m).symbol) \(m.rawValue)").lineLimit(1).minimumScaleFactor(0.8)
                     .font(.system(size:11,weight:.semibold))
                     .foregroundStyle(mode == m ? style.onActive : .white.opacity(0.74))
                     .padding(.horizontal,preset == .notch ? 10 : 4)

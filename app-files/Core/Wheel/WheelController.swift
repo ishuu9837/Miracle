@@ -56,16 +56,20 @@ import Combine
     static func presentation(_ preset:InteractionPreset,shiftRequested:Bool)->InteractionPreset {
         preset == .wheel && !shiftRequested ? .bento : preset
     }
-    func show(at point: NSPoint, drag: Bool, shiftRequested:Bool = false) {
+    func show(at point: NSPoint, drag: Bool, shiftRequested:Bool = false, initialMode:WheelMode = .convert) {
         guard !model.paused,!model.running,let screen = NSScreen.screens.first(where: { $0.frame.contains(point) }) ?? NSScreen.main else { return }
         hide()
-        model.mode = .convert
+        model.mode = initialMode
         let preset: InteractionPreset = drag && shiftRequested ? .wheel : Self.presentation(model.settings.preset,shiftRequested:shiftRequested)
         if preset == .shelf && !model.shelf.isEmpty {
             var seen = Set<URL>()
             model.selected = (model.shelf + model.selected).filter { seen.insert($0).inserted }
         }
-        let style = model.presets.style(preset)
+        var style = model.presets.style(preset)
+        if preset == .wheel {
+            style.scale=model.settings.wheel.scale
+            if model.settings.wheel.solid { style.opacity=1 }
+        }
         let geometry = NotchGeometryProvider(screen)
         let notch = preset == .notch
         let hardware = notch && geometry.hardware

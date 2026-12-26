@@ -9,7 +9,7 @@ enum MiracleTheme {
     }()
     static let canvas = Color(rgb:0x000000)
     static let glass = Color(rgb:0x101010)
-    static let selected = Color(rgb:0x4864FF)
+    static let selected = Color(rgb:0x5468FF)
     static let text = Color(rgb:0xF5F5F7)
 }
 

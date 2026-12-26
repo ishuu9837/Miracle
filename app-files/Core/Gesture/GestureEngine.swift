@@ -28,6 +28,18 @@ import AppKit
     nonisolated static func startsShiftShortcut(_ key: UInt16, flags: NSEvent.ModifierFlags, wasShifted: Bool) -> Bool {
         (key == 56 || key == 60) && flags == .shift && !wasShifted
     }
+    private func mapped(_ code:UInt16,_ flags:NSEvent.ModifierFlags)->WheelMode? {
+        let key:DragKey
+        switch code {
+        case 55,54: key = .command
+        case 59,62: key = .control
+        case 56,60: key = .shift
+        case 58,61: key = .option
+        default:return nil
+        }
+        guard flags == ([DragKey.shift:NSEvent.ModifierFlags.shift,.control:.control,.option:.option,.command:.command][key] ?? []) else {return nil}
+        return WheelMode.allCases.first{model.settings.wheel.key($0)==key}
+    }
     private func handle(_ event: NSEvent,local: Bool) -> Bool {
         let wheel = model.wheelController
         let flags = event.modifierFlags.intersection([.shift,.command,.option,.control])
@@ -52,7 +64,7 @@ import AppKit
             return true
         }
         if event.type == .flagsChanged {
-            if Self.startsShiftShortcut(event.keyCode,flags:flags,wasShifted:wasShifted),
+            if let pressed=mapped(event.keyCode,flags),
                NSEvent.pressedMouseButtons & 1 != 0 {
                 let drag = NSPasteboard(name:.drag)
                 var urls = (drag.readObjects(forClasses:[NSURL.self], options:[.urlReadingFileURLsOnly:true]) as? [URL]) ?? []
@@ -61,12 +73,12 @@ import AppKit
                 }
                 if !urls.isEmpty {
                     model.selected = urls
-                    wheel?.show(at:NSEvent.mouseLocation,drag:true,shiftRequested:true)
+                    wheel?.show(at:NSEvent.mouseLocation,drag:true,shiftRequested:true,initialMode:pressed)
                     return false
                 }
             }
             if wheel?.visible == true {
-                if let mode = Self.modeForPress(event.keyCode,flags:flags), mode != model.mode {
+                if let mode = mapped(event.keyCode,flags), mode != model.mode {
                     model.mode = mode
                 }
                 return false

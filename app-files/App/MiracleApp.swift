@@ -1,5 +1,7 @@
 import SwiftUI
 import AppKit
+import Combine
+import CoreText
 
 @main struct MiracleApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
@@ -8,6 +10,7 @@ import AppKit
 
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let model = AppModel()
+    private var menuObserver:AnyCancellable?
     private var statusItem: NSStatusItem?
     private var gesture: GestureEngine?
     private var windows: [String: NSWindow] = [:]
@@ -18,6 +21,8 @@ import AppKit
     var resultWindowLevel: NSWindow.Level? { windows["hud"]?.level }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Self.registerFonts()
+        NSApp.servicesProvider=self
         model.beginLaunchRecovery()
         NSApp.setActivationPolicy(.accessory)
         let wheel = WheelController(model: model); model.wheelController = wheel
@@ -56,7 +61,15 @@ import AppKit
         }
         model.showLibrary = { [weak self] in self?.openLibrary() }
         setupMenu()
-        if !UserDefaults.standard.bool(forKey:"intro175") { openLibrary() }
+        menuObserver=model.settings.$wheel.sink { [weak self] preference in self?.statusItem?.isVisible=preference.menu }
+        let defaults=UserDefaults.standard
+        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.8.1"
+        let previous=defaults.string(forKey:"lastRunVersion")
+        model.showIntro = !defaults.bool(forKey:"intro181")
+        model.showChanges = !model.showIntro && previous != nil && previous != version && model.settings.wheel.whatsNew
+        defaults.set(version,forKey:"lastRunVersion")
+        if model.showIntro || model.showChanges { openLibrary() }
+        else if !model.settings.wheel.menu { openSettings() }
     }
     private var mainWindow: LibraryWindow?
     func windowWillClose(_ notification: Notification) {
@@ -86,17 +99,56 @@ import AppKit
     }
     func applicationWillTerminate(_ notification: Notification) { gesture?.stop(); hudDismissal?.cancel() }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if mainWindow != nil { openLibrary() }
+        if !model.settings.wheel.menu { openSettings() } else { openLibrary() }
         return true
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    static func registerFonts() {
+        #if SWIFT_PACKAGE
+        let bundle=Bundle.module
+        #else
+        let bundle=Bundle.main
+        #endif
+        for font in ["manrope","doto"] {
+            if let url=bundle.url(forResource:font,withExtension:"ttf",subdirectory:"Fonts") {
+                CTFontManagerRegisterFontsForURL(url as CFURL,.process,nil)
+            }
+        }
+    }
+    static func templateIcon()->NSImage {
+        let size=NSSize(width:18,height:18)
+        let icon=NSImage(size:size)
+        for scale in [1,2] {
+            guard let bitmap=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:18*scale,pixelsHigh:18*scale,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0),
+                  let ctx=NSGraphicsContext(bitmapImageRep:bitmap)?.cgContext else {continue}
+            ctx.translateBy(x:0,y:CGFloat(18*scale));ctx.scaleBy(x:CGFloat(scale),y:-CGFloat(scale))
+            ctx.setFillColor(NSColor.white.cgColor)
+            ctx.addPath(MiracleSpark().path(in:CGRect(origin:.zero,size:size)).cgPath);ctx.fillPath()
+            bitmap.size=size;icon.addRepresentation(bitmap)
+        }
+        icon.isTemplate=true
+        return icon
+    }
+    func showFiles(_ urls:[URL]) {
+        guard !urls.isEmpty else {return}
+        model.incoming=urls
+        openLibrary()
+    }
+    @objc func openMiracleFiles(_ pasteboard:NSPasteboard,userData:String?,error:AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let urls=MenuFileDrop.files(pasteboard)
+        guard !urls.isEmpty else {error.pointee="Choose files in Finder.";return}
+        showFiles(urls)
+    }
     private func setupMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let logo: NSImage = MiracleTheme.logo
-        let menuIcon = logo.copy() as? NSImage
-        menuIcon?.size = NSSize(width: 21, height: 21)
-        menuIcon?.isTemplate = false
-        item.button?.image = menuIcon
+        if let button=item.button {
+            button.image=Self.templateIcon()
+            let drop=MenuFileDrop(frame:button.bounds)
+            drop.autoresizingMask=[.width,.height]
+            drop.registerForDraggedTypes([.fileURL])
+            drop.receive={ [weak self] urls in self?.showFiles(urls) }
+            button.addSubview(drop)
+        }
         item.button?.setAccessibilityLabel("Miracle file converter")
         let build = Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "Development"
         item.button?.toolTip = "Miracle • Build \(build)"
@@ -139,7 +191,13 @@ import AppKit
         windows[id] = window
         if activate { NSApp.activate(ignoringOtherApps: true); window.makeKeyAndOrderFront(nil) } else { window.orderFrontRegardless() }
     }
-    func openSettings() { present("settings", title: "miracle Settings") { SettingsView(model: model, settings: model.settings) } }
+    func openSettings() {
+        if let panel=windows["settings"] {NSApp.activate(ignoringOtherApps:true);panel.makeKeyAndOrderFront(nil);return}
+        let panel=FloatingHUDPanel()
+        panel.host(SettingsView(model:model,settings:model.settings,done:{[weak panel] in panel?.orderOut(nil)}),closeButton:false)
+        windows["settings"]=panel
+        NSApp.activate(ignoringOtherApps:true);panel.makeKeyAndOrderFront(nil)
+    }
     func openShelf() { present("shelf", title: "Float Shelf", floating: true) { ShelfView(model: model) } }
     func openHUD() {
         hudDismissal?.cancel(); hudGeneration += 1
@@ -188,4 +246,21 @@ import AppKit
     @objc private func history() { present("history", title: "Recent Jobs") { HistoryView(model: model) } }
     @objc private func pause() { model.paused.toggle(); statusItem?.button?.appearsDisabled = model.paused }
     @objc private func quit() { NSApp.terminate(nil) }
+}
+
+@MainActor final class MenuFileDrop:NSView {
+    var receive:(([URL])->Void)?
+    override func mouseDown(with event:NSEvent){(superview as? NSButton)?.performClick(nil)}
+    override func rightMouseDown(with event:NSEvent){mouseDown(with:event)}
+    static func files(_ board:NSPasteboard)->[URL] {
+        if let urls=board.readObjects(forClasses:[NSURL.self],options:[.urlReadingFileURLsOnly:true]) as? [URL], !urls.isEmpty {return urls}
+        let paths=board.propertyList(forType:.init("NSFilenamesPboardType")) as? [String] ?? []
+        return paths.filter{$0.hasPrefix("/")}.map{URL(fileURLWithPath:$0)}
+    }
+    override func draggingEntered(_ sender:NSDraggingInfo)->NSDragOperation {Self.files(sender.draggingPasteboard).isEmpty ? []:.copy}
+    override func performDragOperation(_ sender:NSDraggingInfo)->Bool {
+        let urls=Self.files(sender.draggingPasteboard)
+        guard !urls.isEmpty else {return false}
+        receive?(urls);return true
+    }
 }

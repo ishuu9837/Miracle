@@ -15,4 +15,10 @@
 <key>NSAppleEventsUsageDescription</key><string>Miracle reads selected Finder files when you tap Shift and asks Pages to save native documents. Your files stay on your Mac.</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>CFBundleIconFile</key><string>AppIcon</string>
+<key>NSServices</key><array><dict>
+<key>NSMenuItem</key><dict><key>default</key><string>Open with Miracle</string></dict>
+<key>NSMessage</key><string>openMiracleFiles</string>
+<key>NSPortName</key><string>Miracle</string>
+<key>NSSendTypes</key><array><string>NSFilenamesPboardType</string><string>public.file-url</string></array>
+</dict></array>
 </dict></plist>

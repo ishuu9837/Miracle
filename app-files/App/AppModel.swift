@@ -33,6 +33,9 @@ import SwiftUI
         let tool:ToolEntry
         let files:[URL]
     }
+    @Published var incoming:[URL]=[]
+    @Published var showIntro=false
+    @Published var showChanges=false
     @Published var editorRequest:EditorRequest?
     var showLibrary:(()->Void)?
     var showTool: (() -> Void)?
@@ -91,7 +94,8 @@ import SwiftUI
     func run(_ option: FileOption, parameters: JobParameters? = nil) {
         guard !running, !selected.isEmpty else { return }
         var params = parameters ?? JobParameters(quality: settings.quality)
-        params.outputFolder = settings.outputFolder
+        let preference=settings.wheel
+        params.outputFolder = preference.folders[WheelPreferences.family(selected[0])] ?? settings.outputFolder
         lastOption = option; lastParameters = params; lastParameters.secret = ""; lastParameters.toolValue = ""; lastInputs = selected
         failed = false; outputs = []; sizeSummary = ""; message = option.title; detail = selected.count == 1 ? selected[0].lastPathComponent : "\(selected.count) files"
         progress = 0
@@ -128,6 +132,7 @@ import SwiftUI
                     try Task.checkCancellation()
                     detail = originalDetail
                 }
+                let original = await OriginalPolicy.snapshot(inputs,option:option,enabled:preference.replace)
                 outputs = try await queue.run(option: option, inputs: inputs, parameters: params) { value in
                     await MainActor.run { self.progress = value }
                 }
@@ -145,6 +150,13 @@ import SwiftUI
                     return "\(before) → \(after)"
                 }.value
                 running = false; message = "All done"; detail = "\(outputs.count) file\(outputs.count == 1 ? "" : "s") saved. Originals kept."
+                if let original, await original.retire(after:results) { detail="Output checked. Original moved to Trash." }
+                if preference.sound {NSSound(named:"Glass")?.play()}
+                if preference.haptic {NSHapticFeedbackManager.defaultPerformer.perform(.alignment,performanceTime:.now)}
+                if preference.revealDesktop,let desktop=FileManager.default.urls(for:.desktopDirectory,in:.userDomainMask).first {
+                    let matches=results.filter{$0.deletingLastPathComponent().standardizedFileURL.path==desktop.standardizedFileURL.path}
+                    if !matches.isEmpty {NSWorkspace.shared.activateFileViewerSelecting(matches)}
+                }
                 record(option, status: "succeeded", inputs: inputs)
             } catch is CancellationError {
                 running = false; message = "Cancelled"; detail = "Created outputs were removed. Originals kept."
@@ -174,5 +186,29 @@ import SwiftUI
             try historyStore?.add(operation: option.title, name: inputs.first?.lastPathComponent ?? "Files", status: status)
             try refreshHistory()
         } catch { detail += " History could not be saved." }
+    }
+}
+
+struct OriginalPolicy:Sendable {
+    let url:URL
+    let identity:OutputIdentity
+    static func read(_ file:URL)throws->OutputIdentity {
+        try OutputIdentity.read(file.lastPathComponent,in:DirectoryHandle(file.deletingLastPathComponent().path))
+    }
+    static func snapshot(_ urls:[URL],option:FileOption,enabled:Bool) async -> Self? {
+        guard enabled,urls.count==1,let url=urls.first,
+              case .convert(.image,let format)=option.kind,
+              ["jpg","png","webp","heic","bmp","tiff","avif"].contains(format),
+              ["jpg","jpeg","png","webp","heic","bmp","tiff","tif","avif"].contains(url.pathExtension.lowercased()),
+              let identity=try? read(url) else {return nil}
+        return Self(url:url,identity:identity)
+    }
+    func retire(after outputs:[URL]) async ->Bool {
+        guard outputs.count==1,let output=outputs.first,output != url,
+              let checked=try? Self.read(output),checked.bytes>0,
+              (try? ImageEngine.load(output)) != nil, (try? Self.read(url))==identity,
+              (try? Self.read(output))==checked,!Task.isCancelled else {return false}
+        do { try FileManager.default.trashItem(at:url,resultingItemURL:nil);return true }
+        catch {return false}
     }
 }

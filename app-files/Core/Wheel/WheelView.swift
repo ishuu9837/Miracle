@@ -36,7 +36,7 @@ struct WheelView: View {
     private var size: Double { style.outer*2+16 }
     var body: some View {
         ZStack {
-            Glass(shape: Circle(),style: style).opacity(reduceTransparency ? 1 : 0.5)
+            Glass(shape: Circle(),style: style).opacity(reduceTransparency || style.opacity==1 ? 1 : 0.5)
             ForEach(Array(options.enumerated()),id: \.element.id) { i, option in
                 let wedge = WheelSector(index: i,count: options.count,hub: style.inner)
                 let selected = option.id == active
