@@ -98,3 +98,19 @@ The slim build measured 43,256,128 bytes for the DMG and 58,560 KB for the stage
 The Office ZIP is tied to the exact app build by its SHA-256. Publish the matching ZIP under v1.8.1 alongside the final DMG. A fresh rebuild can change the hash. Before release use Install ZIP for local testing. Resume uses complete HTTP ranges only. The range response was tested with a URLProtocol fixture. GitHub delivery cannot be checked until the asset exists.
 
 The M1 test run passed 104 tests with one cross-volume test skipped. All 270 applicable matrix outputs decoded. GIF to MP3 has no audio source. The matrix used the development Office tree. testInstallBuiltOfficePack separately exercised the packaged worker.
+
+## 1.8.1 build 222 with M2 screens
+
+| Local artifact | Measured size |
+|---|---:|
+| Apple Silicon disk image | 43,599,737 bytes |
+| Staged Miracle.app (du -sk) | 60,120 KB |
+| Optional Office ZIP | 218,517,237 bytes |
+| Office installed (manifest) | 623,548 KB |
+
+The base image and app both pass the 150 MB limit. The staged app includes Manrope, Doto and their licences. A first-run launch from staging with a temporary home showed no child process in 60 samples over about five seconds. This sampling check cannot rule out very short-lived tasks.
+
+Build-specific SHA-256 values
+
+- DMG `e4355105d57b9261b3013037ec5d1d412db3380d1dbc3c7c60a46505d9caf1c8`
+- Office ZIP `246dbbce0f8cd4e56f565d0d53677ebfd55a808a6bc9ee7406118d312d0ce34f`
