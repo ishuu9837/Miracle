@@ -36,7 +36,7 @@ function macWheel(family,ext,illustration=false,tools=false){
   const targets = tools ? fileTools[family] : formats.split(' ').map(f=>f===source ? alternate : f);
   const step = 2*Math.PI/targets.length;
   const point = (r,a) => [172+r*Math.cos(a),172+r*Math.sin(a)];
-  const inner=42, outer=164, corner=inner*.24;
+  const inner=66, outer=164, corner=17;
   const oi=corner/outer, ii=corner/inner;
   const interactive = label => illustration ? '' : `role="button" tabindex="0" aria-label="${label}"`;
   const sectors = targets.map((format,i)=>{
@@ -44,20 +44,20 @@ function macWheel(family,ext,illustration=false,tools=false){
     const a=angle-step/2+.018, b=angle+step/2-.018;
     const path = `M${point(outer,a+oi)} A164 164 0 ${targets.length===1?1:0} 1 ${point(outer,b-oi)}
       Q${point(outer,b)} ${point(outer-corner,b)} L${point(inner+corner,b)}
-      Q${point(inner,b)} ${point(inner,b-ii)} A42 42 0 ${targets.length===1?1:0} 0 ${point(inner,a+ii)}
+      Q${point(inner,b)} ${point(inner,b-ii)} A66 66 0 ${targets.length===1?1:0} 0 ${point(inner,a+ii)}
       Q${point(inner,a)} ${point(inner+corner,a)} L${point(outer-corner,a)}
       Q${point(outer,a)} ${point(outer,a+oi)}Z`;
-    const [x,y]=point(103,angle);
+    const [x,y]=point(115,angle);
     const label=format==='gz'?'GZIP':format.toUpperCase();
     const disabled=source==='gif' && format==='mp3';
     return `<g class="slice${illustration && !i?' hot':''}" data-target="${format}" ${interactive(label)} aria-disabled="${disabled}">
       <path class="surface" d="${path}"/>
-      <g transform="translate(${x} ${y})"><g transform="translate(-9 -17)">${wheelIcon(family)}</g><text y="16">${label}</text></g>
+      <g transform="translate(${x} ${y})"><text y="4">${label}</text></g>
     </g>`;
   }).join('');
-  return `<svg class="mac-wheel" viewBox="0 0 344 344" aria-label="${tools?"Command":"Shift"} wheel">
-    ${sectors}<g class="hub" ${interactive('Cancel')}><circle cx="172" cy="172" r="39" fill="#0008"/>
-    <image href="assets/app-icon.png?v=175" x="157" y="148" width="30" height="30"/><text x="172" y="191">Cancel</text></g></svg>`;
+  return `<svg class="mac-wheel${tools?" tools-wheel":""}" viewBox="0 0 344 344" aria-label="${tools?"Command":"Shift"} wheel">
+    ${sectors}<g class="hub" ${interactive('Cancel')}><circle cx="172" cy="172" r="59" fill="#0b1025"/>
+    <image href="assets/app-icon.png?v=175" x="126" y="126" width="92" height="92"/></g></svg>`;
 }
 
 (() => {
@@ -114,12 +114,13 @@ function macWheel(family,ext,illustration=false,tools=false){
     Array.from(modes.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(tools))));
     file.querySelector('kbd').textContent=tools?'⌘ Command':'⇧ Shift';
     document.querySelector('.sim-input h2').textContent=tools?'Try the Command wheel':'Try the Shift wheel';
-    document.querySelector('.sim-input p').textContent=tools?'Drag the sample, tap Command, then drop it on a tool. You can also tap any slice.':'Drag the sample, tap Shift, then drop it on a format. You can also tap any slice.';
+    document.querySelector('.sim-input p').textContent=tools?'Drag the sample, tap Command, then drop it on a tool. Or tap a slice to preview.':'Drag the sample, tap Shift, then drop it on a format. Or tap a slice to preview.';
     hint=tools?'Choose a tool or drag the sample.':'Choose a format or drag the sample.';
     reset();
     name.textContent=wheelSamples[type][0]+'.'+ext.value;
     document.querySelector('#sample-symbol').innerHTML=wheelIcon(type);
     wheel.innerHTML=macWheel(type,ext.value,false,tools);
+    select(wheel.querySelectorAll('.slice')[type==='Images' && !tools ? 1 : 0]);
     if(!motionPaused) wheel.animate([{opacity:.35,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{duration:220,easing:'ease-out'});
   }
   function populate(){
@@ -145,6 +146,8 @@ function macWheel(family,ext,illustration=false,tools=false){
   function finish(e,cancel=false){
     if(!drag || (e && e.pointerId!==drag.id)) return;
     const current=drag;
+    if(current.moved) file.dataset.moved='1';
+    else delete file.dataset.moved;
     drag=null;
     wheel.classList.remove("await-shift");
     current.ghost.remove();
@@ -162,6 +165,7 @@ function macWheel(family,ext,illustration=false,tools=false){
     document.body.append(ghost);
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,ghost,open:(tools?e.metaKey:e.shiftKey) || e.pointerType!=='mouse'};
     wheel.classList.toggle('await-shift',!drag.open);
+    reset();
     if(drag.open) result.textContent=tools?'Drop on a tool.':'Drop on a format.';
     file.setPointerCapture(e.pointerId);
   };
@@ -169,7 +173,7 @@ function macWheel(family,ext,illustration=false,tools=false){
   file.onpointerup=e=>finish(e);
   file.onpointercancel=file.onlostpointercapture=e=>finish(e,true);
   window.addEventListener('blur',()=>finish(null,true));
-  file.onclick=e=>{if(!e.detail) wheel.querySelector('.slice').focus();};
+  file.onclick=e=>{if(!e.detail || !file.dataset.moved) wheel.querySelector('.slice').focus();};
   wheel.onpointerover=e=>{if(!drag && e.target.closest('.slice')) select(e.target.closest('.slice'));};
   wheel.onfocusin=e=>select(e.target.closest('.slice'));
   wheel.onclick=e=>{
@@ -184,7 +188,7 @@ function macWheel(family,ext,illustration=false,tools=false){
       if(drag){
         drag.open=true;
         wheel.classList.remove('await-shift');
-        if(!selected) result.textContent=tools?'Drop on a tool.':'Wheel open. Drop on a format.';
+        reset(tools?"Drop on a tool.":"Wheel open. Drop on a format.");
         if(!motionPaused) wheel.animate([{opacity:.35},{opacity:1}],180);
       }else if(e.target===file) wheel.querySelector('.slice').focus();
     }

@@ -11,13 +11,3 @@ const families={images:{symbol:'▧',caption:'A NEW LOOK FOR EVERY IMAGE.',forma
 const tabs=[...document.querySelectorAll('[data-family]')];
 function selectTab(tab){document.getElementById('format-panel').getAnimations().forEach(a=>a.cancel());if(!motionPaused)document.getElementById('format-panel').animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1});const f=families[tab.dataset.family];document.querySelector('.format-symbol').textContent=f.symbol;document.getElementById('family-caption').textContent=f.caption;document.getElementById('family-formats').innerHTML=f.formats;document.getElementById('family-note').textContent=f.note;document.getElementById('format-panel').setAttribute('aria-labelledby',tab.id)}
 tabs.forEach((tab,index)=>{tab.id=`tab-${tab.dataset.family}`;tab.setAttribute('aria-controls','format-panel');tab.tabIndex=index===0?0:-1;tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%tabs.length;if(e.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();selectTab(tabs[next]);tabs[next].focus()}})});selectTab(tabs[0]);
-
-function positionPreview(){
-  const travel = demo.getBoundingClientRect().top / innerHeight;
-  demo.style.setProperty('--tilt', motionPaused || demo.matches(":focus-within") ? '0deg' : Math.max(0, travel - .36)*24+'deg');
-}
-window.addEventListener('scroll',positionPreview,{passive:true});
-window.addEventListener('resize',positionPreview);
-motionToggle.addEventListener('click',positionPreview);
-reduceMotion.addEventListener('change',positionPreview);
-positionPreview();
