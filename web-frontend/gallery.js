@@ -16,15 +16,27 @@
   const shots = document.querySelector('.shots');
   const path = i => 'assets/screens/' + screens[i][0] + '.png';
   let active = 0, enlarged = 0;
+  const screen = hero.parentNode;
+  const animate = (image, direction) => {
+    if (motionPaused) return;
+    image.getAnimations().forEach(animation => animation.cancel());
+    image.animate([
+      { opacity: .45, transform: 'translateX(' + direction * 14 + 'px) scale(.985)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 330, easing: 'cubic-bezier(.2,.8,.25,1)' });
+  };
   function show(i) {
+    if (active === i) return;
+    const direction = Math.sign(i - active);
     active = (i + 4) % 4;
     hero.src = path(active);
     hero.alt = screens[active][2];
     hero.parentNode.dataset.view = active;
     [...picker.children].forEach((button,k) => button.setAttribute('aria-pressed',k === active));
-    if (!motionPaused) hero.animate([{opacity:.5},{opacity:1}],{duration:220});
+    animate(hero, direction);
   }
   function inspect(i) {
+    const direction = Math.sign(i - enlarged);
     enlarged = (i + screens.length) % screens.length;
     const [,title,caption] = screens[enlarged];
     const image = viewer.querySelector('img');
@@ -32,6 +44,7 @@
     image.alt = caption;
     viewer.querySelector('span').textContent = title + ' · ' + (enlarged + 1) + ' / ' + screens.length;
     if (!viewer.open) viewer.showModal();
+    else animate(image, direction);
   }
   screens.forEach(([,title,caption],i) => {
     if (i < 4) {
@@ -56,6 +69,22 @@
   document.querySelectorAll('.prev,.next').forEach(button => {
     button.onclick = () => step(button.classList.contains('next') ? 1 : -1);
   });
+  // Keep vertical scrolling native when a gesture starts on a screenshot.
+  for (const surface of [screen, viewer.querySelector('img')]) {
+    let start;
+    surface.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    surface.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      if (e.cancelable) e.preventDefault();
+      step(dx < 0 ? 1 : -1);
+    }, {passive:false});
+  }
   document.addEventListener('keydown',event => {
     if (!viewer.open && !event.target.closest('.showcase,.picker')) return;
     if (event.key === 'ArrowLeft') step(-1);

@@ -98,8 +98,9 @@
       if(!isIntersecting) continue;
       observer.unobserve(target);
       if(paused() || target.matches(':target, :focus-within')) continue;
-      const delay = target.matches('.platform-card') && innerWidth>850 ?
-        [...target.parentElement.children].indexOf(target)*80 : 0;
+      const row = target.parentElement;
+      const siblings = target.matches('.shots article,.platform-card') ? [...row.children] : [];
+      const delay = siblings.filter(el => el.offsetTop === target.offsetTop && el.offsetLeft < target.offsetLeft).length * 75;
       target.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0)'}],
         {duration:680,delay,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
     }
