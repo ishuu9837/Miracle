@@ -25,15 +25,46 @@
       { opacity: 1, transform: 'none' }
     ], { duration: 330, easing: 'cubic-bezier(.2,.8,.25,1)' });
   };
+  let timer, visible = false, touching = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (motionPaused || !visible || touching || document.hidden || viewer.open) return;
+    timer = setTimeout(() => show(active + 1), 5000);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(screen);
+  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('miracle-motion-change', schedule);
+  viewer.addEventListener('close', schedule);
+
   function show(i) {
+    schedule();
     if (active === i) return;
-    const direction = Math.sign(i - active);
+    screen.querySelector('.outgoing')?.remove();
+    const previous = !motionPaused && hero.complete && hero.naturalWidth ? hero.cloneNode(false) : null;
+    if (previous) {
+      previous.removeAttribute('id');
+      previous.className = 'outgoing';
+      previous.setAttribute('aria-hidden', 'true');
+      hero.after(previous);
+    }
     active = (i + 4) % 4;
     hero.src = path(active);
     hero.alt = screens[active][2];
     hero.parentNode.dataset.view = active;
     [...picker.children].forEach((button,k) => button.setAttribute('aria-pressed',k === active));
-    animate(hero, direction);
+    if (previous) {
+      // Keep the last frame visible while the new screenshot decodes.
+      hero.decode().then(() => {
+        if (!previous.isConnected) return;
+        const fade = previous.animate([{opacity:1}, {opacity:0}], {
+          duration:550, easing:'ease-in-out', fill:'forwards'
+        });
+        fade.onfinish = () => previous.remove();
+      }).catch(() => previous.remove());
+    }
   }
   function inspect(i) {
     const direction = Math.sign(i - enlarged);
@@ -45,6 +76,7 @@
     viewer.querySelector('span').textContent = title + ' · ' + (enlarged + 1) + ' / ' + screens.length;
     if (!viewer.open) viewer.showModal();
     else animate(image, direction);
+    schedule();
   }
   screens.forEach(([,title,caption],i) => {
     if (i < 4) {
@@ -73,9 +105,17 @@
   for (const surface of [screen, viewer.querySelector('img')]) {
     let start;
     surface.addEventListener('touchstart', e => {
+      touching = true;
+      schedule();
       start = e.touches.length === 1 ? e.touches[0] : null;
     }, {passive:true});
+    const finishTouch = e => {
+      touching = e.touches.length > 0;
+      schedule();
+    };
+    surface.addEventListener('touchcancel', finishTouch);
     surface.addEventListener('touchend', e => {
+      finishTouch(e);
       if (!start) return;
       const dx = e.changedTouches[0].clientX - start.clientX;
       const dy = e.changedTouches[0].clientY - start.clientY;
