@@ -98,11 +98,11 @@
       if(!isIntersecting) continue;
       observer.unobserve(target);
       if(paused() || target.matches(':target, :focus-within')) continue;
-      const delay = target.matches('.step,.platform-card') && innerWidth>850 ?
+      const delay = target.matches('.platform-card') && innerWidth>850 ?
         [...target.parentElement.children].indexOf(target)*80 : 0;
       target.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'translateY(0)'}],
         {duration:680,delay,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
     }
   },{rootMargin:'0px 0px -3% 0px'});
-  document.querySelectorAll('.magic-heading,.step,.tour-heading,.tour-platforms,.statement h2,.statement-footer,.formats-heading,.format-tabs,.format-panel,.open-source>div,.download-content>h2,.platform-card,.guide-content section>h2,.guide-platforms article').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.shots article,.tour-heading,.tour-platforms,.formats-heading,.format-tabs,.format-panel,.download-content>h2,.platform-card,.guide-content section>h2,.guide-platforms article').forEach(el=>observer.observe(el));
 })();
