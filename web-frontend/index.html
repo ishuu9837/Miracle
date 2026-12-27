@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miracle — A little file magic.</title>
 <meta name="description" content="Local file conversion for Mac and Windows 11 x64 and ARM64. Download Miracle 2.0 for Apple Silicon Macs or the Windows offline preview.">
-<meta name="theme-color" content="#03040b">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="assets/favicon.png?v=175" type="image/png">
 <link rel="apple-touch-icon" href="assets/app-icon.png?v=175">
 
@@ -12,15 +12,18 @@
 
 <script defer src="site.js"></script><link rel="stylesheet" href="wheel.css"><link rel="stylesheet" href="miracle.css"></head>
 <body>
-<header class="nav"><a href="#" class="wordmark" aria-label="Miracle home"><img src="assets/app-icon.png?v=175" alt="" width="46" height="46"><span class="brand-name">Miracle</span></a><nav aria-label="Main navigation"><a href="#magic">How it works</a><a href="#formats">Formats</a><a href="documentation.html">Docs</a><a href="privacy.html">Privacy</a><a href="https://github.com/ishuu9837/Miracle" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="motion-toggle" type="button" aria-pressed="true" aria-label="Pause motion">Ⅱ <span>Motion on</span></button><a class="nav-download" href="#download">Download <span>↓</span></a></header>
+<header class="nav"><a href="#" class="wordmark" aria-label="Miracle home"><img src="assets/app-icon.png?v=175" alt="" width="46" height="46"><span class="brand-name">Miracle</span></a><nav aria-label="Main navigation"><a href="#magic">How it works</a><a href="#formats">Formats</a><a href="documentation.html">Docs</a><a href="privacy.html">Privacy</a><a href="https://github.com/ishuu9837/Miracle" target="_blank" rel="noopener">GitHub ↗</a></nav><button id="replay" aria-label="Replay introduction" title="Replay introduction">↺</button><button class="motion-toggle" type="button" aria-pressed="true" aria-label="Pause motion">Ⅱ <span>Motion on</span></button><a class="nav-download" href="#download">Download <span>↓</span></a></header>
 <main id="miracle">
 <section class="hero" id="conversion-demo" aria-label="Miracle and interactive wheel preview">
-<canvas aria-hidden="true" id="sky"></canvas>
+<div class="mast">
+<h1>Hi, I’m Miracle.</h1>
+<p>One shortcut. A little magic.</p>
+</div>
 <div class="hero-inner">
 <div class="hero-copy">
 <a class="version" href="#download"><i></i> Miracle 2.0 for Mac <span>↗</span></a>
-<h1>File magic,<br><em>one key away.</em></h1>
-<p>Drag a file, tap <kbd>⇧ Shift</kbd> and drop it on a format. Convert images, videos and documents right on your computer.</p>
+<h2>Convert files with a tap of <u>Shift.</u></h2>
+<p>Drag a file in Finder, tap Shift and drop it on a format. Your original stays on your Mac. On Windows, drop files into Miracle to get started.</p>
 <div class="actions"><a class="button" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download Miracle</a><a class="watch" href="#walkthrough"><span>▷</span> Watch demo</a></div>
 <small>Free and open source &nbsp; · &nbsp; macOS and Windows</small>
 </div>
@@ -65,7 +68,11 @@
 <p class="setup-trust">Use only the official Miracle release you trust. If macOS reports malware or an altered app, stop and check the release or report the issue.</p><div class="setup-links"><a href="https://github.com/ishuu9837/Miracle/releases/tag/v2.0" target="_blank" rel="noopener">Release &amp; README ↗</a><a href="https://github.com/ishuu9837/Miracle/releases/download/v2.0/miracle.dmg?rev=1c89f2790016">Download again ↓</a></div><button type="button" class="setup-done" data-close-setup>Got it ↗</button><small class="setup-already">Already copied Miracle? Start at step 2. No account or license key required.</small>
 </dialog>
 <script src="app.js"></script>
-<script src="sky.js"></script>
+<dialog id="entry" aria-label="Welcome to Miracle">
+<time></time><svg viewBox="0 0 720 110" role="img" aria-label="Miracle"></svg>
+<button type="button" aria-label="Enter Miracle">Slide to enter<span aria-hidden="true">→</span></button>
+</dialog>
+<script src="entry.js"></script>
 <script src="wheel.js"></script>
 <script src="walkthrough.js"></script>
 </body></html>
