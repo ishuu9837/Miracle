@@ -67,7 +67,7 @@ import CoreText
                 NSApp.setActivationPolicy(dock ? .regular : .accessory)
             }
         let defaults=UserDefaults.standard
-        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0.5"
+        let version = MiracleTheme.version
         let previous=defaults.string(forKey:"lastRunVersion")
         model.showIntro = !defaults.bool(forKey:"intro200")
         model.showChanges = !model.showIntro && previous != nil && previous != version && model.settings.wheel.whatsNew

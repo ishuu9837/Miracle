@@ -1,6 +1,12 @@
 import SwiftUI
 
 enum MiracleTheme {
+    static var version: String {
+        guard Bundle.main.bundleIdentifier == "local.miracle.converter",
+              let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        else { return "2.0.8" }
+        return version
+    }
     @MainActor static let logo:NSImage = {
         #if SWIFT_PACKAGE
         if let url=Bundle.module.url(forResource:"BrandLogo",withExtension:"png"),let image=NSImage(contentsOf:url) {return image}
@@ -24,11 +30,11 @@ struct PresetStyle: Codable, Equatable {
     var scale = 1.0, expansion = 400.0, slots = 6.0
     var highlight = 0x4864FF, tint = 0x101010
     var opacity = 0.79, glow = 0.65, border = 0.45, contrast = 0.95
-    var active: Color { Color(rgb: highlight) }
-    var onActive:Color {
-        let luminance = 299*(highlight >> 16 & 255) + 587*(highlight >> 8 & 255) + 114*(highlight & 255)
-        return luminance > 135000 ? .black : .white
-    }
+    // Retain legacy colour fields for Codable compatibility only.
+    static let selection = Color(white: 0.94)
+    static let selectionText = Color.black
+    var active: Color { Self.selection }
+    var onActive: Color { Self.selectionText }
     var corner: Double {
         switch mask {
         case .pill: 300
