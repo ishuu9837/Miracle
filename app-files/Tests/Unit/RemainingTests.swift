@@ -17,7 +17,11 @@ import ImageIO
         let c=CaptureController()
         let ext=try XCTUnwrap([98:"jpg",543:"mov",551:"m4a",553:"mov",640:"gif"][id])
         let file=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+"."+ext)
-        defer {c.stop();try? FileManager.default.removeItem(at:file)}
+        defer {c.shutdown();try? FileManager.default.removeItem(at:file)}
+        if id==98 || id==553 {
+            await c.preview()
+            XCTAssertTrue(c.cameraSession?.isRunning==true)
+        }
         c.start(id,mic:false,destination:file)
         for _ in 0..<600 where c.busy && !c.active {try await Task.sleep(for:.milliseconds(100))}
         if c.active {
@@ -43,6 +47,10 @@ import ImageIO
             guard reader.startReading(),output.copyNextSampleBuffer() != nil else {throw AppError.input("Media decode failed")}
             reader.cancelReading()
             print("LIVE",id,ext,duration,"seconds decoded")
+        }
+        if id==98 || id==553 {
+            XCTAssertTrue(c.cameraSession?.isRunning==true)
+            XCTAssertTrue(c.cameraSession?.outputs.isEmpty==true)
         }
         try FileManager.default.removeItem(at:file)
         XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
@@ -174,6 +182,45 @@ extension RemainingTests {
                 }
             }
             print("DESK",id)
+        }
+    }
+}
+#endif
+
+#if DEBUG
+extension RemainingTests {
+    func testCameraPreview() async throws {
+        guard ProcessInfo.processInfo.environment["MIRACLE_TEST_PREVIEW"]=="1" else {throw XCTSkip("Opt in to local camera preview")}
+        func layer(_ v:NSView)->AVCaptureVideoPreviewLayer? {
+            if let l=v.layer as? AVCaptureVideoPreviewLayer {return l}
+            for child in v.subviews {if let l=layer(child) {return l}}
+            return nil
+        }
+        for id in [98,553] {
+            var desk:CaptureDesk?
+            let window=try await mount(CaptureDesk(id:id,onMounted:{desk=$0}))
+            defer {desk?.expandedWindow?.close();window.close();desk?.previewController.shutdown();desk=nil}
+            let current=try XCTUnwrap(desk)
+            for _ in 0..<100 where current.previewController.cameraSession==nil {try await Task.sleep(for:.milliseconds(100))}
+            let session=try XCTUnwrap(current.previewController.cameraSession)
+            try await Task.sleep(for:.milliseconds(350))
+            XCTAssertTrue(layer(try XCTUnwrap(window.contentView))?.session===session)
+            current.expand()
+            try await Task.sleep(for:.milliseconds(600))
+            let full=try XCTUnwrap(current.expandedWindow)
+            let feed=try XCTUnwrap(layer(try XCTUnwrap(full.contentView)))
+            XCTAssertTrue(feed.session===session)
+            XCTAssertTrue(feed.connection?.isActive == true)
+            XCTAssertEqual(full.frame.size,full.screen?.frame.size)
+            XCTAssertEqual(feed.bounds.size,full.frame.size)
+            XCTAssertFalse(current.previewController.busy)
+            full.cancelOperation(nil)
+            try await Task.sleep(for:.milliseconds(200))
+            XCTAssertNil(current.expandedWindow)
+            XCTAssertTrue(session.isRunning)
+            window.contentView=nil
+            try await Task.sleep(for:.milliseconds(350))
+            XCTAssertFalse(session.isRunning)
         }
     }
 }

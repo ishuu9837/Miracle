@@ -101,7 +101,7 @@ struct ToolWorkspace: View {
             } else if [118,220].contains(tool.id) {
                 SourceDesk(tex:tool.id==118)
             } else if CaptureDesk.ids.contains(tool.id) {
-                CaptureDesk(id:tool.id)
+                CaptureDesk(id:tool.id).id(tool.id)
             } else if LiveDesk.ids.contains(tool.id) {
                 LiveDesk(id:tool.id)
             } else if CreativeDesk.ids.contains(tool.id) {
