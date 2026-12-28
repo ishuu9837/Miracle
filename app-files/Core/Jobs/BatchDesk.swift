@@ -234,7 +234,7 @@ struct BatchDesk:View {
                             if row.outputs.isEmpty {
                                 Text(row.status).font(.caption).foregroundStyle(row.failed ? Color.orange:Color.secondary).frame(width:190,alignment:.leading)
                             } else {Button("Show in Finder"){NSWorkspace.shared.activateFileViewerSelecting(row.outputs)}}
-                        }.padding(10).background(.white.opacity(0.055),in:RoundedRectangle(cornerRadius:12))
+                        }.padding(10).glassPanel(12)
                     }
                 }
             }.frame(minHeight:170)
@@ -250,7 +250,7 @@ struct BatchDesk:View {
                     Button("Convert remaining"){session.run(model)}.buttonStyle(.borderedProminent).disabled(!session.rows.contains{$0.outputs.isEmpty})
                 }
             }
-        }.padding(26).frame(width:680,height:520).background(Color(rgb:0x090b19))
+        }.padding(26).frame(width:680,height:520).glassPanel(24)
         .tint(MiracleTheme.selected).preferredColorScheme(.dark).interactiveDismissDisabled(session.busy)
         .onDisappear {session.stopWatching();session.password=""}
         .onDrop(of:[.fileURL],isTargeted:nil){ providers in

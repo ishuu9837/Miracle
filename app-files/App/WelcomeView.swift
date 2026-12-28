@@ -104,7 +104,7 @@ struct WelcomeView: View {
             }.keyboardShortcut("o",modifiers:.command).padding(.top,4)
             Text("Images · PDFs · Documents · Audio · Video · Archives · Folders").font(.caption).foregroundStyle(.secondary)
         }.padding(.vertical,27).frame(maxWidth:.infinity)
-            .background(targeted ? accent.opacity(0.24) : Color(white:0.13),in:shape)
+            .background(MiracleSurface(shape: shape)).overlay(shape.stroke(targeted ? accent : .clear))
             .overlay(shape.strokeBorder(accent,lineWidth:targeted ? 3 : 1.5))
             .contentShape(shape)
             .animation(reduceMotion ? nil : .spring(response:0.25,dampingFraction:0.85),value:targeted)
@@ -186,7 +186,7 @@ struct OptionalDownloads:View {
             }
             Spacer()
             control()
-        }.padding(14).background(Color(rgb:0x0a0a0d),in:RoundedRectangle(cornerRadius:14))
+        }.padding(14).glassPanel(14)
         .overlay(RoundedRectangle(cornerRadius:14).stroke(Color(rgb:0x262a4d)))
     }
     var body:some View {
@@ -226,7 +226,7 @@ struct OptionalDownloads:View {
                 if let finish {finish()} else {dismiss()}
             }.keyboardShortcut(.defaultAction).buttonStyle(.plain)
         }.font(.custom("Manrope",size:14)).frame(width:420).padding(24).fixedSize(horizontal:false,vertical:true)
-        .background(Color(rgb:0x090b19),in:RoundedRectangle(cornerRadius:28))
+        .glassPanel(28)
         .overlay(RoundedRectangle(cornerRadius:28).stroke(Color(rgb:0x262a4d)))
         .tint(Color(rgb:0x5468ff)).preferredColorScheme(.dark)
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in pages=PagesService.available}
@@ -295,7 +295,7 @@ struct Entrance:View {
             }
         }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))
         .frame(maxWidth:.infinity,maxHeight:.infinity)
-        .background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x141a5c),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing))
+        .glassPanel(24)
         .onAppear {withAnimation(reduce ? nil:.easeOut(duration:1)){appeared=true}}
         .animation(reduce ? nil:.easeOut(duration:0.6),value:step)
         .task(id:step) {
