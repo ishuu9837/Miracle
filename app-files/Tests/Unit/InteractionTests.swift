@@ -264,6 +264,16 @@ extension InteractionTests {
         wallpaper.image = try XCTUnwrap(NSImage(contentsOfFile:"/System/Library/Desktop Pictures/.thumbnails/Motion Blue Dark.heic"))
         wallpaper.imageScaling = .scaleAxesIndependently
         let mode = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency ? "on" : "off"
+        func capture(_ name: String, movie: Bool = false) throws -> Process {
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+            let region = "-R\(Int(frame.minX)),\(Int(screen.frame.maxY-frame.maxY)),1260,804"
+            let file = "\(path)/\(name)-\(mode)." + (movie ? "\(UUID().uuidString).mov" : "png")
+            task.arguments = ["-x",region] + (movie ? ["-V","7"] : []) + [file]
+            try task.run()
+            if !movie { task.waitUntilExit(); XCTAssertEqual(task.terminationStatus,0) }
+            return task
+        }
         for (name,view) in [("web",web as NSView), ("white",NSHostingView(rootView: Color.white)), ("dark",wallpaper)] {
             view.frame = NSRect(origin:.zero,size:frame.size)
             backing.contentView = view
@@ -271,12 +281,65 @@ extension InteractionTests {
             library.orderFrontRegardless()
             try await Task.sleep(for:.milliseconds(1400))
             if name == "web" { XCTAssertFalse(web.isLoading) }
-            let capture = Process()
-            capture.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
-            capture.arguments = ["-x","-R\(Int(frame.minX)),\(Int(screen.frame.maxY-frame.maxY)),1260,804","\(path)/\(name)-\(mode).png"]
-            try capture.run()
-            capture.waitUntilExit()
-            XCTAssertEqual(capture.terminationStatus,0)
+            _ = try capture(name)
         }
+
+        #if DEBUG
+        // Drive the card's normal hover state without moving the user's pointer.
+        let card = try XCTUnwrap(ToolEntry.all.first { $0.title == "Compress PDF" })
+        NotificationCenter.default.post(name:ToolCard.previewHover,object:card.id)
+        try await Task.sleep(for:.milliseconds(400))
+        _ = try capture("hover")
+        NotificationCenter.default.post(name:ToolCard.previewHover,object:nil)
+        #endif
+        let settings = FloatingHUDPanel()
+        defer { settings.close() }
+        settings.host(SettingsView(model:model,settings:model.settings,done:{}),closeButton:false)
+        settings.level = NSWindow.Level(rawValue:library.level.rawValue+1)
+        settings.setFrameOrigin(NSPoint(x:frame.midX-settings.frame.width/2,y:frame.midY-settings.frame.height/2))
+        settings.orderFrontRegardless()
+        try await Task.sleep(for:.milliseconds(650))
+        _ = try capture("settings")
+        settings.orderOut(nil)
+        library.orderOut(nil)
+        let wheel = FloatingHUDPanel()
+        defer { wheel.close() }
+        let options = CapabilityRegistry.shiftWheel([URL(fileURLWithPath:"/Sample.png")])
+        let active = try XCTUnwrap(options.first { $0.title == "HEIC" }).id
+        let style = PresetStyle()
+        wheel.contentView = NSHostingView(rootView: WheelView(options:options,style:style,
+            hovered:.constant(active),active:active,select:{ _ in },drop:{ _,_ in },hub:{},hubText:"Back")
+            .environment(\.colorScheme,.dark))
+        let side = style.outer*2+16
+        wheel.setFrame(NSRect(x:frame.midX-side/2,y:frame.midY-side/2,width:side,height:side),display:true)
+        wheel.level = settings.level
+        wheel.orderFrontRegardless()
+        try await Task.sleep(for:.milliseconds(500))
+        _ = try capture("wheel")
+        wheel.orderOut(nil)
+        library.orderFrontRegardless()
+        try await Task.sleep(for:.milliseconds(650))
+        func scrollViews(_ view: NSView) -> [NSScrollView] {
+            if let scroll = view as? NSScrollView { return [scroll] }
+            return view.subviews.flatMap { scrollViews($0) }
+        }
+        let scroll = try XCTUnwrap(scrollViews(try XCTUnwrap(library.contentView)).max { $0.frame.width < $1.frame.width })
+        let clip = scroll.contentView
+        let distance = min(1100,clip.documentRect.height-clip.bounds.height)
+        print("SCROLL",scroll.frame,distance)
+        guard distance > 100 else { return XCTFail("No scrollable tool cards") }
+        let recording = try capture("scroll",movie:true)
+        try await Task.sleep(for:.milliseconds(900))
+        let start = CACurrentMediaTime()
+        while true {
+            let elapsed = CACurrentMediaTime()-start
+            let fraction = max(0,min(1,elapsed/2.3,(5.1-elapsed)/2.3))
+            clip.scroll(to:NSPoint(x:0,y:distance*(1-cos(fraction * .pi))/2))
+            scroll.reflectScrolledClipView(clip)
+            if elapsed >= 5.1 { break }
+            try await Task.sleep(for:.milliseconds(8))
+        }
+        recording.waitUntilExit()
+        XCTAssertEqual(recording.terminationStatus,0)
     }
 }

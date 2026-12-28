@@ -1,5 +1,10 @@
 import SwiftUI
 
+private extension Color {
+    // The library always uses dark materials. Avoid system secondary dimming over bright windows.
+    static let librarySecondary = Color.white.opacity(0.90)
+}
+
 private struct LibraryBackdrop: View {
     @Environment(\.accessibilityReduceTransparency) private var opaque
 
@@ -239,7 +244,7 @@ struct ToolLibrary: View {
                     ScrollView {
                         VStack(alignment:.leading,spacing:4) {
                             Text("CATEGORIES").font(.system(size:10,weight:.bold)).tracking(1.2)
-                                .foregroundStyle(.secondary).padding(.leading,12).padding(.vertical,10)
+                                .foregroundStyle(Color.librarySecondary).padding(.leading,12).padding(.vertical,10)
                             ForEach([LibraryResults.everything]+ToolEntry.categories,id:\.self) { group in
                                 CategoryRow(name:group,count:results.counts[group,default:0],selected:tab == "All Tools" && category == group) {
                                     if tab != "All Tools" { navigate("All Tools") }; category = group; subgroup = ""
@@ -314,8 +319,8 @@ struct ToolLibrary: View {
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("MIRACLE " + MiracleTheme.version).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
-            }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
+                Text("MIRACLE " + MiracleTheme.version).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0xd3daff))
+            }.font(.caption).foregroundStyle(Color.librarySecondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
         .background { LibraryBackdrop().ignoresSafeArea().allowsHitTesting(false) }.environment(\.colorScheme,.dark)
@@ -443,6 +448,9 @@ private struct CategoryRow: View {
 }
 
 struct ToolCard: View {
+    #if DEBUG
+    static let previewHover = Notification.Name("Miracle.ToolCard.previewHover")
+    #endif
     @Environment(\.accessibilityReduceMotion) private var reduced
     static let columns = [GridItem(.adaptive(minimum:270),spacing:14)]
     let entry: ToolEntry
@@ -476,6 +484,11 @@ struct ToolCard: View {
         .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
         .offset(y:hover && !reduced ? -2:0)
         .animation(reduced ? nil : .easeOut(duration:0.14),value:hover)
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: Self.previewHover)) {
+            hover = ($0.object as? Int) == entry.id
+        }
+        #endif
         .onHover { hover = $0 }
     }
 }
@@ -589,14 +602,14 @@ private struct HomeDesk:View {
                     Text("Drop a file.")
                     Text("Pick what’s next.").foregroundStyle(Color(rgb:0xc3ceff))
                 }.font(.custom("Manrope",size:40).weight(.heavy)).tracking(-1.4).lineLimit(1).minimumScaleFactor(0.55)
-                Text("Every conversion, OCR scan, and compression runs privately on your Mac.").font(.custom("Manrope",size:14)).foregroundStyle(Color(rgb:0x9b9faf))
+                Text("Every conversion, OCR scan, and compression runs privately on your Mac.").font(.custom("Manrope",size:14)).foregroundStyle(Color.librarySecondary)
             }.frame(maxWidth:.infinity,alignment:.leading)
             Button(action:pick) {
                 VStack(spacing:8) {
                     Image(systemName:"arrow.up.to.line").frame(width:48,height:48)
                         .background(ContentSurface(shape: Circle()))
                     Text("Drop any file here").font(.custom("Manrope",size:14).bold())
-                    Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(.secondary)
+                    Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(Color.librarySecondary)
                 }.frame(maxWidth:.infinity,minHeight:164)
                     .materialPanel(22)
                     .overlay(RoundedRectangle(cornerRadius:22).stroke(hover ? crimson:Color(rgb:0x3a418a),style:StrokeStyle(lineWidth:1.5,dash:[5])))
