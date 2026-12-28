@@ -770,7 +770,8 @@ extension ToolEntry {
         case 634:return "Image (PNG, JPG, TIFF) and a 3D LUT (.cube)"
         case 420,535,607...609,611,612,632,633,635,643,511,42,58:return image
         case 529...531,533,538,540,542,545...550,626,627,701,702,704:return video
-        case 519...524,526...528,536,537,539,541,544,552,625,628,629,642,703:return audio
+        case 642:return "Background · MP4, MOV, M4V or audio   /   Voice · MP3, WAV, M4A, AAC, FLAC, AIFF, OGG, OPUS, WMA"
+        case 519...524,526...528,536,537,539,541,544,552,625,628,629,703:return audio
         case 514...517,650:return "Generator · no file needed"
         default:break
         }

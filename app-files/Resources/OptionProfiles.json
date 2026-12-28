@@ -7946,11 +7946,11 @@
  {
   "tool": 642,
   "options": [
-   "Check the voice and background tracks before mixing."
+   "Choose background first and voice second. Stereo output uses 48 kHz. Video is copied without re-encoding. Audio-only output is WAV."
   ],
   "listing": false,
   "title": "Audio Ducking",
-  "purpose": "Mix two equal-rate mono tracks. The second reduces the first when active.",
+  "purpose": "Lower video or music under a separate voice track. The mix ends with the background.",
   "id": 585
  },
  {

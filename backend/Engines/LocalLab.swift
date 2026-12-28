@@ -204,28 +204,7 @@ enum LocalLab {
             }
             guard CGImageDestinationFinalize(out) else {throw bad}
             return dest("gif")
-        case 642:
-            guard files.count==2 else {throw bad}
-            let music=try AVAudioFile(forReading:files[0]),voice=try AVAudioFile(forReading:files[1])
-            let fmt=music.processingFormat
-            guard fmt.channelCount==1,fmt==voice.processingFormat,let a=AVAudioPCMBuffer(pcmFormat:fmt,frameCapacity:1024),let b=AVAudioPCMBuffer(pcmFormat:fmt,frameCapacity:1024) else {throw bad}
-            let mix=try AVAudioFile(forWriting:dest("wav"),settings:fmt.settings)
-            var gain:Float=1
-            while music.framePosition<music.length {
-                try Task.checkCancellation()
-                try music.read(into:a)
-                guard a.frameLength>0 else {break}
-                b.frameLength=0
-                if voice.framePosition<voice.length {try voice.read(into:b)}
-                guard let x=a.floatChannelData?[0],let y=b.floatChannelData?[0] else {throw bad}
-                let target:Float=(0..<Int(b.frameLength)).contains{abs(y[$0])>0.025} ? 0.22:1
-                for i in 0..<Int(a.frameLength) {
-                    gain+=(target-gain)*(gain>target ? 0.006:0.0002)
-                    x[i]=max(-1,min(1,gain*x[i]+(i<Int(b.frameLength) ? y[i]:0)))
-                }
-                try mix.write(from:a)
-            }
-            return dest("wav")
+        case 642:return try await AudioDucking.mix(files,target)
         case 643:
             let fields=opt.components(separatedBy:"|")
             guard fields.count==2,let out=CGImageDestinationCreateWithURL(dest("jpg") as CFURL,"public.jpeg" as CFString,1,nil) else {throw bad}
@@ -363,5 +342,83 @@ extension LocalLab {
         guard ci.extent.width*ci.extent.height<=64000000,let result=CIContext().createCGImage(ci,from:ci.extent) else {throw bad}
         try ImageEngine.write(result,to:png,format:"png",quality:1)
         return png
+    }
+}
+
+enum AudioDucking {
+    static let audio = Set(["mp3","wav","m4a","flac","aiff","aif","ogg","opus","wma","aac"])
+    static let video = Set(["mp4","mov","m4v"])
+    static func issue(_ inputs:[URL]) -> String? {
+        guard !inputs.isEmpty else {return "Choose a background track or a video with sound, then add a voice track."}
+        guard inputs.count<=2 else {return "Select exactly two files. Clear the selection to start again."}
+        let ext=inputs[0].pathExtension.lowercased()
+        guard audio.contains(ext) || video.contains(ext) else {return "Use an audio file or an MP4, MOV or M4V video as the background."}
+        guard inputs.count==2 else {return "Add a separate voice track. The background will get quieter when the voice plays."}
+        guard audio.contains(inputs[1].pathExtension.lowercased()) else {return "Choose an audio file for the voice track. Video belongs in the first slot."}
+        guard inputs[0].standardizedFileURL != inputs[1].standardizedFileURL else {return "Choose a different file for the voice track."}
+        return nil
+    }
+    static func mix(_ inputs:[URL],_ target:URL) async throws -> URL {
+        if let error=issue(inputs) {throw AppError.input(error)}
+        let root=target.deletingLastPathComponent()
+        let work=root.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:work,withIntermediateDirectories:false)
+        defer {try? FileManager.default.removeItem(at:work)}
+        var tracks=[AVAudioFile]()
+        for (index,url) in inputs.enumerated() {
+            try Task.checkCancellation()
+            let wav=work.appendingPathComponent("source-\(index).wav")
+            do {
+                try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-nostdin","-v","error","-i",url.path,"-map","0:a:0","-vn","-ac","2","-ar","48000","-c:a","pcm_s16le",wav.path],directory:work,timeout:3600)
+                let track=try AVAudioFile(forReading:wav)
+                guard track.length>0 else {throw AppError.input("Empty audio")}
+                tracks.append(track)
+            } catch {
+                try Task.checkCancellation()
+                let role=index==0 ? "background":"voice"
+                throw AppError.input("Could not decode the "+role+" track. Check that "+url.lastPathComponent+" has playable audio and there is free disk space.")
+            }
+        }
+        let ext=inputs[0].pathExtension.lowercased()
+        let movie=video.contains(ext)
+        let output=target.appendingPathExtension(movie ? (ext=="mov" ? "mov":"mp4"):"wav")
+        let mix=movie ? work.appendingPathComponent("mix.wav"):output
+        try render(tracks[0],tracks[1],mix)
+        if movie {
+            let encoded=work.appendingPathComponent("result."+output.pathExtension)
+            try await ProcessRunner.run(EngineLocator.ffmpeg,arguments:["-nostdin","-v","error","-i",inputs[0].path,"-i",mix.path,"-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","256k","-movflags","+faststart",encoded.path],directory:work,timeout:3600)
+            try FileManager.default.moveItem(at:encoded,to:output)
+        }
+        return output
+    }
+
+    private static func render(_ bed:AVAudioFile,_ voice:AVAudioFile,_ output:URL)throws {
+        let format=bed.processingFormat
+        guard format.channelCount==2,format==voice.processingFormat,
+              let a=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:480),
+              let b=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:480)
+        else {throw AppError.input("Cannot prepare stereo audio.")}
+        let result=try AVAudioFile(forWriting:output,settings:bed.fileFormat.settings)
+        var gain:Float=1
+        var hold=0
+        while bed.framePosition<bed.length {
+            try Task.checkCancellation()
+            try bed.read(into:a)
+            b.frameLength=0
+            if voice.framePosition<voice.length {try voice.read(into:b)}
+            guard a.frameLength>0,let x=a.floatChannelData,let y=b.floatChannelData else {throw AppError.input("Audio decoding stopped early.")}
+            // Ten-millisecond blocks and a short hold avoid pumping between syllables.
+            if (0..<Int(b.frameLength)).contains(where:{max(abs(y[0][$0]),abs(y[1][$0]))>0.025}) {hold=15}
+            let desired:Float=hold>0 ? 0.22:1
+            if hold>0 {hold-=1}
+            for i in 0..<Int(a.frameLength) {
+                gain+=(desired-gain)*(gain>desired ? 0.003:0.00015)
+                for ch in 0..<2 {
+                    let sample=i<Int(b.frameLength) ? y[ch][i]:0
+                    x[ch][i]=max(-1,min(1,gain*x[ch][i]+sample))
+                }
+            }
+            try result.write(from:a)
+        }
     }
 }

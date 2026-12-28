@@ -3507,7 +3507,7 @@
     "id": 642,
     "category": "Media",
     "title": "Audio Ducking",
-    "summary": "Mix two equal-rate mono tracks. The second reduces the first when active."
+    "summary": "Lower video or music under a separate voice track. The mix ends with the background."
   },
   {
     "id": 643,

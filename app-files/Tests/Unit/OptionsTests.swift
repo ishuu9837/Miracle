@@ -370,7 +370,7 @@ extension OptionsTests {
         }
         var ext = t.category=="PDF" ? "pdf" : "png"
         if t.acceptedInput.hasPrefix("Video") {ext="mp4"}
-        if t.acceptedInput.hasPrefix("Audio") {ext="wav"}
+        if n==642 || t.acceptedInput.hasPrefix("Audio") {ext="wav"}
         let types=[29:"pdf",184:"json",117:"html",600:"pdf",5:"avif",6:"avif",17:"bmp",33:"gif",35:"gif",39:"heic",62:"jpg",63:"jpg",72:"pdf",96:"svg",99:"webp",100:"webp",113:"xlsx",119:"md",147:"pptx",160:"txt",162:"docx",171:"csv",173:"csv",199:"tsv",381:"zip",392:"zip",613:"tiff",619:"xlsx",641:"gif"]
         ext=types[n] ?? ext
         if (601...606).contains(n) {ext="pdf"}

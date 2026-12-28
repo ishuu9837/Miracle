@@ -583,7 +583,7 @@ ID,Category,Tool,Scope
 639,Media,Transcribe to Subtitles,"Apple Speech. Enter an installed locale and output format, e.g. en-US srt or en-US vtt."
 640,Media,Screen to GIF,"Record the main display for up to 25 seconds, without audio."
 641,Media,GIF Optimizer,"Resize animation frames. Enter a maximum dimension in pixels, default 480."
-642,Media,Audio Ducking,Mix two equal-rate mono tracks. The second reduces the first when active.
+642,Media,Audio Ducking,Lower video or music under a separate voice track. The mix ends with the background.
 643,Files,Bulk Photo Metadata,Write an author and description to JPEG copies. Separate with a vertical bar.
 650,Developer,ULID Generator,Generate a time-sortable identifier with random suffix.
 651,Developer,HMAC-SHA256,Enter message and supply the key in Extra.

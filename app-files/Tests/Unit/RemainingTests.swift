@@ -225,3 +225,55 @@ extension RemainingTests {
     }
 }
 #endif
+
+extension RemainingTests {
+    func testDucking() async throws {
+        let folder=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        defer {try? FileManager.default.removeItem(at:folder)}
+        func fixture(_ name:String,_ hz:Double,_ channels:AVAudioChannelCount)throws->URL {
+            let url=folder.appendingPathComponent(name+".wav")
+            let format=try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate:hz,channels:channels))
+            let file=try AVAudioFile(forWriting:url,settings:format.settings)
+            let buf=try XCTUnwrap(AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(hz*2)))
+            buf.frameLength=buf.frameCapacity
+            for ch in 0..<Int(channels) {
+                for i in 0..<Int(buf.frameLength) {
+                    let t=Double(i)/hz
+                    buf.floatChannelData![ch][i]=channels==1 ? (t>0.4 && t<0.9 ? Float(sin(440*2*Double.pi*t))*0.08:0) : (ch==0 ? 0.4:0.2)
+                }
+            }
+            try file.write(from:buf)
+            return url
+        }
+        let bed=try fixture("music",48000,2),voice=try fixture("voice",44100,1)
+        XCTAssertNotNil(AudioDucking.issue([bed]))
+        XCTAssertNotNil(AudioDucking.issue([bed,bed]))
+        XCTAssertNil(AudioDucking.issue([bed,voice]))
+        let output=try await AudioDucking.mix([bed,voice],folder.appendingPathComponent("mixed"))
+        let audio=try AVAudioFile(forReading:output)
+        XCTAssertEqual(audio.processingFormat.channelCount,2)
+        let buffer=try XCTUnwrap(AVAudioPCMBuffer(pcmFormat:audio.processingFormat,frameCapacity:96000))
+        try audio.read(into:buffer)
+        guard buffer.frameLength==96000 else {return XCTFail("Unexpected length")}
+        let x=try XCTUnwrap(buffer.floatChannelData)
+        XCTAssertEqual(x[0][1000],0.4,accuracy:0.01)
+        XCTAssertEqual(x[1][1000],0.2,accuracy:0.01)
+        XCTAssertLessThan(x[0][30000],0.18)
+        XCTAssertGreaterThan(x[0][90000],0.38)
+        if let path=ProcessInfo.processInfo.environment["MIRACLE_DUCK_VIDEO"] {
+            let url=URL(fileURLWithPath:path)
+            let action=FileTools.action(try XCTUnwrap(ToolEntry.all.first{$0.id==642}),format:"")
+            let outputs=try await JobQueue(journalRoot:folder.appendingPathComponent("journal")).run(option:action,inputs:[url,voice],parameters:JobParameters(outputFolder:folder)){_ in}
+            let movie=AVURLAsset(url:try XCTUnwrap(outputs.first))
+            let videos=try await movie.loadTracks(withMediaType:.video)
+            let sounds=try await movie.loadTracks(withMediaType:.audio)
+            let duration=try await movie.load(.duration)
+            let original=try await AVURLAsset(url:url).load(.duration)
+            XCTAssertEqual(duration.seconds,original.seconds,accuracy:0.1)
+            XCTAssertEqual(videos.count,1)
+            XCTAssertEqual(sounds.count,1)
+            print("DUCK MOVIE",duration.seconds)
+        }
+    }
+}

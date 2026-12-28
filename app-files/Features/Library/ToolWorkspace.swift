@@ -14,6 +14,7 @@ struct ToolWorkspace: View {
     @State private var trimDuration=10.0
     @State private var trimFormat="wav"
     private var issue:String? {
+        if tool.id==642 {return AudioDucking.issue(files)}
         if trimming && (trimStart<0 || trimDuration<=0 || !(trimStart+trimDuration).isFinite) {return "Choose a nonnegative start and a positive duration."}
         if tool.id==611 && pipelineWidth<=0 {return "Choose a positive width in pixels."}
         return FileControls.issue(tool.id,option)
@@ -111,10 +112,18 @@ struct ToolWorkspace: View {
                 VStack(spacing:14) {
                     if let first=files.first,!first.hasDirectoryPath {
                         HStack {
-                            FilePreviewPane(title:files.count>1 ? "First file":"Original",url:first)
+                            FilePreviewPane(title:tool.id==642 ? "Background":files.count>1 ? "First file":"Original",url:first)
                             if let preview {FilePreviewPane(title:"Output preview",url:preview.url)}
                         }
                     } else { Image(systemName:"tray.and.arrow.down").font(.largeTitle) }
+                    if tool.id==642 {
+                        HStack(spacing:14) {
+                            duckSlot(0,"Background")
+                            Button {files.swapAt(0,1)} label:{Image(systemName:"arrow.left.arrow.right")}
+                                .disabled(files.count != 2).help("Swap tracks")
+                            duckSlot(1,"Voice")
+                        }.padding(.horizontal,16).padding(.bottom,12)
+                    } else {
                     Text(files.isEmpty ? "Drop files here" : "\(files.count) selected").font(.title3.bold())
                     Text(files.prefix(4).map(\.lastPathComponent).joined(separator:" • ")).lineLimit(2)
                     Button("Choose files…") {
@@ -122,10 +131,14 @@ struct ToolWorkspace: View {
                         picker.canChooseDirectories = [390,391,620,621,622].contains(tool.id)
                         if picker.runModal() == .OK { files = picker.urls }
                     }.buttonStyle(.bordered)
+                    }
                 }.frame(maxWidth:.infinity,maxHeight:.infinity)
                 .background(.white.opacity(0.05),in:RoundedRectangle(cornerRadius:22,style:.continuous))
                 .overlay(RoundedRectangle(cornerRadius:22,style:.continuous).strokeBorder(target ? MiracleTheme.selected : .white.opacity(0.2)))
-                .onDrop(of:[.fileURL],isTargeted:$target) { providers in receiveFiles(providers) { files = $0 }; return true }
+                .onDrop(of:[.fileURL],isTargeted:$target) { providers in receiveFiles(providers) { urls in
+                    if tool.id==642 && files.count==1 && urls.count==1 {files+=urls}
+                    else {files=urls}
+                }; return true }
                 .onChange(of:files){_ in invalidate()}.onChange(of:option){_ in invalidate()}
                 .onChange(of:clean){_ in invalidate()}.onChange(of:format){_ in invalidate()}
                 .onChange(of:pipelineWidth){_ in invalidate()}.onChange(of:pipelineQuality){_ in invalidate()}
@@ -243,6 +256,22 @@ struct ToolWorkspace: View {
                     let data=try? NativeTools.bounded(file),let source=String(data:data,encoding:.utf8) {input=source}
             }
             .onDisappear { job?.cancel() }
+    }
+    private func duckSlot(_ index:Int,_ name:String)->some View {
+        Button {
+            let panel=NSOpenPanel()
+            panel.allowedContentTypes=index==0 ? [.audio,.movie]:[.audio]
+            if panel.runModal() == .OK,let url=panel.url {
+                if files.indices.contains(index) {files[index]=url}
+                else if files.count==index {files.append(url)}
+            }
+        } label:{
+            VStack(alignment:.leading,spacing:4) {
+                Text(name).font(.caption.bold()).foregroundStyle(.secondary)
+                Text(files.indices.contains(index) ? files[index].lastPathComponent:"Choose "+name.lowercased()+"…")
+                    .lineLimit(1).truncationMode(.middle)
+            }.frame(maxWidth:.infinity,alignment:.leading).padding(8)
+        }.buttonStyle(.bordered).disabled(files.count<index)
     }
     func editor(_ title:String,_ value:Binding<String>) -> some View {
         VStack(alignment:.leading) {
