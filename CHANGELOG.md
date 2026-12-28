@@ -1,5 +1,26 @@
 # Changelog
 
+## Miracle 2.0.8 for Mac
+
+Build 231 · Apple Silicon · macOS 13 or later
+
+### What changed since 2.0.5
+
+- Preview the camera before taking a photo or recording video. Expand the preview to full screen and return to the same camera session.
+- Audio Ducking now accepts a video or audio background and a separate voice track. Swap the tracks, mix stereo sources and see which input is missing before starting.
+- The wheel shows the hovered action in the centre. All six interaction presets use a neutral selection, and older saved colours no longer override it.
+- On macOS 26 and later, controls use native Liquid Glass. Earlier versions use system materials. Settings now includes wheel sizing, format search and conversion availability.
+
+### Install or update
+
+Download **miracle.dmg**, quit Miracle, then drag the app into Applications. This build is ad-hoc signed and has not been notarized by Apple. Check the download against **SHA256SUMS.txt** before opening. No activation key is required.
+
+The optional **Miracle-Office-26.2.7-222-arm64.zip** is unchanged. Keep your installed pack or use Optional Downloads. Native Pages export requires Apple Pages. Some features require device permissions or newer macOS versions.
+
+### Verification and limitations
+
+All 608 tool workspaces mounted in layout tests. The conversion matrix decoded 270 sample outputs. GIF-to-MP3 was unavailable because the GIF has no audio. The five live capture workflows were not rerun on this build. Detailed backgrounds can show through the library window.
+
 ## Miracle 2.0.5 for Mac
 
 Build 228 · Apple Silicon · macOS 13 or later
