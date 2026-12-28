@@ -4,7 +4,7 @@ enum MiracleTheme {
     static var version: String {
         guard Bundle.main.bundleIdentifier == "local.miracle.converter",
               let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-        else { return "2.0.8" }
+        else { return "2.0.9" }
         return version
     }
     @MainActor static let logo:NSImage = {

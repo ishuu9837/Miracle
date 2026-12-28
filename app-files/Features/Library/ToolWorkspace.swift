@@ -87,7 +87,7 @@ struct ToolWorkspace: View {
                 .fixedSize(horizontal:false, vertical:true)
                 .padding(.horizontal,12).padding(.vertical,8)
                 .frame(maxWidth:.infinity,alignment:.leading)
-                .glassPanel(12)
+                .materialPanel(12)
                 .accessibilityLabel("Accepted input: " + tool.acceptedInput)
             if MathTools.hints[tool.id] != nil {
                 CalculatorDesk(tool:tool)
@@ -133,7 +133,7 @@ struct ToolWorkspace: View {
                     }.buttonStyle(.bordered)
                     }
                 }.frame(maxWidth:.infinity,maxHeight:.infinity)
-                .glassPanel(22)
+                .materialPanel(22)
                 .overlay(RoundedRectangle(cornerRadius:22,style:.continuous).strokeBorder(target ? MiracleTheme.selected : .white.opacity(0.2)))
                 .onDrop(of:[.fileURL],isTargeted:$target) { providers in receiveFiles(providers) { urls in
                     if tool.id==642 && files.count==1 && urls.count==1 {files+=urls}
@@ -177,7 +177,7 @@ struct ToolWorkspace: View {
                                 }
                             }
                         }.fixedSize()
-                    }.padding(12).glassPanel(14)
+                    }.padding(12).materialPanel(14)
                 } else if FileTools.options.contains(tool.id) {
                     FileControls(id:tool.id,option:$option).id(resetToken)
                 }

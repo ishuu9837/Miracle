@@ -26,11 +26,11 @@ struct PresetStudio: View {
                         .position(x: available.width/2,y:available.height/2)
                 }
                 Label("Sample.png",systemImage: "photo").padding(.horizontal,16).padding(.vertical,9)
-                    .glassPanel(22)
+                    .materialPanel(22)
                     .onDrag { NSItemProvider(object: URL(fileURLWithPath: "/Sample.png") as NSURL) }
                 Text("Drag the sample over an action to test its highlight.").font(.caption).foregroundStyle(.secondary)
             }.padding(20).frame(maxHeight:.infinity)
-                .glassPanel(24)
+                .materialPanel(24)
             VStack {
                 ScrollView {
                     VStack(spacing: 12) {

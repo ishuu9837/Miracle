@@ -1,5 +1,32 @@
 import SwiftUI
 
+private struct LibraryBackdrop: View {
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+
+    var body: some View {
+        if opaque { Color(nsColor: .windowBackgroundColor) }
+        else { BehindWindowMaterial() }
+    }
+}
+
+private struct BehindWindowMaterial: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.blendingMode = .behindWindow
+        view.material = .underWindowBackground
+        view.state = .active
+        return view
+    }
+
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+}
+
+private extension View {
+    func searchFieldSurface() -> some View {
+        background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+    }
+}
+
 @MainActor final class LibraryWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
@@ -185,7 +212,7 @@ struct ToolLibrary: View {
                         .help("History").accessibilityLabel("History")
                     Button(action:settings){ Image(systemName:"gearshape").frame(width:34,height:32) }
                         .help("Settings").accessibilityLabel("Settings")
-                }.padding(.horizontal, 5).glassPanel(18)
+                }.padding(.horizontal, 5).background(MiracleSurface(shape: Capsule()))
             }.padding(.leading,84).padding(.trailing,16).frame(height:60)
         }.frame(height:60)
         .overlay {
@@ -239,7 +266,7 @@ struct ToolLibrary: View {
                                 }
                             }
                         }.padding(12)
-                    }.frame(width:204).glassPanel(16)
+                    }.frame(width:204).materialPanel(16)
     }
     var body: some View {
         let recent = recents.split(separator:",").compactMap { id in ToolEntry.available.first { String($0.id) == id } }
@@ -291,16 +318,16 @@ struct ToolLibrary: View {
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
-        .background { MiracleSurface(shape: Rectangle()).overlay(Color.black.opacity(0.35).allowsHitTesting(false)) }.environment(\.colorScheme,.dark)
+        .background { LibraryBackdrop().ignoresSafeArea().allowsHitTesting(false) }.environment(\.colorScheme,.dark)
         .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers,completion:receive); return true }
         .onReceive(model.$incoming) { urls in
             guard !urls.isEmpty else {return}
             receive(urls)
             DispatchQueue.main.async {model.incoming=[]}
         }
-        .alert("What’s new in Miracle 2.0.8",isPresented:$model.showChanges) {
+        .alert("What’s new in Miracle 2.0.9",isPresented:$model.showChanges) {
             Button("OK"){}
-        } message:{ Text("Try the updated glass controls and hover over a wheel action to see its name.") }
+        } message:{ Text("A new window background keeps text readable, with standard panels and a clearer search field.") }
         .task(id:model.editorRequest?.id) {
             guard let request=model.editorRequest else {return}
             setup=false
@@ -343,7 +370,7 @@ struct ToolLibrary: View {
                                 Button("⌘ F") { searching = true }.keyboardShortcut("f").font(.caption)
                                     .foregroundStyle(.secondary).padding(4).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:6))
                             }.padding(.horizontal,13).frame(maxWidth:380,minHeight:46)
-                                .panel(12,Color(rgb:0x0b0c16))
+                                .searchFieldSurface()
                                 .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searching ? crimson : .clear).allowsHitTesting(false))
                         }.padding(.horizontal,2)
                         if tab=="All Tools" {
@@ -428,7 +455,7 @@ struct ToolCard: View {
                 VStack(alignment:.leading,spacing:10) {
                     Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).foregroundStyle(.white)
                         .frame(width:52,height:52)
-                        .background(MiracleSurface(shape: Circle()))
+                        .background(ContentSurface(shape: Circle()))
                         .overlay(Circle().stroke(.white.opacity(0.24)))
                     Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color.primary).lineLimit(2)
                     Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.88)).lineLimit(3)
@@ -445,7 +472,7 @@ struct ToolCard: View {
             Button(action:pin) {
                 Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
             }.buttonStyle(.plain).accessibilityLabel((pinned ? "Remove from favorites, " : "Add to favorites, ") + entry.title).help("Toggle favorite")
-        }.glassPanel(28)
+        }.materialPanel(28)
         .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
         .offset(y:hover && !reduced ? -2:0)
         .animation(reduced ? nil : .easeOut(duration:0.14),value:hover)
@@ -526,7 +553,7 @@ struct CommandSearch:View {
                     }
                 }
             }.id(text)
-        }.buttonStyle(.plain).padding(20).frame(width:540,height:450).glassPanel(22).foregroundStyle(MiracleTheme.text).tint(crimson).preferredColorScheme(.dark).onAppear {focus = true}
+        }.buttonStyle(.plain).padding(20).frame(width:540,height:450).materialPanel(22).foregroundStyle(MiracleTheme.text).tint(crimson).preferredColorScheme(.dark).onAppear {focus = true}
     }
 }
 
@@ -567,14 +594,14 @@ private struct HomeDesk:View {
             Button(action:pick) {
                 VStack(spacing:8) {
                     Image(systemName:"arrow.up.to.line").frame(width:48,height:48)
-                        .background(MiracleSurface(shape: Circle()))
+                        .background(ContentSurface(shape: Circle()))
                     Text("Drop any file here").font(.custom("Manrope",size:14).bold())
                     Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(.secondary)
                 }.frame(maxWidth:.infinity,minHeight:164)
-                    .glassPanel(22)
+                    .materialPanel(22)
                     .overlay(RoundedRectangle(cornerRadius:22).stroke(hover ? crimson:Color(rgb:0x3a418a),style:StrokeStyle(lineWidth:1.5,dash:[5])))
             }
-        }.padding(28).glassPanel(28)
+        }.padding(28).materialPanel(28)
         .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
     }
     private func tiles(_ title:String,_ items:[ToolEntry])->some View {
@@ -609,8 +636,8 @@ private struct HomeDesk:View {
                 if !query.isEmpty {Button {query=""} label:{Image(systemName:"xmark.circle.fill")}}
                 Button("⌘ F"){searchFocus=true}.keyboardShortcut("f").font(.caption).foregroundStyle(.secondary)
             }.padding(.horizontal,13).frame(minHeight:46)
-                .glassPanel(12)
-                .overlay(RoundedRectangle(cornerRadius:12).stroke(Color(rgb:0x262a4d))).padding(.vertical,16)
+                .searchFieldSurface()
+                .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searchFocus ? crimson : .clear).allowsHitTesting(false)).padding(.vertical,16)
             if !files.isEmpty {
                 HStack {
                     Text(files.count==1 ? files[0].lastPathComponent:"\(files.count) files").lineLimit(1)
@@ -671,7 +698,7 @@ private struct MarkdownNote:View {
     var body:some View {
         Text("Notes").font(.title.bold())
         TextEditor(text:$text).scrollContentBackground(.hidden).frame(minHeight:360).padding(12)
-            .glassPanel(12).disabled(!loaded)
+            .materialPanel(12).disabled(!loaded)
             .onAppear {
                 do {
                     try FileManager.default.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true)

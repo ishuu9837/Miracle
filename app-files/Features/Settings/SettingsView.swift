@@ -19,7 +19,7 @@ struct SettingsView:View {
             Text(title).font(.headline)
             content()
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
-        .glassPanel(16)
+        .materialPanel(16)
     }
     private var general:some View {
         Group {
@@ -124,7 +124,7 @@ struct SettingsView:View {
                 ForEach(["General","Formats","Compatibility","Folders","About"],id:\.self) { name in
                     Text(name).tag(name)
                 }
-            }.labelsHidden().pickerStyle(.segmented).padding(6).glassPanel(16)
+            }.labelsHidden().pickerStyle(.segmented).padding(6).materialPanel(16)
             ScrollView {
                 VStack(spacing:12) {
                     switch pane {
@@ -164,7 +164,7 @@ struct SettingsView:View {
                 Spacer()
                 Button("Done",action:done).buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
             }
-        }.padding(16).frame(width:460,height:560).glassPanel(22)
+        }.padding(16).frame(width:460,height:560).materialPanel(22)
         .foregroundStyle(Color(rgb:0xeef0ff)).preferredColorScheme(.dark).tint(MiracleTheme.selected)
         .sheet(isPresented:$packs){OptionalDownloads()}
         .sheet(isPresented:$studio){VStack {PresetStudio(model:model,settings:settings,store:model.presets);Button("Done"){studio=false}}.padding().frame(width:860,height:560)}

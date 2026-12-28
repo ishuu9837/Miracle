@@ -9,7 +9,7 @@ extension View {
         let shape = RoundedRectangle(cornerRadius:radius,style:.continuous)
         return background {
             if fill == MiracleTheme.selected || fill == PresetStyle.selection { shape.fill(fill) }
-            else { MiracleSurface(shape: shape) }
+            else { ContentSurface(shape: shape) }
         }
     }
 }

@@ -1,3 +1,4 @@
+import WebKit
 import XCTest
 import SwiftUI
 @testable import Miracle
@@ -229,3 +230,53 @@ extension InteractionTests {
     }
 }
 #endif
+
+
+extension InteractionTests {
+    // Opt in only. Capture the composited region so the backing window is visible.
+    @MainActor func testLibraryReadability() async throws {
+        guard let path = ProcessInfo.processInfo.environment["MIRACLE_READABILITY"] else {
+            throw XCTSkip("Set MIRACLE_READABILITY to a screenshot directory for a visual review.")
+        }
+        let screen = try XCTUnwrap(NSScreen.screens.first)
+        let area = screen.visibleFrame
+        guard area.width >= 1260, area.height >= 804 else { throw XCTSkip("Display too small") }
+        let frame = NSRect(x: floor(area.midX-630), y: floor(area.midY-402), width:1260, height:804)
+        let backing = NSWindow(contentRect:frame,styleMask:.borderless,backing:.buffered,defer:false)
+        backing.isReleasedWhenClosed = false
+        backing.backgroundColor = .white
+        backing.level = .floating
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName:suite))
+        defer { defaults.removePersistentDomain(forName:suite) }
+        let model = AppModel(historyLocation:FileManager.default.temporaryDirectory.appendingPathComponent(suite),
+                             settings:SettingsStore(defaults:defaults))
+        model.showIntro = false
+        model.showChanges = false
+        let library = LibraryWindow(model:model,settings:{},history:{})
+        defer { library.close(); backing.close() }
+        library.setFrame(frame.insetBy(dx:72,dy:48), display:true)
+        library.level = NSWindow.Level(rawValue:backing.level.rawValue+1)
+        let web = WKWebView(frame:NSRect(origin:.zero,size:frame.size))
+        let article = "<section><h2>Designing for the desktop</h2>Navigation, materials and controls<br>Readability across backgrounds. Check the contrast of labels, icons and text fields against the window.<p><a href='#'>Explore the examples →</a></p></section>"
+        web.loadHTMLString("<style>body{margin:0;font:17px system-ui;background:white;display:grid;grid-template-columns:repeat(4,1fr)}section{padding:12px;border:1px solid #777}h2{margin:0}</style>"+String(repeating:article,count:28),baseURL:nil)
+        let wallpaper = NSImageView()
+        wallpaper.image = try XCTUnwrap(NSImage(contentsOfFile:"/System/Library/Desktop Pictures/.thumbnails/Motion Blue Dark.heic"))
+        wallpaper.imageScaling = .scaleAxesIndependently
+        let mode = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency ? "on" : "off"
+        for (name,view) in [("web",web as NSView), ("white",NSHostingView(rootView: Color.white)), ("dark",wallpaper)] {
+            view.frame = NSRect(origin:.zero,size:frame.size)
+            backing.contentView = view
+            backing.orderFrontRegardless()
+            library.orderFrontRegardless()
+            try await Task.sleep(for:.milliseconds(1400))
+            if name == "web" { XCTAssertFalse(web.isLoading) }
+            let capture = Process()
+            capture.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+            capture.arguments = ["-x","-R\(Int(frame.minX)),\(Int(screen.frame.maxY-frame.maxY)),1260,804","\(path)/\(name)-\(mode).png"]
+            try capture.run()
+            capture.waitUntilExit()
+            XCTAssertEqual(capture.terminationStatus,0)
+        }
+    }
+}

@@ -187,7 +187,7 @@ struct PresetPanel: View {
                     Button(action: dismiss) { Image(systemName:"xmark.circle.fill") }.accessibilityLabel("Close")
                 }
             }.padding(.vertical,style.padding).padding(.horizontal,style.padding+12)
-                .background(MiracleSurface(shape: RoundedRectangle(cornerRadius: style.mask == .squircle && style.radius == 26 ? 100 : style.corner,style: .continuous)))
+                .background(ContentSurface(shape: RoundedRectangle(cornerRadius: style.mask == .squircle && style.radius == 26 ? 100 : style.corner,style: .continuous)))
                 .onDrop(of: [.fileURL],isTargeted: nil,perform: accept)
             modes.padding(6).background(MiracleSurface(shape:Capsule()))
             }
@@ -231,9 +231,9 @@ struct PresetPanel: View {
                 .frame(width: preset == .command ? 520 : preset == .notch ? style.expansion : 388)
                 .background {
                     if hardware {
-                        MiracleSurface(shape: NotchPocket(radius:style.corner))
+                        ContentSurface(shape: NotchPocket(radius:style.corner))
                     }
-                    else { MiracleSurface(shape: RoundedRectangle(cornerRadius: preset == .command ? style.corner*0.85 : style.corner,style: .continuous)) }
+                    else { ContentSurface(shape: RoundedRectangle(cornerRadius: preset == .command ? style.corner*0.85 : style.corner,style: .continuous)) }
                 }
                 // Reveal the surface without transforming any control or its hit area.
                 .mask(alignment:.top) {

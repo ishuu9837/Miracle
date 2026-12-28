@@ -68,7 +68,7 @@ struct FilePreviewPane:View {
             VStack {
                 HStack {Text(url.lastPathComponent).lineLimit(1); Spacer();Button("Done"){expanded=false}.keyboardShortcut(.cancelAction)}
                 display.frame(maxWidth:.infinity,maxHeight:.infinity)
-            }.padding().frame(width:760,height:500).glassPanel(18)
+            }.padding().frame(width:760,height:500).materialPanel(18)
         }
         .task(id:url) {
             thumbnail=nil;unavailable=false

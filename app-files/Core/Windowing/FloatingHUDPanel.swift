@@ -43,7 +43,7 @@ final class FloatingHUDPanel: NSPanel {
                 }.padding(.horizontal,20).padding(.top,15)
             }
             view
-        }.fixedSize().background(MiracleSurface(shape: shape)).clipShape(shape)
+        }.fixedSize().background(ContentSurface(shape: shape)).clipShape(shape)
             .shadow(color: .black.opacity(0.38), radius: 12,y: 5).padding(30)
             .foregroundStyle(MiracleTheme.text).tint(MiracleTheme.selected)
             .environment(\.colorScheme,.dark)
@@ -54,7 +54,22 @@ final class FloatingHUDPanel: NSPanel {
     }
 }
 
-// Native clear controls on Tahoe. Use system materials for earlier releases.
+// Content never refracts the controls or text beneath it.
+struct ContentSurface<S: Shape>: View {
+    let shape: S
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.colorSchemeContrast) private var contrast
+    var body: some View {
+        Group {
+            if opaque { shape.fill(Color(nsColor: .controlBackgroundColor)) }
+            else { shape.fill(.regularMaterial) }
+        }
+        .overlay { if contrast == .increased { shape.stroke(.primary, lineWidth: 1.5) } }
+        .allowsHitTesting(false)
+    }
+}
+
+// Reserve glass for navigation and individual controls.
 struct MiracleSurface<S: Shape>: View {
     let shape: S
     @Environment(\.accessibilityReduceTransparency) private var opaque
@@ -64,7 +79,7 @@ struct MiracleSurface<S: Shape>: View {
             if opaque {
                 shape.fill(Color(nsColor: .windowBackgroundColor))
             } else if #available(macOS 26, *) {
-                Color.clear.glassEffect(contrast == .increased ? .regular : .clear, in: shape)
+                Color.clear.glassEffect(.regular, in: shape)
             } else {
                 shape.fill(.regularMaterial)
             }
@@ -77,13 +92,13 @@ struct MiracleSurface<S: Shape>: View {
 }
 
 extension View {
-    func glassPanel(_ radius: CGFloat = 16) -> some View {
-        background(MiracleSurface(shape: RoundedRectangle(cornerRadius: radius, style: .continuous)))
+    func materialPanel(_ radius: CGFloat = 16) -> some View {
+        background(ContentSurface(shape: RoundedRectangle(cornerRadius: radius, style: .continuous)))
     }
     @ViewBuilder func glassSelection(_ namespace: Namespace.ID, selected: Bool) -> some View {
         if !selected { self }
         else if #available(macOS 26, *) {
-            glassEffect(.clear, in: Capsule()).glassEffectID("selection", in: namespace)
+            glassEffect(.regular, in: Capsule()).glassEffectID("selection", in: namespace)
         } else {
             background(.regularMaterial, in: Capsule())
         }
@@ -119,8 +134,7 @@ private struct MiracleControlStyle: ButtonStyle {
             label.foregroundStyle(.primary).background(MiracleSurface(shape: Capsule()))
         } else {
             label.foregroundStyle(.white)
-                .background(.black.opacity(contrast == .increased ? 0.65 : 0.4), in: Capsule())
-                .glassEffect(reduced ? .clear : .clear.interactive(), in: Capsule())
+                .glassEffect(reduced ? .regular : .regular.interactive(), in: Capsule())
                 .overlay {
                     if contrast == .increased { Capsule().stroke(.white, lineWidth: 1.5) }
                 }

@@ -186,7 +186,7 @@ struct OptionalDownloads:View {
             }
             Spacer()
             control()
-        }.padding(14).glassPanel(14)
+        }.padding(14).materialPanel(14)
         .overlay(RoundedRectangle(cornerRadius:14).stroke(Color(rgb:0x262a4d)))
     }
     var body:some View {
@@ -226,7 +226,7 @@ struct OptionalDownloads:View {
                 if let finish {finish()} else {dismiss()}
             }.keyboardShortcut(.defaultAction).buttonStyle(.plain)
         }.font(.custom("Manrope",size:14)).frame(width:420).padding(24).fixedSize(horizontal:false,vertical:true)
-        .glassPanel(28)
+        .materialPanel(28)
         .overlay(RoundedRectangle(cornerRadius:28).stroke(Color(rgb:0x262a4d)))
         .tint(Color(rgb:0x5468ff)).preferredColorScheme(.dark)
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in pages=PagesService.available}
@@ -295,7 +295,7 @@ struct Entrance:View {
             }
         }.font(.custom("Manrope",size:16)).foregroundStyle(Color(rgb:0xeef0ff))
         .frame(maxWidth:.infinity,maxHeight:.infinity)
-        .glassPanel(24)
+        .materialPanel(24)
         .onAppear {withAnimation(reduce ? nil:.easeOut(duration:1)){appeared=true}}
         .animation(reduce ? nil:.easeOut(duration:0.6),value:step)
         .task(id:step) {

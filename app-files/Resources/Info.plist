@@ -6,8 +6,8 @@
 <key>CFBundleName</key><string>miracle</string>
 <key>CFBundleDisplayName</key><string>miracle</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>2.0.8</string>
-<key>CFBundleVersion</key><string>231</string>
+<key>CFBundleShortVersionString</key><string>2.0.9</string>
+<key>CFBundleVersion</key><string>232</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 <key>NSCameraUsageDescription</key><string>Preview the camera in Webcam Photo and Webcam Recorder, and capture only when you choose.</string>

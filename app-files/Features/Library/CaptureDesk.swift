@@ -117,7 +117,7 @@ private struct CameraStage:View {
                 VStack(spacing:8) {
                     if !capture.message.isEmpty {Text(capture.message).lineLimit(2).font(.callout)}
                     HStack(spacing:16){CaptureButtons(id:id,capture:capture,mic:$mic)}
-                }.padding(16).background(.black.opacity(0.35),in:RoundedRectangle(cornerRadius:20)).glassPanel(20).padding(20)
+                }.padding(16).background(.black.opacity(0.35),in:RoundedRectangle(cornerRadius:20)).materialPanel(20).padding(20)
             }
         }.preferredColorScheme(.dark).foregroundStyle(.white)
     }

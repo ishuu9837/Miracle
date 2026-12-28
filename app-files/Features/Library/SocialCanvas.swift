@@ -83,7 +83,7 @@ struct SocialCanvas:View {
                         }
                     }.scaleEffect(min(g.size.width/format.width,g.size.height/format.height))
                         .position(x:g.size.width/2,y:g.size.height/2)
-                }.padding(14).clipped().glassPanel(18)
+                }.padding(14).clipped().materialPanel(18)
                 .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers){ if let url=$0.first {load(url)} };return true }
                 Text("\(Int(format.width)) × \(Int(format.height)) px").font(.caption.monospacedDigit())
                 HStack {
@@ -125,7 +125,7 @@ struct SocialCanvas:View {
                     slider("Type size",$size,0.03...0.18)
                     Button("Reset artwork"){photo=nil;guides=false;quality=0.94;inset=0.14;heading="";subtitle="";zoom=1;x=0;y=0;dark=0;size=0.075;round=false;cover=true;center=true;panel="None";style="Linear";colors=[MiracleTheme.glass,MiracleTheme.selected,MiracleTheme.text,MiracleTheme.canvas];message=""}
                 }.padding(16)
-            }.frame(width:278).glassPanel(18)
+            }.frame(width:278).materialPanel(18)
         }.buttonStyle(.bordered).textFieldStyle(.roundedBorder)
             .onAppear {if let initial {load(initial)}}
     }

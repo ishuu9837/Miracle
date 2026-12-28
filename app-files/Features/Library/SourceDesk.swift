@@ -98,7 +98,7 @@ struct SourceDesk:View {
                         VStack(spacing:12) {
                             if busy {ProgressView()} else {Image(systemName:"doc.richtext").font(.largeTitle)}
                             Text(busy ? "Typesetting…" : "Compile to preview your PDF").foregroundStyle(.secondary)
-                        }.frame(maxWidth:.infinity,maxHeight:.infinity).glassPanel(12)
+                        }.frame(maxWidth:.infinity,maxHeight:.infinity).materialPanel(12)
                     }
                 } else {
                     ScrollView {sample(styles).padding()}.frame(maxWidth:.infinity,maxHeight:.infinity).background(.white,in:RoundedRectangle(cornerRadius:18,style:.continuous))
@@ -146,7 +146,7 @@ struct SourceDesk:View {
         }
     }
     func editor(_ value:Binding<String>)->some View {
-        TextEditor(text:value).font(.system(.body,design:.monospaced)).scrollContentBackground(.hidden).padding(12).glassPanel(16)
+        TextEditor(text:value).font(.system(.body,design:.monospaced)).scrollContentBackground(.hidden).padding(12).materialPanel(16)
     }
     func sample(_ css:[String:String])->some View {
         func px(_ key:String,_ fallback:CGFloat)->CGFloat {

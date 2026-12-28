@@ -63,6 +63,6 @@ struct OptionReference:View {
                     }
                 }
             }.id(search+String(showAll))
-        }.padding(22).frame(width:650,height:460).glassPanel(18).tint(MiracleTheme.selected).preferredColorScheme(.dark)
+        }.padding(22).frame(width:650,height:460).materialPanel(18).tint(MiracleTheme.selected).preferredColorScheme(.dark)
     }
 }
