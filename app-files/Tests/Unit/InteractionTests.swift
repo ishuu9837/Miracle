@@ -34,6 +34,20 @@ final class InteractionTests: XCTestCase {
             XCTAssertNil(WheelHitTesting.index(at: CGPoint(x: 500, y: 500), count: count))
         }
     }
+    func testWheelTracksAcrossSeamsWithoutDroppingTheHighlight() {
+        for count in 2...10 {
+            for index in 0..<count {
+                let boundary = (Double(index) + 0.5) * 2 * .pi / Double(count) - .pi/2
+                for offset in [-0.01, 0.01] {
+                    let angle = boundary + offset
+                    let point = CGPoint(x: 172 + 103*cos(angle), y: 172 + 103*sin(angle))
+                    let expected = offset < 0 ? index : (index + 1) % count
+                    XCTAssertEqual(WheelHitTesting.index(at:point,count:count,size:344,hub:42),expected)
+                }
+            }
+        }
+    }
+
     func testResizeDropIsNotRotateAndGapsDoNotFallBack() {
         XCTAssertEqual(WheelHitTesting.index(at: CGPoint(x: 170, y: 58), count: 3), 0)
         XCTAssertEqual(WheelHitTesting.index(at: CGPoint(x: 267, y: 226), count: 3), 1)
@@ -177,7 +191,7 @@ extension InteractionTests {
         func capture(_ name: String, movie: Bool = false) throws -> Process {
             let task = Process()
             task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-            task.arguments = ["-x", "-o", "-l", String(panel.windowNumber)] + (movie ? ["-V", "5"] : []) + [path+"/"+name]
+            task.arguments = ["-x", "-o", "-l", String(panel.windowNumber)] + (movie ? ["-V", "9"] : []) + [path+"/"+name]
             try task.run()
             return task
         }
@@ -193,21 +207,27 @@ extension InteractionTests {
         try await Task.sleep(for: .milliseconds(400))
         try capture("Busy.png").waitUntilExit()
         fixture.busy = false
-        fixture.backdrop = Color(red: 0.33, green: 0.04, blue: 0.02)
+        fixture.hovered = nil
+        fixture.backdrop = .white
         let recording = try capture("Hover-"+UUID().uuidString+".mov", movie: true)
         let style = PresetStyle()
         let size = style.outer * 2 + 16
         let radius = (style.inner + style.outer) / 2
         let count = fixture.options.count
-        for i in fixture.options.indices {
-            try await Task.sleep(for: .milliseconds(480))
-            let angle = 2 * Double.pi * Double(i) / Double(count)
-            let point = CGPoint(x: size/2 + radius*sin(angle), y: size/2 - radius*cos(angle))
-            let hit = try XCTUnwrap(WheelHitTesting.index(at: point, count: count, size: size, hub: style.inner))
-            XCTAssertEqual(hit, i)
-            fixture.hovered = fixture.options[hit].id
+        for background in [Color.white, Color.black] {
+            fixture.backdrop = background
+            try await Task.sleep(for: .milliseconds(440))
+            for i in fixture.options.indices {
+                let angle = 2 * Double.pi * Double(i) / Double(count)
+                let point = CGPoint(x: size/2 + radius*sin(angle), y: size/2 - radius*cos(angle))
+                let hit = try XCTUnwrap(WheelHitTesting.index(at: point, count: count, size: size, hub: style.inner))
+                XCTAssertEqual(hit, i)
+                fixture.hovered = fixture.options[hit].id
+                try await Task.sleep(for: .milliseconds(475))
+            }
+            fixture.hovered = nil
+            try await Task.sleep(for: .milliseconds(360))
         }
-        fixture.hovered = nil
         while recording.isRunning { try await Task.sleep(for: .milliseconds(150)) }
         XCTAssertEqual(recording.terminationStatus, 0)
         let model = AppModel(historyLocation: URL(fileURLWithPath: path+"/review-history"))

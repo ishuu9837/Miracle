@@ -35,36 +35,35 @@ struct WheelView: View {
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityReduceTransparency) private var opaque
     @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var dragging = false
     private var dimming: Double { opaque ? 0 : contrast == .increased ? 0.6 : 0.32 }
     private var size: Double { style.outer*2+16 }
     var body: some View {
         ZStack {
+            // One standard material diffuses the backdrop before the glass refracts it.
+            ContentSurface(shape: Circle()).padding(4).allowsHitTesting(false)
             ZStack {
                 ForEach(options.indices, id: \.self) { index in
                     MiracleSurface(shape: WheelSector(index: index, count: options.count, hub: style.inner))
                 }
-                if hovered != nil {
-                    MiracleSurface(shape: Capsule()).frame(width: style.inner*2-8, height: 34)
-                }
             }.glassGroup().allowsHitTesting(false)
-            .animation(reduced ? nil : .easeInOut(duration: 0.14), value: hovered != nil)
             ForEach(Array(options.enumerated()),id: \.element.id) { i, option in
                 let wedge = WheelSector(index: i,count: options.count,hub: style.inner)
                 let selected = option.id == active
                 let angle = 2 * Double.pi * Double(i)/Double(options.count) - Double.pi/2
                 let distance = (style.inner+style.outer)/2
                 Button { select(option) } label: {
-                    wedge.fill(selected ? style.active : .black.opacity(dimming))
+                    wedge.fill(selected ? Color.white : .black.opacity(dimming))
                         .overlay {
                             VStack(spacing: 4) {
                                 Text(option.title).font(.system(size: 14,weight: .semibold)).lineLimit(2)
                                     .multilineTextAlignment(.center).minimumScaleFactor(0.72)
-                            }.foregroundStyle(selected ? style.onActive : .white)
+                            }.foregroundStyle(selected ? Color.black : .white)
                                 .shadow(color: selected ? .clear : .black.opacity(0.65),radius: 2)
                                 .frame(width: min(78,distance*5/Double(options.count)))
                                 .position(x: size/2+cos(angle)*distance,y: size/2+sin(angle)*distance)
                         }.contentShape(wedge)
-                        .animation(reduced ? nil : .easeOut(duration: 0.09), value: selected)
+                        .animation(reduced ? nil : .easeInOut(duration: 0.15), value: selected)
                 }.buttonStyle(.plain).contentShape(wedge).accessibilityLabel(option.title).help(option.unavailableReason ?? option.note ?? option.title)
             }
             Button(action: hub) {
@@ -72,17 +71,24 @@ struct WheelView: View {
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .lineLimit(1).minimumScaleFactor(0.55)
                     .frame(width: style.inner*2-8, height: 34)
-                    .foregroundStyle(.white).background(.black.opacity(hovered == nil ? 0 : dimming), in: Capsule())
+                    .foregroundStyle(.white)
+                    .frame(width: style.inner*2-6, height: style.inner*2-6)
+                    .background(ContentSurface(shape: Circle()))
                     .frame(width: style.inner*2, height: style.inner*2)
                     .contentShape(Circle())
             }.buttonStyle(.plain).accessibilityLabel(hubText)
         }
         .frame(width: size, height: size)
         .onContinuousHover { phase in
+            guard !dragging else { return }
             if case let .active(point) = phase {
                 hovered = WheelHitTesting.index(at: point,count: options.count,size: size,hub: style.inner).map { options[$0].id }
             } else { hovered = nil }
         }
-        .onDrop(of: [.fileURL],delegate: WheelDropDelegate(options: options,hovered: $hovered,size: size,hub: style.inner,drop: drop))
+        .overlay {
+            WheelFileTarget(options: options, hovered: $hovered, dragging: $dragging,
+                            size: size, hub: style.inner, drop: drop)
+                .accessibilityHidden(true)
+        }
     }
 }
