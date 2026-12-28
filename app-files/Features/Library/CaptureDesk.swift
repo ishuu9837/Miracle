@@ -108,7 +108,7 @@ private struct CameraStage:View {
         .overlay(alignment:.topTrailing) {
             Button(action:toggle) {
                 Image(systemName:expanded ? "arrow.down.right.and.arrow.up.left":"arrow.up.left.and.arrow.down.right")
-                    .padding(12).background(.black.opacity(0.65),in:Circle())
+                    .padding(12).background(MiracleSurface(shape: Circle())).shadow(radius: 2)
             }.buttonStyle(.plain).accessibilityLabel(expanded ? "Exit full screen":"Full screen")
                 .help(expanded ? "Exit full screen (Esc)":"Full screen").padding(18)
         }
@@ -117,7 +117,7 @@ private struct CameraStage:View {
                 VStack(spacing:8) {
                     if !capture.message.isEmpty {Text(capture.message).lineLimit(2).font(.callout)}
                     HStack(spacing:16){CaptureButtons(id:id,capture:capture,mic:$mic)}
-                }.padding(16).background(.black.opacity(0.72),in:RoundedRectangle(cornerRadius:20)).padding(20)
+                }.padding(16).background(.black.opacity(0.35),in:RoundedRectangle(cornerRadius:20)).glassPanel(20).padding(20)
             }
         }.preferredColorScheme(.dark).foregroundStyle(.white)
     }

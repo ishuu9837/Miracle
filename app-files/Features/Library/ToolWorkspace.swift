@@ -70,16 +70,16 @@ struct ToolWorkspace: View {
     var body: some View {
         VStack(alignment:.leading,spacing:14) {
             HStack {
-                Button(action:back) { Label("Back",systemImage:"chevron.backward") }.keyboardShortcut(.cancelAction)
+                Button(action:back) { Label("Back",systemImage:"chevron.backward") }.glassControl().keyboardShortcut(.cancelAction)
                 Divider().frame(height:20)
                 Image(systemName:tool.icon).foregroundStyle(MiracleTheme.selected)
                 Text(tool.title).font(.title2.bold())
                 if MathTools.hints[tool.id]==nil && !BillDraft.ids.contains(tool.id) && !SocialCanvas.ids.contains(tool.id) && (TextTools.ids.contains(tool.id) || FileTools.ids.contains(tool.id)) {
-                    Button {job?.cancel();working=false;input="";resetToken+=1;option=tool.id==663 ? "srt":"";files=[];output="";error="";config=EditorOptions(tool.id)} label:{Label("Clear",systemImage:"xmark.circle")}.buttonStyle(.bordered)
+                    Button {job?.cancel();working=false;input="";resetToken+=1;option=tool.id==663 ? "srt":"";files=[];output="";error="";config=EditorOptions(tool.id)} label:{Label("Clear",systemImage:"xmark.circle")}.glassControl()
                 }
                 Spacer()
                 if OptionProfile.byTool[tool.id] != nil {
-                    Button {reference=true} label:{Label("Options reference",systemImage:"book")}.buttonStyle(.bordered)
+                    Button {reference=true} label:{Label("Options reference",systemImage:"book")}.glassControl()
                 }
             }.sheet(isPresented:$reference){OptionReference(current:tool.id,open:openRelated)}
             Label("Input   ·   " + tool.acceptedInput, systemImage: "arrow.down.doc")
@@ -87,7 +87,7 @@ struct ToolWorkspace: View {
                 .fixedSize(horizontal:false, vertical:true)
                 .padding(.horizontal,12).padding(.vertical,8)
                 .frame(maxWidth:.infinity,alignment:.leading)
-                .background(Color.accentColor.opacity(0.13), in: RoundedRectangle(cornerRadius:9))
+                .glassPanel(12)
                 .accessibilityLabel("Accepted input: " + tool.acceptedInput)
             if MathTools.hints[tool.id] != nil {
                 CalculatorDesk(tool:tool)
@@ -133,7 +133,7 @@ struct ToolWorkspace: View {
                     }.buttonStyle(.bordered)
                     }
                 }.frame(maxWidth:.infinity,maxHeight:.infinity)
-                .background(.white.opacity(0.05),in:RoundedRectangle(cornerRadius:22,style:.continuous))
+                .glassPanel(22)
                 .overlay(RoundedRectangle(cornerRadius:22,style:.continuous).strokeBorder(target ? MiracleTheme.selected : .white.opacity(0.2)))
                 .onDrop(of:[.fileURL],isTargeted:$target) { providers in receiveFiles(providers) { urls in
                     if tool.id==642 && files.count==1 && urls.count==1 {files+=urls}
@@ -177,7 +177,7 @@ struct ToolWorkspace: View {
                                 }
                             }
                         }.fixedSize()
-                    }.padding(12).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:14))
+                    }.padding(12).glassPanel(14)
                 } else if FileTools.options.contains(tool.id) {
                     FileControls(id:tool.id,option:$option).id(resetToken)
                 }

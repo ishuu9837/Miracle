@@ -43,7 +43,7 @@ struct LiveDesk:View {
             if !audio && id != 253 {Text(String(format:"%02d:%02d:%02d",Int(seconds)/3600,Int(seconds)/60%60,Int(seconds)%60)).font(.system(size:60,weight:.medium,design:.monospaced))}
             Text(message).font(.title3)
             if id == 253 {
-                Text("Click here, then press a key").padding().background(.white.opacity(0.08),in:Capsule()).focusable().onTapGesture {focus=true}
+                Text("Click here, then press a key").padding().glassPanel(22).focusable().onTapGesture {focus=true}
             } else if audio {
                 HStack {
                     Button("Preview") {generate(false)}

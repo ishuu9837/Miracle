@@ -49,7 +49,7 @@ struct CreativeDesk:View {
                             Text(n==470 ? "Network name on line 1, WPA password on line 2" : n==404 ? "Name, phone and email on separate lines" : "Enter the code content")
                         }
                         if n==378 {Text("Paste self-contained SVG source.")}
-                        TextEditor(text:$text).scrollContentBackground(.hidden).padding(10).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:14,style:.continuous))
+                        TextEditor(text:$text).scrollContentBackground(.hidden).padding(10).glassPanel(14)
                         if n==367 {
                             Picker("Typeface",selection:$face) {
                                 ForEach(NSFontManager.shared.availableFontFamilies.sorted(),id:\.self) { Text($0).tag($0) }
