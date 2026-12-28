@@ -3,6 +3,15 @@ import SwiftUI
 @testable import Miracle
 
 final class InteractionTests: XCTestCase {
+    func testNeutralSelectionIgnoresLegacyTint() {
+        var style = PresetStyle()
+        for legacy in [0xFF5500, 0x4864FF, 0x000000, 0xFFFFFF] {
+            style.highlight = legacy
+            XCTAssertEqual(style.active, Color(white: 0.94))
+            XCTAssertEqual(style.onActive, Color.black)
+        }
+    }
+
     func testShiftShortcutRequiresFreshShiftPress() {
         for key: UInt16 in [56, 60] {
             XCTAssertTrue(GestureEngine.startsShiftShortcut(key, flags: .shift, wasShifted: false))
@@ -115,3 +124,108 @@ extension InteractionTests {
         }
     }
 }
+
+#if DEBUG
+// Optional visual review. Capture only this fixture window with synthetic backdrops.
+@MainActor private final class WheelFixture: ObservableObject {
+    @Published var hovered: String?
+    @Published var busy = false
+    @Published var backdrop = Color.black
+    let options = CapabilityRegistry.shiftWheel([URL(fileURLWithPath: "/Sample.png")])
+}
+
+private struct WheelReview: View {
+    @ObservedObject var fixture: WheelFixture
+    var body: some View {
+        ZStack {
+            fixture.backdrop
+            if fixture.busy {
+                Canvas { context, size in
+                    for i in 0..<52 {
+                        let rect = CGRect(x: Double(i*16-230), y: 0, width: 16, height: size.height*2)
+                        context.fill(Path(rect).applying(CGAffineTransform(rotationAngle: -0.38)),
+                                     with: .color([Color.indigo, .white, .black, .orange, .cyan][i%5]))
+                    }
+                }
+            }
+            WheelView(options: fixture.options, style: PresetStyle(), hovered: $fixture.hovered,
+                      active: fixture.hovered, select: { _ in }, drop: { _, _ in }, hub: {}, hubText: "Back")
+            Button {} label: { Label("Back", systemImage: "chevron.backward") }
+                .glassControl().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).padding()
+        }.frame(width: 580, height: 440).environment(\.colorScheme, .dark)
+    }
+}
+
+extension InteractionTests {
+    @MainActor func testWheelReview() async throws {
+        let fixture = WheelFixture()
+        XCTAssertEqual(fixture.options.count, 7)
+        guard fixture.options.count == 7 else { return }
+        guard let path = ProcessInfo.processInfo.environment["MIRACLE_GLASS_REVIEW"] else { return }
+        let panel = FloatingHUDPanel()
+        defer { panel.close() }
+        panel.contentView = NSHostingView(rootView: WheelReview(fixture: fixture))
+        panel.setContentSize(NSSize(width: 580, height: 440))
+        // Keep the real cursor out of this scripted window-only capture.
+        if let screen = NSScreen.main {
+            let area = screen.visibleFrame
+            let x = NSEvent.mouseLocation.x < area.midX ? area.maxX - panel.frame.width : area.minX
+            panel.setFrameOrigin(NSPoint(x: x, y: area.midY - panel.frame.height/2))
+        }
+        panel.orderFrontRegardless()
+        func capture(_ name: String, movie: Bool = false) throws -> Process {
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+            task.arguments = ["-x", "-o", "-l", String(panel.windowNumber)] + (movie ? ["-V", "5"] : []) + [path+"/"+name]
+            try task.run()
+            return task
+        }
+        fixture.hovered = fixture.options[2].id
+        for (name, color) in [("Dark", Color.black), ("Light", Color.white)] {
+            fixture.backdrop = color
+            try await Task.sleep(for: .milliseconds(550))
+            let task = try capture(name+".png")
+            task.waitUntilExit()
+            XCTAssertEqual(task.terminationStatus, 0)
+        }
+        fixture.busy = true
+        try await Task.sleep(for: .milliseconds(400))
+        try capture("Busy.png").waitUntilExit()
+        fixture.busy = false
+        fixture.backdrop = Color(red: 0.33, green: 0.04, blue: 0.02)
+        let recording = try capture("Hover-"+UUID().uuidString+".mov", movie: true)
+        let style = PresetStyle()
+        let size = style.outer * 2 + 16
+        let radius = (style.inner + style.outer) / 2
+        let count = fixture.options.count
+        for i in fixture.options.indices {
+            try await Task.sleep(for: .milliseconds(480))
+            let angle = 2 * Double.pi * Double(i) / Double(count)
+            let point = CGPoint(x: size/2 + radius*sin(angle), y: size/2 - radius*cos(angle))
+            let hit = try XCTUnwrap(WheelHitTesting.index(at: point, count: count, size: size, hub: style.inner))
+            XCTAssertEqual(hit, i)
+            fixture.hovered = fixture.options[hit].id
+        }
+        fixture.hovered = nil
+        while recording.isRunning { try await Task.sleep(for: .milliseconds(150)) }
+        XCTAssertEqual(recording.terminationStatus, 0)
+        let model = AppModel(historyLocation: URL(fileURLWithPath: path+"/review-history"))
+        model.showIntro = false
+        panel.appearance = NSAppearance(named: .darkAqua)
+        panel.backgroundColor = .darkGray
+        panel.contentView = NSHostingView(rootView: SettingsView(model: model, settings: model.settings, done: {}))
+        panel.setContentSize(NSSize(width: 460, height: 560))
+        panel.center()
+        try await Task.sleep(for: .milliseconds(600))
+        try capture("Settings.png").waitUntilExit()
+        panel.contentView = NSHostingView(rootView: ToolLibrary(model: model, settings: {}, history: {}, close: {}, minimize: {}))
+        panel.setContentSize(NSSize(width: 1140, height: 730))
+        panel.center()
+        try await Task.sleep(for: .milliseconds(900))
+        try capture("Home.png").waitUntilExit()
+        panel.setContentSize(NSSize(width: 780, height: 550))
+        try await Task.sleep(for: .milliseconds(450))
+        try capture("Compact.png").waitUntilExit()
+    }
+}
+#endif
