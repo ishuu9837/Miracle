@@ -25,8 +25,8 @@ import Combine
         island.ignoresMouseEvents = g.hardware
         let accent = model.presets.style(.notch).active
         let content = ZStack {
-            if g.hardware { NotchPocket().fill(.black) }
-            else { Capsule(style: .continuous).fill(.black) }
+            if g.hardware { MiracleSurface(shape: NotchPocket()) }
+            else { MiracleSurface(shape: Capsule()) }
             if !g.hardware { Label("Miracle",systemImage: "tray.and.arrow.down").font(.caption).foregroundStyle(accent) }
         }.frame(width: g.rect.width,height: g.rect.height)
             .onTapGesture { [weak self] in self?.model.chooseFiles() }
@@ -65,10 +65,7 @@ import Combine
             var seen = Set<URL>()
             model.selected = (model.shelf + model.selected).filter { seen.insert($0).inserted }
         }
-        var style = model.presets.style(preset)
-        if preset == .wheel {
-            if model.settings.wheel.solid { style.opacity=1 }
-        }
+        let style = model.presets.style(preset)
         let geometry = NotchGeometryProvider(screen)
         let notch = preset == .notch
         let hardware = notch && geometry.hardware

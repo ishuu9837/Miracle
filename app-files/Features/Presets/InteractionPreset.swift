@@ -112,7 +112,7 @@ struct PresetPanel: View {
         let page = Array(list.dropFirst(start).prefix(count))
         let active = hover ?? ((keyboard || preset == .command) && list.indices.contains(index) ? list[index].id : nil)
         layout(page,active,list.count)
-            .foregroundStyle(MiracleTheme.text.opacity(style.contrast)).buttonStyle(.plain)
+            .foregroundStyle(.primary).buttonStyle(.plain)
             .environment(\.colorScheme,.dark)
             .presetFocusAppearance()
             .tint(style.active)
@@ -121,7 +121,7 @@ struct PresetPanel: View {
                 withAnimation(reduced ? nil : .spring(response: 0.28,dampingFraction: 0.82)) { expanded = true }
             }
             .onChange(of: active) { id in
-                if id != nil && !sample { NSHapticFeedbackManager.defaultPerformer.perform(.alignment,performanceTime: .now) }
+                if id != nil && !sample && model.settings.wheel.haptic { NSHapticFeedbackManager.defaultPerformer.perform(.alignment,performanceTime: .now) }
             }
             .onChange(of: query) { _ in reset() }
             .onChange(of: mode) { _ in parent = nil; query = ""; reset() }
@@ -156,11 +156,11 @@ struct PresetPanel: View {
                         Image(systemName:"tray.and.arrow.down").font(.largeTitle).foregroundStyle(style.active)
                         Text("Drop files here").font(.headline)
                         Button("Cancel",action:dismiss)
-                    }.frame(width:style.outer*2,height:style.outer*2).background(Glass(shape:Circle(),style:style))
+                    }.frame(width:style.outer*2,height:style.outer*2).background(MiracleSurface(shape:Circle()))
                 } else {
                 WheelView(options: page,style: style,hovered: $hover,active: active,select: select,drop: drop,hub: back,hubText: parent == nil ? "Cancel" : "Back")
                 }
-                HStack { modes; navigation(total) }.padding(10).background(Glass(shape: Capsule(style: .continuous),style: style))
+                HStack { modes; navigation(total) }.padding(10).background(MiracleSurface(shape: Capsule(style: .continuous)))
             }
             .onDrop(of:[.fileURL],isTargeted:nil,perform:accept)
         } else if preset == .bar || preset == .shelf {
@@ -187,9 +187,9 @@ struct PresetPanel: View {
                     Button(action: dismiss) { Image(systemName:"xmark.circle.fill") }.accessibilityLabel("Close")
                 }
             }.padding(.vertical,style.padding).padding(.horizontal,style.padding+12)
-                .background(Glass(shape: RoundedRectangle(cornerRadius: style.mask == .squircle && style.radius == 26 ? 100 : style.corner,style: .continuous),style: style))
+                .background(MiracleSurface(shape: RoundedRectangle(cornerRadius: style.mask == .squircle && style.radius == 26 ? 100 : style.corner,style: .continuous)))
                 .onDrop(of: [.fileURL],isTargeted: nil,perform: accept)
-            modes.padding(6).background(Glass(shape:Capsule(),style:style))
+            modes.padding(6).background(MiracleSurface(shape:Capsule()))
             }
         } else {
             VStack(spacing: style.gap) {
@@ -231,17 +231,9 @@ struct PresetPanel: View {
                 .frame(width: preset == .command ? 520 : preset == .notch ? style.expansion : 388)
                 .background {
                     if hardware {
-                        // A single seamless black crown extends behind the camera.
-                        NotchPocket(radius:style.corner).fill(.black)
-                            .overlay {
-                                LinearGradient(stops: [
-                                    .init(color:.clear,location:0.16),
-                                    .init(color:Color(rgb:style.tint).opacity(style.opacity),location:1)
-                                ],startPoint:.top,endPoint:.bottom)
-                                .clipShape(NotchPocket(radius:style.corner))
-                            }
+                        MiracleSurface(shape: NotchPocket(radius:style.corner))
                     }
-                    else { Glass(shape: RoundedRectangle(cornerRadius: preset == .command ? style.corner*0.85 : style.corner,style: .continuous),style: style) }
+                    else { MiracleSurface(shape: RoundedRectangle(cornerRadius: preset == .command ? style.corner*0.85 : style.corner,style: .continuous)) }
                 }
                 // Reveal the surface without transforming any control or its hit area.
                 .mask(alignment:.top) {
@@ -312,7 +304,7 @@ struct PresetPanel: View {
                 Image(systemName: item.symbol).font(.system(size: preset == .bento ? 22 : preset == .notch ? 17 : 16))
                 Text(item.title).font(.system(size: preset == .command ? 14 : 11,weight: .medium)).lineLimit(2).minimumScaleFactor(0.76)
                 if preset == .command { Spacer(); Image(systemName: "return").opacity(selected ? 1 : 0) }
-            }.foregroundStyle(selected ? style.onActive : MiracleTheme.text.opacity(style.contrast))
+            }.foregroundStyle(selected ? style.onActive : .primary)
                 .padding(.horizontal,preset == .command ? 14 : 3).frame(maxWidth: .infinity,maxHeight: .infinity)
                 .background(TrackingSurface(shape: shape,style: style,active: selected)).contentShape(shape)
         }.opacity(item.unavailableReason == nil ? 1 : 0.5).help(item.unavailableReason ?? item.note ?? item.title)

@@ -32,38 +32,52 @@ struct WheelView: View {
     let drop: ([NSItemProvider],FileOption) -> Void
     let hub: () -> Void
     let hubText: String
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    private var dimming: Double { opaque ? 0 : contrast == .increased ? 0.6 : 0.32 }
     private var size: Double { style.outer*2+16 }
     var body: some View {
         ZStack {
-            Glass(shape: Circle(),style: style).opacity(reduceTransparency || style.opacity==1 ? 1 : 0.5)
+            ZStack {
+                ForEach(options.indices, id: \.self) { index in
+                    MiracleSurface(shape: WheelSector(index: index, count: options.count, hub: style.inner))
+                }
+                if hovered != nil {
+                    MiracleSurface(shape: Capsule()).frame(width: style.inner*2-8, height: 34)
+                }
+            }.glassGroup().allowsHitTesting(false)
+            .animation(reduced ? nil : .easeInOut(duration: 0.14), value: hovered != nil)
             ForEach(Array(options.enumerated()),id: \.element.id) { i, option in
                 let wedge = WheelSector(index: i,count: options.count,hub: style.inner)
                 let selected = option.id == active
                 let angle = 2 * Double.pi * Double(i)/Double(options.count) - Double.pi/2
                 let distance = (style.inner+style.outer)/2
                 Button { select(option) } label: {
-                    TrackingSurface(shape: wedge,style: style,active: selected)
+                    wedge.fill(selected ? style.active : .black.opacity(dimming))
                         .overlay {
                             VStack(spacing: 4) {
-                                Image(systemName: option.symbol).font(.system(size: 18))
-                                Text(option.title).font(.system(size: 11,weight: .medium)).lineLimit(2)
+                                Text(option.title).font(.system(size: 14,weight: .semibold)).lineLimit(2)
                                     .multilineTextAlignment(.center).minimumScaleFactor(0.72)
-                            }.foregroundStyle(selected ? style.onActive : .white.opacity(style.contrast))
+                            }.foregroundStyle(selected ? style.onActive : .white)
+                                .shadow(color: selected ? .clear : .black.opacity(0.65),radius: 2)
                                 .frame(width: min(78,distance*5/Double(options.count)))
                                 .position(x: size/2+cos(angle)*distance,y: size/2+sin(angle)*distance)
                         }.contentShape(wedge)
+                        .animation(reduced ? nil : .easeOut(duration: 0.09), value: selected)
                 }.buttonStyle(.plain).contentShape(wedge).accessibilityLabel(option.title).help(option.unavailableReason ?? option.note ?? option.title)
             }
             Button(action: hub) {
-                VStack(spacing: 2) {
-                    Image(nsImage: MiracleTheme.logo)
-                        .resizable().scaledToFit().frame(width: 30, height: 30).accessibilityHidden(true)
-                    Text(hubText).font(.caption).lineLimit(1)
-                }.frame(width: style.inner*2-6,height: style.inner*2-6)
-                    .background(.black.opacity(0.45),in: Circle()).contentShape(Circle())
-            }.buttonStyle(.plain)
-        }.frame(width: size,height: size)
+                Text(options.first { $0.id == hovered }?.title ?? "")
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.55)
+                    .frame(width: style.inner*2-8, height: 34)
+                    .foregroundStyle(.white).background(.black.opacity(hovered == nil ? 0 : dimming), in: Capsule())
+                    .frame(width: style.inner*2, height: style.inner*2)
+                    .contentShape(Circle())
+            }.buttonStyle(.plain).accessibilityLabel(hubText)
+        }
+        .frame(width: size, height: size)
         .onContinuousHover { phase in
             if case let .active(point) = phase {
                 hovered = WheelHitTesting.index(at: point,count: options.count,size: size,hub: style.inner).map { options[$0].id }

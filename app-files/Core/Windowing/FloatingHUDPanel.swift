@@ -43,7 +43,7 @@ final class FloatingHUDPanel: NSPanel {
                 }.padding(.horizontal,20).padding(.top,15)
             }
             view
-        }.fixedSize().background(Glass(shape: shape, style: PresetStyle())).clipShape(shape)
+        }.fixedSize().background(MiracleSurface(shape: shape)).clipShape(shape)
             .shadow(color: .black.opacity(0.38), radius: 12,y: 5).padding(30)
             .foregroundStyle(MiracleTheme.text).tint(MiracleTheme.selected)
             .environment(\.colorScheme,.dark)
@@ -54,28 +54,89 @@ final class FloatingHUDPanel: NSPanel {
     }
 }
 
-struct Glass<S: Shape>: View {
+// Native clear controls on Tahoe. Use system materials for earlier releases.
+struct MiracleSurface<S: Shape>: View {
     let shape: S
-    let style: PresetStyle
     @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.colorSchemeContrast) private var contrast
     var body: some View {
-        shape.fill(.ultraThinMaterial)
-            .overlay(shape.fill(Color(rgb: style.tint).opacity(opaque ? 1 : style.opacity)))
-            .overlay(shape.stroke(LinearGradient(colors: [.white.opacity(0.28),.white.opacity(0.10)], startPoint: .topLeading,endPoint: .bottomTrailing)))
+        Group {
+            if opaque {
+                shape.fill(Color(nsColor: .windowBackgroundColor))
+            } else if #available(macOS 26, *) {
+                Color.clear.glassEffect(contrast == .increased ? .regular : .clear, in: shape)
+            } else {
+                shape.fill(.regularMaterial)
+            }
+        }
+        .overlay {
+            if contrast == .increased { shape.stroke(.primary, lineWidth: 1.5) }
+        }
+        .allowsHitTesting(false)
     }
 }
+
+extension View {
+    func glassPanel(_ radius: CGFloat = 16) -> some View {
+        background(MiracleSurface(shape: RoundedRectangle(cornerRadius: radius, style: .continuous)))
+    }
+    @ViewBuilder func glassSelection(_ namespace: Namespace.ID, selected: Bool) -> some View {
+        if !selected { self }
+        else if #available(macOS 26, *) {
+            glassEffect(.clear, in: Capsule()).glassEffectID("selection", in: namespace)
+        } else {
+            background(.regularMaterial, in: Capsule())
+        }
+    }
+    @ViewBuilder func glassGroup() -> some View {
+        if #available(macOS 26, *) {
+            GlassEffectContainer(spacing: 0) { self }
+        } else { self }
+    }
+    @ViewBuilder func glassControl() -> some View {
+        if #available(macOS 26, *) {
+            buttonStyle(MiracleControlStyle())
+        } else {
+            buttonStyle(.bordered)
+        }
+    }
+}
+
+@available(macOS 26, *)
+private struct MiracleControlStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.isEnabled) private var enabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let label = configuration.label
+            .font(.system(size: 13, weight: .medium))
+            .padding(.horizontal, 12).frame(minHeight: 32)
+            .contentShape(Capsule())
+            .opacity(enabled ? configuration.isPressed ? 0.76 : 1 : 0.5)
+        if opaque {
+            label.foregroundStyle(.primary).background(MiracleSurface(shape: Capsule()))
+        } else {
+            label.foregroundStyle(.white)
+                .background(.black.opacity(contrast == .increased ? 0.65 : 0.4), in: Capsule())
+                .glassEffect(reduced ? .clear : .clear.interactive(), in: Capsule())
+                .overlay {
+                    if contrast == .increased { Capsule().stroke(.white, lineWidth: 1.5) }
+                }
+        }
+    }
+}
+
 struct TrackingSurface<S: Shape>: View {
     let shape: S
     let style: PresetStyle
     let active: Bool
     @Environment(\.accessibilityReduceMotion) private var reduced
     var body: some View {
-        let colors = [style.active,style.active.opacity(0.94)]
-        shape.fill(.white.opacity(0.065))
-            .overlay(shape.fill(LinearGradient(colors: colors,startPoint: .topLeading,endPoint: .bottomTrailing)).opacity(active ? 1 : 0))
-            .overlay(shape.stroke(LinearGradient(colors: [.white.opacity(0.28),style.active.opacity(active ? style.border : 0.08),.white.opacity(0.1)],startPoint: .topLeading,endPoint: .bottomTrailing),lineWidth: 1))
-            .shadow(color: style.active.opacity(active ? style.glow : 0),radius: active ? style.glow*10 : 0)
-            .animation(reduced ? nil : .spring(response: 0.22,dampingFraction: 0.84),value: active)
+        MiracleSurface(shape: shape)
+            .overlay(shape.fill(style.active).opacity(active ? 1 : 0))
+            .animation(reduced ? nil : .easeInOut(duration: 0.11), value: active)
     }
 }
 extension View {
