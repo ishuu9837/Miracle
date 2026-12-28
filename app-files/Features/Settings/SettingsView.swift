@@ -4,6 +4,7 @@ struct SettingsView:View {
     @ObservedObject var model:AppModel
     @ObservedObject var settings:SettingsStore
     @State var pane="General"
+    @State private var formatSearch = ""
     @State private var family="image"
     @State private var conflict=""
     @State private var packs=false
@@ -18,15 +19,13 @@ struct SettingsView:View {
             Text(title).font(.headline)
             content()
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
-        .background(Color(rgb:0x0b0c16),in:RoundedRectangle(cornerRadius:14))
+        .glassPanel(16)
     }
     private var general:some View {
         Group {
             group("Appearance"){
-                Picker("Style",selection:$settings.wheel.solid) {
-                    Text("Glass").tag(false);Text("Solid").tag(true)
-                }.pickerStyle(.segmented)
-                Button("Preset size and style…"){studio=true}
+                WheelSizeControl(store: model.presets)
+                Button("Preset Studio…"){studio=true}
             }
             group("General") {
                 BackgroundSettings(model:model)
@@ -47,7 +46,14 @@ struct SettingsView:View {
                 Toggle("Keep recent job history",isOn:$settings.historyEnabled)
                 Button("Clear history",action:model.clearHistory)
             }
-            DisclosureGroup("Customize drag shortcuts") {
+            group("Terminal app") {
+                Picker("Terminal", selection: $settings.terminalApp) {
+                    Text("Terminal").tag("com.apple.Terminal")
+                    Text("iTerm2").tag("com.googlecode.iterm2")
+                        .disabled(NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.googlecode.iterm2") == nil)
+                }
+            }
+            group("Drag Modifiers") {
                 ForEach(WheelMode.allCases) { mode in
                     Picker(mode == .convert ? "Conversion wheel":"\(mode.rawValue) wheel",selection:Binding(
                         get:{settings.wheel.key(mode)},set:{ value in
@@ -65,11 +71,18 @@ struct SettingsView:View {
         let order=settings.wheel.orders[family] ?? WheelPreferences.defaults(family)
         let hidden=settings.wheel.hidden[family] ?? []
         return group("Conversion wheel") {
+            if family == "image" {
+                HStack {
+                    Slider(value: $settings.quality, in: 0.1...1, step: 0.05) { Text("Image quality") }
+                    Text(settings.quality, format: .percent.precision(.fractionLength(0))).monospacedDigit()
+                }
+            }
+            TextField("Search output formats", text: $formatSearch)
             Picker("File type",selection:$family) {
                 ForEach(WheelPreferences.families,id:\.self){Text($0=="epub" ? "EPUB":$0=="pdf" ? "PDF":$0.capitalized).tag($0)}
             }
             Text("Clockwise from the top. The source format is always omitted.").font(.caption).foregroundStyle(.secondary)
-            ForEach(order.indices,id:\.self) { i in
+            ForEach(order.indices.filter { formatSearch.isEmpty || order[$0].localizedCaseInsensitiveContains(formatSearch) },id:\.self) { i in
                 HStack {
                     Toggle(order[i],isOn:Binding(get:{ !hidden.contains(order[i]) },set:{ show in
                         var updated=hidden
@@ -85,7 +98,7 @@ struct SettingsView:View {
                     }
                 }
             }
-            Button("Restore defaults"){settings.wheel.orders[family]=nil;settings.wheel.hidden[family]=nil}
+            Button("Restore defaults"){if family == "image" {settings.quality = 0.8};settings.wheel.orders[family]=nil;settings.wheel.hidden[family]=nil}
         }
     }
     private var folders:some View {
@@ -107,14 +120,11 @@ struct SettingsView:View {
     }
     var body:some View {
         VStack(spacing:12) {
-            HStack(spacing:0) {
+            Picker("Settings", selection: $pane) {
                 ForEach(["General","Formats","Compatibility","Folders","About"],id:\.self) { name in
-                    Button {pane=name} label:{
-                        Text(name).font(.custom("Manrope",size:13)).padding(.vertical,7).padding(.horizontal,8)
-                        .background(pane==name ? MiracleTheme.selected:.clear,in:Capsule())
-                    }.buttonStyle(.plain).accessibilityAddTraits(pane==name ? .isSelected:[])
+                    Text(name).tag(name)
                 }
-            }
+            }.labelsHidden().pickerStyle(.segmented).padding(6).glassPanel(16)
             ScrollView {
                 VStack(spacing:12) {
                     switch pane {
@@ -122,6 +132,17 @@ struct SettingsView:View {
                     case "Formats":formats
                     case "Folders":folders
                     case "Compatibility":
+                        group("Conversions by input") {
+                            ForEach(["jpg","png","heic","pdf","docx","pptx","xlsx","epub","mp4","mp3","srt","zip"], id: \.self) { ext in
+                                let options = CapabilityRegistry.options(for: [URL(fileURLWithPath: "/Example."+ext)], mode: .convert)
+                                DisclosureGroup(ext.uppercased()) {
+                                    ForEach(options) { option in
+                                        LabeledContent(option.title, value: option.unavailableReason ?? "Supported")
+                                    }
+                                    if options.isEmpty { Text("No conversion available") }
+                                }
+                            }
+                        }
                         group("Conversion engines"){
                             LabeledContent("Video and audio",value:FileManager.default.isExecutableFile(atPath:EngineLocator.ffmpeg.path) ? "Included":"Missing")
                             LabeledContent("Office",value:downloads.ready || FileManager.default.isExecutableFile(atPath:EngineLocator.office.path) ? "Installed":"Optional")
@@ -130,7 +151,7 @@ struct SettingsView:View {
                             Button("Manage optional downloads…"){packs=true}
                         }
                     default:
-                        group("Miracle 2.0.5"){
+                        group("Miracle " + MiracleTheme.version){
                             Image(nsImage:MiracleTheme.logo).resizable().frame(width:72,height:72)
                             Text("Your files are processed on this Mac. Pack downloads contact GitHub only when requested.")
                             Link("Release notes",destination:URL(string:"https://github.com/ishuu9837/Miracle/releases")!)
@@ -138,10 +159,29 @@ struct SettingsView:View {
                     }
                 }.padding(.horizontal,4)
             }.id(pane)
-            Button("Done",action:done).buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-        }.padding(16).frame(width:460,height:560).background(Color(rgb:0x17171a),in:RoundedRectangle(cornerRadius:16))
+            HStack {
+                Button("Quit Miracle") { NSApplication.shared.terminate(nil) }
+                Spacer()
+                Button("Done",action:done).buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+            }
+        }.padding(16).frame(width:460,height:560).glassPanel(22)
         .foregroundStyle(Color(rgb:0xeef0ff)).preferredColorScheme(.dark).tint(MiracleTheme.selected)
         .sheet(isPresented:$packs){OptionalDownloads()}
         .sheet(isPresented:$studio){VStack {PresetStudio(model:model,settings:settings,store:model.presets);Button("Done"){studio=false}}.padding().frame(width:860,height:560)}
+    }
+}
+
+private struct WheelSizeControl: View {
+    @ObservedObject var store: PresetStore
+    var body: some View {
+        HStack {
+            Text("Wheel size")
+            Slider(value: Binding(get: { store.style(.wheel).sizeLevel }, set: { level in
+                var style = store.style(.wheel)
+                style.sizeLevel = level
+                store.save(style, for: .wheel)
+            }), in: -5...5, step: 1).accessibilityLabel("Wheel size")
+            Text(store.style(.wheel).scale, format: .percent.precision(.fractionLength(0))).monospacedDigit()
+        }
     }
 }

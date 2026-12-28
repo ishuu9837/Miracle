@@ -26,17 +26,16 @@ struct PresetStudio: View {
                         .position(x: available.width/2,y:available.height/2)
                 }
                 Label("Sample.png",systemImage: "photo").padding(.horizontal,16).padding(.vertical,9)
-                    .background(.white.opacity(0.12),in: Capsule(style:.continuous))
+                    .glassPanel(22)
                     .onDrag { NSItemProvider(object: URL(fileURLWithPath: "/Sample.png") as NSURL) }
                 Text("Drag the sample over an action to test its highlight.").font(.caption).foregroundStyle(.secondary)
             }.padding(20).frame(maxHeight:.infinity)
-                .background(RadialGradient(colors:[draft.active.opacity(0.15),.black.opacity(0.75)],center:.center,startRadius:5,endRadius:300),in:RoundedRectangle(cornerRadius:24,style:.continuous))
+                .glassPanel(24)
             VStack {
                 ScrollView {
                     VStack(spacing: 12) {
                         slider("Size",$draft.sizeLevel,-5...5)
                         Text("−5 smaller   ·   0 default   ·   +5 larger").font(.caption).foregroundStyle(.secondary)
-                        color("Active highlight",$draft.highlight)
                         DisclosureGroup("Advanced styling") {
                         Picker("Shape",selection:$draft.mask) {
                             ForEach(PresetStyle.Mask.allCases,id:\.self) { Text($0.rawValue.capitalized).tag($0) }
@@ -51,12 +50,6 @@ struct PresetStudio: View {
                             slider("Spacing",$draft.gap,4...14)
                         }
                         if preset == .notch { slider("Expansion",$draft.expansion,350...490) }
-                        Divider()
-                        color("Glass tint",$draft.tint)
-                        slider("Opacity",$draft.opacity,0.45...1,0.01)
-                        slider("Glow",$draft.glow,0...1,0.05)
-                        slider("Border",$draft.border,0...1,0.05)
-                        slider("Contrast",$draft.contrast,0.5...1,0.05)
                         }
                     }.padding(8)
                 }
@@ -65,7 +58,7 @@ struct PresetStudio: View {
                     Button("Reset") { draft = PresetStyle(); store.save(draft,for:preset) }
                     Spacer()
                     Button(saved ? "Saved" : "Save preset") { store.save(draft,for:preset); saved = store.error == nil }
-                        .buttonStyle(.borderedProminent).tint(draft.active)
+                        .glassControl()
                 }
             }.frame(width: 280)
         }.padding(14)
@@ -79,8 +72,5 @@ struct PresetStudio: View {
             Slider(value:value,in:range,step:step).accessibilityLabel(label)
             Text(value.wrappedValue.formatted(.number.precision(.fractionLength(0...2)))).monospacedDigit().frame(width:36)
         }.font(.caption)
-    }
-    func color(_ label: String,_ value: Binding<Int>) -> some View {
-        ColorPicker(label,selection: Binding(get: { Color(rgb:value.wrappedValue) },set: { value.wrappedValue = $0.rgb }),supportsOpacity:false)
     }
 }
