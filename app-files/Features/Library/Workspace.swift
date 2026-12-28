@@ -7,7 +7,10 @@ extension Color {
 extension View {
     func panel(_ radius:CGFloat = 11,_ fill:Color = MiracleTheme.glass) -> some View {
         let shape = RoundedRectangle(cornerRadius:radius,style:.continuous)
-        return background(fill,in:shape).overlay(shape.strokeBorder(.white.opacity(0.08)).allowsHitTesting(false))
+        return background {
+            if fill == MiracleTheme.selected || fill == PresetStyle.selection { shape.fill(fill) }
+            else { MiracleSurface(shape: shape) }
+        }
     }
 }
 
@@ -119,9 +122,9 @@ struct PresetGallery:View {
                                 Text(preset.rawValue).font(.title3.bold())
                                 Text(descriptions[index]).foregroundStyle(.secondary).font(.callout)
                             }.padding(14).panel(17,.tile)
-                            .overlay(RoundedRectangle(cornerRadius:17,style:.continuous).strokeBorder(active ? MiracleTheme.selected : .clear,lineWidth:2))
+                            .overlay(RoundedRectangle(cornerRadius:17,style:.continuous).strokeBorder(active ? PresetStyle.selection : .clear,lineWidth:2))
                             .overlay(alignment:.topTrailing) {
-                                Circle().fill(active ? MiracleTheme.selected : Color.clear).overlay(Circle().stroke(.white.opacity(0.14))).frame(width:14,height:14).padding(16)
+                                Circle().fill(active ? PresetStyle.selection : Color.clear).overlay(Circle().stroke(.white.opacity(0.14))).frame(width:14,height:14).padding(16)
                             }.contentShape(Rectangle())
                         }.accessibilityAddTraits(active ? .isSelected:[])
                     }
@@ -142,11 +145,11 @@ private struct PresetSketch:View {
                 ZStack {
                     ForEach(0..<6,id:\.self) { i in
                         Circle().trim(from:0.005,to:0.162)
-                            .stroke(i == 1 ? MiracleTheme.selected : Color(white:0.14),lineWidth:42)
+                            .stroke(i == 1 ? PresetStyle.selection : Color(white:0.14),lineWidth:42)
                             .frame(width:90,height:90).rotationEffect(.degrees(Double(i*60-120)))
-                        Image(systemName:icons[i]).offset(x:46*sin(Double(i)*Double.pi/3),y: -46*cos(Double(i)*Double.pi/3))
+                        Image(systemName:icons[i]).foregroundStyle(i == 1 ? PresetStyle.selectionText : .white).offset(x:46*sin(Double(i)*Double.pi/3),y: -46*cos(Double(i)*Double.pi/3))
                     }
-                    Image(systemName:"sparkle").frame(width:40,height:40).background(.black,in:Circle())
+                    Text("PDF").font(.caption.bold())
                 }
             case .bar,.notch:
                 HStack(spacing:4) {ForEach(0..<5,id:\.self) {i in icon(i,35)}}
@@ -167,13 +170,13 @@ private struct PresetSketch:View {
                 VStack(alignment:.leading,spacing:3) {
                     Label("Convert to WebP",systemImage:"magnifyingglass").foregroundStyle(.secondary).padding(5)
                     ForEach(["Convert to WebP","Compress Image","Resize Image"],id:\.self) { title in
-                        Text(title).padding(5).frame(maxWidth:.infinity,alignment:.leading).panel(5,title == "Convert to WebP" ? MiracleTheme.selected:MiracleTheme.glass)
+                        Text(title).foregroundStyle(title == "Convert to WebP" ? PresetStyle.selectionText : .white).padding(5).frame(maxWidth:.infinity,alignment:.leading).panel(5,title == "Convert to WebP" ? PresetStyle.selection:MiracleTheme.glass)
                     }
                 }.font(.system(size:10,weight:.medium)).padding(9).frame(width:216).panel(11,.black)
             }
         }.font(.system(size:16)).accessibilityHidden(true)
     }
     private func icon(_ index:Int,_ size:CGFloat)->some View {
-        Image(systemName:icons[index]).frame(width:size,height:size).panel(9,index == 1 ? MiracleTheme.selected : .tile)
+        Image(systemName:icons[index]).foregroundStyle(index == 1 ? PresetStyle.selectionText : .white).frame(width:size,height:size).panel(9,index == 1 ? PresetStyle.selection : .tile)
     }
 }

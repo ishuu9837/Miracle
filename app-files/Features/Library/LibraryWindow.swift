@@ -9,7 +9,8 @@ import SwiftUI
         title = "Miracle"
         collectionBehavior = [.fullScreenPrimary]
         titleVisibility = .hidden
-        backgroundColor = .black
+        isOpaque = false
+        backgroundColor = .clear
         titlebarAppearsTransparent = true
         appearance = NSAppearance(named:.darkAqua)
         isReleasedWhenClosed = false; isMovableByWindowBackground = true
@@ -97,6 +98,8 @@ private let crimson = MiracleTheme.selected
 struct ToolLibrary: View {
     @ObservedObject var model: AppModel
     let settings,history,close,minimize: () -> Void
+    @Namespace private var selection
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State var tab = "Home"
     @State private var subgroup = ""
     @AppStorage("intro200") private var finishedIntro=false
@@ -167,14 +170,24 @@ struct ToolLibrary: View {
         }
     }
     private var header:some View {
-        HStack(spacing:12) {
-            Image(nsImage: MiracleTheme.logo).resizable().scaledToFit().frame(width:29,height:29)
-            Text("Miracle").font(.headline)
-            Spacer()
-            Button {palette = true} label:{Text("⌘ K").frame(width:74,height:30).panel(16)}.keyboardShortcut("k")
-            Button(action:history){Image(systemName:"clock").frame(width:24,height:30)}.help("History")
-            Button(action:settings){Image(systemName:"gearshape").frame(width:24,height:30)}.help("Settings")
-        }.padding(.leading,84).padding(.trailing,20).frame(height:60)
+        GeometryReader { proxy in
+            HStack(spacing: 8) {
+                Image(nsImage: MiracleTheme.logo).resizable().scaledToFit().frame(width:29,height:29)
+                if proxy.size.width >= 900 { Text("Miracle").font(.headline) }
+                Spacer()
+                HStack(spacing: 0) {
+                    Button { palette = true } label: {
+                        if proxy.size.width >= 900 { Text("⌘ K").frame(width: 54, height: 32) }
+                        else { Image(systemName: "magnifyingglass").frame(width: 32, height: 32) }
+                    }.keyboardShortcut("k").accessibilityLabel("Search tools")
+                    Divider().frame(height: 16)
+                    Button(action:history){ Image(systemName:"clock").frame(width:34,height:32) }
+                        .help("History").accessibilityLabel("History")
+                    Button(action:settings){ Image(systemName:"gearshape").frame(width:34,height:32) }
+                        .help("Settings").accessibilityLabel("Settings")
+                }.padding(.horizontal, 5).glassPanel(18)
+            }.padding(.leading,84).padding(.trailing,16).frame(height:60)
+        }.frame(height:60)
         .overlay {
             HStack(spacing:2) {
                 ForEach(["Home","All Tools","Quick Actions","Presets"],id:\.self) { name in
@@ -182,11 +195,12 @@ struct ToolLibrary: View {
                         Text(name).font(.system(size:12,weight:tab == name ? .bold:.medium))
                             .foregroundStyle(MiracleTheme.text.opacity(tab == name ? 1:0.76))
                             .padding(.horizontal,15).frame(height:30)
-                            .background(tab == name ? crimson:.clear,in:Capsule()).contentShape(Capsule())
+                            .glassSelection(selection, selected: tab == name).contentShape(Capsule())
                     }
                 }
-            }.padding(2).panel(19,.black)
-        }.background(Color(rgb:0x0b0c16))
+            }.glassGroup().animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: tab)
+            .padding(2)
+        }.padding(.vertical, 3)
     }
     private func workspaceIcon(_ name:String)->String {
         ["Favorites":"star","Notes":"note.text","Vault":"lock","Studios":"folder","Pipeline":"arrow.triangle.2.circlepath"][name] ?? "arrow.counterclockwise"
@@ -225,7 +239,7 @@ struct ToolLibrary: View {
                                 }
                             }
                         }.padding(12)
-                    }.frame(width:204).background(Color(white:0.048))
+                    }.frame(width:204).glassPanel(16)
     }
     var body: some View {
         let recent = recents.split(separator:",").compactMap { id in ToolEntry.available.first { String($0.id) == id } }
@@ -273,20 +287,20 @@ struct ToolLibrary: View {
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("MIRACLE " + (Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0.5")).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
+                Text("MIRACLE " + MiracleTheme.version).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
-        .background(Color(rgb:0x050610)).environment(\.colorScheme,.dark)
+        .background { MiracleSurface(shape: Rectangle()).overlay(Color.black.opacity(0.35).allowsHitTesting(false)) }.environment(\.colorScheme,.dark)
         .onDrop(of:[.fileURL],isTargeted:nil) { providers in receiveFiles(providers,completion:receive); return true }
         .onReceive(model.$incoming) { urls in
             guard !urls.isEmpty else {return}
             receive(urls)
             DispatchQueue.main.async {model.incoming=[]}
         }
-        .alert("What’s new in Miracle 2.0.5",isPresented:$model.showChanges) {
+        .alert("What’s new in Miracle 2.0.8",isPresented:$model.showChanges) {
             Button("OK"){}
-        } message:{ Text("Browse the updated tool cards, check accepted inputs and choose whether Miracle appears in your Dock.") }
+        } message:{ Text("Try the updated glass controls and hover over a wheel action to see its name.") }
         .task(id:model.editorRequest?.id) {
             guard let request=model.editorRequest else {return}
             setup=false
@@ -402,6 +416,7 @@ private struct CategoryRow: View {
 }
 
 struct ToolCard: View {
+    @Environment(\.accessibilityReduceMotion) private var reduced
     static let columns = [GridItem(.adaptive(minimum:270),spacing:14)]
     let entry: ToolEntry
     let pinned: Bool
@@ -413,10 +428,10 @@ struct ToolCard: View {
                 VStack(alignment:.leading,spacing:10) {
                     Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).foregroundStyle(.white)
                         .frame(width:52,height:52)
-                        .background(RadialGradient(colors:[Color(rgb:0x96CECE),Color(rgb:0x263AA1),Color(rgb:0x101444)],center:.top,startRadius:0,endRadius:40),in:Circle())
+                        .background(MiracleSurface(shape: Circle()))
                         .overlay(Circle().stroke(.white.opacity(0.24)))
-                    Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color(rgb:0xa2afff)).lineLimit(2)
-                    Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.66)).lineLimit(3)
+                    Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color.primary).lineLimit(2)
+                    Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.88)).lineLimit(3)
                     Spacer(minLength:0)
                     Divider()
                     HStack {
@@ -424,16 +439,16 @@ struct ToolCard: View {
                         Spacer()
                         Text("Run")
                         Image(systemName:"chevron.right").font(.caption)
-                    }.foregroundStyle(Color(rgb:0xa2afff))
+                    }.foregroundStyle(Color.primary)
                 }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:264).contentShape(Rectangle())
             }.buttonStyle(.plain).help(entry.summary)
             Button(action:pin) {
                 Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
             }.buttonStyle(.plain).accessibilityLabel((pinned ? "Remove from favorites, " : "Add to favorites, ") + entry.title).help("Toggle favorite")
-        }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x161a3a),Color(rgb:0x0a0a0c)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:28,style:.continuous))
+        }.glassPanel(28)
         .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
-        .offset(y:hover ? -2:0)
-        .animation(.easeOut(duration:0.14),value:hover)
+        .offset(y:hover && !reduced ? -2:0)
+        .animation(reduced ? nil : .easeOut(duration:0.14),value:hover)
         .onHover { hover = $0 }
     }
 }
@@ -511,7 +526,7 @@ struct CommandSearch:View {
                     }
                 }
             }.id(text)
-        }.buttonStyle(.plain).padding(20).frame(width:540,height:450).background(MiracleTheme.glass).foregroundStyle(MiracleTheme.text).tint(crimson).preferredColorScheme(.dark).onAppear {focus = true}
+        }.buttonStyle(.plain).padding(20).frame(width:540,height:450).glassPanel(22).foregroundStyle(MiracleTheme.text).tint(crimson).preferredColorScheme(.dark).onAppear {focus = true}
     }
 }
 
@@ -552,14 +567,14 @@ private struct HomeDesk:View {
             Button(action:pick) {
                 VStack(spacing:8) {
                     Image(systemName:"arrow.up.to.line").frame(width:48,height:48)
-                        .background(LinearGradient(colors:[Color(rgb:0x86aeb0),Color(rgb:0x27359c),Color(rgb:0x151c58)],startPoint:.top,endPoint:.bottom),in:Circle())
+                        .background(MiracleSurface(shape: Circle()))
                     Text("Drop any file here").font(.custom("Manrope",size:14).bold())
                     Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(.secondary)
                 }.frame(maxWidth:.infinity,minHeight:164)
-                    .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:22))
+                    .glassPanel(22)
                     .overlay(RoundedRectangle(cornerRadius:22).stroke(hover ? crimson:Color(rgb:0x3a418a),style:StrokeStyle(lineWidth:1.5,dash:[5])))
             }
-        }.padding(28).background(LinearGradient(stops:[.init(color:Color(rgb:3),location:0.4),.init(color:Color(rgb:0x1b2275),location:1)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:28))
+        }.padding(28).glassPanel(28)
         .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
     }
     private func tiles(_ title:String,_ items:[ToolEntry])->some View {
@@ -594,7 +609,7 @@ private struct HomeDesk:View {
                 if !query.isEmpty {Button {query=""} label:{Image(systemName:"xmark.circle.fill")}}
                 Button("⌘ F"){searchFocus=true}.keyboardShortcut("f").font(.caption).foregroundStyle(.secondary)
             }.padding(.horizontal,13).frame(minHeight:46)
-                .background(Color(rgb:0x0b0c16),in:RoundedRectangle(cornerRadius:12))
+                .glassPanel(12)
                 .overlay(RoundedRectangle(cornerRadius:12).stroke(Color(rgb:0x262a4d))).padding(.vertical,16)
             if !files.isEmpty {
                 HStack {
@@ -656,7 +671,7 @@ private struct MarkdownNote:View {
     var body:some View {
         Text("Notes").font(.title.bold())
         TextEditor(text:$text).scrollContentBackground(.hidden).frame(minHeight:360).padding(12)
-            .background(Color(rgb:0x0a0a0c),in:RoundedRectangle(cornerRadius:12)).disabled(!loaded)
+            .glassPanel(12).disabled(!loaded)
             .onAppear {
                 do {
                     try FileManager.default.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true)
