@@ -91,7 +91,7 @@ struct OfficePack: Codable, Sendable {
 
 extension OfficePack {
     var remote: URL {
-        URL(string:"https://github.com/ishuu9837/Miracle/releases/download/v2.0/Miracle-Office-\(version)-arm64.zip")!
+        URL(string:"https://github.com/ishuu9837/Miracle/releases/download/v2.0.5/Miracle-Office-\(version)-arm64.zip")!
     }
     var partial: URL { directory.appendingPathExtension("part") }
 

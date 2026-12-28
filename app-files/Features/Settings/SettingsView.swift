@@ -30,7 +30,11 @@ struct SettingsView:View {
             }
             group("General") {
                 BackgroundSettings(model:model)
+                Toggle("Show Miracle in Dock", isOn: $settings.showInDock)
                 Toggle("Show Miracle in menu bar",isOn:$settings.wheel.menu)
+                if !settings.showInDock && !settings.wheel.menu {
+                    Text("Open Miracle from Applications or Spotlight to return.").font(.caption)
+                }
                 DisclosureGroup("Feedback and updates") {
                     Toggle("Show What’s New after updates",isOn:$settings.wheel.whatsNew)
                     Toggle("Sound feedback",isOn:$settings.wheel.sound)
@@ -126,7 +130,7 @@ struct SettingsView:View {
                             Button("Manage optional downloads…"){packs=true}
                         }
                     default:
-                        group("Miracle 2.0"){
+                        group("Miracle 2.0.5"){
                             Image(nsImage:MiracleTheme.logo).resizable().frame(width:72,height:72)
                             Text("Your files are processed on this Mac. Pack downloads contact GitHub only when requested.")
                             Link("Release notes",destination:URL(string:"https://github.com/ishuu9837/Miracle/releases")!)

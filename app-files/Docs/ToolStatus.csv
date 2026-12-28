@@ -1,0 +1,609 @@
+ID,Tool,Category,Workspace layout,Engine sample,Evidence,Manual 2.0,Manual 2.1
+1,Add Border & Frame,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+2,Add Caption to Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+3,Add Text to Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+4,App Icon Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+5,AVIF to JPG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+6,AVIF to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+7,Background Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+8,Batch Compressor,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+9,Batch Converter,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+10,Batch Crop to Ratio,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+11,Batch Image Processor,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+12,Batch Resize,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+13,Batch Rotate,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+14,Black & White Threshold,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+15,Blur & Redact,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+16,Blur Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+17,BMP to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+18,Browser Mockup,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+19,Circle Crop,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+20,Color Blindness Check (Image),Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+21,Color Blindness Simulator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+22,Color Extractor,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+23,Colorize Image,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+24,Contact Sheet,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+25,CSS Pattern Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+26,Duotone Effect,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+27,Edge Detection,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+28,Emboss Effect,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+29,Extract PDF Images,Images,PASS,PASS,testPDFEmbeddedImage,NOT TESTED,NOT TESTED
+30,Favicon Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+31,Film Grain,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+32,Gamma Correction,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+33,GIF Frame Extractor,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+34,GIF Maker,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+35,GIF to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+36,Grayscale Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+37,Green Screen Remover,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+38,Halftone Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+39,HEIC to JPG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+40,Hue Shift,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+41,Image Combiner,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+42,Image Compare,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+43,Image Compressor,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+44,Image Converter,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+45,Image Cropper,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+46,Image Dimensions,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+47,Image Effects,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+48,Image Filters,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+49,Image Flipper,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+50,Image Metadata & EXIF,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+51,Image Optimizer,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+52,Image Resizer,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+53,Image Rotator,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+54,Image Splitter,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+55,Image to ASCII Art,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+56,Image to Base64,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+57,Image to ICO,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+58,Image Viewer,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+59,Image Watermark,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+60,Images to PDF,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+61,Invert Colors,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+62,JPG to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+63,JPG to WebP,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+64,Laptop Mockup,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+65,Letter / Emoji Favicon,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+66,macOS Window Frame,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+67,Meme Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+68,Mesh Gradient Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+69,Noise Texture Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+70,Palette from Image,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+71,Pattern Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+72,PDF to Images,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+73,Phone Mockup,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+74,Photo Editor,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+75,Photo to Pencil Sketch,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+76,Pixelate,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+78,Placeholder Image Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+79,PNG to JPG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+80,PNG to WebP,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+81,Posterize Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+83,Remove Solid Background,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+84,Object Eraser,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+85,Remove White Background,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+86,"Rotate, Flip & Crop (Batch)",Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+87,Rounded Corners,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+88,Screenshot Studio,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+89,Sepia Filter,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+90,Sharpen Image,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+91,Signature Extractor,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+92,Solarize,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+93,Sprite Sheet Generator,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+94,Stitch Images (Side by Side),Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+95,Stitch Screenshots (Vertical),Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+96,SVG to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+97,Vignette,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+98,Webcam Photo,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+99,WebP to JPG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+100,WebP to PNG,Images,PASS,PASS,testAuditImageRecipes - render and decode,NOT TESTED,NOT TESTED
+101,Windows Window Frame,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+102,Add Date to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+103,Add Margins to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+104,Add Page Numbers,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+105,Add Watermark,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+106,Bates Numbering,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+107,Change PDF Password,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+108,Compare PDFs,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+109,Compress PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+110,Crop PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+111,Delete Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+112,Duplicate Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+113,Excel to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+114,Extract Odd or Even Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+115,Extract Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+116,Flatten PDF Form,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+117,HTML to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+118,LaTeX Editor,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+119,Markdown to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+120,Merge Front & Back Scans,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+121,Merge PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+122,N-up PDF (Pages per Sheet),PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+123,Page Organizer,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+124,PDF Annotator,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+125,PDF Attachment Extractor,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+126,PDF Booklet Maker,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+127,PDF Color Space Inspector,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+128,PDF Editor,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+129,PDF Font Inspector,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+130,PDF Header & Footer,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+131,PDF Metadata,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+132,PDF Page Counter,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+133,PDF Page Size & Orientation,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+134,PDF Presentation Mode,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+135,PDF Screenshot,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+136,PDF Size Analyzer,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+137,PDF Structure Inspector,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+138,PDF Studio,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+139,PDF to HTML,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+140,PDF to JPG,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+141,PDF to PNG,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+142,PDF to Text,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+143,PDF to WebP,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+144,PDF Version Checker,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+145,PDF Viewer,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+146,PDF Word Counter,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+147,PowerPoint to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+148,Protect PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+149,Redact PDF (secure),PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+150,Remove Pages by Range,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+151,Remove PDF Metadata,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+152,Remove PDF Watermark,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+153,Reorder Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+154,Resize PDF Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+155,Restrict PDF Permissions,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+156,Reverse Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+157,Rotate Pages,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+158,Sign PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+159,Split PDF,PDF,PASS,PASS,testPagePlanPDFs,NOT TESTED,NOT TESTED
+160,Text to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+161,Unlock PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+162,Word to PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+163,Column Merger,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+164,Column Splitter,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+165,CSV Analyzer,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+166,CSV Charts,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+167,CSV Cleaner,Data,PASS,PASS,testDataOptions,NOT TESTED,NOT TESTED
+168,CSV Delimiter Converter,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+169,CSV Formatter,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+170,CSV Studio,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+171,CSV to JSON,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+172,CSV to SQL INSERT,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+173,CSV to TSV,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+174,CSV Validator,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+175,Duplicate Row Finder,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+176,JSON Diff,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+177,JSON Escape,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+178,JSON Flatten,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+179,JSON Formatter,Data,PASS,PASS,testDataOptions,PASS,NOT TESTED
+180,JSON Minifier,Data,PASS,PASS,testText,NOT TESTED,NOT TESTED
+181,JSON Schema Generator,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+182,JSON Sort Keys,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+183,JSON Studio,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+184,JSON to CSV,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+185,JSON to SQL INSERT,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+186,JSON to TypeScript,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+187,JSON Unescape,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+188,JSON Unflatten,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+189,JSON Validator,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+190,JSON Viewer,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+191,JSONPath Tester,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+192,Missing Value Analyzer,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+193,Mock CSV Generator,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+194,Mock Data Generator,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+195,Percentile Calculator,Data,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+196,Sort & Filter Data,Data,PASS,PASS,testDataOptions,NOT TESTED,NOT TESTED
+197,Standard Deviation Calculator,Data,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+198,Statistics Calculator,Data,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+199,TSV to CSV,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+200,YAML ⇄ JSON,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+201,2FA Code Generator (TOTP),Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+202,8px Grid Calculator,Developer,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+203,ASCII Table,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+204,Axios Code Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+205,Base32 Encode / Decode,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+206,Base64 Decoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+207,Base64 Encoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+209,camelCase,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+210,chmod Calculator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+211,Code to Image,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+212,Color Picker,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+213,CONSTANT_CASE,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+214,Contrast Checker,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+215,Conventional Commit Builder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+216,Cron Expression Helper,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+217,CSS clamp() Generator,Developer,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+218,CSS Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+219,CSS Minifier,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+220,CSS Playground,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+221,cURL Converter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+222,cURL Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+223,Diff Checker,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+224,dot.case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+225,fetch() Code Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+226,File Hash / Checksum,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+227,Git Branch Name Generator,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+228,Git Command Reference,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+229,GitHub URL Parser,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+230,Gitignore Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+231,Golden Ratio Calculator,Developer,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+232,Hash Generator,Developer,PASS,PASS,testTextOptions,NOT TESTED,NOT TESTED
+233,Hex Decoder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+234,Hex Encoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+235,Hex Viewer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+237,HTML Decoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+238,HTML Encoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+239,HTML Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+240,HTML Minifier,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+242,HTTP Headers Reference,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+243,HTTP Status Codes,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+244,HTTPie Command Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+245,IP Address Converter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+246,IP Range to CIDR,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+247,IPv6 Calculator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+249,JWT Decoder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+250,JWT Generator / Signer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+251,kebab-case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+252,Key Pair Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+253,Keyboard Inspector,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+254,lowercase,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+255,MIME Type Lookup,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+256,Mock JSON Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+257,Morse Code Translator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+258,Nano ID Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+259,Number Base Converter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+260,Open Graph Image (1200×630),Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+261,PascalCase,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+262,path/case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+263,px ⇄ rem / em Converter,Developer,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+264,Query String Builder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+265,Query String Parser,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+266,Random String Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+267,Regex Escape,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+268,Regex Match Extractor,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+269,Regex Patterns,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+270,Regex Splitter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+271,Regex Tester,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+272,ROT13,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+273,RSA Key Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+274,Secret Key Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+275,SemVer Calculator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+276,SemVer Parser,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+277,Sentence case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+278,Slug Generator,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+279,snake_case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+280,SQL Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+281,SQL IN Clause Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+282,SQL INSERT Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+283,SQL Minifier,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+284,SSH Key Generator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+285,Subnet / CIDR Calculator,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+286,Subnet Splitter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+287,Text ⇄ ASCII Codes,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+288,Text ⇄ Binary,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+289,Text ⇄ Octal,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+290,Text ⇄ Unicode Code Points,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+291,Timestamp Converter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+292,Title Case,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+293,Unicode Character Inspector,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+294,Unicode Escape Converter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+295,Unix Timestamp,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+296,UPPERCASE,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+297,URL Cleaner,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+298,URL Decoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+299,URL Encoder,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+300,URL Parser,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+301,User-Agent Inspector,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+302,UTM Cleaner,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+303,UTM Link Builder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+304,UUID Generator,Developer,PASS,PASS,testTextOptions,NOT TESTED,NOT TESTED
+305,Viewport Unit Calculator,Developer,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+306,Whitespace Visualizer,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+307,XML Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+308,XML Validator,Developer,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+309,YAML Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+310,Bold Text Generator,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+311,Bubble Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+312,Case Converter,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+313,Character Counter,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+314,Cursive Text Generator,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+315,Decrypt Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+316,Duplicate Word Finder,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+317,Encrypt Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+318,Extract Emails,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+319,Extract Hashtags,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+320,Extract Mentions,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+321,Extract Numbers,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+322,Extract Phone Numbers,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+323,Extract URLs,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+324,Fancy Text Generator,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+325,Fancy Text to Plain Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+326,Find & Replace,Text,PASS,PASS,testTextOptions,PASS,NOT TESTED
+327,HTML to Markdown,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+328,Italic Text Generator,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+329,Line Counter,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+330,Line Numbers,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+331,Lorem Ipsum,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+332,Markdown Diff,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+333,Markdown Editor,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+334,Markdown Formatter,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+335,Markdown Link Extractor,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+336,Markdown Preview,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+337,Markdown to HTML,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+338,Markdown TOC Generator,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+339,Paragraph Counter,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+340,Reading Time,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+341,Remove Duplicate Lines,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+342,Remove Empty Lines,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+343,Remove Extra Spaces,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+344,Repeated Phrase Finder,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+345,Reverse Lines,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+346,Sentence Counter,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+347,Shuffle Lines,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+348,Small Caps Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+349,Smart Quotes to Straight,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+350,Sort Lines,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+351,Strikethrough Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+352,Strip HTML Tags,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+353,Text Analyzer,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+354,Text Cleaner,Text,PASS,PASS,testAuditTextOutputs - exact result,PASS,NOT TESTED
+355,Text Diff,Text,PASS,NOT TESTED,,PASS,NOT TESTED
+356,Text Redactor,Text,PASS,PASS,testTextOptions,NOT TESTED,NOT TESTED
+357,Trim Whitespace,Text,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+358,Upside Down Text,Text,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+359,Word Counter,Text,PASS,PASS,testAuditSamples,PASS,NOT TESTED
+360,Aspect Ratio Calculator,Design,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+361,Border Radius,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+362,CSS Blob Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+363,CSS Button Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+364,CSS Noise Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+365,DPI & Print Size,Design,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+366,Font Pairing,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+367,Font Preview,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+368,Glassmorphism Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+369,Gradient Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+370,Neo-Brutalism Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+371,Neumorphism Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+372,Palette Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+373,Responsive Font Calculator,Design,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+374,Shadow Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+375,Spacing Calculator,Design,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+376,SVG Inspector,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+377,SVG Optimizer,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+378,SVG Viewer,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+379,Text Shadow Generator,Design,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+380,Type Scale,Design,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+381,Archive Browser,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+382,Batch Rename,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+383,Decrypt File,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+384,Duplicate File Finder,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+385,Encrypt File,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+386,File Compare,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+387,File Inspector,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+388,File Size Analyzer,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+389,File Type Detector,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+390,Folder Overview,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+391,ZIP Creator,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+392,Archive Extractor,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+393,Add / Subtract Days,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+394,Age Calculator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+395,Amount in Words (Cheque Writer),Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+396,Area Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+397,Average Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+398,Barcode Generator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+399,BMI Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+400,Bytes Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+401,CAGR Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+402,Calorie Calculator (TDEE),Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+403,Compound Interest,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+404,Contact QR Code (vCard),Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+405,Countdown,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+407,Date Difference,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+408,Dice Roller & Coin Flip,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+409,Discount Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+410,Duration Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+411,EAN-13 Barcode,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+412,Electricity Cost Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+413,EMI Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+414,Exponent & Root Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+415,Factorial Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+416,Fraction Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+417,Fuel Cost Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+418,GCD & LCM Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+419,Hourly ↔ Annual Salary,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+420,Image QR Code Scanner,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+421,Inflation Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+422,ISO 8601 Formatter,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+423,Length Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+424,Loan Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+425,Logarithm Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+426,Metronome,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+427,Modulo Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+428,Mortgage Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+429,Number to Words,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+430,Percentage Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+431,Percentage Change,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+432,Pomodoro Timer,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+433,Prime Number Checker,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+434,Proportion Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+435,QR Code Generator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+436,Quadratic Equation Solver,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+437,Random Color Generator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+438,Random Name Generator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+439,Random Number Generator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+440,Random Picker,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+441,Ratio Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+442,Relative Time,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+443,Resolution Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+444,ROI Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+445,Roman Numeral Converter,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+446,Rule of 72,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+447,Running Pace Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+448,Savings Goal Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+450,Scientific Calculator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+451,Simple Interest,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+452,SIP Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+453,Speed Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+454,Split Bill Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+455,Stopwatch,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+456,Temperature Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+457,Time Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+458,Time Zone Converter,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+459,Tip Calculator,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+460,Tone Generator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+461,Unit Converter,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+462,Unit Price Comparison,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+463,UPC-A Barcode,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+464,VAT / GST / Sales Tax,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+465,Volume Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+466,Week Number,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+467,Weight Converter,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+468,Weighted Average,Utilities,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+469,White / Pink / Brown Noise,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+470,Wi-Fi QR Code,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+471,Working Days Calculator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+472,World Clock,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+473,Break-even Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+474,Commission Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+475,Conversion Rate Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+476,CPC Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+477,CPM Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+478,Credit Note,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+479,CTR Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+480,Expense Report,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+481,Freelance Rate Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+483,Invoice Generator,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+484,Markup Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+485,Packing Slip,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+486,Profit Margin Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+487,Proforma Invoice,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+488,Purchase Order Generator,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+489,Quote / Estimate Generator,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+490,Receipt Generator,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+491,Revenue Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+492,ROAS Calculator,Business,PASS,PASS,testAuditSamples - nonempty numeric output,NOT TESTED,NOT TESTED
+493,Simple Bill Generator,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+494,Timesheet to Invoice,Business,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+495,Caption Formatter,Social,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+496,Hashtag Formatter,Social,PASS,PASS,testAuditTextOutputs - exact result,NOT TESTED,NOT TESTED
+497,Instagram Post (1080×1080),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+498,Instagram Story (1080×1920),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+499,Line Break Formatter,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+500,LinkedIn Banner (1584×396),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+501,LinkedIn Post (1200×627),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+502,Profile Picture Maker,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+503,Social Character Counter,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+504,Social Image Maker,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+505,Social Image Resizer,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+506,Thread Splitter,Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+507,X / Twitter Header (1500×500),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+508,X / Twitter Post Image (1600×900),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+509,YouTube Banner (2560×1440),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+510,YouTube Thumbnail (1280×720),Social,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+513,Passphrase Generator,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+514,Password Generator,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+515,PIN Generator,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+516,Random Base64 / Key Generator,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+517,Random Hex Generator,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+518,Token Inspector,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+519,Audio Fade In / Out,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+520,Audio Inspector,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+521,Audio Joiner,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+522,Audio Spectrogram,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+523,Audio to WAV Converter,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+524,Audio Trimmer,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+525,Binaural Beats,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+526,Change Audio Speed,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+527,Change Audio Volume,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+528,Change Tempo (Keep Pitch),Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+529,Change Video Speed,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+530,Compress Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+531,Crop Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+532,DTMF Tone Generator,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+533,Extract Audio from Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+534,Frequency Sweep,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+535,Images to GIF,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+536,Normalize Audio,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+537,Pitch Shifter,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+538,Remove Audio from Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+539,Remove Silence,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+540,Resize Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+541,Reverse Audio,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+542,Rotate / Flip Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+543,Screen Recorder,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+544,Stereo ↔ Mono,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+545,Trim Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+546,Video Converter (WebM / MP4),Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+547,Video Frame Extractor,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+548,Video Metadata,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+549,Video Thumbnails,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+550,Video to GIF,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+551,Voice Recorder,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+552,Waveform Viewer,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+553,Webcam Recorder,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+600,OCR · Image or PDF,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+601,PDF to Word,PDF,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+602,PDF Form Filler,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+603,Sanitize PDF,PDF,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+604,Visual PDF Compare,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+605,Split PDF by Size,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+606,PDF to Excel,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+607,AI Background Remover,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+608,Image Upscaler,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+609,QR & Barcode Scanner,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+610,Verify Checksum,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+611,Image Pipeline,Images,PASS,PASS,testImagePipelineAndMetadata,NOT TESTED,NOT TESTED
+612,Collage Maker,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+613,"HEIC, RAW & TIFF Converter",Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+614,CSV to Excel,Data,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+615,Dedupe by Key,Data,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+616,Join CSV Files,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+617,Pivot Table,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+618,CSV Profile,Data,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+619,Excel to CSV,Data,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+620,Empty Folder Finder,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+621,Organize Folder,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+622,Folder Privacy Scan,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+623,File Splitter,Files,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+624,File Joiner,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+625,Silence Detector,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+626,Video Merger,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+627,HEVC Video,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+628,Audio to M4A,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+629,Audio to FLAC,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+630,SQLite Viewer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+631,X.509 Certificate Decoder,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+632,Red-Eye Correction,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+633,Perspective Correction,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+634,Color LUT,Images,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+635,Image Steganography,Security,PASS,PASS,testImagePipelineAndMetadata,NOT TESTED,NOT TESTED
+636,Local Summarizer,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+637,Ask a PDF,PDF,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+638,Offline Translator,Utilities,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+639,Transcribe to Subtitles,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+640,Screen to GIF,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+641,GIF Optimizer,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+642,Audio Ducking,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+643,Bulk Photo Metadata,Files,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+650,ULID Generator,Developer,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+651,HMAC-SHA256,Developer,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+652,Environment Diff,Developer,PASS,PASS,testLocalTools,NOT TESTED,NOT TESTED
+653,Dockerfile Linter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+654,JSON to XML,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+655,JSON to Python,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+656,JSON to Swift,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+657,JSON to Go,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+658,Log Analyzer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+659,GraphQL Schema Viewer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+660,Protobuf Viewer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+661,OpenAPI Viewer,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+662,Password Strength,Security,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+663,Subtitle Editor,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+664,SVG to React,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+665,Tailwind Class Sorter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+666,JS & TS Formatter,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+667,JS & TS Minifier,Developer,PASS,NOT TESTED,,NOT TESTED,NOT TESTED
+701,Split Video,Media,PASS,PASS,testMediaEdits175,NOT TESTED,NOT TESTED
+702,Redact Video,Media,PASS,PASS,testMediaEdits175,NOT TESTED,NOT TESTED
+703,Bleep Audio,Media,PASS,PASS,testMediaEdits175,NOT TESTED,NOT TESTED
+704,Video to MP3,Media,PASS,NOT TESTED,,NOT TESTED,NOT TESTED

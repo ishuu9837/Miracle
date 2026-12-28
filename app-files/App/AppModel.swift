@@ -176,7 +176,11 @@ import SwiftUI
     }
     func fail(_ error: Error) {
         failed = true; message = "Couldn’t finish"
-        if let error = error as? AppError { detail = error.localizedDescription }
+        if let appError = error as? AppError {
+            detail = appError.localizedDescription
+        } else if let cocoa = error as? CocoaError, [.fileReadNoPermission,.fileWriteNoPermission].contains(cocoa.code) {
+            detail = "Choose the file again and select a writable output folder. Check Files and Folders in System Settings → Privacy & Security."
+        }
         else { detail = "The file could not be processed. Check that it is readable and the output folder is writable." }
     }
     func refreshHistory() throws { history = try historyStore?.recent() ?? [] }

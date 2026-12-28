@@ -42,6 +42,10 @@ struct CaptureDesk:View {
         panel.nameFieldStringValue=id==640 ? "Recording.gif":id==98 ? "Photo.jpg" : id==551 ? "Voice.m4a":"Recording.mov"
         panel.allowedContentTypes=id==640 ? [.gif]:id==98 ? [.jpeg] : id==551 ? [.mpeg4Audio]:[.quickTimeMovie]
         guard panel.runModal() == .OK,let url=panel.url else {return}
+        start(id,mic:mic,destination:url)
+    }
+    func start(_ id:Int,mic:Bool,destination url:URL) {
+        guard !busy, CaptureDesk.ids.contains(id) else {return}
         guard !FileManager.default.fileExists(atPath:url.path) else {message="Choose a new filename.";return}
         destination=url;busy=true;message="Preparing capture…"
         pending=Task {
@@ -76,7 +80,7 @@ struct CaptureDesk:View {
                     guard session.canAddOutput(output) else {throw unavailable}
                     session.addOutput(output);session.startRunning()
                     guard session.isRunning else {throw unavailable}
-                    retaining=self;recorder=output;active=true;message="Recording to \(url.lastPathComponent)"
+                    retaining=self;recorder=output;message="Starting recording…"
                     if let voice=output as? AVCaptureAudioFileOutput {voice.startRecording(to:url,outputFileType:.m4a,recordingDelegate:self)}
                     else if id==640 {
                         output.maxRecordedDuration=CMTime(seconds:25,preferredTimescale:600)
@@ -93,6 +97,13 @@ struct CaptureDesk:View {
     }
     private func finish(_ result:String) {
         session?.stopRunning();recorder=nil;session=nil;message=result;active=false;busy=false;retaining=nil
+    }
+    nonisolated func fileOutput(_ output:AVCaptureFileOutput,didStartRecordingTo fileURL:URL,from connections:[AVCaptureConnection]) {
+        Task { @MainActor in
+            guard self.busy, self.recorder != nil, self.pending?.isCancelled != true else {return}
+            self.active=true
+            self.message="Recording to " + (self.destination ?? fileURL).lastPathComponent
+        }
     }
     nonisolated func fileOutput(_ output:AVCaptureFileOutput,didFinishRecordingTo outputFileURL:URL,from connections:[AVCaptureConnection],error:Error?) {
         let status=error?.localizedDescription ?? "Saved \(outputFileURL.lastPathComponent)"

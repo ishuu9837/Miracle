@@ -1,0 +1,609 @@
+ID,Tool,Category,Accepted input,Check level,Observed,Manual 2.1
+1,Add Border & Frame,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+2,Add Caption to Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+3,Add Text to Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+4,App Icon Generator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,folder with content,NOT TESTED
+5,AVIF to JPG,Images,AVIF,Sample output,Rendered and decoded image,NOT TESTED
+6,AVIF to PNG,Images,AVIF,Sample output,Rendered and decoded image,NOT TESTED
+7,Background Generator,Images,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+8,Batch Compressor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+9,Batch Converter,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+10,Batch Crop to Ratio,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+11,Batch Image Processor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+12,Batch Resize,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+13,Batch Rotate,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+14,Black & White Threshold,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+15,Blur & Redact,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+16,Blur Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+17,BMP to PNG,Images,BMP,Sample output,Rendered and decoded image,NOT TESTED
+18,Browser Mockup,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+19,Circle Crop,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+20,Color Blindness Check (Image),Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+21,Color Blindness Simulator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+22,Color Extractor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+23,Colorize Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+24,Contact Sheet,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+25,CSS Pattern Generator,Images,Text · type or paste,Sample output,editor fixture 0 · 102 bytes,NOT TESTED
+26,Duotone Effect,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+27,Edge Detection,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+28,Emboss Effect,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+29,Extract PDF Images,Images,PDF,Sample output,folder with content,NOT TESTED
+30,Favicon Generator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,folder with content,NOT TESTED
+31,Film Grain,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+32,Gamma Correction,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+33,GIF Frame Extractor,Images,GIF,Sample output,folder with content,NOT TESTED
+34,GIF Maker,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> gif,NOT TESTED
+35,GIF to PNG,Images,GIF,Sample output,Rendered and decoded image,NOT TESTED
+36,Grayscale Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+37,Green Screen Remover,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+38,Halftone Generator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+39,HEIC to JPG,Images,"HEIC, HEIF",Sample output,Rendered and decoded image,NOT TESTED
+40,Hue Shift,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+41,Image Combiner,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+42,Image Compare,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Hosted workflow,"Two images displayed side by side, sampled both colours",NOT TESTED
+43,Image Compressor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+44,Image Converter,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+45,Image Cropper,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+46,Image Dimensions,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+47,Image Effects,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+48,Image Filters,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+49,Image Flipper,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+50,Image Metadata & EXIF,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+51,Image Optimizer,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+52,Image Resizer,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+53,Image Rotator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+54,Image Splitter,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,folder with content,NOT TESTED
+55,Image to ASCII Art,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+56,Image to Base64,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+57,Image to ICO,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> ico,NOT TESTED
+58,Image Viewer,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Hosted workflow,Loaded image and checked displayed pixels,NOT TESTED
+59,Image Watermark,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+60,Images to PDF,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> pdf,NOT TESTED
+61,Invert Colors,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+62,JPG to PNG,Images,"JPG, JPEG",Sample output,Rendered and decoded image,NOT TESTED
+63,JPG to WebP,Images,"JPG, JPEG",Sample output,Rendered and decoded image,NOT TESTED
+64,Laptop Mockup,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+65,Letter / Emoji Favicon,Images,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+66,macOS Window Frame,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+67,Meme Generator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+68,Mesh Gradient Generator,Images,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+69,Noise Texture Generator,Images,Editor controls · no file needed,Sample output,generated image,NOT TESTED
+70,Palette from Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+71,Pattern Generator,Images,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+72,PDF to Images,Images,PDF,Sample output,queue pdf -> png,NOT TESTED
+73,Phone Mockup,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+74,Photo Editor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+75,Photo to Pencil Sketch,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+76,Pixelate,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+78,Placeholder Image Generator,Images,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+79,PNG to JPG,Images,PNG,Sample output,Rendered and decoded image,NOT TESTED
+80,PNG to WebP,Images,PNG,Sample output,Rendered and decoded image,NOT TESTED
+81,Posterize Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+83,Remove Solid Background,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+84,Object Eraser,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+85,Remove White Background,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+86,"Rotate, Flip & Crop (Batch)",Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+87,Rounded Corners,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+88,Screenshot Studio,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+89,Sepia Filter,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+90,Sharpen Image,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+91,Signature Extractor,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+92,Solarize,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+93,Sprite Sheet Generator,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+94,Stitch Images (Side by Side),Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+95,Stitch Screenshots (Vertical),Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+96,SVG to PNG,Images,SVG,Sample output,Rendered and decoded image,NOT TESTED
+97,Vignette,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,Rendered and decoded image,NOT TESTED
+98,Webcam Photo,Images,Camera · allow camera access,Live capture,jpg 1 frames,NOT TESTED
+99,WebP to JPG,Images,WebP,Sample output,Rendered and decoded image,NOT TESTED
+100,WebP to PNG,Images,WebP,Sample output,Rendered and decoded image,NOT TESTED
+101,Windows Window Frame,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+102,Add Date to PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+103,Add Margins to PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+104,Add Page Numbers,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+105,Add Watermark,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+106,Bates Numbering,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+107,Change PDF Password,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+108,Compare PDFs,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+109,Compress PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+110,Crop PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+111,Delete Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+112,Duplicate Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+113,Excel to PDF,PDF,"XLSX, XLS, ODS",Sample output,queue xlsx -> pdf,NOT TESTED
+114,Extract Odd or Even Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+115,Extract Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+116,Flatten PDF Form,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+117,HTML to PDF,PDF,HTML,Sample output,queue html -> pdf,NOT TESTED
+118,LaTeX Editor,PDF,LaTeX source · TEX,Sample output,TeX engines compiled sample and PDF text matched,NOT TESTED
+119,Markdown to PDF,PDF,Markdown · MD,Sample output,queue md -> pdf,NOT TESTED
+120,Merge Front & Back Scans,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+121,Merge PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+122,N-up PDF (Pages per Sheet),PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+123,Page Organizer,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+124,PDF Annotator,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+125,PDF Attachment Extractor,PDF,PDF,Sample output,folder with content,NOT TESTED
+126,PDF Booklet Maker,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+127,PDF Color Space Inspector,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+128,PDF Editor,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+129,PDF Font Inspector,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+130,PDF Header & Footer,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+131,PDF Metadata,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+132,PDF Page Counter,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+133,PDF Page Size & Orientation,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+134,PDF Presentation Mode,PDF,PDF,Hosted workflow,"Single-page PDF presentation, navigated both pages",NOT TESTED
+135,PDF Screenshot,PDF,PDF,Sample output,queue pdf -> png,NOT TESTED
+136,PDF Size Analyzer,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+137,PDF Structure Inspector,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+138,PDF Studio,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+139,PDF to HTML,PDF,PDF,Sample output,queue pdf -> html,NOT TESTED
+140,PDF to JPG,PDF,PDF,Sample output,queue pdf -> jpg,NOT TESTED
+141,PDF to PNG,PDF,PDF,Sample output,queue pdf -> png,NOT TESTED
+142,PDF to Text,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+143,PDF to WebP,PDF,PDF,Sample output,queue pdf -> webp,NOT TESTED
+144,PDF Version Checker,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+145,PDF Viewer,PDF,PDF,Hosted workflow,"Continuous PDF view, navigated both pages",NOT TESTED
+146,PDF Word Counter,PDF,PDF,Sample output,queue pdf -> txt,NOT TESTED
+147,PowerPoint to PDF,PDF,"PPTX, PPT",Sample output,queue pptx -> pdf,NOT TESTED
+148,Protect PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+149,Redact PDF (secure),PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+150,Remove Pages by Range,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+151,Remove PDF Metadata,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+152,Remove PDF Watermark,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+153,Reorder Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+154,Resize PDF Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+155,Restrict PDF Permissions,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+156,Reverse Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+157,Rotate Pages,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+158,Sign PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+159,Split PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+160,Text to PDF,PDF,Plain text · TXT,Sample output,queue txt -> pdf,NOT TESTED
+161,Unlock PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+162,Word to PDF,PDF,"DOCX, DOC",Sample output,queue docx -> pdf,NOT TESTED
+163,Column Merger,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+164,Column Splitter,Data,CSV text · include column headers,Sample output,editor fixture 0 · 23 bytes,NOT TESTED
+165,CSV Analyzer,Data,CSV text · include column headers,Sample output,editor fixture 0 · 42 bytes,NOT TESTED
+166,CSV Charts,Data,CSV text · include column headers,Sample output,editor fixture 0 · 43 bytes,NOT TESTED
+167,CSV Cleaner,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+168,CSV Delimiter Converter,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+169,CSV Formatter,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+170,CSV Studio,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+171,CSV to JSON,Data,CSV files · UTF-8,Sample output,queue csv -> json,NOT TESTED
+172,CSV to SQL INSERT,Data,CSV text · include column headers,Sample output,editor fixture 0 · 115 bytes,NOT TESTED
+173,CSV to TSV,Data,CSV files · UTF-8,Sample output,queue csv -> tsv,NOT TESTED
+174,CSV Validator,Data,CSV text · include column headers,Sample output,editor fixture 0 · 9 bytes,NOT TESTED
+175,Duplicate Row Finder,Data,CSV text · include column headers,Sample output,editor fixture 0 · 11 bytes,NOT TESTED
+176,JSON Diff,Data,JSON text,Sample output,editor fixture 6 · 16 bytes,NOT TESTED
+177,JSON Escape,Data,JSON text,Sample output,editor fixture 0 · 35 bytes,NOT TESTED
+178,JSON Flatten,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+179,JSON Formatter,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+180,JSON Minifier,Data,JSON text,Sample output,editor fixture 2 · 23 bytes,NOT TESTED
+181,JSON Schema Generator,Data,JSON text,Sample output,editor fixture 2 · 137 bytes,NOT TESTED
+182,JSON Sort Keys,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+183,JSON Studio,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+184,JSON to CSV,Data,JSON file · array of objects,Sample output,queue json -> csv,NOT TESTED
+185,JSON to SQL INSERT,Data,JSON text,Sample output,editor fixture 3 · 57 bytes,NOT TESTED
+186,JSON to TypeScript,Data,JSON text,Sample output,editor fixture 2 · 60 bytes,NOT TESTED
+187,JSON Unescape,Data,JSON text,Sample output,tool-specific text sample,NOT TESTED
+188,JSON Unflatten,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+189,JSON Validator,Data,JSON text,Sample output,editor fixture 2 · 10 bytes,NOT TESTED
+190,JSON Viewer,Data,JSON text,Sample output,editor fixture 2 · 34 bytes,NOT TESTED
+191,JSONPath Tester,Data,JSON text,Sample output,editor fixture 2 · 5 bytes,NOT TESTED
+192,Missing Value Analyzer,Data,CSV text · include column headers,Sample output,editor fixture 0 · 42 bytes,NOT TESTED
+193,Mock CSV Generator,Data,Text · type or paste,Sample output,editor fixture 0 · 362 bytes,NOT TESTED
+194,Mock Data Generator,Data,Text · type or paste,Sample output,editor fixture 0 · 1065 bytes,NOT TESTED
+195,Percentile Calculator,Data,"Numbers · Values, then percentile in Extra (default 50)",Sample output,calculator,NOT TESTED
+196,Sort & Filter Data,Data,CSV text · include column headers,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+197,Standard Deviation Calculator,Data,Numbers · Values for population standard deviation,Sample output,calculator,NOT TESTED
+198,Statistics Calculator,Data,Numbers · List of values,Sample output,calculator,NOT TESTED
+199,TSV to CSV,Data,TSV file,Sample output,queue tsv -> csv,NOT TESTED
+200,YAML ⇄ JSON,Data,YAML or JSON text,Sample output,editor fixture 2 · 23 bytes,NOT TESTED
+201,2FA Code Generator (TOTP),Developer,Base32 secret,Sample output,editor fixture 0 · 6 bytes,NOT TESTED
+202,8px Grid Calculator,Developer,Numbers · Pixel size to snap to the nearest 8 pt,Sample output,calculator,NOT TESTED
+203,ASCII Table,Developer,Text · type or paste,Sample output,editor fixture 0 · 1239 bytes,NOT TESTED
+204,Axios Code Generator,Developer,URL · include https://,Sample output,editor fixture 5 · 50 bytes,NOT TESTED
+205,Base32 Encode / Decode,Developer,Text · type or paste,Sample output,editor fixture 0 · 50 bytes,NOT TESTED
+206,Base64 Decoder,Developer,Base64 text,Sample output,editor fixture 8 · 5 bytes,NOT TESTED
+207,Base64 Encoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 44 bytes,NOT TESTED
+209,camelCase,Developer,Text · type or paste,Sample output,editor fixture 0 · 27 bytes,NOT TESTED
+210,chmod Calculator,Developer,Three octal digits · e.g. 755,Sample output,tool-specific text sample,NOT TESTED
+211,Code to Image,Developer,Source code · paste as text,Sample output,artwork render,NOT TESTED
+212,Color Picker,Developer,Colour picker · no file needed,Hosted workflow,Red and green selections produced different renders,NOT TESTED
+213,CONSTANT_CASE,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+214,Contrast Checker,Developer,Two hex colours · e.g. #112233 #ffffff,Sample output,tool-specific text sample,NOT TESTED
+215,Conventional Commit Builder,Developer,Text · type or paste,Sample output,editor fixture 0 · 38 bytes,NOT TESTED
+216,Cron Expression Helper,Developer,Text · type or paste,Sample output,editor fixture 0 · 89 bytes,NOT TESTED
+217,CSS clamp() Generator,Developer,"Numbers · Minimum size, maximum size, minimum viewport, maximum viewport in px",Sample output,calculator,NOT TESTED
+218,CSS Formatter,Developer,CSS source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+219,CSS Minifier,Developer,CSS source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+220,CSS Playground,Developer,CSS source,Sample output,CSS sample render,NOT TESTED
+221,cURL Converter,Developer,cURL command,Sample output,tool-specific text sample,NOT TESTED
+222,cURL Generator,Developer,URL · include https://,Sample output,editor fixture 5 · 41 bytes,NOT TESTED
+223,Diff Checker,Developer,Text · type or paste,Sample output,editor fixture 0 · 75 bytes,NOT TESTED
+224,dot.case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+225,fetch() Code Generator,Developer,URL · include https://,Sample output,editor fixture 5 · 46 bytes,NOT TESTED
+226,File Hash / Checksum,Developer,File · any format,Sample output,queue png -> txt,NOT TESTED
+227,Git Branch Name Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+228,Git Command Reference,Developer,Text · type or paste,Sample output,editor fixture 0 · 277 bytes,NOT TESTED
+229,GitHub URL Parser,Developer,URL · include https://,Sample output,tool-specific text sample,NOT TESTED
+230,Gitignore Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 46 bytes,NOT TESTED
+231,Golden Ratio Calculator,Developer,Numbers · Length,Sample output,calculator,NOT TESTED
+232,Hash Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 416 bytes,NOT TESTED
+233,Hex Decoder,Developer,Hexadecimal text,Sample output,editor fixture 6 · 1 bytes,NOT TESTED
+234,Hex Encoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 62 bytes,NOT TESTED
+235,Hex Viewer,Developer,File · any format,Sample output,queue png -> txt,NOT TESTED
+237,HTML Decoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+238,HTML Encoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+239,HTML Formatter,Developer,HTML markup,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+240,HTML Minifier,Developer,HTML markup,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+242,HTTP Headers Reference,Developer,Text · type or paste,Sample output,editor fixture 0 · 280 bytes,NOT TESTED
+243,HTTP Status Codes,Developer,Text · type or paste,Sample output,editor fixture 15 · 354 bytes,NOT TESTED
+244,HTTPie Command Generator,Developer,URL · include https://,Sample output,editor fixture 5 · 39 bytes,NOT TESTED
+245,IP Address Converter,Developer,Text · type or paste,Sample output,editor fixture 6 · 8 bytes,NOT TESTED
+246,IP Range to CIDR,Developer,Two IPv4 addresses,Sample output,tool-specific text sample,NOT TESTED
+247,IPv6 Calculator,Developer,IPv6 network · CIDR notation,Sample output,tool-specific text sample,NOT TESTED
+249,JWT Decoder,Developer,JWT token,Sample output,generated sample readback,NOT TESTED
+250,JWT Generator / Signer,Developer,JSON object and signing secret,Sample output,tool-specific text sample,NOT TESTED
+251,kebab-case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+252,Key Pair Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 419 bytes,NOT TESTED
+253,Keyboard Inspector,Developer,Keyboard · press a key,Hosted workflow,Synthetic A key ignored before activation and displayed after activation,NOT TESTED
+254,lowercase,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+255,MIME Type Lookup,Developer,Text · type or paste,Sample output,editor fixture 1 · 69 bytes,NOT TESTED
+256,Mock JSON Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 1063 bytes,NOT TESTED
+257,Morse Code Translator,Developer,Text · type or paste,Sample output,editor fixture 0 · 116 bytes,NOT TESTED
+258,Nano ID Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 21 bytes,NOT TESTED
+259,Number Base Converter,Developer,Text · type or paste,Sample output,tool-specific text sample,NOT TESTED
+260,Open Graph Image (1200×630),Developer,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+261,PascalCase,Developer,Text · type or paste,Sample output,editor fixture 0 · 27 bytes,NOT TESTED
+262,path/case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+263,px ⇄ rem / em Converter,Developer,"Numbers · Pixels, root font size",Sample output,calculator,NOT TESTED
+264,Query String Builder,Developer,Key=value pairs · one per line,Sample output,editor fixture 5 · 28 bytes,NOT TESTED
+265,Query String Parser,Developer,Text · type or paste,Sample output,editor fixture 0 · 34 bytes,NOT TESTED
+266,Random String Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 32 bytes,NOT TESTED
+267,Regex Escape,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+268,Regex Match Extractor,Developer,Text and regular expression,Sample output,editor fixture 0 · 21 bytes,NOT TESTED
+269,Regex Patterns,Developer,Text · type or paste,Sample output,editor fixture 0 · 107 bytes,NOT TESTED
+270,Regex Splitter,Developer,Text and regular expression,Sample output,editor fixture 0 · 23 bytes,NOT TESTED
+271,Regex Tester,Developer,Text and regular expression,Sample output,editor fixture 0 · 21 bytes,NOT TESTED
+272,ROT13,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+273,RSA Key Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 3056 bytes,NOT TESTED
+274,Secret Key Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 44 bytes,NOT TESTED
+275,SemVer Calculator,Developer,Semantic version · e.g. 1.2.3,Sample output,tool-specific text sample,NOT TESTED
+276,SemVer Parser,Developer,Semantic version · e.g. 1.2.3,Sample output,tool-specific text sample,NOT TESTED
+277,Sentence case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+278,Slug Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+279,snake_case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+280,SQL Formatter,Developer,SQL source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+281,SQL IN Clause Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 44 bytes,NOT TESTED
+282,SQL INSERT Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 115 bytes,NOT TESTED
+283,SQL Minifier,Developer,SQL source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+284,SSH Key Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 469 bytes,NOT TESTED
+285,Subnet / CIDR Calculator,Developer,IPv4 network · CIDR notation,Sample output,tool-specific text sample,NOT TESTED
+286,Subnet Splitter,Developer,IPv4 network · CIDR notation,Sample output,tool-specific text sample,NOT TESTED
+287,Text ⇄ ASCII Codes,Developer,Text · type or paste,Sample output,editor fixture 0 · 114 bytes,NOT TESTED
+288,Text ⇄ Binary,Developer,Text · type or paste,Sample output,editor fixture 0 · 239 bytes,NOT TESTED
+289,Text ⇄ Octal,Developer,Text · type or paste,Sample output,editor fixture 0 · 119 bytes,NOT TESTED
+290,Text ⇄ Unicode Code Points,Developer,Text · type or paste,Sample output,editor fixture 0 · 152 bytes,NOT TESTED
+291,Timestamp Converter,Developer,Text · type or paste,Sample output,editor fixture 4 · 31 bytes,NOT TESTED
+292,Title Case,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+293,Unicode Character Inspector,Developer,Text · type or paste,Sample output,editor fixture 0 · 848 bytes,NOT TESTED
+294,Unicode Escape Converter,Developer,Text · type or paste,Sample output,editor fixture 0 · 152 bytes,NOT TESTED
+295,Unix Timestamp,Developer,Text · type or paste,Sample output,editor fixture 4 · 10 bytes,NOT TESTED
+296,UPPERCASE,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+297,URL Cleaner,Developer,URL · include https://,Sample output,editor fixture 5 · 28 bytes,NOT TESTED
+298,URL Decoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+299,URL Encoder,Developer,Text · type or paste,Sample output,editor fixture 0 · 39 bytes,NOT TESTED
+300,URL Parser,Developer,URL · include https://,Sample output,editor fixture 5 · 27 bytes,NOT TESTED
+301,User-Agent Inspector,Developer,Text · type or paste,Sample output,editor fixture 9 · 15 bytes,NOT TESTED
+302,UTM Cleaner,Developer,URL · include https://,Sample output,editor fixture 5 · 28 bytes,NOT TESTED
+303,UTM Link Builder,Developer,Text · type or paste,Sample output,tool-specific text sample,NOT TESTED
+304,UUID Generator,Developer,Text · type or paste,Sample output,editor fixture 0 · 36 bytes,NOT TESTED
+305,Viewport Unit Calculator,Developer,"Numbers · Pixels, viewport width",Sample output,calculator,NOT TESTED
+306,Whitespace Visualizer,Developer,Text · type or paste,Sample output,editor fixture 0 · 39 bytes,NOT TESTED
+307,XML Formatter,Developer,XML markup,Sample output,editor fixture 9 · 133 bytes,NOT TESTED
+308,XML Validator,Developer,XML markup,Sample output,editor fixture 9 · 9 bytes,NOT TESTED
+309,YAML Formatter,Developer,YAML text,Sample output,editor fixture 2 · 23 bytes,NOT TESTED
+310,Bold Text Generator,Text,Text · type or paste,Sample output,editor fixture 0 · 112 bytes,NOT TESTED
+311,Bubble Text,Text,Text · type or paste,Sample output,editor fixture 0 · 85 bytes,NOT TESTED
+312,Case Converter,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+313,Character Counter,Text,Text · type or paste,Sample output,editor fixture 0 · 52 bytes,NOT TESTED
+314,Cursive Text Generator,Text,Text · type or paste,Sample output,editor fixture 0 · 112 bytes,NOT TESTED
+315,Decrypt Text,Text,Text · type or paste,Sample output,generated sample readback,NOT TESTED
+316,Duplicate Word Finder,Text,Text · type or paste,Sample output,editor fixture 0 · 21 bytes,NOT TESTED
+317,Encrypt Text,Text,Text · type or paste,Sample output,tool-specific text sample,NOT TESTED
+318,Extract Emails,Text,Text · type or paste,Sample output,tool-specific text sample,NOT TESTED
+319,Extract Hashtags,Text,Text · type or paste,Sample output,editor fixture 7 · 7 bytes,NOT TESTED
+320,Extract Mentions,Text,Text · type or paste,Sample output,tool-specific text sample,NOT TESTED
+321,Extract Numbers,Text,Text · type or paste,Sample output,editor fixture 1 · 8 bytes,NOT TESTED
+322,Extract Phone Numbers,Text,Text · type or paste,Sample output,editor fixture 4 · 10 bytes,NOT TESTED
+323,Extract URLs,Text,Text · type or paste,Sample output,editor fixture 5 · 28 bytes,NOT TESTED
+324,Fancy Text Generator,Text,Text · type or paste,Sample output,editor fixture 0 · 112 bytes,NOT TESTED
+325,Fancy Text to Plain Text,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+326,Find & Replace,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+327,HTML to Markdown,Text,HTML markup,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+328,Italic Text Generator,Text,Text · type or paste,Sample output,editor fixture 0 · 112 bytes,NOT TESTED
+329,Line Counter,Text,Text · type or paste,Sample output,editor fixture 0 · 1 bytes,NOT TESTED
+330,Line Numbers,Text,Text · type or paste,Sample output,editor fixture 0 · 40 bytes,NOT TESTED
+331,Lorem Ipsum,Text,Text · type or paste,Sample output,editor fixture 0 · 448 bytes,NOT TESTED
+332,Markdown Diff,Text,Markdown text,Sample output,editor fixture 0 · 75 bytes,NOT TESTED
+333,Markdown Editor,Text,Markdown text,Hosted workflow,"Markdown entered, rendered and saved with exact readback",NOT TESTED
+334,Markdown Formatter,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+335,Markdown Link Extractor,Text,Markdown text,Sample output,tool-specific text sample,NOT TESTED
+336,Markdown Preview,Text,Markdown text,Hosted workflow,"Markdown entered, checked preview change and emphasis parsing",NOT TESTED
+337,Markdown to HTML,Text,Markdown text,Sample output,editor fixture 0 · 162 bytes,NOT TESTED
+338,Markdown TOC Generator,Text,Markdown text,Sample output,editor fixture 7 · 19 bytes,NOT TESTED
+339,Paragraph Counter,Text,Text · type or paste,Sample output,editor fixture 0 · 1 bytes,NOT TESTED
+340,Reading Time,Text,Text · type or paste,Sample output,editor fixture 0 · 30 bytes,NOT TESTED
+341,Remove Duplicate Lines,Text,Text · type or paste,Sample output,editor fixture 0 · 19 bytes,NOT TESTED
+342,Remove Empty Lines,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+343,Remove Extra Spaces,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+344,Repeated Phrase Finder,Text,Text · type or paste,Sample output,editor fixture 0 · 16 bytes,NOT TESTED
+345,Reverse Lines,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+346,Sentence Counter,Text,Text · type or paste,Sample output,editor fixture 0 · 1 bytes,NOT TESTED
+347,Shuffle Lines,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+348,Small Caps Text,Text,Text · type or paste,Sample output,editor fixture 0 · 72 bytes,NOT TESTED
+349,Smart Quotes to Straight,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+350,Sort Lines,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+351,Strikethrough Text,Text,Text · type or paste,Sample output,editor fixture 0 · 93 bytes,NOT TESTED
+352,Strip HTML Tags,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+353,Text Analyzer,Text,Text · type or paste,Sample output,editor fixture 0 · 102 bytes,NOT TESTED
+354,Text Cleaner,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+355,Text Diff,Text,Text · type or paste,Sample output,editor fixture 0 · 75 bytes,NOT TESTED
+356,Text Redactor,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+357,Trim Whitespace,Text,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+358,Upside Down Text,Text,Text · type or paste,Sample output,editor fixture 0 · 53 bytes,NOT TESTED
+359,Word Counter,Text,Text · type or paste,Sample output,editor fixture 0 · 73 bytes,NOT TESTED
+360,Aspect Ratio Calculator,Design,"Numbers · Width, height",Sample output,calculator,NOT TESTED
+361,Border Radius,Design,Text · type or paste,Sample output,editor fixture 0 · 20 bytes,NOT TESTED
+362,CSS Blob Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 94 bytes,NOT TESTED
+363,CSS Button Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 124 bytes,NOT TESTED
+364,CSS Noise Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 338 bytes,NOT TESTED
+365,DPI & Print Size,Design,"Numbers · Pixel width, pixel height, DPI",Sample output,calculator,NOT TESTED
+366,Font Pairing,Design,Text · type or paste,Sample output,editor fixture 0 · 159 bytes,NOT TESTED
+367,Font Preview,Design,Editor controls · no file needed,Sample output,artwork render,NOT TESTED
+368,Glassmorphism Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 160 bytes,NOT TESTED
+369,Gradient Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 73 bytes,NOT TESTED
+370,Neo-Brutalism Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 98 bytes,NOT TESTED
+371,Neumorphism Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 119 bytes,NOT TESTED
+372,Palette Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 47 bytes,NOT TESTED
+373,Responsive Font Calculator,Design,"Numbers · Minimum size, maximum size, minimum viewport, maximum viewport in px",Sample output,calculator,NOT TESTED
+374,Shadow Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 58 bytes,NOT TESTED
+375,Spacing Calculator,Design,Numbers · Base spacing,Sample output,calculator,NOT TESTED
+376,SVG Inspector,Design,SVG markup,Sample output,editor fixture 9 · 21 bytes,NOT TESTED
+377,SVG Optimizer,Design,SVG markup,Sample output,editor fixture 9 · 126 bytes,NOT TESTED
+378,SVG Viewer,Design,SVG markup,Hosted workflow,SVG loaded and rendered with original aspect ratio,NOT TESTED
+379,Text Shadow Generator,Design,Text · type or paste,Sample output,editor fixture 0 · 57 bytes,NOT TESTED
+380,Type Scale,Design,"Numbers · Base type size, scale factor",Sample output,calculator,NOT TESTED
+381,Archive Browser,Files,"Archives · ZIP, TAR, GZ, RAR",Sample output,queue zip -> txt,NOT TESTED
+382,Batch Rename,Files,File · any format,Sample output,queue png -> png,NOT TESTED
+383,Decrypt File,Files,File encrypted by Miracle,Sample output,queue png -> png,NOT TESTED
+384,Duplicate File Finder,Files,Multiple files · any format,Sample output,queue png -> txt,NOT TESTED
+385,Encrypt File,Files,File · any format,Sample output,queue png -> miracle,NOT TESTED
+386,File Compare,Files,Multiple files · any format,Sample output,queue png -> txt,NOT TESTED
+387,File Inspector,Files,File · any format,Sample output,queue png -> txt,NOT TESTED
+388,File Size Analyzer,Files,File · any format,Sample output,queue png -> txt,NOT TESTED
+389,File Type Detector,Files,File · any format,Sample output,queue png -> txt,NOT TESTED
+390,Folder Overview,Files,Folder,Sample output,queue png -> txt,NOT TESTED
+391,ZIP Creator,Files,Files or folders,Sample output,queue png -> zip,NOT TESTED
+392,Archive Extractor,Files,"Archives · ZIP, TAR, GZ, RAR",Sample output,folder with content,NOT TESTED
+393,Add / Subtract Days,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 6 · 10 bytes,NOT TESTED
+394,Age Calculator,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 4 · 27 bytes,NOT TESTED
+395,Amount in Words (Cheque Writer),Utilities,Numbers · Whole amount for a cheque,Sample output,calculator,NOT TESTED
+396,Area Converter,Utilities,Numbers · Square metres,Sample output,calculator,NOT TESTED
+397,Average Calculator,Utilities,Numbers · Values,Sample output,calculator,NOT TESTED
+398,Barcode Generator,Utilities,Code 128 · ASCII text,Sample output,generated image,NOT TESTED
+399,BMI Calculator,Utilities,"Numbers · Weight in kg, height in cm",Sample output,calculator,NOT TESTED
+400,Bytes Converter,Utilities,Numbers · Bytes,Sample output,calculator,NOT TESTED
+401,CAGR Calculator,Utilities,"Numbers · Initial value, final value, years",Sample output,calculator,NOT TESTED
+402,Calorie Calculator (TDEE),Utilities,"Numbers · Weight in kg, height in cm, age, activity factor. Mifflin–St Jeor estimates for both equations.",Sample output,calculator,NOT TESTED
+403,Compound Interest,Utilities,"Numbers · Principal, annual rate %, years, compounds per year",Sample output,calculator,NOT TESTED
+404,Contact QR Code (vCard),Utilities,"Name, phone and email · one per line",Sample output,generated image,NOT TESTED
+405,Countdown,Utilities,Target date and time · ISO 8601,Hosted workflow,"Observed timer advancing, pause, resume and reset",NOT TESTED
+407,Date Difference,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 4 · 6 bytes,NOT TESTED
+408,Dice Roller & Coin Flip,Utilities,Numbers · Number of six-sided dice (1–100),Sample output,calculator,NOT TESTED
+409,Discount Calculator,Utilities,"Numbers · Price, discount %",Sample output,calculator,NOT TESTED
+410,Duration Calculator,Utilities,Numbers · Seconds,Sample output,calculator,NOT TESTED
+411,EAN-13 Barcode,Utilities,EAN-13 · 12 or 13 digits,Sample output,barcode render,NOT TESTED
+412,Electricity Cost Calculator,Utilities,"Numbers · Watts, hours per day, cost per kWh, days",Sample output,calculator,NOT TESTED
+413,EMI Calculator,Utilities,"Numbers · Principal, annual interest %, months",Sample output,calculator,NOT TESTED
+414,Exponent & Root Calculator,Utilities,"Numbers · Base, exponent",Sample output,calculator,NOT TESTED
+415,Factorial Calculator,Utilities,Numbers · Whole number 0–170,Sample output,calculator,NOT TESTED
+416,Fraction Calculator,Utilities,"Numbers · Numerator, denominator",Sample output,calculator,NOT TESTED
+417,Fuel Cost Calculator,Utilities,"Numbers · Distance km, km per litre, cost per litre",Sample output,calculator,NOT TESTED
+418,GCD & LCM Calculator,Utilities,Numbers · Two positive integers,Sample output,calculator,NOT TESTED
+419,Hourly ↔ Annual Salary,Utilities,"Numbers · Hourly rate, hours per week, weeks per year",Sample output,calculator,NOT TESTED
+420,Image QR Code Scanner,Utilities,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+421,Inflation Calculator,Utilities,"Numbers · Amount, inflation %, years",Sample output,calculator,NOT TESTED
+422,ISO 8601 Formatter,Utilities,Text · type or paste,Sample output,editor fixture 4 · 31 bytes,NOT TESTED
+423,Length Converter,Utilities,Numbers · Metres,Sample output,calculator,NOT TESTED
+424,Loan Calculator,Utilities,"Numbers · Principal, annual interest %, months",Sample output,calculator,NOT TESTED
+425,Logarithm Calculator,Utilities,"Numbers · Number, logarithm base",Sample output,calculator,NOT TESTED
+426,Metronome,Utilities,Tempo · 30–240 BPM,Hosted workflow,"Observed timer advancing, pause, resume and reset",NOT TESTED
+427,Modulo Calculator,Utilities,"Numbers · Dividend, divisor",Sample output,calculator,NOT TESTED
+428,Mortgage Calculator,Utilities,"Numbers · Loan amount, annual rate %, months",Sample output,calculator,NOT TESTED
+429,Number to Words,Utilities,Numbers · Number,Sample output,calculator,NOT TESTED
+430,Percentage Calculator,Utilities,"Numbers · Part, total",Sample output,calculator,NOT TESTED
+431,Percentage Change,Utilities,"Numbers · Old value, new value",Sample output,calculator,NOT TESTED
+432,Pomodoro Timer,Utilities,Focus duration · minutes,Hosted workflow,"Observed timer advancing, pause, resume and reset",NOT TESTED
+433,Prime Number Checker,Utilities,Numbers · Integer up to 1 trillion,Sample output,calculator,NOT TESTED
+434,Proportion Calculator,Utilities,Numbers · A B C for A/B = C/X,Sample output,calculator,NOT TESTED
+435,QR Code Generator,Utilities,Text or URL,Sample output,generated image,NOT TESTED
+436,Quadratic Equation Solver,Utilities,Numbers · Quadratic coefficients a b c,Sample output,calculator,NOT TESTED
+437,Random Color Generator,Utilities,Text · type or paste,Sample output,editor fixture 0 · 7 bytes,NOT TESTED
+438,Random Name Generator,Utilities,Text · type or paste,Sample output,editor fixture 0 · 11 bytes,NOT TESTED
+439,Random Number Generator,Utilities,Numbers · Minimum and maximum integers,Sample output,calculator,NOT TESTED
+440,Random Picker,Utilities,Text · type or paste,Sample output,editor fixture 0 · 11 bytes,NOT TESTED
+441,Ratio Calculator,Utilities,Numbers · Two positive integers,Sample output,calculator,NOT TESTED
+442,Relative Time,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 4 · 11 bytes,NOT TESTED
+443,Resolution Calculator,Utilities,Numbers · Width and height in pixels,Sample output,calculator,NOT TESTED
+444,ROI Calculator,Utilities,"Numbers · Investment cost, final value",Sample output,calculator,NOT TESTED
+445,Roman Numeral Converter,Utilities,Text · type or paste,Sample output,editor fixture 6 · 3 bytes,NOT TESTED
+446,Rule of 72,Utilities,Numbers · Annual growth %,Sample output,calculator,NOT TESTED
+447,Running Pace Calculator,Utilities,"Numbers · Distance in km, minutes",Sample output,calculator,NOT TESTED
+448,Savings Goal Calculator,Utilities,"Numbers · Savings goal, saved so far, months left",Sample output,calculator,NOT TESTED
+450,Scientific Calculator,Utilities,Text · type or paste,Sample output,editor fixture 4 · 4 bytes,NOT TESTED
+451,Simple Interest,Utilities,"Numbers · Principal, annual rate %, years",Sample output,calculator,NOT TESTED
+452,SIP Calculator,Utilities,"Numbers · Monthly deposit, annual rate %, months (beginning of month)",Sample output,calculator,NOT TESTED
+453,Speed Converter,Utilities,Numbers · Metres per second,Sample output,calculator,NOT TESTED
+454,Split Bill Calculator,Utilities,"Numbers · Total bill, number of people",Sample output,calculator,NOT TESTED
+455,Stopwatch,Utilities,Live controls · no file needed,Hosted workflow,"Observed timer advancing, pause, resume and reset",NOT TESTED
+456,Temperature Converter,Utilities,Numbers · Celsius,Sample output,calculator,NOT TESTED
+457,Time Calculator,Utilities,"Numbers · Hours, minutes, seconds",Sample output,calculator,NOT TESTED
+458,Time Zone Converter,Utilities,ISO 8601 timestamp and time zone,Sample output,tool-specific text sample,NOT TESTED
+459,Tip Calculator,Utilities,"Numbers · Bill, tip %",Sample output,calculator,NOT TESTED
+460,Tone Generator,Utilities,Frequency in Hz and duration in seconds,Sample output,tone WAV,NOT TESTED
+461,Unit Converter,Utilities,Value and units · e.g. 10 m cm,Sample output,tool-specific text sample,NOT TESTED
+462,Unit Price Comparison,Utilities,"Numbers · Cost, quantity",Sample output,calculator,NOT TESTED
+463,UPC-A Barcode,Utilities,UPC-A · 11 or 12 digits,Sample output,barcode render,NOT TESTED
+464,VAT / GST / Sales Tax,Utilities,"Numbers · Net amount, tax rate %",Sample output,calculator,NOT TESTED
+465,Volume Converter,Utilities,Numbers · Litres,Sample output,calculator,NOT TESTED
+466,Week Number,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 4 · 1 bytes,NOT TESTED
+467,Weight Converter,Utilities,Numbers · Kilograms,Sample output,calculator,NOT TESTED
+468,Weighted Average,Utilities,Numbers · Value and weight pairs,Sample output,calculator,NOT TESTED
+469,White / Pink / Brown Noise,Utilities,"Noise colour · white, pink or brown",Sample output,tone WAV,NOT TESTED
+470,Wi-Fi QR Code,Utilities,Wi-Fi name and password · one per line,Sample output,generated image,NOT TESTED
+471,Working Days Calculator,Utilities,Date · YYYY-MM-DD,Sample output,editor fixture 4 · 1 bytes,NOT TESTED
+472,World Clock,Utilities,Text · type or paste,Sample output,editor fixture 15 · 170 bytes,NOT TESTED
+473,Break-even Calculator,Business,"Numbers · Fixed costs, unit price, unit variable cost",Sample output,calculator,NOT TESTED
+474,Commission Calculator,Business,"Numbers · Sales, commission %, base earnings",Sample output,calculator,NOT TESTED
+475,Conversion Rate Calculator,Business,"Numbers · Conversions, visitors",Sample output,calculator,NOT TESTED
+476,CPC Calculator,Business,"Numbers · Cost, clicks",Sample output,calculator,NOT TESTED
+477,CPM Calculator,Business,"Numbers · Cost, impressions",Sample output,calculator,NOT TESTED
+478,Credit Note,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+479,CTR Calculator,Business,"Numbers · Clicks, impressions",Sample output,calculator,NOT TESTED
+480,Expense Report,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+481,Freelance Rate Calculator,Business,"Numbers · Target annual income, expenses, billable hours per year, tax %",Sample output,calculator,NOT TESTED
+483,Invoice Generator,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+484,Markup Calculator,Business,"Numbers · Cost, markup %",Sample output,calculator,NOT TESTED
+485,Packing Slip,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+486,Profit Margin Calculator,Business,"Numbers · Revenue, cost",Sample output,calculator,NOT TESTED
+487,Proforma Invoice,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+488,Purchase Order Generator,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+489,Quote / Estimate Generator,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+490,Receipt Generator,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+491,Revenue Calculator,Business,"Numbers · Price, units sold, monthly growth %, months",Sample output,calculator,NOT TESTED
+492,ROAS Calculator,Business,"Numbers · Revenue, advertising cost",Sample output,calculator,NOT TESTED
+493,Simple Bill Generator,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+494,Timesheet to Invoice,Business,Form fields · text and amounts,Sample output,form PDF readback,NOT TESTED
+495,Caption Formatter,Social,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+496,Hashtag Formatter,Social,Text · type or paste,Sample output,editor fixture 0 · 36 bytes,NOT TESTED
+497,Instagram Post (1080×1080),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+498,Instagram Story (1080×1920),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+499,Line Break Formatter,Social,Text · type or paste,Sample output,editor fixture 0 · 39 bytes,NOT TESTED
+500,LinkedIn Banner (1584×396),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+501,LinkedIn Post (1200×627),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+502,Profile Picture Maker,Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+503,Social Character Counter,Social,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+504,Social Image Maker,Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+505,Social Image Resizer,Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+506,Thread Splitter,Social,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+507,X / Twitter Header (1500×500),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+508,X / Twitter Post Image (1600×900),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+509,YouTube Banner (2560×1440),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+510,YouTube Thumbnail (1280×720),Social,"Canvas · text and optional image (PNG, JPG)",Sample output,canvas render,NOT TESTED
+513,Passphrase Generator,Security,Text · type or paste,Sample output,editor fixture 0 · 80 bytes,NOT TESTED
+514,Password Generator,Security,Generator · no file needed,Sample output,editor fixture 0 · 32 bytes,NOT TESTED
+515,PIN Generator,Security,Generator · no file needed,Sample output,editor fixture 0 · 6 bytes,NOT TESTED
+516,Random Base64 / Key Generator,Security,Generator · no file needed,Sample output,editor fixture 0 · 44 bytes,NOT TESTED
+517,Random Hex Generator,Security,Generator · no file needed,Sample output,editor fixture 0 · 64 bytes,NOT TESTED
+518,Token Inspector,Security,Text · type or paste,Sample output,generated sample readback,NOT TESTED
+519,Audio Fade In / Out,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+520,Audio Inspector,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> txt,NOT TESTED
+521,Audio Joiner,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+522,Audio Spectrogram,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> png,NOT TESTED
+523,Audio to WAV Converter,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+524,Audio Trimmer,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> m4a,NOT TESTED
+525,Binaural Beats,Media,Frequency in Hz and duration in seconds,Sample output,tone WAV,NOT TESTED
+526,Change Audio Speed,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+527,Change Audio Volume,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+528,Change Tempo (Keep Pitch),Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+529,Change Video Speed,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+530,Compress Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+531,Crop Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+532,DTMF Tone Generator,Media,Phone keypad · up to 120 characters,Sample output,tone WAV,NOT TESTED
+533,Extract Audio from Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+534,Frequency Sweep,Media,Frequency in Hz and duration in seconds,Sample output,tone WAV,NOT TESTED
+535,Images to GIF,Media,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> gif,NOT TESTED
+536,Normalize Audio,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+537,Pitch Shifter,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+538,Remove Audio from Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+539,Remove Silence,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+540,Resize Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+541,Reverse Audio,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+542,Rotate / Flip Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+543,Screen Recorder,Media,Display · allow screen recording,Live capture,mov 2.3333333333333335 seconds decoded,NOT TESTED
+544,Stereo ↔ Mono,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+545,Trim Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+546,Video Converter (WebM / MP4),Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+547,Video Frame Extractor,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> png,NOT TESTED
+548,Video Metadata,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> txt,NOT TESTED
+549,Video Thumbnails,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> jpg,NOT TESTED
+550,Video to GIF,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> gif,NOT TESTED
+551,Voice Recorder,Media,Microphone · allow microphone access,Live capture,m4a 2.046666666666667 seconds decoded,NOT TESTED
+552,Waveform Viewer,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> png,NOT TESTED
+553,Webcam Recorder,Media,Camera · allow camera access,Live capture,mov 2.0669 seconds decoded,NOT TESTED
+600,OCR · Image or PDF,Images,"PDF or Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue pdf -> txt,NOT TESTED
+601,PDF to Word,PDF,PDF,Sample output,queue pdf -> docx,NOT TESTED
+602,PDF Form Filler,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+603,Sanitize PDF,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+604,Visual PDF Compare,PDF,PDF,Sample output,queue pdf -> pdf,NOT TESTED
+605,Split PDF by Size,PDF,PDF,Sample output,folder with content,NOT TESTED
+606,PDF to Excel,PDF,PDF,Sample output,queue pdf -> xlsx,NOT TESTED
+607,AI Background Remover,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+608,Image Upscaler,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+609,QR & Barcode Scanner,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> txt,NOT TESTED
+610,Verify Checksum,Security,File · any format,Sample output,queue png -> txt,NOT TESTED
+611,Image Pipeline,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> webp,NOT TESTED
+612,Collage Maker,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+613,"HEIC, RAW & TIFF Converter",Images,"HEIC, RAW, TIFF",Sample output,queue tiff -> png,NOT TESTED
+614,CSV to Excel,Data,CSV files · UTF-8,Sample output,queue csv -> xlsx,NOT TESTED
+615,Dedupe by Key,Data,CSV files · UTF-8,Sample output,queue csv -> csv,NOT TESTED
+616,Join CSV Files,Data,CSV files · UTF-8,Sample output,queue csv -> csv,NOT TESTED
+617,Pivot Table,Data,CSV files · UTF-8,Sample output,queue csv -> csv,NOT TESTED
+618,CSV Profile,Data,CSV files · UTF-8,Sample output,queue csv -> txt,NOT TESTED
+619,Excel to CSV,Data,"XLSX, XLS, ODS",Sample output,queue xlsx -> csv,NOT TESTED
+620,Empty Folder Finder,Files,Folder,Sample output,queue png -> txt,NOT TESTED
+621,Organize Folder,Files,Folder,Sample output,folder with content,NOT TESTED
+622,Folder Privacy Scan,Security,Folder,Sample output,queue png -> txt,NOT TESTED
+623,File Splitter,Files,File · any format,Sample output,folder with content,NOT TESTED
+624,File Joiner,Files,Multiple files · any format,Sample output,queue png -> bin,NOT TESTED
+625,Silence Detector,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> txt,NOT TESTED
+626,Video Merger,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mov,NOT TESTED
+627,HEVC Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mov,NOT TESTED
+628,Audio to M4A,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> m4a,NOT TESTED
+629,Audio to FLAC,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> flac,NOT TESTED
+630,SQLite Viewer,Developer,"SQLite database · SQLITE, SQLITE3, DB",Sample output,queue sqlite -> txt,NOT TESTED
+631,X.509 Certificate Decoder,Developer,"X.509 certificate · PEM, DER",Sample output,queue pem -> txt,NOT TESTED
+632,Red-Eye Correction,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+633,Perspective Correction,Images,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+634,Color LUT,Images,"Image (PNG, JPG, TIFF) and a 3D LUT (.cube)",Sample output,queue png -> png,NOT TESTED
+635,Image Steganography,Security,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> png,NOT TESTED
+636,Local Summarizer,Utilities,PDF or UTF-8 text · up to 1 MB of text,Sample output,queue txt -> txt,NOT TESTED
+637,Ask a PDF,PDF,PDF or UTF-8 text · up to 1 MB of text,Sample output,queue pdf -> txt,NOT TESTED
+638,Offline Translator,Utilities,PDF or UTF-8 text · up to 1 MB of text,Sample output,queue txt -> txt,NOT TESTED
+639,Transcribe to Subtitles,Media,"Speech recording · WAV, M4A",Sample output,queue aiff -> srt,NOT TESTED
+640,Screen to GIF,Media,Display · allow screen recording,Live capture,gif 22 frames,NOT TESTED
+641,GIF Optimizer,Media,GIF,Sample output,queue gif -> gif,NOT TESTED
+642,Audio Ducking,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+643,Bulk Photo Metadata,Files,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Sample output,queue png -> jpg,NOT TESTED
+650,ULID Generator,Developer,Generator · no file needed,Sample output,editor fixture 0 · 26 bytes,NOT TESTED
+651,HMAC-SHA256,Developer,Text · type or paste,Sample output,editor fixture 0 · 64 bytes,NOT TESTED
+652,Environment Diff,Developer,Two .env blocks separated by a line containing ---,Sample output,tool-specific text sample,NOT TESTED
+653,Dockerfile Linter,Developer,Dockerfile text,Sample output,editor fixture 0 · 38 bytes,NOT TESTED
+654,JSON to XML,Developer,JSON text,Sample output,editor fixture 2 · 119 bytes,NOT TESTED
+655,JSON to Python,Developer,JSON text,Sample output,editor fixture 2 · 26 bytes,NOT TESTED
+656,JSON to Swift,Developer,JSON text,Sample output,editor fixture 2 · 70 bytes,NOT TESTED
+657,JSON to Go,Developer,JSON text,Sample output,editor fixture 2 · 80 bytes,NOT TESTED
+658,Log Analyzer,Developer,Text · type or paste,Sample output,editor fixture 0 · 67 bytes,NOT TESTED
+659,GraphQL Schema Viewer,Developer,GraphQL schema text,Sample output,tool-specific text sample,NOT TESTED
+660,Protobuf Viewer,Developer,Protobuf source · .proto,Sample output,tool-specific text sample,NOT TESTED
+661,OpenAPI Viewer,Developer,OpenAPI JSON,Sample output,tool-specific text sample,NOT TESTED
+662,Password Strength,Security,Text · type or paste,Sample output,editor fixture 0 · 94 bytes,NOT TESTED
+663,Subtitle Editor,Media,"Subtitle text · SRT, VTT",Sample output,editor fixture 14 · 44 bytes,NOT TESTED
+664,SVG to React,Developer,SVG markup,Sample output,editor fixture 9 · 146 bytes,NOT TESTED
+665,Tailwind Class Sorter,Developer,Text · type or paste,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+666,JS & TS Formatter,Developer,JavaScript or TypeScript source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+667,JS & TS Minifier,Developer,JavaScript or TypeScript source,Sample output,editor fixture 0 · 31 bytes,NOT TESTED
+701,Split Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> zip,NOT TESTED
+702,Redact Video,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp4,NOT TESTED
+703,Bleep Audio,Media,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",Sample output,queue wav -> wav,NOT TESTED
+704,Video to MP3,Media,"Video · MP4, MOV, MKV, AVI, WebM, WMV",Sample output,queue mp4 -> mp3,NOT TESTED

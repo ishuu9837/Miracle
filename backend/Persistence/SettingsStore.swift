@@ -15,12 +15,16 @@ import Combine
             defaults.set(try? outputFolder?.bookmarkData(options: .minimalBookmark), forKey: "output.folderBookmark")
         }
     }
+    @Published var showInDock: Bool {
+        didSet { defaults.set(showInDock, forKey: "appearance.dock") }
+    }
     @Published var wheel:WheelPreferences {
         didSet { defaults.set(try? JSONEncoder().encode(wheel),forKey:"wheel.preferences.181") }
     }
     private let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        showInDock = defaults.object(forKey:"appearance.dock") as? Bool ?? true
         wheel=defaults.data(forKey:"wheel.preferences.181").flatMap {try? JSONDecoder().decode(WheelPreferences.self,from:$0)} ?? WheelPreferences()
         preset = InteractionPreset(rawValue: defaults.string(forKey: "interaction.preset") ?? "") ?? .wheel
         terminalApp = defaults.string(forKey: "terminal.app") == "com.googlecode.iterm2" ? "com.googlecode.iterm2" : "com.apple.Terminal"

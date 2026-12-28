@@ -109,7 +109,7 @@ ID,Category,Tool,Scope
 110,PDF,Crop PDF,Trim PDF page margins with automatic white-space detection
 111,PDF,Delete Pages,Remove unwanted pages
 112,PDF,Duplicate Pages,Copy pages within a document
-113,PDF,Excel to PDF,Export the first worksheet’s text to a PDF.
+113,PDF,Excel to PDF,Export worksheets to PDF using the Office pack.
 114,PDF,Extract Odd or Even Pages,"Split out the odd or even pages of a PDF, for example from duplex scans"
 115,PDF,Extract Pages,Pick pages and save them as a new PDF
 116,PDF,Flatten PDF Form,Turn completed form fields into fixed page content
@@ -143,7 +143,7 @@ ID,Category,Tool,Scope
 144,PDF,PDF Version Checker,"Check a PDF's version, encryption, tagging and fast-web-view status"
 145,PDF,PDF Viewer,"Fast, private PDF reading with zoom and search"
 146,PDF,PDF Word Counter,"Count words and characters in a PDF, with reading time and per-page counts"
-147,PDF,PowerPoint to PDF,Export slide text to a reflowed PDF.
+147,PDF,PowerPoint to PDF,Render slides to PDF with the Office pack.
 148,PDF,Protect PDF,Encrypts a PDF with a password using AES-256.
 149,PDF,Redact PDF (secure),"Blacks out PDF text so it is truly removed; search or draw, then flatten."
 150,PDF,Remove Pages by Range,"Drop page ranges like 2-4, 9"
@@ -158,7 +158,7 @@ ID,Category,Tool,Scope
 159,PDF,Split PDF,"Split by ranges, every page or every N pages"
 160,PDF,Text to PDF,"Turn plain text into a clean, paginated PDF"
 161,PDF,Unlock PDF,"Remove a PDF open password you know, or lift printing, copying and editing restrictions"
-162,PDF,Word to PDF,Convert a DOCX Word document to a PDF with selectable text
+162,PDF,Word to PDF,Render Word documents to PDF with the Office pack.
 163,Data,Column Merger,Combine columns into one using a separator.
 164,Data,Column Splitter,Divide one column into several using a delimiter.
 165,Data,CSV Analyzer,"Profile CSV columns, distributions, statistics and outliers."
@@ -603,3 +603,7 @@ ID,Category,Tool,Scope
 665,Developer,Tailwind Class Sorter,"Group utilities by layout, spacing, typography and color. Uses a simplified order."
 666,Developer,JS & TS Formatter,Indent simple brace-delimited source. Keeps original line boundaries.
 667,Developer,JS & TS Minifier,Trim whitespace and remove blank and comment-only lines. Single-line strings only.
+701,Media,Split Video,Save separate MP4 clips at a fixed interval in a ZIP archive.
+702,Media,Redact Video,"Cover a rectangle throughout the video. Enter left, top, width and height in pixels."
+703,Media,Bleep Audio,Replace the selected interval with a tone in a new WAV file.
+704,Media,Video to MP3,Save the first audio track of a video as an MP3 file.

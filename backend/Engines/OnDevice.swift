@@ -23,11 +23,11 @@ enum OnDevice {
         let result:String
         if n==638 {
             let codes=option.split(whereSeparator:\.isWhitespace).map{Locale.Language(identifier:String($0))}
-            guard codes.count==2,await LanguageAvailability().status(from:codes[0],to:codes[1]) == .installed else {throw AppError.input("Choose an installed language pair such as en es.")}
+            guard codes.count==2,await LanguageAvailability().status(from:codes[0],to:codes[1]) == .installed else {throw AppError.input("Download both languages in System Settings → General → Language & Region, then enter their codes, for example en es.")}
             let session=TranslationSession(installedSource:codes[0],target:codes[1])
             result=try await session.translate(text).targetText
         } else {
-            guard SystemLanguageModel.default.isAvailable else {throw AppError.input("Apple Intelligence is unavailable.")}
+            guard SystemLanguageModel.default.isAvailable else {throw AppError.input("Enable Apple Intelligence in System Settings and wait for the model to download.")}
             var chunks=[String](),remaining=text[...]
             while !remaining.isEmpty {
                 let part=remaining.prefix(3600)
@@ -58,7 +58,7 @@ enum OnDevice {
         let installed=await SpeechTranscriber.installedLocales
         let requested=args.first ?? "en-US"
         guard let locale=installed.first(where:{$0.identifier.replacingOccurrences(of:"_",with:"-").lowercased()==requested.lowercased()}) else {
-            throw AppError.input("Choose an installed speech locale. Installed: "+installed.map(\.identifier).joined(separator:", "))
+            throw AppError.input("Install speech recognition for your language or choose one of these locales: "+installed.map(\.identifier).joined(separator:", "))
         }
         let vtt=args.last?.lowercased()=="vtt"
         let output=target.appendingPathExtension(vtt ? "vtt":"srt")

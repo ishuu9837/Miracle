@@ -32,7 +32,14 @@ tar -cf sample.tar sample.txt
 gzip -c sample.tar >sample.gz
 "$ff" -loglevel error -f lavfi -i testsrc2=size=96x64:rate=12 -f lavfi -i sine=frequency=440 -t 1 -c:v libx264 -c:a aac sample.mp4
 for ext in mov avi wmv webm mkv gif wav mp3 ogg flac aiff m4a wma opus; do
-  "$ff" -loglevel error -i sample.mp4 sample.$ext
+  codecs=()
+  case "$ext" in
+    wmv) codecs=(-c:v wmv2 -c:a wmav2 -f asf);;
+    wma) codecs=(-vn -c:a wmav2 -f asf);;
+    ogg) codecs=(-vn -c:a libvorbis);;
+    webm) codecs=(-c:v libvpx-vp9 -c:a libopus);;
+  esac
+  "$ff" -loglevel error -i sample.mp4 "${codecs[@]}" sample.$ext
 done
 )
 swift test --filter testConversionMatrix16

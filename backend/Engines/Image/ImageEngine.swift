@@ -48,14 +48,27 @@ struct ImageEngine {
     }
 
     static func write(_ image: CGImage, to url: URL, format: String, quality: Double, dpi: Double? = nil) throws {
-        if format == "icns" {
+        if format == "icns" || format == "ico" {
             let tmp=url.deletingLastPathComponent().appendingPathComponent(UUID().uuidString+".png")
             defer {try? FileManager.default.removeItem(at:tmp)}
-            let c=try PictureTools.canvas(512,512)
-            c.draw(image,in:CGRect(x:0,y:0,width:512,height:512))
+            let side = format == "ico" ? min(256,max(image.width,image.height)) : 512
+            let c=try PictureTools.canvas(side,side)
+            let scale=Double(side)/Double(max(image.width,image.height))
+            let w=Double(image.width)*scale,h=Double(image.height)*scale
+            c.interpolationQuality = .high
+            c.draw(image,in:CGRect(x:(Double(side)-w)/2,y:(Double(side)-h)/2,width:w,height:h))
             guard let icon=c.makeImage() else {throw AppError.input("Cannot export icon.")}
             try write(icon,to:tmp,format:"png",quality:1)
             let data=try Data(contentsOf:tmp)
+            if format == "ico" {
+                // ICONDIR + one square PNG entry. Zero denotes 256 in the byte fields.
+                var out=Data([0,0,1,0,1,0, 0,0,0,0,1,0,32,0])
+                withUnsafeBytes(of:UInt32(data.count).littleEndian) {out.append(contentsOf:$0)}
+                out.append(contentsOf:[22,0,0,0])
+                out.append(data)
+                try out.write(to:url,options:.atomic)
+                return
+            }
             func size(_ n:Int)->Data {withUnsafeBytes(of:UInt32(n).bigEndian){Data($0)}}
             var out=Data("icns".utf8)+size(data.count+16)
             out.append(Data("ic09".utf8)+size(data.count+8));out.append(data)
@@ -66,7 +79,6 @@ struct ImageEngine {
         switch format {
         case "jpeg": type = .jpeg
         case "heic": type = .heic
-        case "ico": type = .ico
         case "tiff": type = .tiff
         case "bmp": type = .bmp
         case "gif": type = .gif

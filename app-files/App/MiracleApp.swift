@@ -24,7 +24,6 @@ import CoreText
         Self.registerFonts()
         NSApp.servicesProvider=self
         model.beginLaunchRecovery()
-        NSApp.setActivationPolicy(.accessory)
         let wheel = WheelController(model: model); model.wheelController = wheel
         gesture = GestureEngine(model: model); gesture?.start()
         model.showHUD = { [weak self] in self?.openHUD() }
@@ -61,21 +60,25 @@ import CoreText
         }
         model.showLibrary = { [weak self] in self?.openLibrary() }
         setupMenu()
-        menuObserver=model.settings.$wheel.sink { [weak self] preference in self?.statusItem?.isVisible=preference.menu }
+        menuObserver = model.settings.$wheel.map(\.menu).removeDuplicates()
+            .combineLatest(model.settings.$showInDock.removeDuplicates())
+            .sink { [weak self] menu, dock in
+                self?.statusItem?.isVisible = menu
+                NSApp.setActivationPolicy(dock ? .regular : .accessory)
+            }
         let defaults=UserDefaults.standard
-        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0"
+        let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0.5"
         let previous=defaults.string(forKey:"lastRunVersion")
         model.showIntro = !defaults.bool(forKey:"intro200")
         model.showChanges = !model.showIntro && previous != nil && previous != version && model.settings.wheel.whatsNew
         defaults.set(version,forKey:"lastRunVersion")
         if model.showIntro || model.showChanges { openLibrary() }
-        else if !model.settings.wheel.menu { openSettings() }
+        else if !model.settings.wheel.menu && !model.settings.showInDock { openSettings() }
     }
     private var mainWindow: LibraryWindow?
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? LibraryWindow, window === mainWindow else { return }
         mainWindow = nil
-        NSApp.setActivationPolicy(.accessory)
     }
     func openLibrary() {
         if mainWindow == nil {
@@ -83,7 +86,6 @@ import CoreText
             window.delegate = self
             mainWindow = window
         }
-        NSApp.setActivationPolicy(.regular)
         mainWindow?.deminiaturize(nil)
         mainWindow?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -103,7 +105,7 @@ import CoreText
     }
     func applicationWillTerminate(_ notification: Notification) { gesture?.stop(); hudDismissal?.cancel() }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !model.settings.wheel.menu { openSettings() } else { openLibrary() }
+        openLibrary()
         return true
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

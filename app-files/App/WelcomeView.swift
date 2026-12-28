@@ -193,7 +193,7 @@ struct OptionalDownloads:View {
         VStack(spacing:12) {
             Text("OPTIONAL PACKS").font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
             Text("Unlock more conversions").font(.custom("Manrope",size:26).bold())
-            Text(finish == nil ? "Manage local conversion engines.":"Pick extra local engine packs now, or skip and open Miracle.").foregroundStyle(.secondary)
+            Text("Files stay on your Mac. Optional packs require an internet connection to download.").fixedSize(horizontal:false,vertical:true).foregroundStyle(.secondary)
             if let pack=manifest {
                 row("Office pack","Word, Excel, PowerPoint") {
                     if busy { Button("Pause"){manager.pause()} }

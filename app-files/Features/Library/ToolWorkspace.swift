@@ -13,6 +13,11 @@ struct ToolWorkspace: View {
     @State private var trimStart=0.0
     @State private var trimDuration=10.0
     @State private var trimFormat="wav"
+    private var issue:String? {
+        if trimming && (trimStart<0 || trimDuration<=0 || !(trimStart+trimDuration).isFinite) {return "Choose a nonnegative start and a positive duration."}
+        if tool.id==611 && pipelineWidth<=0 {return "Choose a positive width in pixels."}
+        return FileControls.issue(tool.id,option)
+    }
     private var trimming:Bool {tool.id==524 || tool.id==545}
     @State private var preview:PreviewOutput?
     @State private var generation=0
@@ -44,6 +49,7 @@ struct ToolWorkspace: View {
     @State private var removeFragment = false
     @State private var input = ""
     @State private var option = ""
+    @State private var resetToken=0
     @State private var output = ""
     @State private var error = ""
     @State private var working = false
@@ -68,13 +74,20 @@ struct ToolWorkspace: View {
                 Image(systemName:tool.icon).foregroundStyle(MiracleTheme.selected)
                 Text(tool.title).font(.title2.bold())
                 if MathTools.hints[tool.id]==nil && !BillDraft.ids.contains(tool.id) && !SocialCanvas.ids.contains(tool.id) && (TextTools.ids.contains(tool.id) || FileTools.ids.contains(tool.id)) {
-                    Button {job?.cancel();working=false;input="";option="";files=[];output="";error="";config=EditorOptions(tool.id)} label:{Label("Clear",systemImage:"xmark.circle")}.buttonStyle(.bordered)
+                    Button {job?.cancel();working=false;input="";resetToken+=1;option=tool.id==663 ? "srt":"";files=[];output="";error="";config=EditorOptions(tool.id)} label:{Label("Clear",systemImage:"xmark.circle")}.buttonStyle(.bordered)
                 }
                 Spacer()
                 if OptionProfile.byTool[tool.id] != nil {
                     Button {reference=true} label:{Label("Options reference",systemImage:"book")}.buttonStyle(.bordered)
                 }
             }.sheet(isPresented:$reference){OptionReference(current:tool.id,open:openRelated)}
+            Label("Input   ·   " + tool.acceptedInput, systemImage: "arrow.down.doc")
+                .font(.callout.weight(.medium)).foregroundStyle(.primary)
+                .fixedSize(horizontal:false, vertical:true)
+                .padding(.horizontal,12).padding(.vertical,8)
+                .frame(maxWidth:.infinity,alignment:.leading)
+                .background(Color.accentColor.opacity(0.13), in: RoundedRectangle(cornerRadius:9))
+                .accessibilityLabel("Accepted input: " + tool.acceptedInput)
             if MathTools.hints[tool.id] != nil {
                 CalculatorDesk(tool:tool)
             } else if BillDraft.ids.contains(tool.id) {
@@ -153,21 +166,23 @@ struct ToolWorkspace: View {
                         }.fixedSize()
                     }.padding(12).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:14))
                 } else if FileTools.options.contains(tool.id) {
-                    FileControls(id:tool.id,option:$option)
+                    FileControls(id:tool.id,option:$option).id(resetToken)
+                }
+                if let issue {Text(issue).foregroundStyle(.orange).font(.callout)
                 }
                 HStack {
                     Text("New files are saved using your output settings.").foregroundStyle(.secondary)
                     Spacer()
                     if !fileAction.needsPanel || trimming, ["Images","PDF","Media","Data"].contains(tool.category), ![107,155,161,125,33,4,30].contains(tool.id) {
                         if working {ProgressView().controlSize(.small);Button("Cancel preview"){invalidate()}}
-                        else {Button("Preview output"){makePreview()}.buttonStyle(.bordered).disabled(files.isEmpty || model.running)}
+                        else {Button("Preview output"){makePreview()}.buttonStyle(.bordered).disabled(files.isEmpty || model.running || issue != nil)}
                     }
                     Button("Run tool") {
                         invalidate()
                         model.selected=files
                         if fileAction.needsPanel && !trimming {model.select(fileAction)}
                         else {model.run(fileAction,parameters:fileParams)}
-                    }.buttonStyle(.borderedProminent).controlSize(.large).disabled(files.isEmpty || model.running)
+                    }.buttonStyle(.borderedProminent).controlSize(.large).disabled(files.isEmpty || model.running || issue != nil)
                 }
             } else {
                 if EditorOptions.specific.contains(tool.id) {
@@ -185,7 +200,13 @@ struct ToolWorkspace: View {
                         Spacer()
                         Button("Clean link") {run()}.buttonStyle(.bordered)
                     }.onChange(of:removeQuery){_ in run()}.onChange(of:removeFragment){_ in run()}
-                } else if [250,315,317,651].contains(tool.id) { SecureField("Secret",text:$option) } else { TextField("Extra value, second text or options when needed",text:$option).textFieldStyle(.roundedBorder) }
+                } else if [250,315,317,651].contains(tool.id) { SecureField("Secret",text:$option) } else if tool.id==663 {
+                    Picker("Subtitle format",selection:$option){Text("SRT").tag("srt");Text("VTT").tag("vtt")}.pickerStyle(.segmented)
+                } else if [287,288,289,290,294].contains(tool.id) {
+                    Picker("Mode",selection:$option){Text("Encode").tag("");Text("Decode").tag("decode")}.pickerStyle(.segmented)
+                } else if ![318,319,320,323,329,331,339,342,345,346,347,349,351,352,354,357,359,650,652].contains(tool.id) {
+                    TextField([223:"Second version",332:"Second version",355:"Second version",268:"Regular expression",270:"Regular expression",271:"Regular expression",303:"Base URL"][tool.id] ?? tool.title+" · optional parameter",text:$option).textFieldStyle(.roundedBorder)
+                }
                 HStack {
                     if !generated {
                     Toggle("Live result",isOn:$live).toggleStyle(.switch).controlSize(.small)
@@ -215,6 +236,7 @@ struct ToolWorkspace: View {
             if !error.isEmpty { Text(error).foregroundStyle(MiracleTheme.selected).textSelection(.enabled) }
         }.padding(26).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
             .onAppear {
+                if tool.id==663 {option="srt"}
                 config=EditorOptions(tool.id)
                 if files.isEmpty { files = initial }
                 if TextTools.ids.contains(tool.id),!FileTools.ids.contains(tool.id),let file=initial.first,
@@ -246,7 +268,7 @@ struct ToolWorkspace: View {
                 if delayed {try await Task.sleep(for:.milliseconds(250))}
                 let value = try await Task.detached(priority:.userInitiated) {try options.process(id,text,extra)}.value
                 if !Task.isCancelled { output = value }
-            } catch { self.error = error.localizedDescription }
+            } catch { if !Task.isCancelled {self.error = error.localizedDescription} }
         }
     }
 }

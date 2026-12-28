@@ -4,6 +4,14 @@ import CoreImage
 
 struct CreativeDesk:View {
     let tool:ToolEntry
+    #if DEBUG
+    var onMounted:((CreativeDesk)->Void)?
+    var renderedImage:NSImage? { image }
+    func setColor(_ color:Color) {fill=color}
+    func setSource(_ value:String) {text=value}
+    func setPDF(_ document:PDFDocument) {pdf=document}
+    func setPictures(_ first:NSImage,second:NSImage?) {left=first;image=second}
+    #endif
     nonisolated static let ids:Set<Int> = [7,42,58,65,68,69,71,78,134,145,211,212,260,333,336,367,378,398,404,411,435,463,470,504]
     @State private var text=""
     @State private var image:NSImage?
@@ -69,13 +77,13 @@ struct CreativeDesk:View {
                             VStack(alignment:.leading,spacing:9) {
                                 ForEach(Array(text.components(separatedBy:"\n").enumerated()),id:\.offset) { _,line in
                                     let heading=line.prefix{$0=="#"}.count
-                                    Text((try? AttributedString(markdown:String(line.dropFirst(heading)))) ?? AttributedString(line)).font(heading==0 ? .body : .title2.bold())
+                                    Text(Self.markdown(line)).font(heading==0 ? .body : .title2.bold())
                                 }
                             }.frame(maxWidth:.infinity,alignment:.leading).textSelection(.enabled)
                         }
                         if n==333 {Button("Save…") {
                             let panel=NSSavePanel();panel.nameFieldStringValue="Document.md"
-                            if panel.runModal() == .OK,let url=panel.url {do {try text.write(to:url,atomically:true,encoding:.utf8)} catch {self.error=error.localizedDescription}}
+                            if panel.runModal() == .OK,let url=panel.url {do {try saveMarkdown(url)} catch {self.error=error.localizedDescription}}
                         }}
                     } else {
                         preview(image)
@@ -84,6 +92,9 @@ struct CreativeDesk:View {
             }
             if !error.isEmpty {Text(error).foregroundStyle(MiracleTheme.selected)}
         }.frame(maxWidth:.infinity,maxHeight:.infinity).buttonStyle(.bordered)
+        #if DEBUG
+        .onAppear {onMounted?(self)}
+        #endif
         .onChange(of:text){_ in image=nil}
         .onChange(of:fill){_ in image=nil}
         .onChange(of:accent){_ in image=nil}
@@ -124,6 +135,42 @@ struct CreativeDesk:View {
                 .foregroundStyle(.white).padding(18)
         }.frame(width:size.width,height:size.height)
     }
+    func generatedImage(_ text:String) throws -> CGImage {
+        let lines=text.components(separatedBy:"\n")
+        var message=text
+        if n==404 {
+            guard lines.count>=3 else {throw AppError.input("Use three lines.")}
+            message="BEGIN:VCARD\nVERSION:3.0\nFN:\(lines[0])\nTEL:\(lines[1])\nEMAIL:\(lines[2])\nEND:VCARD"
+        }
+        if n==470 {
+            guard lines.count>=2 else {throw AppError.input("Use two lines.")}
+            func escape(_ s:String)->String {s.map {"\\;,:\"".contains($0) ? "\\"+String($0) : String($0)}.joined()}
+            message="WIFI:T:WPA;S:\(escape(lines[0]));P:\(escape(lines[1]));;"
+        }
+        let code=n==398 ? "CICode128BarcodeGenerator":"CIQRCodeGenerator"
+        let generator=CIFilter(name:n==69 ? "CIRandomGenerator":code)
+        if n != 69 {
+            guard !message.isEmpty,message.utf8.count<1600 else {throw AppError.input("Enter a shorter nonempty value.")}
+            generator?.setValue(Data(message.utf8),forKey:"inputMessage")
+        }
+        guard let source=generator?.outputImage else {throw AppError.input("Cannot encode this value.")}
+        let output:CIImage
+        if n==69 {output=source.cropped(to:CGRect(origin:.zero,size:size))}
+        else {
+            let box=source.extent.insetBy(dx:-4,dy:-4)
+            let factor=max(1,min(12,floor(1600/box.width)))
+            output=source.composited(over:CIImage(color:.white).cropped(to:box)).transformed(by:CGAffineTransform(scaleX:factor,y:factor))
+        }
+        guard let cg=CIContext().createCGImage(output,from:output.extent) else {
+            throw AppError.input("Could not render the image.")
+        }
+        return cg
+    }
+    static func markdown(_ line:String)->AttributedString {
+        let content=String(line.drop(while:{$0=="#"}))
+        return (try? AttributedString(markdown:content)) ?? AttributedString(content)
+    }
+    func saveMarkdown(_ url:URL)throws {try text.write(to:url,atomically:true,encoding:.utf8)}
     func render() {
         error="";image=nil
         if n==411 || n==463 {
@@ -134,32 +181,8 @@ struct CreativeDesk:View {
             defer {try? FileManager.default.removeItem(at:url)}
             do {try text.write(to:url,atomically:true,encoding:.utf8);image=NSImage(cgImage:try ImageEngine.load(url),size:.zero)} catch {self.error=error.localizedDescription}
         } else if [398,404,411,435,463,470,69].contains(n) {
-            let lines=text.components(separatedBy:"\n")
-            var message=text
-            if n==404 {
-                guard lines.count>=3 else {error="Use three lines.";return}
-                message="BEGIN:VCARD\nVERSION:3.0\nFN:\(lines[0])\nTEL:\(lines[1])\nEMAIL:\(lines[2])\nEND:VCARD"
-            }
-            if n==470 {
-                guard lines.count>=2 else {error="Use two lines.";return}
-                func escape(_ s:String)->String {s.map {"\\;,:\"".contains($0) ? "\\"+String($0) : String($0)}.joined()}
-                message="WIFI:T:WPA;S:\(escape(lines[0]));P:\(escape(lines[1]));;"
-            }
-            let code=n==398 ? "CICode128BarcodeGenerator":"CIQRCodeGenerator"
-            let generator=CIFilter(name:n==69 ? "CIRandomGenerator":code)
-            if n != 69 {
-                guard !message.isEmpty,message.utf8.count<1600 else {error="Enter a shorter nonempty value.";return}
-                generator?.setValue(Data(message.utf8),forKey:"inputMessage")
-            }
-            guard let source=generator?.outputImage else {error="Cannot encode this value.";return}
-            let output:CIImage
-            if n==69 {output=source.cropped(to:CGRect(origin:.zero,size:size))}
-            else {
-                let box=source.extent.insetBy(dx:-4,dy:-4)
-                let factor=max(1,min(12,floor(1600/box.width)))
-                output=source.composited(over:CIImage(color:.white).cropped(to:box)).transformed(by:CGAffineTransform(scaleX:factor,y:factor))
-            }
-            if let cg=CIContext().createCGImage(output,from:output.extent) {image=NSImage(cgImage:cg,size:.zero)}
+            do { image=NSImage(cgImage:try generatedImage(text),size:.zero) }
+            catch {self.error=error.localizedDescription}
         } else {image=ImageRenderer(content:artwork).nsImage}
     }
 }

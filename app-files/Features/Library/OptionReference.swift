@@ -36,7 +36,7 @@ struct OptionReference:View {
                 Spacer()
                 Button("Done"){dismiss()}.keyboardShortcut(.cancelAction)
             }
-            Text("These are the reference site's specifications. Some controls are still missing in Miracle.").foregroundStyle(.secondary)
+            Text("Tool guidance and reference options. Available controls depend on the tool and your Mac.").foregroundStyle(.secondary)
             HStack {
                 TextField("Search option descriptions",text:$search)
                 Picker("Scope",selection:$showAll){Text("This tool").tag(false);Text("All tools").tag(true)}.labelsHidden().pickerStyle(.segmented).frame(width:190)

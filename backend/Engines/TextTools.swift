@@ -244,7 +244,7 @@ enum TextTools {
         case 352:return s.replacingOccurrences(of:"<[^>]+>",with:"",options:.regularExpression)
         case 353:return "\(words.count) words\n\(s.count) characters\n\(lines.count) lines\n\(Set(words.map{$0.lowercased()}).count) distinct words"
         case 357:return t
-        case 359:return String(words.count)
+        case 359:return "\(words.count) words\n\(s.count) characters\n\(s.isEmpty ? 0 : lines.count) lines\nReading time: \(Int(ceil(Double(words.count)/220))) min at 220 words per minute"
         case 478,480,483,485,487,488,489,490,493,494:
             guard lines.count>1 else {throw bad}
             var total=0.0

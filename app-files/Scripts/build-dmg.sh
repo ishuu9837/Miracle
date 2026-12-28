@@ -1,6 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 cd "${0:A:h:h}"
+python3 Scripts/check-tool-ledger.py
 mkdir -p output .build
 temp=$(mktemp -d "$PWD/.build/native.XXXXXXXX")
 stage="$temp/stage"

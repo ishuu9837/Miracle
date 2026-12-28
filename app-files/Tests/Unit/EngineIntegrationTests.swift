@@ -447,7 +447,7 @@ extension EngineIntegrationTests {
         let session=URLSession(configuration:config)
         defer {session.invalidateAndCancel()}
         let pack=OfficePack(version:"test",sha256:"",bytes:6,installedKB:1)
-        XCTAssertTrue(pack.remote.path.contains("/v2.0/"))
+        XCTAssertTrue(pack.remote.path.contains("/v2.0.5/"))
         let empty=folder.appendingPathComponent("empty.part")
         do {try await pack.fetch(to:empty,session:session){_ in};XCTFail("Expected range failure")} catch {}
         XCTAssertFalse(FileManager.default.fileExists(atPath:empty.path))

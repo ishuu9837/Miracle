@@ -4,6 +4,12 @@ import AVFoundation
 struct LiveDesk:View {
     nonisolated static let ids:Set<Int> = [253,405,406,426,432,455,460,469,525,532,534]
     let id:Int
+    #if DEBUG
+    var onMounted:((LiveDesk)->Void)?
+    var testReadout:(TimeInterval,Bool,String) { (seconds,running,message) }
+    func setTestInput(_ value:String) { text=value }
+    func focusInspector() {focus=true}
+    #endif
     @State private var text=""
     @State private var message=""
     @State private var task:Task<Void,Never>?
@@ -47,11 +53,14 @@ struct LiveDesk:View {
             } else {
                 HStack {
                     Button(running ? "Pause":"Start") {if running {stop()} else {start()}}
-                    Button("Reset") {stop();seconds=0;message=""}
+                    Button("Reset") {reset()}
                 }
             }
         }.buttonStyle(.bordered).frame(maxWidth:.infinity,maxHeight:.infinity)
         .onAppear {
+            #if DEBUG
+            onMounted?(self)
+            #endif
             if id==253 {
                 monitor=NSEvent.addLocalMonitorForEvents(matching:.keyDown) { event in
                     MainActor.assumeIsolated {
@@ -65,17 +74,21 @@ struct LiveDesk:View {
         .onReceive(NotificationCenter.default.publisher(for:NSWindow.didMiniaturizeNotification)) {_ in stop()}
         .onDisappear {stop(); if let monitor {NSEvent.removeMonitor(monitor);self.monitor=nil}}
     }
+    func reset() {stop();seconds=0;message=""}
     func stop() {
         task?.cancel();task=nil;running=false
         player?.stop();player=nil
         if let temp {try? FileManager.default.removeItem(at:temp);self.temp=nil}
     }
-    func start() {
+    static func timerSettings(_ id:Int,_ text:String,now:Date) -> (Double,Bool)? {
         var amount=Double(text) ?? (id==432 ? 25 : 60)
         if id==432 {amount *= 60}
-        if id==405 {amount=ISO8601DateFormatter().date(from:text)?.timeIntervalSinceNow ?? -1}
-        guard amount>0,amount<1e10 else {message="Check duration.";return}
-        let countUp=id==455 || id==426
+        if id==405 {amount=ISO8601DateFormatter().date(from:text)?.timeIntervalSince(now) ?? -1}
+        guard amount>0,amount<1e10 else {return nil}
+        return (amount,id==455 || id==426)
+    }
+    func start() {
+        guard let (amount,countUp)=Self.timerSettings(id,text,now:Date()) else {message="Check duration.";return}
         let base = countUp ? seconds : (seconds>0 && id != 405 ? seconds:amount)
         let start=Date()
         running=true;message=""

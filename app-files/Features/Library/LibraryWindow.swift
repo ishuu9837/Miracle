@@ -42,7 +42,21 @@ struct ToolEntry: Codable, Identifiable, Sendable {
         return tool.ready
     }
     static let categories = available.reduce(into:[String]()) { if !$0.contains($1.category) { $0.append($1.category) } }
-    var icon: String {
+    // Sample passes documented in the supplied December 28 Miracle 2.0 audit.
+    static let audited:Set<Int> = [179,312,313,318,319,320,323,326,331,333,336,340,341,342,345,350,353,354,355,359]
+    var inputKind:String {
+        if MathTools.hints[id] != nil {return "Numbers"}
+        if CaptureDesk.ids.contains(id) {return "Capture"}
+        if [390,391,620,621,622].contains(id) {return "Folder"}
+        if ImageRecipe.ids.contains(id) {return "Image"}
+        if PagePlan.modes[id] != nil {return "PDF"}
+        if FileTools.ids.contains(id) {return "File"}
+        if TextTools.ids.contains(id) {return "Text"}
+        return "Interactive"
+    }
+    private static let symbolsByID = [600:"text.viewfinder",601:"doc.richtext",602:"list.clipboard",603:"eraser",604:"rectangle.split.2x1",605:"scissors",606:"tablecells",607:"person.crop.rectangle",608:"plus.magnifyingglass",609:"barcode.viewfinder",610:"checkmark.seal",611:"arrow.triangle.branch",612:"square.grid.2x2",630:"cylinder",636:"text.alignleft",637:"questionmark.bubble",638:"character.book.closed",639:"captions.bubble",701:"film",702:"eye.slash",703:"waveform",704:"music.note",359:"number"]
+    var icon:String {
+        if let symbol=Self.symbolsByID[id] {return symbol}
         let terms = title.lowercased()
         let symbols = [("compress","arrow.down.right.and.arrow.up.left"),("split","scissors"),
                        ("merge","square.stack"),("rotate","rotate.right"),("crop","crop"),
@@ -124,6 +138,17 @@ struct ToolLibrary: View {
     @FocusState private var searching: Bool
     private var favorites: Set<Int> { Set(pins.split(separator:",").compactMap { Int($0) }) }
     @State private var quickMode:WheelMode = .convert
+    @State private var inputKind="All inputs"
+    @State private var batchOnly=false
+    @State private var passedOnly=false
+    private var filteredIDs:Set<Int>? {
+        guard tab=="All Tools",inputKind != "All inputs" || batchOnly || passedOnly else{return nil}
+        return Set(ToolEntry.available.filter {
+            (inputKind=="All inputs" || $0.inputKind==inputKind) &&
+            (!batchOnly || $0.section=="Batch" || $0.title.localizedCaseInsensitiveContains("batch")) &&
+            (!passedOnly || ToolEntry.audited.contains($0.id))
+        }.map(\.id))
+    }
     @AppStorage("library.sortByName") private var alphabetical = true
     private func navigate(_ name:String) {
         switch name {
@@ -167,7 +192,7 @@ struct ToolLibrary: View {
         ["Favorites":"star","Notes":"note.text","Vault":"lock","Studios":"folder","Pipeline":"arrow.triangle.2.circlepath"][name] ?? "arrow.counterclockwise"
     }
     private var sidebar:some View {
-        let results = LibraryResults(query:tab == "All Tools" ? query : "",favorites:nil)
+        let results = LibraryResults(query:tab == "All Tools" ? query : "",favorites:filteredIDs)
         let matches = results.entries(in:category)
         return
                     ScrollView {
@@ -248,7 +273,7 @@ struct ToolLibrary: View {
                 Button("Optional downloads"){setup=true}
                 Button("Float shelf"){model.showShelf?()}
                 Divider().frame(height:11)
-                Text("MIRACLE 2.0").font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
+                Text("MIRACLE " + (Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "2.0.5")).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0x8fa0ff))
             }.font(.caption).foregroundStyle(.secondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
@@ -259,9 +284,9 @@ struct ToolLibrary: View {
             receive(urls)
             DispatchQueue.main.async {model.incoming=[]}
         }
-        .alert("What’s new in Miracle 2.0",isPresented:$model.showChanges) {
+        .alert("What’s new in Miracle 2.0.5",isPresented:$model.showChanges) {
             Button("OK"){}
-        } message:{ Text("Choose tools from the new home screen, customize drag shortcuts and install Office only when needed.") }
+        } message:{ Text("Browse the updated tool cards, check accepted inputs and choose whether Miracle appears in your Dock.") }
         .task(id:model.editorRequest?.id) {
             guard let request=model.editorRequest else {return}
             setup=false
@@ -280,7 +305,7 @@ struct ToolLibrary: View {
     private func catalog(_ recent:[ToolEntry],_ pinned:[ToolEntry])->some View {
         let saved = favorites
         let studio = Set(ToolEntry.available.filter {CreativeDesk.ids.contains($0.id) || CaptureDesk.ids.contains($0.id) || [118,220].contains($0.id)}.map(\.id))
-        let results = LibraryResults(query:query,favorites:tab == "Favorites" ? saved : tab == "Studios" ? studio:nil)
+        let results = LibraryResults(query:query,favorites:tab == "Favorites" ? saved : tab == "Studios" ? studio:filteredIDs)
         let matches = results.entries(in:category)
         let matching = subgroup.isEmpty ? matches : matches.filter { $0.section == subgroup }
         let groups = Dictionary(grouping:matching,by:\.category)
@@ -307,8 +332,20 @@ struct ToolLibrary: View {
                                 .panel(12,Color(rgb:0x0b0c16))
                                 .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searching ? crimson : .clear).allowsHitTesting(false))
                         }.padding(.horizontal,2)
+                        if tab=="All Tools" {
+                            HStack {
+                                Picker("Input",selection:$inputKind) {
+                                    Text("All inputs").tag("All inputs")
+                                    ForEach(Set(ToolEntry.available.map(\.inputKind)).sorted(),id:\.self){Text($0)}
+                                }.frame(maxWidth:190)
+                                Toggle("Batch tools",isOn:$batchOnly).help("Tools labelled Batch")
+                                Toggle("2.0 sample passed",isOn:$passedOnly).help("20 sample passes in the December 28 audit of version 2.0")
+                                Spacer()
+                                Button("Reset"){inputKind="All inputs";batchOnly=false;passedOnly=false;category=LibraryResults.everything;subgroup="";query=""}
+                            }.toggleStyle(.checkbox).buttonStyle(.bordered)
+                        }
                         GeometryReader { bounds in ScrollView { VStack {
-                            if tab == "All Tools" && query.isEmpty && category == LibraryResults.everything {
+                            if tab == "All Tools" && filteredIDs == nil && query.isEmpty && category == LibraryResults.everything {
                                 ToolStrip(label:"Pinned",tools:pinned,open:openTool)
                                 ToolStrip(label:"Recently used",tools:Array(recent.prefix(5)),open:openTool)
                             }
@@ -324,7 +361,7 @@ struct ToolLibrary: View {
                                         Button("Catalog order"){alphabetical = false}
                                     }.menuStyle(.borderlessButton).fixedSize()
                                 }.foregroundStyle(.secondary).padding(.vertical,8)
-                                LazyVGrid(columns:[GridItem(.adaptive(minimum:242),spacing:14)],spacing:14) {
+                                LazyVGrid(columns:ToolCard.columns,spacing:14) {
                                 ForEach(alphabetical ? entries.sorted{$0.title.localizedStandardCompare($1.title) == .orderedAscending}:entries) { entry in
                                     ToolCard(entry:entry,pinned:saved.contains(entry.id),open:{ openTool(entry) }) {
                                         togglePin(entry)
@@ -364,7 +401,8 @@ private struct CategoryRow: View {
     }
 }
 
-private struct ToolCard: View {
+struct ToolCard: View {
+    static let columns = [GridItem(.adaptive(minimum:270),spacing:14)]
     let entry: ToolEntry
     let pinned: Bool
     let open,pin: () -> Void
@@ -377,7 +415,7 @@ private struct ToolCard: View {
                         .frame(width:52,height:52)
                         .background(RadialGradient(colors:[Color(rgb:0x96CECE),Color(rgb:0x263AA1),Color(rgb:0x101444)],center:.top,startRadius:0,endRadius:40),in:Circle())
                         .overlay(Circle().stroke(.white.opacity(0.24)))
-                    Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color(rgb:0x5468ff)).lineLimit(2)
+                    Text(entry.title).font(.custom("Manrope",size:18).bold()).foregroundStyle(Color(rgb:0xa2afff)).lineLimit(2)
                     Text(entry.summary).font(.system(size:13)).foregroundStyle(.white.opacity(0.66)).lineLimit(3)
                     Spacer(minLength:0)
                     Divider()
@@ -386,12 +424,12 @@ private struct ToolCard: View {
                         Spacer()
                         Text("Run")
                         Image(systemName:"chevron.right").font(.caption)
-                    }.foregroundStyle(Color(rgb:0x5468ff))
+                    }.foregroundStyle(Color(rgb:0xa2afff))
                 }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:264).contentShape(Rectangle())
-            }.help(entry.summary)
+            }.buttonStyle(.plain).help(entry.summary)
             Button(action:pin) {
                 Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
-            }.help("Toggle favorite")
+            }.buttonStyle(.plain).accessibilityLabel((pinned ? "Remove from favorites, " : "Add to favorites, ") + entry.title).help("Toggle favorite")
         }.background(RadialGradient(colors:[Color(rgb:hover ? 0x202F72:0x161a3a),Color(rgb:0x0a0a0c)],center:.topTrailing,startRadius:0,endRadius:155),in:RoundedRectangle(cornerRadius:28,style:.continuous))
         .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
         .offset(y:hover ? -2:0)
@@ -503,7 +541,7 @@ private struct HomeDesk:View {
     private var hero:some View {
         HStack(spacing:20) {
             VStack(alignment:.leading,spacing:10) {
-                Text("● \(ToolEntry.all.count) TOOLS · ZERO UPLOADS").font(.custom("Doto",size:11).bold())
+                Text("● \(ToolEntry.all.count) TOOLS · LOCAL PROCESSING").font(.custom("Doto",size:11).bold())
                     .padding(.horizontal,12).padding(.vertical,5).background(crimson.opacity(0.14),in:Capsule())
                 VStack(alignment:.leading,spacing:0) {
                     Text("Drop a file.")
@@ -531,7 +569,7 @@ private struct HomeDesk:View {
                 Spacer()
                 if title=="Everyday tools" { Button("All \(ToolEntry.all.count) tools ›"){navigate("All Tools")}.foregroundStyle(Color(rgb:0x8fa0ff)) }
             }
-            LazyVGrid(columns:[GridItem(.adaptive(minimum:242),spacing:14)],spacing:14) {
+            LazyVGrid(columns:ToolCard.columns,spacing:14) {
                 ForEach(items) { item in
                     ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)})
                     .onDrop(of:[.fileURL],isTargeted:nil){ providers in
@@ -631,5 +669,120 @@ private struct MarkdownNote:View {
             }
         if !issue.isEmpty {Text(issue).foregroundStyle(.orange)}
         Button("Show note in Finder"){NSWorkspace.shared.activateFileViewerSelecting([file])}
+    }
+}
+
+extension ToolEntry {
+    @MainActor var acceptedInput: String {
+        let image = "Images · PNG, JPG, HEIC, TIFF, BMP, WebP"
+        let video = "Video · MP4, MOV, MKV, AVI, WebM, WMV"
+        let audio = "Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA"
+        if MathTools.hints[id] != nil { return "Numbers · " + (MathTools.hints[id] ?? "") }
+        if BillDraft.ids.contains(id) { return "Form fields · text and amounts" }
+        if SocialCanvas.ids.contains(id) { return "Canvas · text and optional image (PNG, JPG)" }
+        switch id {
+        case 98,553:return "Camera · allow camera access"
+        case 551:return "Microphone · allow microphone access"
+        case 543,640:return "Display · allow screen recording"
+        case 253:return "Keyboard · press a key"
+        case 5,6:return "AVIF"
+        case 17:return "BMP"
+        case 33,35,641:return "GIF"
+        case 39:return "HEIC, HEIF"
+        case 62,63:return "JPG, JPEG"
+        case 79,80:return "PNG"
+        case 96:return "SVG"
+        case 99,100:return "WebP"
+        case 29,72,134,145,601...606:return "PDF"
+        case 113,619:return "XLSX, XLS, ODS"
+        case 117:return "HTML"
+        case 118:return "LaTeX source · TEX"
+        case 119:return "Markdown · MD"
+        case 147:return "PPTX, PPT"
+        case 160:return "Plain text · TXT"
+        case 162:return "DOCX, DOC"
+        case 171,173,614...618:return "CSV files · UTF-8"
+        case 184:return "JSON file · array of objects"
+        case 199:return "TSV file"
+        case 163...175,192,196:return "CSV text · include column headers"
+        case 176...191,654...657:return "JSON text"
+        case 200:return "YAML or JSON text"
+        case 187:return "JSON string · include the surrounding quotes"
+        case 405:return "Target date and time · ISO 8601"
+        case 432:return "Focus duration · minutes"
+        case 211:return "Source code · paste as text"
+        case 212:return "Colour picker · no file needed"
+        case 398:return "Code 128 · ASCII text"
+        case 435:return "Text or URL"
+        case 201:return "Base32 secret"
+        case 204,222,225,229,244,297,300,302:return "URL · include https://"
+        case 206:return "Base64 text"
+        case 210:return "Three octal digits · e.g. 755"
+        case 214:return "Two hex colours · e.g. #112233 #ffffff"
+        case 218...220:return "CSS source"
+        case 221:return "cURL command"
+        case 233:return "Hexadecimal text"
+        case 239,240,327:return "HTML markup"
+        case 246:return "Two IPv4 addresses"
+        case 247:return "IPv6 network · CIDR notation"
+        case 249:return "JWT token"
+        case 250:return "JSON object and signing secret"
+        case 264:return "Key=value pairs · one per line"
+        case 268,270,271:return "Text and regular expression"
+        case 275,276:return "Semantic version · e.g. 1.2.3"
+        case 280,283:return "SQL source"
+        case 285,286:return "IPv4 network · CIDR notation"
+        case 307,308:return "XML markup"
+        case 309:return "YAML text"
+        case 332,337,338,335:return "Markdown text"
+        case 376,377:return "SVG markup"
+        case 393,394,407,442,466,471:return "Date · YYYY-MM-DD"
+        case 404:return "Name, phone and email · one per line"
+        case 411:return "EAN-13 · 12 or 13 digits"
+        case 426:return "Tempo · 30–240 BPM"
+        case 458:return "ISO 8601 timestamp and time zone"
+        case 460,525,534:return "Frequency in Hz and duration in seconds"
+        case 461:return "Value and units · e.g. 10 m cm"
+        case 463:return "UPC-A · 11 or 12 digits"
+        case 469:return "Noise colour · white, pink or brown"
+        case 470:return "Wi-Fi name and password · one per line"
+        case 532:return "Phone keypad · up to 120 characters"
+        case 652:return "Two .env blocks separated by a line containing ---"
+        case 653:return "Dockerfile text"
+        case 659:return "GraphQL schema text"
+        case 660:return "Protobuf source · .proto"
+        case 661:return "OpenAPI JSON"
+        case 333,336:return "Markdown text"
+        case 378,664:return "SVG markup"
+        case 381,392:return "Archives · ZIP, TAR, GZ, RAR"
+        case 383:return "File encrypted by Miracle"
+        case 390,620...622:return "Folder"
+        case 391:return "Files or folders"
+        case 384,386,624:return "Multiple files · any format"
+        case 600:return "PDF or " + image
+        case 613:return "HEIC, RAW, TIFF"
+        case 630:return "SQLite database · SQLITE, SQLITE3, DB"
+        case 631:return "X.509 certificate · PEM, DER"
+        case 636...638:return "PDF or UTF-8 text · up to 1 MB of text"
+        case 639:return "Speech recording · WAV, M4A"
+        case 663:return "Subtitle text · SRT, VTT"
+        case 666,667:return "JavaScript or TypeScript source"
+        case 634:return "Image (PNG, JPG, TIFF) and a 3D LUT (.cube)"
+        case 420,535,607...609,611,612,632,633,635,643,511,42,58:return image
+        case 529...531,533,538,540,542,545...550,626,627,701,702,704:return video
+        case 519...524,526...528,536,537,539,541,544,552,625,628,629,642,703:return audio
+        case 514...517,650:return "Generator · no file needed"
+        default:break
+        }
+        if LiveDesk.ids.contains(id) { return "Live controls · no file needed" }
+        if CreativeDesk.ids.contains(id) { return "Editor controls · no file needed" }
+        if ImageRecipe.ids.contains(id) { return image }
+        if PagePlan.modes[id] != nil { return "PDF" }
+        if FileTools.ids.contains(id) {
+            if category == "Images" { return image }
+            if category == "PDF" { return "PDF" }
+            return "File · any format"
+        }
+        return "Text · type or paste"
     }
 }

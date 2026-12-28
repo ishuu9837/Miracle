@@ -113,8 +113,8 @@
  {
   "id": 8,
   "tool": 50,
-  "title": "Image Metadata",
-  "purpose": "Inspects an image's EXIF, camera, GPS and dimensions.",
+  "title": "Image Metadata & EXIF",
+  "purpose": "Inspect metadata or export a clean PNG.",
   "listing": false,
   "options": [
    "EXIF inspection",
@@ -124,16 +124,7 @@
    "Instant preview",
    "Download result",
    "GPS/location data",
-   "IPTC and XMP (per keyword line)"
-  ]
- },
- {
-  "id": 9,
-  "tool": 50,
-  "title": "Remove Metadata",
-  "purpose": "Strip EXIF and GPS data, losslessly for JPEG, PNG and WebP",
-  "listing": false,
-  "options": [
+   "IPTC and XMP (per keyword line)",
    "Removes EXIF, GPS location, camera details and editing history",
    "Lossless cleaning for JPEG, PNG and WebP (no re-compression)",
    "JPEG orientation tag retained so photos are not shown sideways",
@@ -146,11 +137,14 @@
    "HEIC/AVIF/other formats saved as clean PNG",
    "One photo or many at once",
    "Per-file report of which tags were removed",
-   "Download individually or all as one ZIP"
+   "Download individually or all as one ZIP",
+   "EXIF inspection for photos",
+   "Remove location data",
+   "Remove camera data"
   ]
  },
  {
-  "id": 10,
+  "id": 9,
   "tool": 51,
   "title": "Image Optimizer",
   "purpose": "One-click WebP optimization for the web",
@@ -162,7 +156,7 @@
   ]
  },
  {
-  "id": 11,
+  "id": 10,
   "tool": 12,
   "title": "Batch Resize",
   "purpose": "Resize dozens of images at once",
@@ -174,7 +168,7 @@
   ]
  },
  {
-  "id": 12,
+  "id": 11,
   "tool": 9,
   "title": "Batch Converter",
   "purpose": "Convert many images to one format",
@@ -187,7 +181,7 @@
   ]
  },
  {
-  "id": 13,
+  "id": 12,
   "tool": 8,
   "title": "Batch Compressor",
   "purpose": "Compress a whole folder of images",
@@ -199,7 +193,7 @@
   ]
  },
  {
-  "id": 14,
+  "id": 13,
   "tool": 15,
   "title": "Blur & Redact",
   "purpose": "Hides faces, names and numbers in an image before sharing.",
@@ -215,7 +209,7 @@
   ]
  },
  {
-  "id": 15,
+  "id": 14,
   "tool": 76,
   "title": "Pixelate",
   "purpose": "Pixelate selected areas of an image",
@@ -223,11 +217,13 @@
   "options": [
    "Pixelate/mosaic selected areas",
    "Censor/hide details in chosen regions",
-   "Instant preview updates"
+   "Instant preview updates",
+   "Whole-image pixelation",
+   "Pixel-art / 8-bit / mosaic blocks look"
   ]
  },
  {
-  "id": 16,
+  "id": 15,
   "tool": 54,
   "title": "Image Splitter",
   "purpose": "Cut an image into a grid of tiles",
@@ -239,7 +235,7 @@
   ]
  },
  {
-  "id": 17,
+  "id": 16,
   "tool": 41,
   "title": "Image Combiner",
   "purpose": "Join images side by side or stacked",
@@ -254,7 +250,7 @@
   ]
  },
  {
-  "id": 18,
+  "id": 17,
   "tool": 24,
   "title": "Contact Sheet",
   "purpose": "Lay out many images in a captioned grid",
@@ -271,7 +267,7 @@
   ]
  },
  {
-  "id": 19,
+  "id": 18,
   "tool": 22,
   "title": "Color Extractor",
   "purpose": "Pull the dominant colors out of an image",
@@ -287,7 +283,7 @@
   ]
  },
  {
-  "id": 20,
+  "id": 19,
   "tool": 70,
   "title": "Palette from Image",
   "purpose": "Turn a photo into a CSS-ready colour palette",
@@ -303,7 +299,7 @@
   ]
  },
  {
-  "id": 21,
+  "id": 20,
   "tool": 46,
   "title": "Image Dimensions",
   "purpose": "Width, height, aspect ratio and megapixels",
@@ -316,7 +312,7 @@
   ]
  },
  {
-  "id": 22,
+  "id": 21,
   "tool": 42,
   "title": "Image Compare",
   "purpose": "Compare two images with a slider or difference view",
@@ -330,7 +326,7 @@
   ]
  },
  {
-  "id": 23,
+  "id": 22,
   "tool": 59,
   "title": "Image Watermark",
   "purpose": "Stamp text across one or many images",
@@ -344,10 +340,10 @@
   ]
  },
  {
-  "id": 24,
+  "id": 23,
   "tool": 84,
-  "title": "Remove Watermark from Image",
-  "purpose": "Paint over a watermark, logo or object and fill it from the surrounding pixels",
+  "title": "Object Eraser",
+  "purpose": "Fill a rectangular area using adjacent pixels. Best for simple backgrounds.",
   "listing": false,
   "options": [
    "Paint-over brush to mark the area, then Remove",
@@ -358,7 +354,7 @@
   ]
  },
  {
-  "id": 25,
+  "id": 24,
   "tool": 48,
   "title": "Image Filters",
   "purpose": "Apply film looks like Noir, Warm and Matte",
@@ -370,7 +366,7 @@
   ]
  },
  {
-  "id": 26,
+  "id": 25,
   "tool": 47,
   "title": "Image Effects",
   "purpose": "21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
@@ -383,7 +379,7 @@
   ]
  },
  {
-  "id": 27,
+  "id": 26,
   "tool": 36,
   "title": "Grayscale Image",
   "purpose": "Convert a photo to black and white",
@@ -394,7 +390,7 @@
   ]
  },
  {
-  "id": 28,
+  "id": 27,
   "tool": 89,
   "title": "Sepia Filter",
   "purpose": "Warm vintage brown tones",
@@ -406,7 +402,7 @@
   ]
  },
  {
-  "id": 29,
+  "id": 28,
   "tool": 61,
   "title": "Invert Colors",
   "purpose": "Negative of an image",
@@ -417,7 +413,7 @@
   ]
  },
  {
-  "id": 30,
+  "id": 29,
   "tool": 26,
   "title": "Duotone Effect",
   "purpose": "Map shadows and highlights to two colors",
@@ -429,7 +425,7 @@
   ]
  },
  {
-  "id": 31,
+  "id": 30,
   "tool": 81,
   "title": "Posterize Image",
   "purpose": "Reduce to a few color levels",
@@ -441,7 +437,7 @@
   ]
  },
  {
-  "id": 32,
+  "id": 31,
   "tool": 14,
   "title": "Black & White Threshold",
   "purpose": "Pure black and white, adjustable cutoff",
@@ -454,7 +450,7 @@
   ]
  },
  {
-  "id": 33,
+  "id": 32,
   "tool": 28,
   "title": "Emboss Effect",
   "purpose": "Raised relief look",
@@ -466,7 +462,7 @@
   ]
  },
  {
-  "id": 34,
+  "id": 33,
   "tool": 27,
   "title": "Edge Detection",
   "purpose": "Sobel edges: outlines of an image",
@@ -478,7 +474,7 @@
   ]
  },
  {
-  "id": 35,
+  "id": 34,
   "tool": 75,
   "title": "Photo to Pencil Sketch",
   "purpose": "Turn a photo into a pencil drawing",
@@ -489,7 +485,7 @@
   ]
  },
  {
-  "id": 36,
+  "id": 35,
   "tool": 38,
   "title": "Halftone Generator",
   "purpose": "Comic-style dot screens",
@@ -501,19 +497,7 @@
   ]
  },
  {
-  "id": 37,
-  "tool": 76,
-  "title": "Pixelate Image",
-  "purpose": "Blocky pixel-art look for the whole image",
-  "listing": false,
-  "options": [
-   "Whole-image pixelation",
-   "Pixel-art / 8-bit / mosaic blocks look",
-   "Instant preview updates"
-  ]
- },
- {
-  "id": 38,
+  "id": 36,
   "tool": 23,
   "title": "Colorize Image",
   "purpose": "Tint a whole image with one color",
@@ -525,7 +509,7 @@
   ]
  },
  {
-  "id": 39,
+  "id": 37,
   "tool": 97,
   "title": "Vignette",
   "purpose": "Darken the edges to focus attention",
@@ -537,7 +521,7 @@
   ]
  },
  {
-  "id": 40,
+  "id": 38,
   "tool": 31,
   "title": "Film Grain",
   "purpose": "Add analog grain and noise",
@@ -549,7 +533,7 @@
   ]
  },
  {
-  "id": 41,
+  "id": 39,
   "tool": 16,
   "title": "Blur Image",
   "purpose": "Blur a whole image (for backgrounds)",
@@ -561,7 +545,7 @@
   ]
  },
  {
-  "id": 42,
+  "id": 40,
   "tool": 90,
   "title": "Sharpen Image",
   "purpose": "Crisper detail",
@@ -573,7 +557,7 @@
   ]
  },
  {
-  "id": 43,
+  "id": 41,
   "tool": 32,
   "title": "Gamma Correction",
   "purpose": "Brighten or darken midtones",
@@ -586,7 +570,7 @@
   ]
  },
  {
-  "id": 44,
+  "id": 42,
   "tool": 40,
   "title": "Hue Shift",
   "purpose": "Rotate every color around the color wheel",
@@ -598,7 +582,7 @@
   ]
  },
  {
-  "id": 45,
+  "id": 43,
   "tool": 92,
   "title": "Solarize",
   "purpose": "Partially inverted, surreal tones",
@@ -610,7 +594,7 @@
   ]
  },
  {
-  "id": 46,
+  "id": 44,
   "tool": 20,
   "title": "Color Blindness Check (Image)",
   "purpose": "Preview a screenshot or chart under four types of color blindness",
@@ -623,7 +607,7 @@
   ]
  },
  {
-  "id": 47,
+  "id": 45,
   "tool": 58,
   "title": "Image Viewer",
   "purpose": "Zoom, pan and flip through images with the keyboard",
@@ -637,7 +621,7 @@
   ]
  },
  {
-  "id": 48,
+  "id": 46,
   "tool": 86,
   "title": "Rotate, Flip & Crop (Batch)",
   "purpose": "Rotate, flip, crop to a ratio and frame, one image or hundreds",
@@ -653,7 +637,7 @@
   ]
  },
  {
-  "id": 49,
+  "id": 47,
   "tool": 49,
   "title": "Image Flipper",
   "purpose": "Mirror an image horizontally or vertically",
@@ -665,7 +649,7 @@
   ]
  },
  {
-  "id": 50,
+  "id": 48,
   "tool": 13,
   "title": "Batch Rotate",
   "purpose": "Rotate or flip many images at once",
@@ -678,7 +662,7 @@
   ]
  },
  {
-  "id": 51,
+  "id": 49,
   "tool": 10,
   "title": "Batch Crop to Ratio",
   "purpose": "Crop many images to 1:1, 4:5, 16:9 and more",
@@ -692,7 +676,7 @@
   ]
  },
  {
-  "id": 52,
+  "id": 50,
   "tool": 1,
   "title": "Add Border & Frame",
   "purpose": "Borders, padding, shadows and a background around photos",
@@ -708,7 +692,7 @@
   ]
  },
  {
-  "id": 53,
+  "id": 51,
   "tool": 87,
   "title": "Rounded Corners",
   "purpose": "Round the corners of any image (transparent PNG)",
@@ -722,7 +706,7 @@
   ]
  },
  {
-  "id": 54,
+  "id": 52,
   "tool": 19,
   "title": "Circle Crop",
   "purpose": "Crop to a circle, for avatars and profile photos",
@@ -735,7 +719,7 @@
   ]
  },
  {
-  "id": 55,
+  "id": 53,
   "tool": 95,
   "title": "Stitch Screenshots (Vertical)",
   "purpose": "Combine screenshots into one long image",
@@ -749,7 +733,7 @@
   ]
  },
  {
-  "id": 56,
+  "id": 54,
   "tool": 94,
   "title": "Stitch Images (Side by Side)",
   "purpose": "Join images left to right",
@@ -762,7 +746,7 @@
   ]
  },
  {
-  "id": 57,
+  "id": 55,
   "tool": 18,
   "title": "Browser Mockup",
   "purpose": "Put a screenshot in a browser window",
@@ -774,7 +758,7 @@
   ]
  },
  {
-  "id": 58,
+  "id": 56,
   "tool": 66,
   "title": "macOS Window Frame",
   "purpose": "Screenshot in a macOS window with traffic lights",
@@ -787,7 +771,7 @@
   ]
  },
  {
-  "id": 59,
+  "id": 57,
   "tool": 101,
   "title": "Windows Window Frame",
   "purpose": "Screenshot in a Windows-style title bar",
@@ -799,7 +783,7 @@
   ]
  },
  {
-  "id": 60,
+  "id": 58,
   "tool": 73,
   "title": "Phone Mockup",
   "purpose": "Screenshot inside a modern phone frame",
@@ -811,7 +795,7 @@
   ]
  },
  {
-  "id": 61,
+  "id": 59,
   "tool": 64,
   "title": "Laptop Mockup",
   "purpose": "Screenshot on a laptop screen",
@@ -823,7 +807,7 @@
   ]
  },
  {
-  "id": 62,
+  "id": 60,
   "tool": 62,
   "title": "JPG to PNG",
   "purpose": "Convert JPG images to PNG, one or many",
@@ -835,7 +819,7 @@
   ]
  },
  {
-  "id": 63,
+  "id": 61,
   "tool": 39,
   "title": "HEIC to JPG",
   "purpose": "Convert iPhone HEIC photos to JPG, one or many",
@@ -848,7 +832,7 @@
   ]
  },
  {
-  "id": 64,
+  "id": 62,
   "tool": 79,
   "title": "PNG to JPG",
   "purpose": "Convert PNG images to JPG, one or many",
@@ -860,7 +844,7 @@
   ]
  },
  {
-  "id": 65,
+  "id": 63,
   "tool": 63,
   "title": "JPG to WebP",
   "purpose": "Convert JPG images to WebP, one or many",
@@ -872,7 +856,7 @@
   ]
  },
  {
-  "id": 66,
+  "id": 64,
   "tool": 80,
   "title": "PNG to WebP",
   "purpose": "Convert PNG images to WebP, one or many",
@@ -884,7 +868,7 @@
   ]
  },
  {
-  "id": 67,
+  "id": 65,
   "tool": 99,
   "title": "WebP to JPG",
   "purpose": "Convert WebP images to JPG, one or many",
@@ -896,7 +880,7 @@
   ]
  },
  {
-  "id": 68,
+  "id": 66,
   "tool": 100,
   "title": "WebP to PNG",
   "purpose": "Convert WebP images to PNG, one or many",
@@ -908,7 +892,7 @@
   ]
  },
  {
-  "id": 69,
+  "id": 67,
   "tool": 5,
   "title": "AVIF to JPG",
   "purpose": "Convert AVIF images to JPG, one or many",
@@ -920,7 +904,7 @@
   ]
  },
  {
-  "id": 70,
+  "id": 68,
   "tool": 6,
   "title": "AVIF to PNG",
   "purpose": "Convert AVIF images to PNG, one or many",
@@ -932,7 +916,7 @@
   ]
  },
  {
-  "id": 71,
+  "id": 69,
   "tool": 17,
   "title": "BMP to PNG",
   "purpose": "Convert BMP images to PNG, one or many",
@@ -944,7 +928,7 @@
   ]
  },
  {
-  "id": 72,
+  "id": 70,
   "tool": 35,
   "title": "GIF to PNG",
   "purpose": "Convert GIF images to PNG, one or many",
@@ -957,7 +941,7 @@
   ]
  },
  {
-  "id": 73,
+  "id": 71,
   "tool": 34,
   "title": "GIF Maker",
   "purpose": "Make an animated GIF from a sequence of images",
@@ -973,7 +957,7 @@
   ]
  },
  {
-  "id": 74,
+  "id": 72,
   "tool": 30,
   "title": "Favicon Generator",
   "purpose": "favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
@@ -995,7 +979,7 @@
   ]
  },
  {
-  "id": 75,
+  "id": 73,
   "tool": 65,
   "title": "Letter / Emoji Favicon",
   "purpose": "A favicon from a letter, initials or an emoji",
@@ -1012,7 +996,7 @@
   ]
  },
  {
-  "id": 76,
+  "id": 74,
   "tool": 57,
   "title": "Image to ICO",
   "purpose": "Convert PNG, JPG or SVG to a multi-size .ico file",
@@ -1027,7 +1011,7 @@
   ]
  },
  {
-  "id": 77,
+  "id": 75,
   "tool": 4,
   "title": "App Icon Generator",
   "purpose": "Every iOS and Android launcher icon size from one image",
@@ -1045,7 +1029,7 @@
   ]
  },
  {
-  "id": 78,
+  "id": 76,
   "tool": 83,
   "title": "Remove Solid Background",
   "purpose": "Make plain or white backgrounds transparent, logos, products, signatures",
@@ -1059,7 +1043,7 @@
   ]
  },
  {
-  "id": 79,
+  "id": 77,
   "tool": 85,
   "title": "Remove White Background",
   "purpose": "Turn white pixels transparent, including inside letters",
@@ -1073,21 +1057,22 @@
   ]
  },
  {
-  "id": 80,
+  "id": 78,
   "tool": 91,
   "title": "Signature Extractor",
-  "purpose": "Lift a handwritten signature off paper as a transparent PNG",
+  "purpose": "Extract a signature from an image.",
   "listing": false,
   "options": [
    "Signature extraction from paper",
    "Transparent PNG output",
    "Tolerance adjustment",
    "Instant preview",
-   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats"
+   "Input formats: JPG, PNG, WebP, GIF, SVG, AVIF and other browser-readable formats",
+   "Handwritten signature extraction"
   ]
  },
  {
-  "id": 81,
+  "id": 79,
   "tool": 37,
   "title": "Green Screen Remover",
   "purpose": "Chroma-key green or blue backgrounds with spill suppression",
@@ -1101,7 +1086,7 @@
   ]
  },
  {
-  "id": 82,
+  "id": 80,
   "tool": 67,
   "title": "Meme Generator",
   "purpose": "Classic top-and-bottom text memes from any image",
@@ -1121,7 +1106,7 @@
   ]
  },
  {
-  "id": 83,
+  "id": 81,
   "tool": 2,
   "title": "Add Caption to Image",
   "purpose": "A clean caption bar above or below an image",
@@ -1140,7 +1125,7 @@
   ]
  },
  {
-  "id": 84,
+  "id": 82,
   "tool": 3,
   "title": "Add Text to Image",
   "purpose": "Place text with outline, font and position on a photo",
@@ -1155,7 +1140,7 @@
   ]
  },
  {
-  "id": 85,
+  "id": 83,
   "tool": 55,
   "title": "Image to ASCII Art",
   "purpose": "Turn an image into plain, block or coloured text art",
@@ -1179,7 +1164,7 @@
   ]
  },
  {
-  "id": 86,
+  "id": 84,
   "tool": 93,
   "title": "Sprite Sheet Generator",
   "purpose": "Pack icons or frames into one PNG with CSS and JSON",
@@ -1203,7 +1188,7 @@
   ]
  },
  {
-  "id": 87,
+  "id": 85,
   "tool": 78,
   "title": "Placeholder Image Generator",
   "purpose": "Dummy images of any size as PNG, JPG, WebP or SVG",
@@ -1223,7 +1208,7 @@
   ]
  },
  {
-  "id": 88,
+  "id": 86,
   "tool": 56,
   "title": "Image to Base64",
   "purpose": "Encode an image as a Base64 data URI for HTML or CSS",
@@ -1240,7 +1225,7 @@
   ]
  },
  {
-  "id": 89,
+  "id": 87,
   "tool": 11,
   "title": "Batch Image Processor",
   "purpose": "Resize, convert and compress many images to a ZIP",
@@ -1262,7 +1247,7 @@
   ]
  },
  {
-  "id": 90,
+  "id": 88,
   "tool": 60,
   "title": "Images to PDF",
   "purpose": "Combine images into a single PDF",
@@ -1280,7 +1265,7 @@
   ]
  },
  {
-  "id": 91,
+  "id": 89,
   "tool": 72,
   "title": "PDF to Images",
   "purpose": "Render pages to PNG, JPEG or WebP at up to 300 DPI",
@@ -1307,10 +1292,10 @@
   ]
  },
  {
-  "id": 92,
+  "id": 90,
   "tool": 29,
   "title": "Extract PDF Images",
-  "purpose": "Save the images embedded inside a PDF",
+  "purpose": "Extract supported image objects from PDF pages.",
   "listing": false,
   "options": [
    "Extract embedded images",
@@ -1322,7 +1307,7 @@
   ]
  },
  {
-  "id": 93,
+  "id": 91,
   "tool": 96,
   "title": "SVG to PNG",
   "purpose": "Rasterize SVG at any size",
@@ -1339,7 +1324,7 @@
   ]
  },
  {
-  "id": 94,
+  "id": 92,
   "tool": 21,
   "title": "Color Blindness Simulator",
   "purpose": "See images and palettes as people with color vision deficiencies do",
@@ -1360,7 +1345,7 @@
   ]
  },
  {
-  "id": 95,
+  "id": 93,
   "tool": 7,
   "title": "Background Generator",
   "purpose": "Wallpapers: mesh, gradients, noise and patterns at any size",
@@ -1379,7 +1364,7 @@
   ]
  },
  {
-  "id": 96,
+  "id": 94,
   "tool": 68,
   "title": "Mesh Gradient Generator",
   "purpose": "Soft, blended multi-color gradients",
@@ -1397,7 +1382,7 @@
   ]
  },
  {
-  "id": 97,
+  "id": 95,
   "tool": 71,
   "title": "Pattern Generator",
   "purpose": "Dots, grids, stripes, waves, checks and geometric patterns",
@@ -1418,7 +1403,7 @@
   ]
  },
  {
-  "id": 98,
+  "id": 96,
   "tool": 69,
   "title": "Noise Texture Generator",
   "purpose": "Grainy textures as PNG",
@@ -1434,7 +1419,7 @@
   ]
  },
  {
-  "id": 99,
+  "id": 97,
   "tool": 25,
   "title": "CSS Pattern Generator",
   "purpose": "Patterns you can copy as pure CSS backgrounds",
@@ -1450,7 +1435,7 @@
   ]
  },
  {
-  "id": 100,
+  "id": 98,
   "tool": 33,
   "title": "GIF Frame Extractor",
   "purpose": "Split an animated GIF into individual frames",
@@ -1464,7 +1449,7 @@
   ]
  },
  {
-  "id": 101,
+  "id": 99,
   "tool": 98,
   "title": "Webcam Photo",
   "purpose": "Take photos with your camera, with a countdown",
@@ -1481,7 +1466,7 @@
   ]
  },
  {
-  "id": 102,
+  "id": 100,
   "tool": 128,
   "title": "PDF Editor",
   "purpose": "Add text, images and signatures, fill forms, organize pages and redact PDFs",
@@ -1509,7 +1494,7 @@
   ]
  },
  {
-  "id": 103,
+  "id": 101,
   "tool": 138,
   "title": "PDF Studio",
   "purpose": "Organize, annotate, sign and watermark, all in one workspace",
@@ -1540,23 +1525,27 @@
   ]
  },
  {
-  "id": 104,
+  "id": 102,
   "tool": 145,
   "title": "PDF Viewer",
   "purpose": "Fast, private PDF reading with zoom and search",
   "listing": true,
-  "options": []
+  "options": [
+   "Fast, private PDF reading with zoom and search"
+  ]
  },
  {
-  "id": 105,
+  "id": 103,
   "tool": 109,
   "title": "Compress PDF",
   "purpose": "Reduce PDF file size locally",
   "listing": true,
-  "options": []
+  "options": [
+   "Reduce PDF file size locally"
+  ]
  },
  {
-  "id": 106,
+  "id": 104,
   "tool": 121,
   "title": "Merge PDF",
   "purpose": "Combine multiple PDFs in any order",
@@ -1573,7 +1562,7 @@
   ]
  },
  {
-  "id": 107,
+  "id": 105,
   "tool": 159,
   "title": "Split PDF",
   "purpose": "Split by ranges, every page or every N pages",
@@ -1593,7 +1582,7 @@
   ]
  },
  {
-  "id": 108,
+  "id": 106,
   "tool": 115,
   "title": "Extract Pages",
   "purpose": "Pick pages and save them as a new PDF",
@@ -1604,7 +1593,7 @@
   ]
  },
  {
-  "id": 109,
+  "id": 107,
   "tool": 111,
   "title": "Delete Pages",
   "purpose": "Remove unwanted pages",
@@ -1618,7 +1607,7 @@
   ]
  },
  {
-  "id": 110,
+  "id": 108,
   "tool": 153,
   "title": "Reorder Pages",
   "purpose": "Drag pages into a new order",
@@ -1631,7 +1620,7 @@
   ]
  },
  {
-  "id": 111,
+  "id": 109,
   "tool": 157,
   "title": "Rotate Pages",
   "purpose": "Turn individual pages or all of them",
@@ -1646,7 +1635,7 @@
   ]
  },
  {
-  "id": 112,
+  "id": 110,
   "tool": 112,
   "title": "Duplicate Pages",
   "purpose": "Copy pages within a document",
@@ -1659,7 +1648,7 @@
   ]
  },
  {
-  "id": 113,
+  "id": 111,
   "tool": 156,
   "title": "Reverse Pages",
   "purpose": "Flip the page order",
@@ -1673,7 +1662,7 @@
   ]
  },
  {
-  "id": 114,
+  "id": 112,
   "tool": 123,
   "title": "Page Organizer",
   "purpose": "Visual page grid for any document",
@@ -1690,7 +1679,7 @@
   ]
  },
  {
-  "id": 115,
+  "id": 113,
   "tool": 124,
   "title": "PDF Annotator",
   "purpose": "Highlight, underline, draw and comment",
@@ -1709,10 +1698,10 @@
   ]
  },
  {
-  "id": 116,
+  "id": 114,
   "tool": 158,
   "title": "Sign PDF",
-  "purpose": "Draw or type a signature and place it",
+  "purpose": "Place a visible signature annotation on a PDF.",
   "listing": false,
   "options": [
    "Draw a signature",
@@ -1726,7 +1715,7 @@
   ]
  },
  {
-  "id": 117,
+  "id": 115,
   "tool": 142,
   "title": "PDF to Text",
   "purpose": "Extract the text layer from every PDF page",
@@ -1743,7 +1732,7 @@
   ]
  },
  {
-  "id": 118,
+  "id": 116,
   "tool": 131,
   "title": "PDF Metadata",
   "purpose": "View and edit title, author and document info",
@@ -1758,7 +1747,7 @@
   ]
  },
  {
-  "id": 119,
+  "id": 117,
   "tool": 151,
   "title": "Remove PDF Metadata",
   "purpose": "Strips author, software and XMP metadata from a PDF.",
@@ -1776,7 +1765,7 @@
   ]
  },
  {
-  "id": 120,
+  "id": 118,
   "tool": 136,
   "title": "PDF Size Analyzer",
   "purpose": "See what makes a PDF large: images, fonts, pages",
@@ -1789,7 +1778,7 @@
   ]
  },
  {
-  "id": 121,
+  "id": 119,
   "tool": 105,
   "title": "Add Watermark",
   "purpose": "Stamp text diagonally across pages",
@@ -1800,7 +1789,7 @@
   ]
  },
  {
-  "id": 122,
+  "id": 120,
   "tool": 152,
   "title": "Remove PDF Watermark",
   "purpose": "Find and remove watermarks, stamps and overlays added to PDF pages",
@@ -1816,7 +1805,7 @@
   ]
  },
  {
-  "id": 123,
+  "id": 121,
   "tool": 104,
   "title": "Add Page Numbers",
   "purpose": "Number pages with your choice of format and position",
@@ -1828,7 +1817,7 @@
   ]
  },
  {
-  "id": 124,
+  "id": 122,
   "tool": 135,
   "title": "PDF Screenshot",
   "purpose": "Capture a region of a page as a crisp PNG",
@@ -1840,7 +1829,7 @@
   ]
  },
  {
-  "id": 125,
+  "id": 123,
   "tool": 150,
   "title": "Remove Pages by Range",
   "purpose": "Drop page ranges like 2-4, 9",
@@ -1851,7 +1840,7 @@
   ]
  },
  {
-  "id": 126,
+  "id": 124,
   "tool": 108,
   "title": "Compare PDFs",
   "purpose": "Side-by-side, overlay, blink and difference views with per-page change scores",
@@ -1867,7 +1856,7 @@
   ]
  },
  {
-  "id": 127,
+  "id": 125,
   "tool": 149,
   "title": "Redact PDF (secure)",
   "purpose": "Blacks out PDF text so it is truly removed; search or draw, then flatten.",
@@ -1882,15 +1871,17 @@
   ]
  },
  {
-  "id": 128,
+  "id": 126,
   "tool": 130,
   "title": "PDF Header & Footer",
   "purpose": "Add file name, dates and page numbers to the top and bottom",
   "listing": true,
-  "options": []
+  "options": [
+   "Add file name, dates and page numbers to the top and bottom"
+  ]
  },
  {
-  "id": 129,
+  "id": 127,
   "tool": 102,
   "title": "Add Date to PDF",
   "purpose": "Stamp today’s (or any) date on every page",
@@ -1903,7 +1894,7 @@
   ]
  },
  {
-  "id": 130,
+  "id": 128,
   "tool": 106,
   "title": "Bates Numbering",
   "purpose": "Sequential legal numbering like ACME-000001",
@@ -1915,39 +1906,47 @@
   ]
  },
  {
-  "id": 131,
+  "id": 129,
   "tool": 116,
   "title": "Flatten PDF Form",
   "purpose": "Turn completed form fields into fixed page content",
   "listing": true,
-  "options": []
+  "options": [
+   "Turn completed form fields into fixed page content"
+  ]
  },
  {
-  "id": 132,
+  "id": 130,
   "tool": 137,
   "title": "PDF Structure Inspector",
   "purpose": "Inspect version, pages, fonts, attachments, color spaces and annotations",
   "listing": true,
-  "options": []
+  "options": [
+   "Inspect version, pages, fonts, attachments, color spaces and annotations"
+  ]
  },
  {
-  "id": 133,
+  "id": 131,
   "tool": 132,
   "title": "PDF Page Counter",
   "purpose": "Count pages, with paper sizes and orientation",
   "listing": true,
-  "options": []
+  "options": [
+   "Count pages, with paper sizes and orientation"
+  ]
  },
  {
-  "id": 134,
+  "id": 132,
   "tool": 133,
   "title": "PDF Page Size & Orientation",
   "purpose": "See exact size, paper name, rotation and page boxes for every page",
   "listing": true,
-  "options": []
+  "options": [
+   "See exact size, paper name, rotation and page boxes for every page"
+  ]
  },
  {
-  "id": 135,
+  "id": 133,
   "tool": 144,
   "title": "PDF Version Checker",
   "purpose": "Check a PDF's version, encryption, tagging and fast-web-view status",
@@ -1960,7 +1959,7 @@
   ]
  },
  {
-  "id": 136,
+  "id": 134,
   "tool": 129,
   "title": "PDF Font Inspector",
   "purpose": "See which fonts a PDF uses and whether they are embedded or substituted",
@@ -1972,10 +1971,10 @@
   ]
  },
  {
-  "id": 137,
+  "id": 135,
   "tool": 125,
   "title": "PDF Attachment Extractor",
-  "purpose": "List and save files embedded inside a PDF",
+  "purpose": "Save PDF attachments as numbered files with a name index.",
   "listing": false,
   "options": [
    "List embedded files and attachments",
@@ -1983,7 +1982,7 @@
   ]
  },
  {
-  "id": 138,
+  "id": 136,
   "tool": 127,
   "title": "PDF Color Space Inspector",
   "purpose": "Inspect image color spaces and annotation types in a PDF",
@@ -1994,7 +1993,7 @@
   ]
  },
  {
-  "id": 139,
+  "id": 137,
   "tool": 160,
   "title": "Text to PDF",
   "purpose": "Turn plain text into a clean, paginated PDF",
@@ -2013,7 +2012,7 @@
   ]
  },
  {
-  "id": 140,
+  "id": 138,
   "tool": 119,
   "title": "Markdown to PDF",
   "purpose": "Print Markdown as a styled PDF in any language",
@@ -2033,10 +2032,10 @@
   ]
  },
  {
-  "id": 141,
+  "id": 139,
   "tool": 162,
   "title": "Word to PDF",
-  "purpose": "Convert a DOCX Word document to a PDF with selectable text",
+  "purpose": "Render Word documents to PDF with the Office pack.",
   "listing": false,
   "options": [
    "Selectable text in the output PDF",
@@ -2048,10 +2047,10 @@
   ]
  },
  {
-  "id": 142,
+  "id": 140,
   "tool": 147,
   "title": "PowerPoint to PDF",
-  "purpose": "Convert a PPTX presentation to a PDF with one slide per page",
+  "purpose": "Render slides to PDF with the Office pack.",
   "listing": false,
   "options": [
    "One slide per PDF page",
@@ -2063,10 +2062,10 @@
   ]
  },
  {
-  "id": 143,
+  "id": 141,
   "tool": 113,
   "title": "Excel to PDF",
-  "purpose": "Convert XLSX spreadsheets and CSV files to PDF",
+  "purpose": "Export worksheets to PDF using the Office pack.",
   "listing": false,
   "options": [
    "Choose which sheets to include",
@@ -2080,7 +2079,7 @@
   ]
  },
  {
-  "id": 144,
+  "id": 142,
   "tool": 117,
   "title": "HTML to PDF",
   "purpose": "Print sanitized HTML as a PDF through the browser",
@@ -2093,7 +2092,7 @@
   ]
  },
  {
-  "id": 145,
+  "id": 143,
   "tool": 146,
   "title": "PDF Word Counter",
   "purpose": "Count words and characters in a PDF, with reading time and per-page counts",
@@ -2106,15 +2105,17 @@
   ]
  },
  {
-  "id": 146,
+  "id": 144,
   "tool": 139,
   "title": "PDF to HTML",
   "purpose": "Convert a PDF text layer into simple semantic HTML",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert a PDF text layer into simple semantic HTML"
+  ]
  },
  {
-  "id": 147,
+  "id": 145,
   "tool": 134,
   "title": "PDF Presentation Mode",
   "purpose": "Present a PDF full-screen with keyboard navigation",
@@ -2125,15 +2126,17 @@
   ]
  },
  {
-  "id": 148,
+  "id": 146,
   "tool": 143,
   "title": "PDF to WebP",
   "purpose": "Render PDF pages as WebP images where the browser supports it",
   "listing": true,
-  "options": []
+  "options": [
+   "Render PDF pages as WebP images where the browser supports it"
+  ]
  },
  {
-  "id": 149,
+  "id": 147,
   "tool": 140,
   "title": "PDF to JPG",
   "purpose": "Turn each page of a PDF into a JPG image",
@@ -2143,15 +2146,17 @@
   ]
  },
  {
-  "id": 150,
+  "id": 148,
   "tool": 141,
   "title": "PDF to PNG",
   "purpose": "Render PDF pages as lossless PNG images",
   "listing": true,
-  "options": []
+  "options": [
+   "Render PDF pages as lossless PNG images"
+  ]
  },
  {
-  "id": 151,
+  "id": 149,
   "tool": 114,
   "title": "Extract Odd or Even Pages",
   "purpose": "Split out the odd or even pages of a PDF, for example from duplex scans",
@@ -2162,7 +2167,7 @@
   ]
  },
  {
-  "id": 152,
+  "id": 150,
   "tool": 161,
   "title": "Unlock PDF",
   "purpose": "Remove a PDF open password you know, or lift printing, copying and editing restrictions",
@@ -2182,7 +2187,7 @@
   ]
  },
  {
-  "id": 153,
+  "id": 151,
   "tool": 148,
   "title": "Protect PDF",
   "purpose": "Encrypts a PDF with a password using AES-256.",
@@ -2196,7 +2201,7 @@
   ]
  },
  {
-  "id": 154,
+  "id": 152,
   "tool": 107,
   "title": "Change PDF Password",
   "purpose": "Replaces the password or permissions of a protected PDF.",
@@ -2213,7 +2218,7 @@
   ]
  },
  {
-  "id": 155,
+  "id": 153,
   "tool": 155,
   "title": "Restrict PDF Permissions",
   "purpose": "Blocks copying, editing or printing without an open password.",
@@ -2231,7 +2236,7 @@
   ]
  },
  {
-  "id": 156,
+  "id": 154,
   "tool": 122,
   "title": "N-up PDF (Pages per Sheet)",
   "purpose": "Place 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper",
@@ -2245,7 +2250,7 @@
   ]
  },
  {
-  "id": 157,
+  "id": 155,
   "tool": 126,
   "title": "PDF Booklet Maker",
   "purpose": "Impose PDF pages for printing and folding into a booklet",
@@ -2255,7 +2260,7 @@
   ]
  },
  {
-  "id": 158,
+  "id": 156,
   "tool": 110,
   "title": "Crop PDF",
   "purpose": "Trim PDF page margins with automatic white-space detection",
@@ -2266,7 +2271,7 @@
   ]
  },
  {
-  "id": 159,
+  "id": 157,
   "tool": 154,
   "title": "Resize PDF Pages",
   "purpose": "Scale PDF pages to A4, Letter, A3, A5 or Legal",
@@ -2280,7 +2285,7 @@
   ]
  },
  {
-  "id": 160,
+  "id": 158,
   "tool": 103,
   "title": "Add Margins to PDF",
   "purpose": "Add white space around PDF pages for binding or notes",
@@ -2290,7 +2295,7 @@
   ]
  },
  {
-  "id": 161,
+  "id": 159,
   "tool": 120,
   "title": "Merge Front & Back Scans",
   "purpose": "Interleave two PDFs page by page: front 1, back 1, front 2 and so on",
@@ -2301,10 +2306,10 @@
   ]
  },
  {
-  "id": 162,
+  "id": 160,
   "tool": 118,
   "title": "LaTeX Editor",
-  "purpose": "Write LaTeX with autocomplete and compile real PDFs using in-browser TeX Live.",
+  "purpose": "Edit LaTeX source and export a plain-text PDF proof.",
   "listing": false,
   "options": [
    "LaTeX editing with autocomplete",
@@ -2323,7 +2328,7 @@
   ]
  },
  {
-  "id": 163,
+  "id": 161,
   "tool": 170,
   "title": "CSV Studio",
   "purpose": "Browse, clean, profile, chart and export CSV or TSV tables.",
@@ -2353,7 +2358,7 @@
   ]
  },
  {
-  "id": 164,
+  "id": 162,
   "tool": 183,
   "title": "JSON Studio",
   "purpose": "Format, check, explore and convert JSON in one workspace.",
@@ -2373,7 +2378,7 @@
   ]
  },
  {
-  "id": 165,
+  "id": 163,
   "tool": 165,
   "title": "CSV Analyzer",
   "purpose": "Profile CSV columns, distributions, statistics and outliers.",
@@ -2388,7 +2393,7 @@
   ]
  },
  {
-  "id": 166,
+  "id": 164,
   "tool": 167,
   "title": "CSV Cleaner",
   "purpose": "Trim, deduplicate, rename, split and convert CSV columns.",
@@ -2408,7 +2413,7 @@
   ]
  },
  {
-  "id": 167,
+  "id": 165,
   "tool": 166,
   "title": "CSV Charts",
   "purpose": "Create bar, line, histogram, scatter and pie charts from CSV data.",
@@ -2422,7 +2427,7 @@
   ]
  },
  {
-  "id": 168,
+  "id": 166,
   "tool": 175,
   "title": "Duplicate Row Finder",
   "purpose": "Count and remove exact duplicate rows.",
@@ -2433,7 +2438,7 @@
   ]
  },
  {
-  "id": 169,
+  "id": 167,
   "tool": 192,
   "title": "Missing Value Analyzer",
   "purpose": "Show empty cells for each column.",
@@ -2443,7 +2448,7 @@
   ]
  },
  {
-  "id": 170,
+  "id": 168,
   "tool": 164,
   "title": "Column Splitter",
   "purpose": "Divide one column into several using a delimiter.",
@@ -2454,7 +2459,7 @@
   ]
  },
  {
-  "id": 171,
+  "id": 169,
   "tool": 163,
   "title": "Column Merger",
   "purpose": "Combine columns into one using a separator.",
@@ -2465,7 +2470,7 @@
   ]
  },
  {
-  "id": 172,
+  "id": 170,
   "tool": 196,
   "title": "Sort & Filter Data",
   "purpose": "Sort by a chosen column and filter rows.",
@@ -2477,7 +2482,7 @@
   ]
  },
  {
-  "id": 173,
+  "id": 171,
   "tool": 171,
   "title": "CSV to JSON",
   "purpose": "Convert CSV rows into a JSON array of objects.",
@@ -2489,7 +2494,7 @@
   ]
  },
  {
-  "id": 174,
+  "id": 172,
   "tool": 184,
   "title": "JSON to CSV",
   "purpose": "Flatten JSON arrays into spreadsheet-style CSV.",
@@ -2503,7 +2508,7 @@
   ]
  },
  {
-  "id": 175,
+  "id": 173,
   "tool": 179,
   "title": "JSON Formatter",
   "purpose": "Beautify, minify and validate JSON with multiple data views.",
@@ -2530,7 +2535,7 @@
   ]
  },
  {
-  "id": 176,
+  "id": 174,
   "tool": 189,
   "title": "JSON Validator",
   "purpose": "Locate JSON syntax errors by exact line and column.",
@@ -2547,7 +2552,7 @@
   ]
  },
  {
-  "id": 177,
+  "id": 175,
   "tool": 190,
   "title": "JSON Viewer",
   "purpose": "Explore large JSON documents in a collapsible tree.",
@@ -2562,7 +2567,7 @@
   ]
  },
  {
-  "id": 178,
+  "id": 176,
   "tool": 181,
   "title": "JSON Schema Generator",
   "purpose": "Infer a JSON Schema from example JSON data.",
@@ -2578,7 +2583,7 @@
   ]
  },
  {
-  "id": 179,
+  "id": 177,
   "tool": 176,
   "title": "JSON Diff",
   "purpose": "Compare two JSON documents while ignoring key order.",
@@ -2595,7 +2600,7 @@
   ]
  },
  {
-  "id": 180,
+  "id": 178,
   "tool": 199,
   "title": "TSV to CSV",
   "purpose": "Convert tab-separated data to correctly quoted CSV.",
@@ -2609,7 +2614,7 @@
   ]
  },
  {
-  "id": 181,
+  "id": 179,
   "tool": 173,
   "title": "CSV to TSV",
   "purpose": "Convert comma-separated data to tab-separated output.",
@@ -2621,7 +2626,7 @@
   ]
  },
  {
-  "id": 182,
+  "id": 180,
   "tool": 168,
   "title": "CSV Delimiter Converter",
   "purpose": "Switch delimited data between comma, semicolon, tab and pipe.",
@@ -2636,7 +2641,7 @@
   ]
  },
  {
-  "id": 183,
+  "id": 181,
   "tool": 174,
   "title": "CSV Validator",
   "purpose": "Find ragged rows, repeated headers and CSV parse errors.",
@@ -2650,7 +2655,7 @@
   ]
  },
  {
-  "id": 184,
+  "id": 182,
   "tool": 169,
   "title": "CSV Formatter",
   "purpose": "Normalise CSV quoting, cell spacing and line endings.",
@@ -2664,7 +2669,7 @@
   ]
  },
  {
-  "id": 185,
+  "id": 183,
   "tool": 198,
   "title": "Statistics Calculator",
   "purpose": "Calculate descriptive statistics, percentiles and outliers.",
@@ -2688,7 +2693,7 @@
   ]
  },
  {
-  "id": 186,
+  "id": 184,
   "tool": 197,
   "title": "Standard Deviation Calculator",
   "purpose": "Calculate sample and population standard deviation and variance.",
@@ -2700,7 +2705,7 @@
   ]
  },
  {
-  "id": 187,
+  "id": 185,
   "tool": 195,
   "title": "Percentile Calculator",
   "purpose": "Find quartiles, IQR and percentiles from P10 to P99.",
@@ -2716,9 +2721,9 @@
   ]
  },
  {
-  "id": 188,
+  "id": 186,
   "tool": 200,
-  "title": "YAML JSON",
+  "title": "YAML ⇄ JSON",
   "purpose": "Convert YAML to JSON and JSON back to YAML.",
   "listing": false,
   "options": [
@@ -2731,7 +2736,7 @@
   ]
  },
  {
-  "id": 189,
+  "id": 187,
   "tool": 180,
   "title": "JSON Minifier",
   "purpose": "Remove JSON whitespace and show the size saved.",
@@ -2742,7 +2747,7 @@
   ]
  },
  {
-  "id": 190,
+  "id": 188,
   "tool": 182,
   "title": "JSON Sort Keys",
   "purpose": "Alphabetise JSON object keys at every nesting level.",
@@ -2753,7 +2758,7 @@
   ]
  },
  {
-  "id": 191,
+  "id": 189,
   "tool": 178,
   "title": "JSON Flatten",
   "purpose": "Turn nested JSON objects into dot-path keys.",
@@ -2767,7 +2772,7 @@
   ]
  },
  {
-  "id": 192,
+  "id": 190,
   "tool": 188,
   "title": "JSON Unflatten",
   "purpose": "Expand dot-path keys back into nested JSON.",
@@ -2781,7 +2786,7 @@
   ]
  },
  {
-  "id": 193,
+  "id": 191,
   "tool": 177,
   "title": "JSON Escape",
   "purpose": "Encode plain text as a JSON string literal.",
@@ -2796,7 +2801,7 @@
   ]
  },
  {
-  "id": 194,
+  "id": 192,
   "tool": 187,
   "title": "JSON Unescape",
   "purpose": "Decode a JSON string literal back into plain text.",
@@ -2811,7 +2816,7 @@
   ]
  },
  {
-  "id": 195,
+  "id": 193,
   "tool": 191,
   "title": "JSONPath Tester",
   "purpose": "Query JSON with JSONPath expressions and filters.",
@@ -2827,7 +2832,7 @@
   ]
  },
  {
-  "id": 196,
+  "id": 194,
   "tool": 186,
   "title": "JSON to TypeScript",
   "purpose": "Generate TypeScript interfaces from a JSON example.",
@@ -2842,7 +2847,7 @@
   ]
  },
  {
-  "id": 197,
+  "id": 195,
   "tool": 172,
   "title": "CSV to SQL INSERT",
   "purpose": "Convert a CSV file into SQL INSERT statements, with optional CREATE TABLE",
@@ -2860,7 +2865,7 @@
   ]
  },
  {
-  "id": 198,
+  "id": 196,
   "tool": 185,
   "title": "JSON to SQL INSERT",
   "purpose": "Generate SQL INSERT statements from JSON objects.",
@@ -2877,7 +2882,7 @@
   ]
  },
  {
-  "id": 199,
+  "id": 197,
   "tool": 194,
   "title": "Mock Data Generator",
   "purpose": "Generate realistic fake records as JSON, CSV, SQL or TypeScript.",
@@ -2910,7 +2915,7 @@
   ]
  },
  {
-  "id": 200,
+  "id": 198,
   "tool": 193,
   "title": "Mock CSV Generator",
   "purpose": "Create synthetic CSV datasets from a schema.",
@@ -2925,31 +2930,37 @@
   ]
  },
  {
-  "id": 201,
+  "id": 199,
   "tool": 271,
   "title": "Regex Tester",
   "purpose": "Test patterns with live matches, capture groups and replacement",
   "listing": true,
-  "options": []
+  "options": [
+   "Test patterns with live matches, capture groups and replacement"
+  ]
  },
  {
-  "id": 202,
+  "id": 200,
   "tool": 269,
   "title": "Regex Patterns",
   "purpose": "Prebuilt patterns for common formats such as email, URL and date",
   "listing": true,
-  "options": []
+  "options": [
+   "Prebuilt patterns for common formats such as email, URL and date"
+  ]
  },
  {
-  "id": 203,
+  "id": 201,
   "tool": 223,
   "title": "Diff Checker",
   "purpose": "Compare text, JSON or code side by side",
   "listing": true,
-  "options": []
+  "options": [
+   "Compare text, JSON or code side by side"
+  ]
  },
  {
-  "id": 204,
+  "id": 202,
   "tool": 249,
   "title": "JWT Decoder",
   "purpose": "Decodes a JWT's header and claims, flags expiry, and verifies HMAC signatures.",
@@ -2965,7 +2976,7 @@
   ]
  },
  {
-  "id": 205,
+  "id": 203,
   "tool": 207,
   "title": "Base64 Encoder",
   "purpose": "Encodes text or files as Base64, Base64URL or data URLs, and decodes back.",
@@ -2983,47 +2994,57 @@
   ]
  },
  {
-  "id": 206,
+  "id": 204,
   "tool": 206,
   "title": "Base64 Decoder",
   "purpose": "Decode Base64 back to text or a file",
   "listing": true,
-  "options": []
+  "options": [
+   "Decode Base64 back to text or a file"
+  ]
  },
  {
-  "id": 207,
+  "id": 205,
   "tool": 299,
   "title": "URL Encoder",
   "purpose": "Percent-encode text and inspect query strings",
   "listing": true,
-  "options": []
+  "options": [
+   "Percent-encode text and inspect query strings"
+  ]
  },
  {
-  "id": 208,
+  "id": 206,
   "tool": 298,
   "title": "URL Decoder",
   "purpose": "Decode percent-encoded URLs and parameters",
   "listing": true,
-  "options": []
+  "options": [
+   "Decode percent-encoded URLs and parameters"
+  ]
  },
  {
-  "id": 209,
+  "id": 207,
   "tool": 238,
   "title": "HTML Encoder",
   "purpose": "Escape text as HTML entities",
   "listing": true,
-  "options": []
+  "options": [
+   "Escape text as HTML entities"
+  ]
  },
  {
-  "id": 210,
+  "id": 208,
   "tool": 237,
   "title": "HTML Decoder",
   "purpose": "Convert HTML entities back to characters",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert HTML entities back to characters"
+  ]
  },
  {
-  "id": 211,
+  "id": 209,
   "tool": 232,
   "title": "Hash Generator",
   "purpose": "Computes SHA-1, SHA-256, SHA-384, SHA-512 and HMAC hashes.",
@@ -3040,7 +3061,7 @@
   ]
  },
  {
-  "id": 212,
+  "id": 210,
   "tool": 304,
   "title": "UUID Generator",
   "purpose": "Generates UUID v4, time-ordered v7 and Nano IDs, up to 10,000 at a time, and inspects UUIDs.",
@@ -3059,15 +3080,17 @@
   ]
  },
  {
-  "id": 213,
+  "id": 211,
   "tool": 258,
   "title": "Nano ID Generator",
   "purpose": "Create short URL-safe random IDs with custom alphabets",
   "listing": true,
-  "options": []
+  "options": [
+   "Create short URL-safe random IDs with custom alphabets"
+  ]
  },
  {
-  "id": 214,
+  "id": 212,
   "tool": 291,
   "title": "Timestamp Converter",
   "purpose": "Turn Unix timestamps of any unit into readable dates in any time zone, and back",
@@ -3086,63 +3109,77 @@
   ]
  },
  {
-  "id": 215,
+  "id": 213,
   "tool": 280,
   "title": "SQL Formatter",
   "purpose": "Format and highlight SQL in many dialects",
   "listing": true,
-  "options": []
+  "options": [
+   "Format and highlight SQL in many dialects"
+  ]
  },
  {
-  "id": 216,
+  "id": 214,
   "tool": 283,
   "title": "SQL Minifier",
   "purpose": "Collapse SQL to one line",
   "listing": true,
-  "options": []
+  "options": [
+   "Collapse SQL to one line"
+  ]
  },
  {
-  "id": 217,
+  "id": 215,
   "tool": 309,
   "title": "YAML Formatter",
   "purpose": "Validate and format YAML, with conversion to JSON",
   "listing": true,
-  "options": []
+  "options": [
+   "Validate and format YAML, with conversion to JSON"
+  ]
  },
  {
-  "id": 218,
+  "id": 216,
   "tool": 307,
   "title": "XML Formatter",
   "purpose": "Pretty-print, minify and validate XML",
   "listing": true,
-  "options": []
+  "options": [
+   "Pretty-print, minify and validate XML"
+  ]
  },
  {
-  "id": 219,
+  "id": 217,
   "tool": 308,
   "title": "XML Validator",
   "purpose": "Check whether XML is well-formed",
   "listing": true,
-  "options": []
+  "options": [
+   "Check whether XML is well-formed"
+  ]
  },
  {
-  "id": 220,
+  "id": 218,
   "tool": 216,
   "title": "Cron Expression Helper",
   "purpose": "Explain cron schedules and preview upcoming runs",
   "listing": true,
-  "options": []
+  "options": [
+   "Explain cron schedules and preview upcoming runs"
+  ]
  },
  {
-  "id": 221,
+  "id": 219,
   "tool": 243,
   "title": "HTTP Status Codes",
   "purpose": "Reference for status codes, meanings and use",
   "listing": true,
-  "options": []
+  "options": [
+   "Reference for status codes, meanings and use"
+  ]
  },
  {
-  "id": 222,
+  "id": 220,
   "tool": 255,
   "title": "MIME Type Lookup",
   "purpose": "Look up a MIME type from an extension or find extensions for a MIME type",
@@ -3155,103 +3192,127 @@
   ]
  },
  {
-  "id": 223,
+  "id": 221,
   "tool": 301,
   "title": "User-Agent Inspector",
   "purpose": "Parse browser, engine, OS and device from a user-agent string",
   "listing": true,
-  "options": []
+  "options": [
+   "Parse browser, engine, OS and device from a user-agent string"
+  ]
  },
  {
-  "id": 224,
+  "id": 222,
   "tool": 253,
   "title": "Keyboard Inspector",
   "purpose": "Show key, code and modifiers for keypresses, plus app shortcuts",
   "listing": true,
-  "options": []
+  "options": [
+   "Show key, code and modifiers for keypresses, plus app shortcuts"
+  ]
  },
  {
-  "id": 225,
+  "id": 223,
   "tool": 234,
   "title": "Hex Encoder",
   "purpose": "Convert text to hexadecimal UTF-8 bytes",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert text to hexadecimal UTF-8 bytes"
+  ]
  },
  {
-  "id": 226,
+  "id": 224,
   "tool": 233,
   "title": "Hex Decoder",
   "purpose": "Convert hexadecimal bytes back to text",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert hexadecimal bytes back to text"
+  ]
+ },
+ {
+  "id": 225,
+  "tool": 288,
+  "title": "Text ⇄ Binary",
+  "purpose": "Convert text to 8-bit binary and back",
+  "listing": true,
+  "options": [
+   "Convert text to 8-bit binary and back"
+  ]
+ },
+ {
+  "id": 226,
+  "tool": 287,
+  "title": "Text ⇄ ASCII Codes",
+  "purpose": "Convert characters to decimal byte values and back",
+  "listing": true,
+  "options": [
+   "Convert characters to decimal byte values and back"
+  ]
  },
  {
   "id": 227,
-  "tool": 288,
-  "title": "Text Binary",
-  "purpose": "Convert text to 8-bit binary and back",
+  "tool": 289,
+  "title": "Text ⇄ Octal",
+  "purpose": "Convert characters to octal byte values",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert characters to octal byte values"
+  ]
  },
  {
   "id": 228,
-  "tool": 287,
-  "title": "Text ASCII Codes",
-  "purpose": "Convert characters to decimal byte values and back",
-  "listing": true,
-  "options": []
- },
- {
-  "id": 229,
-  "tool": 289,
-  "title": "Text Octal",
-  "purpose": "Convert characters to octal byte values",
-  "listing": true,
-  "options": []
- },
- {
-  "id": 230,
   "tool": 294,
   "title": "Unicode Escape Converter",
   "purpose": "Convert text to and from unicode escapes and code points",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert text to and from unicode escapes and code points"
+  ]
  },
  {
-  "id": 231,
+  "id": 229,
   "tool": 290,
-  "title": "Text Unicode Code Points",
+  "title": "Text ⇄ Unicode Code Points",
   "purpose": "Show U+ notation for each character",
   "listing": true,
-  "options": []
+  "options": [
+   "Show U+ notation for each character"
+  ]
  },
  {
-  "id": 232,
+  "id": 230,
   "tool": 205,
   "title": "Base32 Encode / Decode",
   "purpose": "RFC 4648 Base32 encoding and decoding",
   "listing": true,
-  "options": []
+  "options": [
+   "RFC 4648 Base32 encoding and decoding"
+  ]
  },
  {
-  "id": 233,
+  "id": 231,
   "tool": 272,
   "title": "ROT13",
   "purpose": "Apply the classic ROT13 letter rotation",
   "listing": true,
-  "options": []
+  "options": [
+   "Apply the classic ROT13 letter rotation"
+  ]
  },
  {
-  "id": 234,
+  "id": 232,
   "tool": 257,
   "title": "Morse Code Translator",
   "purpose": "Convert between text and Morse code",
   "listing": true,
-  "options": []
+  "options": [
+   "Convert between text and Morse code"
+  ]
  },
  {
-  "id": 235,
+  "id": 233,
   "tool": 293,
   "title": "Unicode Character Inspector",
   "purpose": "Inspect code point, UTF-8/16 bytes and type of each character",
@@ -3271,15 +3332,17 @@
   ]
  },
  {
-  "id": 236,
+  "id": 234,
   "tool": 300,
   "title": "URL Parser",
   "purpose": "Split a URL into its protocol, host, path, query and fragment parts",
   "listing": true,
-  "options": []
+  "options": [
+   "Split a URL into its protocol, host, path, query and fragment parts"
+  ]
  },
  {
-  "id": 237,
+  "id": 235,
   "tool": 297,
   "title": "URL Cleaner",
   "purpose": "Strips utm_, fbclid, gclid and other tracking parameters from links.",
@@ -3297,31 +3360,37 @@
   ]
  },
  {
-  "id": 238,
+  "id": 236,
   "tool": 302,
   "title": "UTM Cleaner",
   "purpose": "Remove UTM campaign parameters from a link",
   "listing": true,
-  "options": []
+  "options": [
+   "Remove UTM campaign parameters from a link"
+  ]
  },
  {
-  "id": 239,
+  "id": 237,
   "tool": 264,
   "title": "Query String Builder",
   "purpose": "Assemble correctly encoded ?key=value query strings",
   "listing": true,
-  "options": []
+  "options": [
+   "Assemble correctly encoded ?key=value query strings"
+  ]
  },
  {
-  "id": 240,
+  "id": 238,
   "tool": 265,
   "title": "Query String Parser",
   "purpose": "Show every parameter in a URL in decoded form",
   "listing": true,
-  "options": []
+  "options": [
+   "Show every parameter in a URL in decoded form"
+  ]
  },
  {
-  "id": 241,
+  "id": 239,
   "tool": 303,
   "title": "UTM Link Builder",
   "purpose": "Build campaign URLs with utm_source, utm_medium and utm_campaign",
@@ -3339,7 +3408,7 @@
   ]
  },
  {
-  "id": 242,
+  "id": 240,
   "tool": 221,
   "title": "cURL Converter",
   "purpose": "Translate a cURL command into code for several languages/libraries",
@@ -3353,7 +3422,7 @@
   ]
  },
  {
-  "id": 243,
+  "id": 241,
   "tool": 222,
   "title": "cURL Generator",
   "purpose": "Assemble a cURL command by filling in a request form",
@@ -3364,7 +3433,7 @@
   ]
  },
  {
-  "id": 244,
+  "id": 242,
   "tool": 225,
   "title": "fetch() Code Generator",
   "purpose": "Generate JavaScript fetch code for a described request",
@@ -3375,7 +3444,7 @@
   ]
  },
  {
-  "id": 245,
+  "id": 243,
   "tool": 204,
   "title": "Axios Code Generator",
   "purpose": "Generate Axios request code for a described request",
@@ -3386,7 +3455,7 @@
   ]
  },
  {
-  "id": 246,
+  "id": 244,
   "tool": 244,
   "title": "HTTPie Command Generator",
   "purpose": "Generate HTTPie commands for a described request",
@@ -3397,7 +3466,7 @@
   ]
  },
  {
-  "id": 247,
+  "id": 245,
   "tool": 242,
   "title": "HTTP Headers Reference",
   "purpose": "Look up what common HTTP request and response headers do",
@@ -3411,7 +3480,7 @@
   ]
  },
  {
-  "id": 248,
+  "id": 246,
   "tool": 228,
   "title": "Git Command Reference",
   "purpose": "Everyday Git commands with recipes for undoing mistakes",
@@ -3424,7 +3493,7 @@
   ]
  },
  {
-  "id": 249,
+  "id": 247,
   "tool": 203,
   "title": "ASCII Table",
   "purpose": "All 128 ASCII characters with their numeric codes in four bases",
@@ -3439,7 +3508,7 @@
   ]
  },
  {
-  "id": 250,
+  "id": 248,
   "tool": 230,
   "title": "Gitignore Generator",
   "purpose": "Combine .gitignore templates for languages, frameworks, IDEs and operating systems",
@@ -3456,7 +3525,7 @@
   ]
  },
  {
-  "id": 251,
+  "id": 249,
   "tool": 215,
   "title": "Conventional Commit Builder",
   "purpose": "Build well-formed Conventional Commits messages with type, scope and breaking-change marking",
@@ -3469,7 +3538,7 @@
   ]
  },
  {
-  "id": 252,
+  "id": 250,
   "tool": 227,
   "title": "Git Branch Name Generator",
   "purpose": "Turn a ticket reference and description into a clean branch name",
@@ -3481,15 +3550,17 @@
   ]
  },
  {
-  "id": 253,
+  "id": 251,
   "tool": 275,
   "title": "SemVer Calculator",
   "purpose": "Parse, compare and bump semantic versions and test npm version ranges",
   "listing": true,
-  "options": []
+  "options": [
+   "Parse, compare and bump semantic versions and test npm version ranges"
+  ]
  },
  {
-  "id": 254,
+  "id": 252,
   "tool": 276,
   "title": "SemVer Parser",
   "purpose": "Break a semantic version into major, minor, patch, pre-release and build parts",
@@ -3503,7 +3574,7 @@
   ]
  },
  {
-  "id": 255,
+  "id": 253,
   "tool": 229,
   "title": "GitHub URL Parser",
   "purpose": "Extract owner, repo, branch and path from a GitHub URL, with raw, clone and ZIP links",
@@ -3519,7 +3590,7 @@
   ]
  },
  {
-  "id": 256,
+  "id": 254,
   "tool": 282,
   "title": "SQL INSERT Generator",
   "purpose": "Generate batch INSERT statements for four major SQL dialects",
@@ -3533,7 +3604,7 @@
   ]
  },
  {
-  "id": 257,
+  "id": 255,
   "tool": 281,
   "title": "SQL IN Clause Generator",
   "purpose": "Turn a plain list of values into a SQL IN (...) clause",
@@ -3544,7 +3615,7 @@
   ]
  },
  {
-  "id": 258,
+  "id": 256,
   "tool": 256,
   "title": "Mock JSON Generator",
   "purpose": "Generate synthetic JSON records from a schema",
@@ -3555,7 +3626,7 @@
   ]
  },
  {
-  "id": 259,
+  "id": 257,
   "tool": 239,
   "title": "HTML Formatter",
   "purpose": "Beautify HTML with consistent indentation",
@@ -3566,7 +3637,7 @@
   ]
  },
  {
-  "id": 260,
+  "id": 258,
   "tool": 240,
   "title": "HTML Minifier",
   "purpose": "Shrink HTML by removing whitespace and comments",
@@ -3578,7 +3649,7 @@
   ]
  },
  {
-  "id": 261,
+  "id": 259,
   "tool": 218,
   "title": "CSS Formatter",
   "purpose": "Beautify CSS rules and media queries",
@@ -3593,7 +3664,7 @@
   ]
  },
  {
-  "id": 262,
+  "id": 260,
   "tool": 219,
   "title": "CSS Minifier",
   "purpose": "Shrink CSS while handling strings and comments safely",
@@ -3605,10 +3676,10 @@
   ]
  },
  {
-  "id": 263,
+  "id": 261,
   "tool": 220,
   "title": "CSS Playground",
-  "purpose": "Try CSS against live HTML in a sandbox",
+  "purpose": "Preview colors, typography and spacing on a single block.",
   "listing": false,
   "options": [
    "Live HTML preview",
@@ -3619,7 +3690,7 @@
   ]
  },
  {
-  "id": 264,
+  "id": 262,
   "tool": 267,
   "title": "Regex Escape",
   "purpose": "Escape special characters so text is matched literally in a regex",
@@ -3630,7 +3701,7 @@
   ]
  },
  {
-  "id": 265,
+  "id": 263,
   "tool": 270,
   "title": "Regex Splitter",
   "purpose": "Split text into pieces using a regular expression as the separator",
@@ -3640,7 +3711,7 @@
   ]
  },
  {
-  "id": 266,
+  "id": 264,
   "tool": 268,
   "title": "Regex Match Extractor",
   "purpose": "Pull every regex match or capture group out of text into a list",
@@ -3652,7 +3723,7 @@
   ]
  },
  {
-  "id": 267,
+  "id": 265,
   "tool": 250,
   "title": "JWT Generator / Signer",
   "purpose": "Signs JWTs with HS256, RS256, PS256, ES256 or EdDSA.",
@@ -3668,7 +3739,7 @@
   ]
  },
  {
-  "id": 268,
+  "id": 266,
   "tool": 285,
   "title": "Subnet / CIDR Calculator",
   "purpose": "For any IPv4 CIDR, show network, broadcast, host range and mask",
@@ -3683,7 +3754,7 @@
   ]
  },
  {
-  "id": 269,
+  "id": 267,
   "tool": 286,
   "title": "Subnet Splitter",
   "purpose": "Divide a network into equal smaller subnets",
@@ -3694,23 +3765,27 @@
   ]
  },
  {
-  "id": 270,
+  "id": 268,
   "tool": 246,
   "title": "IP Range to CIDR",
   "purpose": "Find the smallest set of CIDR blocks that covers an IP range",
   "listing": true,
-  "options": []
+  "options": [
+   "Find the smallest set of CIDR blocks that covers an IP range"
+  ]
  },
  {
-  "id": 271,
+  "id": 269,
   "tool": 247,
   "title": "IPv6 Calculator",
   "purpose": "Compress, expand and analyse IPv6 addresses and prefixes",
   "listing": true,
-  "options": []
+  "options": [
+   "Compress, expand and analyse IPv6 addresses and prefixes"
+  ]
  },
  {
-  "id": 272,
+  "id": 270,
   "tool": 245,
   "title": "IP Address Converter",
   "purpose": "Show an IPv4 address as integer, hex, binary and IPv4-mapped IPv6",
@@ -3724,7 +3799,7 @@
   ]
  },
  {
-  "id": 273,
+  "id": 271,
   "tool": 210,
   "title": "chmod Calculator",
   "purpose": "Work out Unix file permissions via checkboxes, octal, symbolic notation and umask",
@@ -3737,7 +3812,7 @@
   ]
  },
  {
-  "id": 274,
+  "id": 272,
   "tool": 211,
   "title": "Code to Image",
   "purpose": "Syntax-highlighted code screenshots for slides and posts",
@@ -3757,7 +3832,7 @@
   ]
  },
  {
-  "id": 275,
+  "id": 273,
   "tool": 295,
   "title": "Unix Timestamp",
   "purpose": "Show current epoch time and convert timestamps",
@@ -3768,7 +3843,7 @@
   ]
  },
  {
-  "id": 276,
+  "id": 274,
   "tool": 209,
   "title": "camelCase",
   "purpose": "Rewrite text as a camelCase identifier.",
@@ -3782,7 +3857,7 @@
   ]
  },
  {
-  "id": 277,
+  "id": 275,
   "tool": 261,
   "title": "PascalCase",
   "purpose": "Rewrite text as a PascalCase identifier.",
@@ -3796,7 +3871,7 @@
   ]
  },
  {
-  "id": 278,
+  "id": 276,
   "tool": 279,
   "title": "snake_case",
   "purpose": "Rewrite text as a snake_case identifier.",
@@ -3810,7 +3885,7 @@
   ]
  },
  {
-  "id": 279,
+  "id": 277,
   "tool": 251,
   "title": "kebab-case",
   "purpose": "Rewrite text as a kebab-case identifier.",
@@ -3824,7 +3899,7 @@
   ]
  },
  {
-  "id": 280,
+  "id": 278,
   "tool": 278,
   "title": "Slug Generator",
   "purpose": "Turn titles into clean URL slugs.",
@@ -3838,7 +3913,7 @@
   ]
  },
  {
-  "id": 281,
+  "id": 279,
   "tool": 306,
   "title": "Whitespace Visualizer",
   "purpose": "Make tabs, non-breaking spaces and other invisible characters visible.",
@@ -3856,7 +3931,7 @@
   ]
  },
  {
-  "id": 282,
+  "id": 280,
   "tool": 213,
   "title": "CONSTANT_CASE",
   "purpose": "Convert text into CONSTANT_CASE.",
@@ -3866,7 +3941,7 @@
   ]
  },
  {
-  "id": 283,
+  "id": 281,
   "tool": 224,
   "title": "dot.case",
   "purpose": "Rewrite text in dot.case",
@@ -3884,7 +3959,7 @@
   ]
  },
  {
-  "id": 284,
+  "id": 282,
   "tool": 262,
   "title": "path/case",
   "purpose": "Rewrite text in path/case",
@@ -3902,7 +3977,7 @@
   ]
  },
  {
-  "id": 285,
+  "id": 283,
   "tool": 254,
   "title": "lowercase",
   "purpose": "Convert text to all lowercase",
@@ -3920,7 +3995,7 @@
   ]
  },
  {
-  "id": 286,
+  "id": 284,
   "tool": 296,
   "title": "UPPERCASE",
   "purpose": "Convert text to ALL UPPERCASE",
@@ -3938,7 +4013,7 @@
   ]
  },
  {
-  "id": 287,
+  "id": 285,
   "tool": 292,
   "title": "Title Case",
   "purpose": "Convert text to Title Case",
@@ -3956,7 +4031,7 @@
   ]
  },
  {
-  "id": 288,
+  "id": 286,
   "tool": 277,
   "title": "Sentence case",
   "purpose": "Convert text to Sentence case",
@@ -3974,7 +4049,7 @@
   ]
  },
  {
-  "id": 289,
+  "id": 287,
   "tool": 212,
   "title": "Color Picker",
   "purpose": "Pick a colour and convert it between HEX, RGB, HSL and HSV",
@@ -3996,7 +4071,7 @@
   ]
  },
  {
-  "id": 290,
+  "id": 288,
   "tool": 214,
   "title": "Contrast Checker",
   "purpose": "Check WCAG contrast between text and background colours",
@@ -4011,7 +4086,7 @@
   ]
  },
  {
-  "id": 291,
+  "id": 289,
   "tool": 217,
   "title": "CSS clamp() Generator",
   "purpose": "Build fluid font sizes and spacing between two viewport widths",
@@ -4028,7 +4103,7 @@
   ]
  },
  {
-  "id": 292,
+  "id": 290,
   "tool": 235,
   "title": "Hex Viewer",
   "purpose": "View a file's raw bytes in hex and ASCII with search",
@@ -4045,9 +4120,9 @@
   ]
  },
  {
-  "id": 293,
+  "id": 291,
   "tool": 263,
-  "title": "px rem/em Converter",
+  "title": "px ⇄ rem / em Converter",
   "purpose": "Convert between pixels, rem and em for any root size",
   "listing": false,
   "options": [
@@ -4064,7 +4139,7 @@
   ]
  },
  {
-  "id": 294,
+  "id": 292,
   "tool": 305,
   "title": "Viewport Unit Calculator",
   "purpose": "Convert vw, vh, vmin and vmax values to pixels",
@@ -4078,7 +4153,7 @@
   ]
  },
  {
-  "id": 295,
+  "id": 293,
   "tool": 202,
   "title": "8px Grid Calculator",
   "purpose": "Snap sizes to an 8-point or custom spacing grid",
@@ -4094,7 +4169,7 @@
   ]
  },
  {
-  "id": 296,
+  "id": 294,
   "tool": 231,
   "title": "Golden Ratio Calculator",
   "purpose": "Split a size by phi and build a golden type scale",
@@ -4110,7 +4185,7 @@
   ]
  },
  {
-  "id": 297,
+  "id": 295,
   "tool": 259,
   "title": "Number Base Converter",
   "purpose": "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36, at any size",
@@ -4128,7 +4203,7 @@
   ]
  },
  {
-  "id": 298,
+  "id": 296,
   "tool": 266,
   "title": "Random String Generator",
   "purpose": "Generate random strings from any character set.",
@@ -4141,7 +4216,7 @@
   ]
  },
  {
-  "id": 299,
+  "id": 297,
   "tool": 274,
   "title": "Secret Key Generator",
   "purpose": "Generate 256-bit keys in hex, Base64 or Base64URL form.",
@@ -4154,7 +4229,7 @@
   ]
  },
  {
-  "id": 300,
+  "id": 298,
   "tool": 226,
   "title": "File Hash / Checksum",
   "purpose": "Compute file hashes and verify downloads.",
@@ -4173,7 +4248,7 @@
   ]
  },
  {
-  "id": 301,
+  "id": 299,
   "tool": 201,
   "title": "2FA Code Generator (TOTP)",
   "purpose": "Shows live authenticator codes from a secret or otpauth:// link, and makes setup QR codes.",
@@ -4192,7 +4267,7 @@
   ]
  },
  {
-  "id": 302,
+  "id": 300,
   "tool": 252,
   "title": "Key Pair Generator",
   "purpose": "Creates Ed25519, RSA and ECDSA key pairs as OpenSSH, PEM and JWK.",
@@ -4212,7 +4287,7 @@
   ]
  },
  {
-  "id": 303,
+  "id": 301,
   "tool": 284,
   "title": "SSH Key Generator",
   "purpose": "Creates id_ed25519 and id_rsa key pairs ready for ~/.ssh and GitHub.",
@@ -4228,7 +4303,7 @@
   ]
  },
  {
-  "id": 304,
+  "id": 302,
   "tool": 273,
   "title": "RSA Key Generator",
   "purpose": "Creates 2048-4096-bit RSA keys in PEM (SPKI / PKCS#8).",
@@ -4246,9 +4321,9 @@
   ]
  },
  {
-  "id": 305,
+  "id": 303,
   "tool": 260,
-  "title": "Open Graph Image (1200x630)",
+  "title": "Open Graph Image (1200×630)",
   "purpose": "1200×630 link-preview images for websites and blogs",
   "listing": false,
   "options": [
@@ -4264,7 +4339,7 @@
   ]
  },
  {
-  "id": 306,
+  "id": 304,
   "tool": 333,
   "title": "Markdown Editor",
   "purpose": "Write Markdown beside a live rendered preview and export it as Markdown or HTML.",
@@ -4282,7 +4357,7 @@
   ]
  },
  {
-  "id": 307,
+  "id": 305,
   "tool": 336,
   "title": "Markdown Preview",
   "purpose": "Render Markdown at full width for reading rather than editing.",
@@ -4295,7 +4370,7 @@
   ]
  },
  {
-  "id": 308,
+  "id": 306,
   "tool": 354,
   "title": "Text Cleaner",
   "purpose": "Apply combinations of sixteen clean-up steps, or switch to extracting items from text.",
@@ -4325,7 +4400,7 @@
   ]
  },
  {
-  "id": 309,
+  "id": 307,
   "tool": 353,
   "title": "Text Analyzer",
   "purpose": "Measure words, sentences, paragraphs and reading time in a piece of text.",
@@ -4341,7 +4416,7 @@
   ]
  },
  {
-  "id": 310,
+  "id": 308,
   "tool": 359,
   "title": "Word Counter",
   "purpose": "Count words and characters live, with timing, length averages and frequent-word analysis.",
@@ -4362,7 +4437,7 @@
   ]
  },
  {
-  "id": 311,
+  "id": 309,
   "tool": 313,
   "title": "Character Counter",
   "purpose": "Count characters with and without spaces, plus byte size.",
@@ -4377,7 +4452,7 @@
   ]
  },
  {
-  "id": 312,
+  "id": 310,
   "tool": 340,
   "title": "Reading Time",
   "purpose": "Estimate how long a passage takes to read aloud or silently.",
@@ -4391,7 +4466,7 @@
   ]
  },
  {
-  "id": 313,
+  "id": 311,
   "tool": 341,
   "title": "Remove Duplicate Lines",
   "purpose": "Keep only the first occurrence of each repeated line.",
@@ -4405,7 +4480,7 @@
   ]
  },
  {
-  "id": 314,
+  "id": 312,
   "tool": 350,
   "title": "Sort Lines",
   "purpose": "Order lines alphabetically, naturally or by length.",
@@ -4420,7 +4495,7 @@
   ]
  },
  {
-  "id": 315,
+  "id": 313,
   "tool": 345,
   "title": "Reverse Lines",
   "purpose": "Flip a block of text so its last line comes first.",
@@ -4433,7 +4508,7 @@
   ]
  },
  {
-  "id": 316,
+  "id": 314,
   "tool": 342,
   "title": "Remove Empty Lines",
   "purpose": "Delete blank lines from a block of text.",
@@ -4446,7 +4521,7 @@
   ]
  },
  {
-  "id": 317,
+  "id": 315,
   "tool": 323,
   "title": "Extract URLs",
   "purpose": "Pull every link out of surrounding text.",
@@ -4459,7 +4534,7 @@
   ]
  },
  {
-  "id": 318,
+  "id": 316,
   "tool": 318,
   "title": "Extract Emails",
   "purpose": "Find every email address buried in text.",
@@ -4472,7 +4547,7 @@
   ]
  },
  {
-  "id": 319,
+  "id": 317,
   "tool": 319,
   "title": "Extract Hashtags",
   "purpose": "Collect all #hashtags from a post",
@@ -4490,7 +4565,7 @@
   ]
  },
  {
-  "id": 320,
+  "id": 318,
   "tool": 320,
   "title": "Extract Mentions",
   "purpose": "Collect all @mentions from a post",
@@ -4508,7 +4583,7 @@
   ]
  },
  {
-  "id": 321,
+  "id": 319,
   "tool": 312,
   "title": "Case Converter",
   "purpose": "Convert text between upper, lower, title, sentence and programming cases.",
@@ -4525,7 +4600,7 @@
   ]
  },
  {
-  "id": 322,
+  "id": 320,
   "tool": 331,
   "title": "Lorem Ipsum",
   "purpose": "Generate placeholder text as paragraphs, sentences or words.",
@@ -4544,7 +4619,7 @@
   ]
  },
  {
-  "id": 323,
+  "id": 321,
   "tool": 355,
   "title": "Text Diff",
   "purpose": "Compare two versions of a text to see what changed.",
@@ -4558,7 +4633,7 @@
   ]
  },
  {
-  "id": 324,
+  "id": 322,
   "tool": 326,
   "title": "Find & Replace",
   "purpose": "Replace matches in text using either plain search or regular expressions.",
@@ -4572,7 +4647,7 @@
   ]
  },
  {
-  "id": 325,
+  "id": 323,
   "tool": 330,
   "title": "Line Numbers",
   "purpose": "Add numbering to lines, or strip numbering that is already there.",
@@ -4586,7 +4661,7 @@
   ]
  },
  {
-  "id": 326,
+  "id": 324,
   "tool": 337,
   "title": "Markdown to HTML",
   "purpose": "Convert Markdown into clean, sanitized HTML.",
@@ -4600,7 +4675,7 @@
   ]
  },
  {
-  "id": 327,
+  "id": 325,
   "tool": 327,
   "title": "HTML to Markdown",
   "purpose": "Convert HTML into Markdown after sanitizing it first.",
@@ -4614,7 +4689,7 @@
   ]
  },
  {
-  "id": 328,
+  "id": 326,
   "tool": 338,
   "title": "Markdown TOC Generator",
   "purpose": "Build a table of contents with GitHub-style heading anchors.",
@@ -4628,7 +4703,7 @@
   ]
  },
  {
-  "id": 329,
+  "id": 327,
   "tool": 335,
   "title": "Markdown Link Extractor",
   "purpose": "List every link, image and reference inside a Markdown file.",
@@ -4643,7 +4718,7 @@
   ]
  },
  {
-  "id": 330,
+  "id": 328,
   "tool": 334,
   "title": "Markdown Formatter",
   "purpose": "Make Markdown headings, bullets and spacing consistent.",
@@ -4658,7 +4733,7 @@
   ]
  },
  {
-  "id": 331,
+  "id": 329,
   "tool": 316,
   "title": "Duplicate Word Finder",
   "purpose": "Spot overused words and accidental doubles such as a repeated 'the'.",
@@ -4672,7 +4747,7 @@
   ]
  },
  {
-  "id": 332,
+  "id": 330,
   "tool": 344,
   "title": "Repeated Phrase Finder",
   "purpose": "Find phrases that appear more than once in a text.",
@@ -4685,7 +4760,7 @@
   ]
  },
  {
-  "id": 333,
+  "id": 331,
   "tool": 347,
   "title": "Shuffle Lines",
   "purpose": "Randomize the order of lines in a block of text.",
@@ -4698,55 +4773,67 @@
   ]
  },
  {
-  "id": 334,
+  "id": 332,
   "tool": 357,
   "title": "Trim Whitespace",
   "purpose": "Strip leading and trailing spaces from every line",
   "listing": true,
-  "options": []
+  "options": [
+   "Strip leading and trailing spaces from every line"
+  ]
  },
  {
-  "id": 335,
+  "id": 333,
   "tool": 343,
   "title": "Remove Extra Spaces",
   "purpose": "Collapse repeated spaces down to a single space",
   "listing": true,
-  "options": []
+  "options": [
+   "Collapse repeated spaces down to a single space"
+  ]
  },
  {
-  "id": 336,
+  "id": 334,
   "tool": 352,
   "title": "Strip HTML Tags",
   "purpose": "Recover plain text by removing HTML markup",
   "listing": true,
-  "options": []
+  "options": [
+   "Recover plain text by removing HTML markup"
+  ]
  },
  {
-  "id": 337,
+  "id": 335,
   "tool": 349,
   "title": "Smart Quotes to Straight",
   "purpose": "Swap curly quotes and apostrophes for straight ones",
   "listing": true,
-  "options": []
+  "options": [
+   "Swap curly quotes and apostrophes for straight ones"
+  ]
  },
  {
-  "id": 338,
+  "id": 336,
   "tool": 321,
   "title": "Extract Numbers",
   "purpose": "Pull every number out of a block of text",
   "listing": true,
-  "options": []
+  "options": [
+   "Pull every number out of a block of text"
+  ]
  },
  {
-  "id": 339,
+  "id": 337,
   "tool": 322,
   "title": "Extract Phone Numbers",
   "purpose": "Find phone numbers hidden in text",
   "listing": true,
-  "options": []
+  "options": [
+   "Find phone numbers hidden in text"
+  ]
  },
  {
-  "id": 340,
+  "id": 338,
   "tool": 346,
   "title": "Sentence Counter",
   "purpose": "Count sentences, average length and readability",
@@ -4765,7 +4852,7 @@
   ]
  },
  {
-  "id": 341,
+  "id": 339,
   "tool": 339,
   "title": "Paragraph Counter",
   "purpose": "Count paragraphs and words per paragraph",
@@ -4783,15 +4870,17 @@
   ]
  },
  {
-  "id": 342,
+  "id": 340,
   "tool": 329,
   "title": "Line Counter",
   "purpose": "Count lines and blank lines, and find the longest line",
   "listing": true,
-  "options": []
+  "options": [
+   "Count lines and blank lines, and find the longest line"
+  ]
  },
  {
-  "id": 343,
+  "id": 341,
   "tool": 332,
   "title": "Markdown Diff",
   "purpose": "Compare two Markdown documents line by line",
@@ -4808,7 +4897,7 @@
   ]
  },
  {
-  "id": 344,
+  "id": 342,
   "tool": 324,
   "title": "Fancy Text Generator",
   "purpose": "Turn text into 30 paste-anywhere Unicode styles",
@@ -4832,7 +4921,7 @@
   ]
  },
  {
-  "id": 345,
+  "id": 343,
   "tool": 310,
   "title": "Bold Text Generator",
   "purpose": "Make bold Unicode text for posts and bios",
@@ -4854,7 +4943,7 @@
   ]
  },
  {
-  "id": 346,
+  "id": 344,
   "tool": 328,
   "title": "Italic Text Generator",
   "purpose": "Italic Unicode text that pastes anywhere",
@@ -4868,7 +4957,7 @@
   ]
  },
  {
-  "id": 347,
+  "id": 345,
   "tool": 314,
   "title": "Cursive Text Generator",
   "purpose": "Make script and cursive Unicode letters",
@@ -4890,7 +4979,7 @@
   ]
  },
  {
-  "id": 348,
+  "id": 346,
   "tool": 351,
   "title": "Strikethrough Text",
   "purpose": "Crossed-out text made with Unicode combining marks",
@@ -4905,7 +4994,7 @@
   ]
  },
  {
-  "id": 349,
+  "id": 347,
   "tool": 358,
   "title": "Upside Down Text",
   "purpose": "Flip text upside down",
@@ -4926,7 +5015,7 @@
   ]
  },
  {
-  "id": 350,
+  "id": 348,
   "tool": 348,
   "title": "Small Caps Text",
   "purpose": "Make small-caps Unicode text",
@@ -4947,7 +5036,7 @@
   ]
  },
  {
-  "id": 351,
+  "id": 349,
   "tool": 311,
   "title": "Bubble Text",
   "purpose": "Make circled and squared bubble letters",
@@ -4969,7 +5058,7 @@
   ]
  },
  {
-  "id": 352,
+  "id": 350,
   "tool": 325,
   "title": "Fancy Text to Plain Text",
   "purpose": "Turn Unicode-styled text back into normal letters",
@@ -4987,7 +5076,7 @@
   ]
  },
  {
-  "id": 353,
+  "id": 351,
   "tool": 356,
   "title": "Text Redactor",
   "purpose": "Black out emails, phone numbers, cards and names in text",
@@ -5011,7 +5100,7 @@
   ]
  },
  {
-  "id": 354,
+  "id": 352,
   "tool": 317,
   "title": "Encrypt Text",
   "purpose": "Turn a message into password-protected Base64",
@@ -5034,7 +5123,7 @@
   ]
  },
  {
-  "id": 355,
+  "id": 353,
   "tool": 315,
   "title": "Decrypt Text",
   "purpose": "Read a message encrypted with Encrypt Text",
@@ -5055,7 +5144,7 @@
   ]
  },
  {
-  "id": 356,
+  "id": 354,
   "tool": 372,
   "title": "Palette Generator",
   "purpose": "Build colour harmonies with shades, tints and full scales",
@@ -5069,7 +5158,7 @@
   ]
  },
  {
-  "id": 357,
+  "id": 355,
   "tool": 369,
   "title": "Gradient Generator",
   "purpose": "Create linear, radial and conic CSS gradients or PNG exports",
@@ -5086,7 +5175,7 @@
   ]
  },
  {
-  "id": 358,
+  "id": 356,
   "tool": 374,
   "title": "Shadow Generator",
   "purpose": "Design layered CSS box-shadows with a live preview",
@@ -5099,7 +5188,7 @@
   ]
  },
  {
-  "id": 359,
+  "id": 357,
   "tool": 361,
   "title": "Border Radius",
   "purpose": "Set rounded corners individually and copy the CSS",
@@ -5111,7 +5200,7 @@
   ]
  },
  {
-  "id": 360,
+  "id": 358,
   "tool": 380,
   "title": "Type Scale",
   "purpose": "Generate a modular typographic scale as CSS",
@@ -5124,7 +5213,7 @@
   ]
  },
  {
-  "id": 361,
+  "id": 359,
   "tool": 366,
   "title": "Font Pairing",
   "purpose": "Try heading and body font combinations side by side",
@@ -5136,7 +5225,7 @@
   ]
  },
  {
-  "id": 362,
+  "id": 360,
   "tool": 367,
   "title": "Font Preview",
   "purpose": "Preview a local font file as a type specimen",
@@ -5149,7 +5238,7 @@
   ]
  },
  {
-  "id": 363,
+  "id": 361,
   "tool": 378,
   "title": "SVG Viewer",
   "purpose": "Preview and inspect an SVG file safely",
@@ -5162,7 +5251,7 @@
   ]
  },
  {
-  "id": 364,
+  "id": 362,
   "tool": 377,
   "title": "SVG Optimizer",
   "purpose": "Minify an SVG and strip editor metadata",
@@ -5175,7 +5264,7 @@
   ]
  },
  {
-  "id": 365,
+  "id": 363,
   "tool": 376,
   "title": "SVG Inspector",
   "purpose": "Report an SVG's viewBox, dimensions, elements and safety",
@@ -5189,7 +5278,7 @@
   ]
  },
  {
-  "id": 366,
+  "id": 364,
   "tool": 375,
   "title": "Spacing Calculator",
   "purpose": "Convert px and rem and build spacing scales as CSS tokens",
@@ -5203,7 +5292,7 @@
   ]
  },
  {
-  "id": 367,
+  "id": 365,
   "tool": 379,
   "title": "Text Shadow Generator",
   "purpose": "Create layered, 3D and neo-brutal CSS text shadows",
@@ -5217,7 +5306,7 @@
   ]
  },
  {
-  "id": 368,
+  "id": 366,
   "tool": 368,
   "title": "Glassmorphism Generator",
   "purpose": "Make frosted-glass cards with backdrop blur",
@@ -5230,7 +5319,7 @@
   ]
  },
  {
-  "id": 369,
+  "id": 367,
   "tool": 371,
   "title": "Neumorphism Generator",
   "purpose": "Build soft-UI surfaces in flat, concave, convex or pressed styles",
@@ -5245,7 +5334,7 @@
   ]
  },
  {
-  "id": 370,
+  "id": 368,
   "tool": 370,
   "title": "Neo-Brutalism Generator",
   "purpose": "Style elements with thick borders, hard shadows and tactile states",
@@ -5259,7 +5348,7 @@
   ]
  },
  {
-  "id": 371,
+  "id": 369,
   "tool": 363,
   "title": "CSS Button Generator",
   "purpose": "Design solid, outline, soft and neo-brutal buttons with hover states",
@@ -5275,7 +5364,7 @@
   ]
  },
  {
-  "id": 372,
+  "id": 370,
   "tool": 362,
   "title": "CSS Blob Generator",
   "purpose": "Make organic blob shapes using pure border-radius",
@@ -5288,7 +5377,7 @@
   ]
  },
  {
-  "id": 373,
+  "id": 371,
   "tool": 364,
   "title": "CSS Noise Generator",
   "purpose": "Add grain texture as a tiny inline SVG",
@@ -5301,7 +5390,7 @@
   ]
  },
  {
-  "id": 374,
+  "id": 372,
   "tool": 373,
   "title": "Responsive Font Calculator",
   "purpose": "Calculate a viewport-scaling font size as clamp()",
@@ -5314,7 +5403,7 @@
   ]
  },
  {
-  "id": 375,
+  "id": 373,
   "tool": 360,
   "title": "Aspect Ratio Calculator",
   "purpose": "Calculate aspect ratios and scale dimensions by ratio",
@@ -5329,7 +5418,7 @@
   ]
  },
  {
-  "id": 376,
+  "id": 374,
   "tool": 365,
   "title": "DPI & Print Size",
   "purpose": "Relate pixels, inches and DPI for print output",
@@ -5346,7 +5435,7 @@
   ]
  },
  {
-  "id": 377,
+  "id": 375,
   "tool": 387,
   "title": "File Inspector",
   "purpose": "Identifies a file by its contents, with signature, metadata and hex view.",
@@ -5373,10 +5462,10 @@
   ]
  },
  {
-  "id": 378,
+  "id": 376,
   "tool": 392,
-  "title": "ZIP Extractor",
-  "purpose": "Browse a ZIP and extract only the entries you select",
+  "title": "Archive Extractor",
+  "purpose": "Extract ZIP, TAR, 7z and RAR files supported by macOS libarchive.",
   "listing": false,
   "options": [
    "Searchable in-archive file list",
@@ -5391,7 +5480,7 @@
   ]
  },
  {
-  "id": 379,
+  "id": 377,
   "tool": 391,
   "title": "ZIP Creator",
   "purpose": "Bundle files and folders into a downloadable ZIP",
@@ -5403,55 +5492,67 @@
   ]
  },
  {
-  "id": 380,
+  "id": 378,
   "tool": 389,
   "title": "File Type Detector",
   "purpose": "Work out what a file is from its contents rather than its filename",
   "listing": true,
-  "options": []
+  "options": [
+   "Work out what a file is from its contents rather than its filename"
+  ]
  },
  {
-  "id": 381,
+  "id": 379,
   "tool": 388,
   "title": "File Size Analyzer",
   "purpose": "See which items in a folder consume the most space",
   "listing": true,
-  "options": []
+  "options": [
+   "See which items in a folder consume the most space"
+  ]
  },
  {
-  "id": 382,
+  "id": 380,
   "tool": 382,
   "title": "Batch Rename",
   "purpose": "Rename many files using patterns and download them as a ZIP",
   "listing": true,
-  "options": []
+  "options": [
+   "Rename many files using patterns and download them as a ZIP"
+  ]
  },
  {
-  "id": 383,
+  "id": 381,
   "tool": 384,
   "title": "Duplicate File Finder",
   "purpose": "Find identical files by comparing content hashes",
   "listing": true,
-  "options": []
+  "options": [
+   "Find identical files by comparing content hashes"
+  ]
  },
  {
-  "id": 384,
+  "id": 382,
   "tool": 386,
   "title": "File Compare",
   "purpose": "Check whether two files match byte for byte",
   "listing": true,
-  "options": []
+  "options": [
+   "Check whether two files match byte for byte"
+  ]
  },
  {
-  "id": 385,
+  "id": 383,
   "tool": 390,
   "title": "Folder Overview",
   "purpose": "Count files by type across a dropped folder",
   "listing": true,
-  "options": []
+  "options": [
+   "Count files by type across a dropped folder"
+  ]
  },
  {
-  "id": 386,
+  "id": 384,
   "tool": 381,
   "title": "Archive Browser",
   "purpose": "Look inside a ZIP without extracting it",
@@ -5463,7 +5564,7 @@
   ]
  },
  {
-  "id": 387,
+  "id": 385,
   "tool": 385,
   "title": "Encrypt File",
   "purpose": "Locks any file with a password using AES-256-GCM.",
@@ -5476,7 +5577,7 @@
   ]
  },
  {
-  "id": 388,
+  "id": 386,
   "tool": 383,
   "title": "Decrypt File",
   "purpose": "Open an .enc file created by the companion Encrypt File tool",
@@ -5491,11 +5592,11 @@
   ]
  },
  {
-  "id": 389,
+  "id": 387,
   "tool": 450,
-  "title": "Scientific Calculator Pro",
-  "purpose": "Full scientific calculator with memory and history",
-  "listing": true,
+  "title": "Scientific Calculator",
+  "purpose": "Calculate expressions in radians or degrees.",
+  "listing": false,
   "options": [
    "Trigonometry",
    "Logarithms",
@@ -5503,11 +5604,14 @@
    "Factorials",
    "nCr combinations",
    "Memory",
-   "History"
+   "History",
+   "Trigonometry (sin, cos, tan)",
+   "Powers",
+   "Expression entry"
   ]
  },
  {
-  "id": 390,
+  "id": 388,
   "tool": 461,
   "title": "Unit Converter",
   "purpose": "Convert length, mass, temperature, data, speed and more",
@@ -5522,7 +5626,7 @@
   ]
  },
  {
-  "id": 391,
+  "id": 389,
   "tool": 423,
   "title": "Length Converter",
   "purpose": "Convert length units instantly",
@@ -5532,7 +5636,7 @@
   ]
  },
  {
-  "id": 392,
+  "id": 390,
   "tool": 467,
   "title": "Weight Converter",
   "purpose": "Convert weight units instantly",
@@ -5542,7 +5646,7 @@
   ]
  },
  {
-  "id": 393,
+  "id": 391,
   "tool": 456,
   "title": "Temperature Converter",
   "purpose": "Convert temperature units instantly",
@@ -5552,7 +5656,7 @@
   ]
  },
  {
-  "id": 394,
+  "id": 392,
   "tool": 453,
   "title": "Speed Converter",
   "purpose": "Convert speed units instantly",
@@ -5564,7 +5668,7 @@
   ]
  },
  {
-  "id": 395,
+  "id": 393,
   "tool": 396,
   "title": "Area Converter",
   "purpose": "Convert area units instantly",
@@ -5576,7 +5680,7 @@
   ]
  },
  {
-  "id": 396,
+  "id": 394,
   "tool": 465,
   "title": "Volume Converter",
   "purpose": "Convert volume units instantly",
@@ -5588,7 +5692,7 @@
   ]
  },
  {
-  "id": 397,
+  "id": 395,
   "tool": 400,
   "title": "Bytes Converter",
   "purpose": "Convert bytes units instantly",
@@ -5598,7 +5702,7 @@
   ]
  },
  {
-  "id": 398,
+  "id": 396,
   "tool": 430,
   "title": "Percentage Calculator",
   "purpose": "Percent of, what percent, change and difference",
@@ -5611,7 +5715,7 @@
   ]
  },
  {
-  "id": 399,
+  "id": 397,
   "tool": 431,
   "title": "Percentage Change",
   "purpose": "Increase or decrease between two values",
@@ -5623,7 +5727,7 @@
   ]
  },
  {
-  "id": 400,
+  "id": 398,
   "tool": 441,
   "title": "Ratio Calculator",
   "purpose": "Simplify ratios and solve a : b = c : x",
@@ -5635,7 +5739,7 @@
   ]
  },
  {
-  "id": 401,
+  "id": 399,
   "tool": 403,
   "title": "Compound Interest",
   "purpose": "Growth with contributions, year by year",
@@ -5652,7 +5756,7 @@
   ]
  },
  {
-  "id": 402,
+  "id": 400,
   "tool": 401,
   "title": "CAGR Calculator",
   "purpose": "Compound annual growth rate between two values",
@@ -5663,7 +5767,7 @@
   ]
  },
  {
-  "id": 403,
+  "id": 401,
   "tool": 424,
   "title": "Loan Calculator",
   "purpose": "Monthly payment, total interest and amortization",
@@ -5675,7 +5779,7 @@
   ]
  },
  {
-  "id": 404,
+  "id": 402,
   "tool": 413,
   "title": "EMI Calculator",
   "purpose": "Equated monthly installment for any loan",
@@ -5686,7 +5790,7 @@
   ]
  },
  {
-  "id": 405,
+  "id": 403,
   "tool": 409,
   "title": "Discount Calculator",
   "purpose": "Sale price, savings and stacked discounts",
@@ -5699,7 +5803,7 @@
   ]
  },
  {
-  "id": 406,
+  "id": 404,
   "tool": 459,
   "title": "Tip Calculator",
   "purpose": "Tip and split the bill",
@@ -5710,7 +5814,7 @@
   ]
  },
  {
-  "id": 407,
+  "id": 405,
   "tool": 457,
   "title": "Time Calculator",
   "purpose": "Add and subtract hours, minutes and seconds",
@@ -5722,7 +5826,7 @@
   ]
  },
  {
-  "id": 408,
+  "id": 406,
   "tool": 407,
   "title": "Date Difference",
   "purpose": "Days, weeks and business days between dates",
@@ -5734,7 +5838,7 @@
   ]
  },
  {
-  "id": 409,
+  "id": 407,
   "tool": 458,
   "title": "Time Zone Converter",
   "purpose": "Compare a moment across time zones",
@@ -5746,7 +5850,7 @@
   ]
  },
  {
-  "id": 410,
+  "id": 408,
   "tool": 443,
   "title": "Resolution Calculator",
   "purpose": "Megapixels, aspect ratio and pixel density",
@@ -5759,22 +5863,7 @@
   ]
  },
  {
-  "id": 411,
-  "tool": 450,
-  "title": "Scientific Calculator",
-  "purpose": "Trigonometry, logs, powers, factorials and history",
-  "listing": false,
-  "options": [
-   "Trigonometry (sin, cos, tan)",
-   "Logarithms",
-   "Powers",
-   "Factorials",
-   "Expression entry",
-   "History"
-  ]
- },
- {
-  "id": 412,
+  "id": 409,
   "tool": 451,
   "title": "Simple Interest",
   "purpose": "Interest on a principal without compounding",
@@ -5786,7 +5875,7 @@
   ]
  },
  {
-  "id": 413,
+  "id": 410,
   "tool": 452,
   "title": "SIP Calculator",
   "purpose": "Future value of a monthly investment plan",
@@ -5798,7 +5887,7 @@
   ]
  },
  {
-  "id": 414,
+  "id": 411,
   "tool": 421,
   "title": "Inflation Calculator",
   "purpose": "Future cost and purchasing power over time",
@@ -5810,7 +5899,7 @@
   ]
  },
  {
-  "id": 415,
+  "id": 412,
   "tool": 448,
   "title": "Savings Goal Calculator",
   "purpose": "How long until you reach a savings target",
@@ -5820,7 +5909,7 @@
   ]
  },
  {
-  "id": 416,
+  "id": 413,
   "tool": 446,
   "title": "Rule of 72",
   "purpose": "Years for an investment to double",
@@ -5831,7 +5920,7 @@
   ]
  },
  {
-  "id": 417,
+  "id": 414,
   "tool": 462,
   "title": "Unit Price Comparison",
   "purpose": "Which pack is better value per gram, ml or piece",
@@ -5844,7 +5933,7 @@
   ]
  },
  {
-  "id": 418,
+  "id": 415,
   "tool": 464,
   "title": "VAT / GST / Sales Tax",
   "purpose": "Add or remove tax from a price",
@@ -5860,7 +5949,7 @@
   ]
  },
  {
-  "id": 419,
+  "id": 416,
   "tool": 397,
   "title": "Average Calculator",
   "purpose": "Mean, sum and count of a list of numbers",
@@ -5872,7 +5961,7 @@
   ]
  },
  {
-  "id": 420,
+  "id": 417,
   "tool": 468,
   "title": "Weighted Average",
   "purpose": "Average where each value has a weight",
@@ -5883,7 +5972,7 @@
   ]
  },
  {
-  "id": 421,
+  "id": 418,
   "tool": 433,
   "title": "Prime Number Checker",
   "purpose": "Is it prime? Prime factorization and the next prime",
@@ -5895,7 +5984,7 @@
   ]
  },
  {
-  "id": 422,
+  "id": 419,
   "tool": 418,
   "title": "GCD & LCM Calculator",
   "purpose": "Greatest common divisor and least common multiple",
@@ -5906,7 +5995,7 @@
   ]
  },
  {
-  "id": 423,
+  "id": 420,
   "tool": 415,
   "title": "Factorial Calculator",
   "purpose": "Exact n! for large numbers",
@@ -5918,7 +6007,7 @@
   ]
  },
  {
-  "id": 424,
+  "id": 421,
   "tool": 414,
   "title": "Exponent & Root Calculator",
   "purpose": "Powers and nth roots",
@@ -5930,7 +6019,7 @@
   ]
  },
  {
-  "id": 425,
+  "id": 422,
   "tool": 425,
   "title": "Logarithm Calculator",
   "purpose": "Log in any base, ln and log base 2",
@@ -5942,7 +6031,7 @@
   ]
  },
  {
-  "id": 426,
+  "id": 423,
   "tool": 427,
   "title": "Modulo Calculator",
   "purpose": "Modulo vs. remainder, and the integer quotient",
@@ -5954,7 +6043,7 @@
   ]
  },
  {
-  "id": 427,
+  "id": 424,
   "tool": 436,
   "title": "Quadratic Equation Solver",
   "purpose": "Real and complex roots of ax squared + bx + c",
@@ -5966,7 +6055,7 @@
   ]
  },
  {
-  "id": 428,
+  "id": 425,
   "tool": 416,
   "title": "Fraction Calculator",
   "purpose": "Add, subtract, multiply and divide fractions",
@@ -5981,7 +6070,7 @@
   ]
  },
  {
-  "id": 429,
+  "id": 426,
   "tool": 454,
   "title": "Split Bill Calculator",
   "purpose": "Split a bill and tip between people",
@@ -5993,7 +6082,7 @@
   ]
  },
  {
-  "id": 430,
+  "id": 427,
   "tool": 434,
   "title": "Proportion Calculator",
   "purpose": "Solve a : b = c : x and simplify ratios",
@@ -6004,7 +6093,7 @@
   ]
  },
  {
-  "id": 431,
+  "id": 428,
   "tool": 428,
   "title": "Mortgage Calculator",
   "purpose": "Work out a home loan's monthly payment, overall interest and repayment schedule",
@@ -6019,7 +6108,7 @@
   ]
  },
  {
-  "id": 432,
+  "id": 429,
   "tool": 472,
   "title": "World Clock",
   "purpose": "See the current time in cities and time zones around the world",
@@ -6030,7 +6119,7 @@
   ]
  },
  {
-  "id": 433,
+  "id": 430,
   "tool": 435,
   "title": "QR Code Generator",
   "purpose": "Create QR codes for links, text, Wi-Fi, contacts and more, as PNG or SVG",
@@ -6046,7 +6135,7 @@
   ]
  },
  {
-  "id": 434,
+  "id": 431,
   "tool": 470,
   "title": "Wi-Fi QR Code",
   "purpose": "Let visitors join a Wi-Fi network by scanning a code",
@@ -6056,7 +6145,7 @@
   ]
  },
  {
-  "id": 435,
+  "id": 432,
   "tool": 404,
   "title": "Contact QR Code (vCard)",
   "purpose": "Turn contact details into a scannable business card",
@@ -6069,7 +6158,7 @@
   ]
  },
  {
-  "id": 436,
+  "id": 433,
   "tool": 420,
   "title": "Image QR Code Scanner",
   "purpose": "Read QR codes from pictures, screenshots or a camera",
@@ -6081,7 +6170,7 @@
   ]
  },
  {
-  "id": 437,
+  "id": 434,
   "tool": 398,
   "title": "Barcode Generator",
   "purpose": "Generate barcodes in five common symbologies",
@@ -6097,7 +6186,7 @@
   ]
  },
  {
-  "id": 438,
+  "id": 435,
   "tool": 411,
   "title": "EAN-13 Barcode",
   "purpose": "Make retail EAN-13 barcodes with the check digit worked out for you",
@@ -6109,7 +6198,7 @@
   ]
  },
  {
-  "id": 439,
+  "id": 436,
   "tool": 463,
   "title": "UPC-A Barcode",
   "purpose": "Make UPC-A barcodes of the kind used in US and Canadian retail",
@@ -6121,7 +6210,7 @@
   ]
  },
  {
-  "id": 440,
+  "id": 437,
   "tool": 466,
   "title": "Week Number",
   "purpose": "Find a date's ISO week, its day within the year, and the week's date span",
@@ -6134,7 +6223,7 @@
   ]
  },
  {
-  "id": 441,
+  "id": 438,
   "tool": 422,
   "title": "ISO 8601 Formatter",
   "purpose": "Express one date in ISO 8601, RFC 2822, Unix and further formats",
@@ -6148,7 +6237,7 @@
   ]
  },
  {
-  "id": 442,
+  "id": 439,
   "tool": 442,
   "title": "Relative Time",
   "purpose": "Describe any date as a human phrase such as a few days ago or in a couple of hours",
@@ -6161,7 +6250,7 @@
   ]
  },
  {
-  "id": 443,
+  "id": 440,
   "tool": 405,
   "title": "Countdown",
   "purpose": "Watch a live countdown to a future date, or the time elapsed since a past one",
@@ -6169,11 +6258,13 @@
   "options": [
    "Live updating countdown",
    "Time-since mode for past dates",
-   "Any target date"
+   "Any target date",
+   "Minutes-and-seconds duration setting",
+   "Audible alarm on completion"
   ]
  },
  {
-  "id": 444,
+  "id": 441,
   "tool": 410,
   "title": "Duration Calculator",
   "purpose": "Add lengths of time written in mixed styles and express the total in ISO 8601",
@@ -6186,7 +6277,7 @@
   ]
  },
  {
-  "id": 445,
+  "id": 442,
   "tool": 471,
   "title": "Working Days Calculator",
   "purpose": "Count business days between two dates, leaving out weekends and holidays",
@@ -6199,7 +6290,7 @@
   ]
  },
  {
-  "id": 446,
+  "id": 443,
   "tool": 393,
   "title": "Add / Subtract Days",
   "purpose": "Find the date a given number of days before or after another date",
@@ -6211,7 +6302,7 @@
   ]
  },
  {
-  "id": 447,
+  "id": 444,
   "tool": 439,
   "title": "Random Number Generator",
   "purpose": "Draw secure random numbers from any range, optionally unique or sorted",
@@ -6224,7 +6315,7 @@
   ]
  },
  {
-  "id": 448,
+  "id": 445,
   "tool": 437,
   "title": "Random Color Generator",
   "purpose": "Generate random colours with their HEX, RGB and HSL values",
@@ -6237,7 +6328,7 @@
   ]
  },
  {
-  "id": 449,
+  "id": 446,
   "tool": 438,
   "title": "Random Name Generator",
   "purpose": "Invent made-up names and usernames for testing",
@@ -6249,7 +6340,7 @@
   ]
  },
  {
-  "id": 450,
+  "id": 447,
   "tool": 440,
   "title": "Random Picker",
   "purpose": "Choose winners from a list, or shuffle the whole list fairly",
@@ -6261,7 +6352,7 @@
   ]
  },
  {
-  "id": 451,
+  "id": 448,
   "tool": 408,
   "title": "Dice Roller & Coin Flip",
   "purpose": "Roll dice from d4 up to d100, or flip a coin",
@@ -6273,7 +6364,7 @@
   ]
  },
  {
-  "id": 452,
+  "id": 449,
   "tool": 445,
   "title": "Roman Numeral Converter",
   "purpose": "Convert between ordinary numbers and Roman numerals for values 1 to 3999",
@@ -6285,7 +6376,7 @@
   ]
  },
  {
-  "id": 453,
+  "id": 450,
   "tool": 429,
   "title": "Number to Words",
   "purpose": "Spell a number out in English words",
@@ -6297,7 +6388,7 @@
   ]
  },
  {
-  "id": 454,
+  "id": 451,
   "tool": 395,
   "title": "Amount in Words (Cheque Writer)",
   "purpose": "Write money amounts in words for cheques and invoices",
@@ -6312,7 +6403,7 @@
   ]
  },
  {
-  "id": 455,
+  "id": 452,
   "tool": 455,
   "title": "Stopwatch",
   "purpose": "A precise stopwatch that records lap times",
@@ -6323,18 +6414,7 @@
   ]
  },
  {
-  "id": 456,
-  "tool": 405,
-  "title": "Countdown Timer",
-  "purpose": "A minutes-and-seconds timer that sounds an alarm at zero",
-  "listing": false,
-  "options": [
-   "Minutes-and-seconds duration setting",
-   "Audible alarm on completion"
-  ]
- },
- {
-  "id": 457,
+  "id": 453,
   "tool": 432,
   "title": "Pomodoro Timer",
   "purpose": "Run focus and break rounds in the 25/5/15 pattern, with sound",
@@ -6347,7 +6427,7 @@
   ]
  },
  {
-  "id": 458,
+  "id": 454,
   "tool": 399,
   "title": "BMI Calculator",
   "purpose": "Compute body mass index and the healthy weight range for a height",
@@ -6359,7 +6439,7 @@
   ]
  },
  {
-  "id": 459,
+  "id": 455,
   "tool": 402,
   "title": "Calorie Calculator (TDEE)",
   "purpose": "Estimate daily calories needed to maintain, lose or gain weight",
@@ -6372,7 +6452,7 @@
   ]
  },
  {
-  "id": 460,
+  "id": 456,
   "tool": 394,
   "title": "Age Calculator",
   "purpose": "Get an exact age in years, months and days, plus the next birthday",
@@ -6384,7 +6464,7 @@
   ]
  },
  {
-  "id": 461,
+  "id": 457,
   "tool": 417,
   "title": "Fuel Cost Calculator",
   "purpose": "Estimate a trip's fuel bill from distance, economy and fuel price",
@@ -6396,7 +6476,7 @@
   ]
  },
  {
-  "id": 462,
+  "id": 458,
   "tool": 412,
   "title": "Electricity Cost Calculator",
   "purpose": "Work out what running a device costs per day, month and year",
@@ -6409,7 +6489,7 @@
   ]
  },
  {
-  "id": 463,
+  "id": 459,
   "tool": 447,
   "title": "Running Pace Calculator",
   "purpose": "Convert between running pace and speed, with race-time predictions",
@@ -6422,7 +6502,7 @@
   ]
  },
  {
-  "id": 464,
+  "id": 460,
   "tool": 460,
   "title": "Tone Generator",
   "purpose": "Generate sine, square, sawtooth and triangle tones at any frequency",
@@ -6441,7 +6521,7 @@
   ]
  },
  {
-  "id": 465,
+  "id": 461,
   "tool": 469,
   "title": "White / Pink / Brown Noise",
   "purpose": "Generate white, pink or brown noise for focus, sleep or acoustic testing",
@@ -6454,7 +6534,7 @@
   ]
  },
  {
-  "id": 466,
+  "id": 462,
   "tool": 426,
   "title": "Metronome",
   "purpose": "An accurate metronome with accented beats, from 30 to 260 BPM",
@@ -6467,9 +6547,9 @@
   ]
  },
  {
-  "id": 467,
+  "id": 463,
   "tool": 419,
-  "title": "Hourly Annual Salary",
+  "title": "Hourly ↔ Annual Salary",
   "purpose": "Convert pay between hourly, weekly, monthly and yearly amounts",
   "listing": false,
   "options": [
@@ -6480,7 +6560,7 @@
   ]
  },
  {
-  "id": 468,
+  "id": 464,
   "tool": 444,
   "title": "ROI Calculator",
   "purpose": "Calculate return on investment, including the annualized figure",
@@ -6494,7 +6574,7 @@
   ]
  },
  {
-  "id": 469,
+  "id": 465,
   "tool": 483,
   "title": "Invoice Generator",
   "purpose": "Build professional invoices with items, tax and discounts, saved as PDF",
@@ -6507,7 +6587,7 @@
   ]
  },
  {
-  "id": 470,
+  "id": 466,
   "tool": 490,
   "title": "Receipt Generator",
   "purpose": "Create payment receipts as printable PDFs",
@@ -6518,7 +6598,7 @@
   ]
  },
  {
-  "id": 471,
+  "id": 467,
   "tool": 489,
   "title": "Quote / Estimate Generator",
   "purpose": "Prepare price quotes that carry a validity date",
@@ -6529,7 +6609,7 @@
   ]
  },
  {
-  "id": 472,
+  "id": 468,
   "tool": 493,
   "title": "Simple Bill Generator",
   "purpose": "Make a quick customer bill",
@@ -6539,7 +6619,7 @@
   ]
  },
  {
-  "id": 473,
+  "id": 469,
   "tool": 480,
   "title": "Expense Report",
   "purpose": "List expenses item by item for reimbursement",
@@ -6550,7 +6630,7 @@
   ]
  },
  {
-  "id": 474,
+  "id": 470,
   "tool": 485,
   "title": "Packing Slip",
   "purpose": "Document shipment contents with no prices shown",
@@ -6561,7 +6641,7 @@
   ]
  },
  {
-  "id": 475,
+  "id": 471,
   "tool": 486,
   "title": "Profit Margin Calculator",
   "purpose": "Work out margin, markup and profit from cost and price",
@@ -6573,7 +6653,7 @@
   ]
  },
  {
-  "id": 476,
+  "id": 472,
   "tool": 484,
   "title": "Markup Calculator",
   "purpose": "Find a selling price from cost plus markup",
@@ -6583,7 +6663,7 @@
   ]
  },
  {
-  "id": 477,
+  "id": 473,
   "tool": 473,
   "title": "Break-even Calculator",
   "purpose": "Find the units and revenue needed to cover costs",
@@ -6594,7 +6674,7 @@
   ]
  },
  {
-  "id": 478,
+  "id": 474,
   "tool": 491,
   "title": "Revenue Calculator",
   "purpose": "See current revenue and project it with monthly growth",
@@ -6605,7 +6685,7 @@
   ]
  },
  {
-  "id": 479,
+  "id": 475,
   "tool": 474,
   "title": "Commission Calculator",
   "purpose": "Calculate sales commission and overall earnings",
@@ -6616,7 +6696,7 @@
   ]
  },
  {
-  "id": 480,
+  "id": 476,
   "tool": 492,
   "title": "ROAS Calculator",
   "purpose": "Measure the return generated by advertising spend",
@@ -6626,7 +6706,7 @@
   ]
  },
  {
-  "id": 481,
+  "id": 477,
   "tool": 475,
   "title": "Conversion Rate Calculator",
   "purpose": "Express conversions as a proportion of visitors",
@@ -6636,7 +6716,7 @@
   ]
  },
  {
-  "id": 482,
+  "id": 478,
   "tool": 479,
   "title": "CTR Calculator",
   "purpose": "Work out click-through rate from impressions and clicks",
@@ -6647,7 +6727,7 @@
   ]
  },
  {
-  "id": 483,
+  "id": 479,
   "tool": 477,
   "title": "CPM Calculator",
   "purpose": "Find the cost of one thousand ad impressions",
@@ -6657,7 +6737,7 @@
   ]
  },
  {
-  "id": 484,
+  "id": 480,
   "tool": 476,
   "title": "CPC Calculator",
   "purpose": "Find the cost paid for each ad click",
@@ -6667,7 +6747,7 @@
   ]
  },
  {
-  "id": 485,
+  "id": 481,
   "tool": 494,
   "title": "Timesheet to Invoice",
   "purpose": "Turn logged hours multiplied by a rate into an invoice",
@@ -6678,7 +6758,7 @@
   ]
  },
  {
-  "id": 486,
+  "id": 482,
   "tool": 488,
   "title": "Purchase Order Generator",
   "purpose": "Create purchase orders to send to suppliers",
@@ -6688,7 +6768,7 @@
   ]
  },
  {
-  "id": 487,
+  "id": 483,
   "tool": 487,
   "title": "Proforma Invoice",
   "purpose": "Make a preliminary invoice for quotations and customs",
@@ -6700,7 +6780,7 @@
   ]
  },
  {
-  "id": 488,
+  "id": 484,
   "tool": 478,
   "title": "Credit Note",
   "purpose": "Issue credit notes for refunds and correcting invoices",
@@ -6711,7 +6791,7 @@
   ]
  },
  {
-  "id": 489,
+  "id": 485,
   "tool": 481,
   "title": "Freelance Rate Calculator",
   "purpose": "Derive hourly and day rates from an income goal, costs and tax",
@@ -6722,44 +6802,39 @@
   ]
  },
  {
-  "id": 490,
-  "tool": 91,
-  "title": "Image Signature Extractor",
-  "purpose": "Extract a handwritten signature from paper as a transparent PNG",
-  "listing": true,
-  "options": [
-   "Handwritten signature extraction",
-   "Transparent PNG output"
-  ]
- },
- {
-  "id": 491,
+  "id": 486,
   "tool": 504,
   "title": "Social Image Maker",
   "purpose": "Create post images for different platforms from a photo, background and headline",
   "listing": true,
-  "options": []
+  "options": [
+   "Create post images for different platforms from a photo, background and headline"
+  ]
  },
  {
-  "id": 492,
+  "id": 487,
   "tool": 505,
   "title": "Social Image Resizer",
   "purpose": "Fit a photo to a platform size while respecting safe areas",
   "listing": true,
-  "options": []
+  "options": [
+   "Fit a photo to a platform size while respecting safe areas"
+  ]
  },
  {
-  "id": 493,
+  "id": 488,
   "tool": 497,
-  "title": "Instagram Post (1080x1080)",
+  "title": "Instagram Post (1080×1080)",
   "purpose": "Square Instagram posts at 1080×1080",
   "listing": true,
-  "options": []
+  "options": [
+   "Square Instagram posts at 1080×1080"
+  ]
  },
  {
-  "id": 494,
+  "id": 489,
   "tool": 498,
-  "title": "Instagram Story (1080x1920)",
+  "title": "Instagram Story (1080×1920)",
   "purpose": "Vertical 1080×1920 images for Stories and Reels covers, with safe areas",
   "listing": false,
   "options": [
@@ -6772,9 +6847,9 @@
   ]
  },
  {
-  "id": 495,
+  "id": 490,
   "tool": 508,
-  "title": "X / Twitter Post Image (1600x900)",
+  "title": "X / Twitter Post Image (1600×900)",
   "purpose": "1600×900 in-feed images for X/Twitter that avoid cropping",
   "listing": false,
   "options": [
@@ -6787,9 +6862,9 @@
   ]
  },
  {
-  "id": 496,
+  "id": 491,
   "tool": 507,
-  "title": "X / Twitter Header (1500x500)",
+  "title": "X / Twitter Header (1500×500)",
   "purpose": "1500×500 X/Twitter profile header with an avatar-overlap guide",
   "listing": false,
   "options": [
@@ -6802,9 +6877,9 @@
   ]
  },
  {
-  "id": 497,
+  "id": 492,
   "tool": 501,
-  "title": "LinkedIn Post (1200x627)",
+  "title": "LinkedIn Post (1200×627)",
   "purpose": "1200×627 images for LinkedIn feed posts and article covers",
   "listing": false,
   "options": [
@@ -6817,9 +6892,9 @@
   ]
  },
  {
-  "id": 498,
+  "id": 493,
   "tool": 500,
-  "title": "LinkedIn Banner (1584x396)",
+  "title": "LinkedIn Banner (1584×396)",
   "purpose": "1584×396 LinkedIn profile background banner",
   "listing": false,
   "options": [
@@ -6832,9 +6907,9 @@
   ]
  },
  {
-  "id": 499,
+  "id": 494,
   "tool": 510,
-  "title": "YouTube Thumbnail (1280x720)",
+  "title": "YouTube Thumbnail (1280×720)",
   "purpose": "1280×720 YouTube thumbnails with large, readable text",
   "listing": false,
   "options": [
@@ -6847,23 +6922,27 @@
   ]
  },
  {
-  "id": 500,
+  "id": 495,
   "tool": 509,
-  "title": "YouTube Banner (2560x1440)",
+  "title": "YouTube Banner (2560×1440)",
   "purpose": "Channel art at 2560×1440 with the TV, desktop and mobile safe area",
   "listing": true,
-  "options": []
+  "options": [
+   "Channel art at 2560×1440 with the TV, desktop and mobile safe area"
+  ]
  },
  {
-  "id": 501,
+  "id": 496,
   "tool": 502,
   "title": "Profile Picture Maker",
   "purpose": "Square or round avatars made from any photo",
   "listing": true,
-  "options": []
+  "options": [
+   "Square or round avatars made from any photo"
+  ]
  },
  {
-  "id": 502,
+  "id": 497,
   "tool": 503,
   "title": "Social Character Counter",
   "purpose": "Live character limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS",
@@ -6878,7 +6957,7 @@
   ]
  },
  {
-  "id": 503,
+  "id": 498,
   "tool": 495,
   "title": "Caption Formatter",
   "purpose": "Instagram-safe line breaks and tidied hashtags for captions",
@@ -6893,7 +6972,7 @@
   ]
  },
  {
-  "id": 504,
+  "id": 499,
   "tool": 499,
   "title": "Line Break Formatter",
   "purpose": "Keep blank lines between paragraphs in Instagram and LinkedIn posts",
@@ -6908,15 +6987,17 @@
   ]
  },
  {
-  "id": 505,
+  "id": 500,
   "tool": 496,
   "title": "Hashtag Formatter",
   "purpose": "Turn words into clean, unique #CamelCase hashtags",
   "listing": true,
-  "options": []
+  "options": [
+   "Turn words into clean, unique #CamelCase hashtags"
+  ]
  },
  {
-  "id": 506,
+  "id": 501,
   "tool": 506,
   "title": "Thread Splitter",
   "purpose": "Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
@@ -6931,7 +7012,7 @@
   ]
  },
  {
-  "id": 507,
+  "id": 502,
   "tool": 514,
   "title": "Password Generator",
   "purpose": "Creates strong random passwords and estimates their entropy.",
@@ -6942,7 +7023,7 @@
   ]
  },
  {
-  "id": 508,
+  "id": 503,
   "tool": 513,
   "title": "Passphrase Generator",
   "purpose": "Creates memorable passphrases made of several words.",
@@ -6953,28 +7034,7 @@
   ]
  },
  {
-  "id": 509,
-  "tool": 50,
-  "title": "Image EXIF Viewer",
-  "purpose": "Shows what information a photo reveals in its EXIF data.",
-  "listing": true,
-  "options": [
-   "EXIF inspection for photos"
-  ]
- },
- {
-  "id": 510,
-  "tool": 50,
-  "title": "Image EXIF Remover",
-  "purpose": "Removes location and camera data from photos.",
-  "listing": true,
-  "options": [
-   "Remove location data",
-   "Remove camera data"
-  ]
- },
- {
-  "id": 511,
+  "id": 504,
   "tool": 518,
   "title": "Token Inspector",
   "purpose": "Checks a JWT's claims and expiry before use.",
@@ -6985,7 +7045,7 @@
   ]
  },
  {
-  "id": 512,
+  "id": 505,
   "tool": 517,
   "title": "Random Hex Generator",
   "purpose": "Creates secure random hexadecimal strings.",
@@ -6998,7 +7058,7 @@
   ]
  },
  {
-  "id": 513,
+  "id": 506,
   "tool": 516,
   "title": "Random Base64 / Key Generator",
   "purpose": "Creates secure random bytes shown as hex, Base64 and Base64URL.",
@@ -7013,7 +7073,7 @@
   ]
  },
  {
-  "id": 514,
+  "id": 507,
   "tool": 515,
   "title": "PIN Generator",
   "purpose": "Creates random numeric PINs.",
@@ -7023,7 +7083,7 @@
   ]
  },
  {
-  "id": 515,
+  "id": 508,
   "tool": 520,
   "title": "Audio Inspector",
   "purpose": "Inspect an audio file's format, timing, sampling, tags and waveform",
@@ -7037,7 +7097,7 @@
   ]
  },
  {
-  "id": 516,
+  "id": 509,
   "tool": 552,
   "title": "Waveform Viewer",
   "purpose": "Draw a waveform picture from an audio file",
@@ -7047,7 +7107,7 @@
   ]
  },
  {
-  "id": 517,
+  "id": 510,
   "tool": 524,
   "title": "Audio Trimmer",
   "purpose": "Cut out part of an audio file and save it as WAV",
@@ -7058,7 +7118,7 @@
   ]
  },
  {
-  "id": 518,
+  "id": 511,
   "tool": 548,
   "title": "Video Metadata",
   "purpose": "Check a video's duration and resolution with a frame preview",
@@ -7070,7 +7130,7 @@
   ]
  },
  {
-  "id": 519,
+  "id": 512,
   "tool": 547,
   "title": "Video Frame Extractor",
   "purpose": "Save video frames at chosen times or intervals as images",
@@ -7082,7 +7142,7 @@
   ]
  },
  {
-  "id": 520,
+  "id": 513,
   "tool": 549,
   "title": "Video Thumbnails",
   "purpose": "Make a grid of evenly spaced thumbnails from a video",
@@ -7093,7 +7153,7 @@
   ]
  },
  {
-  "id": 521,
+  "id": 514,
   "tool": 550,
   "title": "Video to GIF",
   "purpose": "Convert a short video clip into an animated GIF",
@@ -7103,7 +7163,7 @@
   ]
  },
  {
-  "id": 522,
+  "id": 515,
   "tool": 522,
   "title": "Audio Spectrogram",
   "purpose": "Visualise audio frequencies over time and find the dominant pitch",
@@ -7115,7 +7175,7 @@
   ]
  },
  {
-  "id": 523,
+  "id": 516,
   "tool": 533,
   "title": "Extract Audio from Video",
   "purpose": "Save a video's soundtrack as WAV, with optional trim and fade",
@@ -7129,7 +7189,7 @@
   ]
  },
  {
-  "id": 524,
+  "id": 517,
   "tool": 527,
   "title": "Change Audio Volume",
   "purpose": "Make audio louder or quieter, with fades",
@@ -7142,7 +7202,7 @@
   ]
  },
  {
-  "id": 525,
+  "id": 518,
   "tool": 519,
   "title": "Audio Fade In / Out",
   "purpose": "Add smooth fade-in and fade-out to an audio clip",
@@ -7154,7 +7214,7 @@
   ]
  },
  {
-  "id": 526,
+  "id": 519,
   "tool": 545,
   "title": "Trim Video",
   "purpose": "Cut the start and end off a video, with optional crop, rotation, speed and size changes",
@@ -7172,7 +7232,7 @@
   ]
  },
  {
-  "id": 527,
+  "id": 520,
   "tool": 531,
   "title": "Crop Video",
   "purpose": "Crop a video to common aspect ratios",
@@ -7185,7 +7245,7 @@
   ]
  },
  {
-  "id": 528,
+  "id": 521,
   "tool": 530,
   "title": "Compress Video",
   "purpose": "Shrink a video by lowering its resolution and bitrate",
@@ -7198,7 +7258,7 @@
   ]
  },
  {
-  "id": 529,
+  "id": 522,
   "tool": 540,
   "title": "Resize Video",
   "purpose": "Scale a video down to a chosen size",
@@ -7210,7 +7270,7 @@
   ]
  },
  {
-  "id": 530,
+  "id": 523,
   "tool": 538,
   "title": "Remove Audio from Video",
   "purpose": "Export a silent copy of a video",
@@ -7222,7 +7282,7 @@
   ]
  },
  {
-  "id": 531,
+  "id": 524,
   "tool": 535,
   "title": "Images to GIF",
   "purpose": "Turn a set of images into an animated GIF",
@@ -7234,10 +7294,10 @@
   ]
  },
  {
-  "id": 532,
+  "id": 525,
   "tool": 543,
   "title": "Screen Recorder",
-  "purpose": "Record a screen, window or browser tab with microphone and system audio",
+  "purpose": "Record the main screen with optional microphone audio.",
   "listing": false,
   "options": [
    "Record the full screen",
@@ -7248,7 +7308,7 @@
   ]
  },
  {
-  "id": 533,
+  "id": 526,
   "tool": 553,
   "title": "Webcam Recorder",
   "purpose": "Record video from a camera and microphone",
@@ -7259,7 +7319,7 @@
   ]
  },
  {
-  "id": 534,
+  "id": 527,
   "tool": 551,
   "title": "Voice Recorder",
   "purpose": "Record microphone audio and save it as WebM, M4A or WAV",
@@ -7271,7 +7331,7 @@
   ]
  },
  {
-  "id": 535,
+  "id": 528,
   "tool": 526,
   "title": "Change Audio Speed",
   "purpose": "Speed audio up or slow it down with pitch following, like tape",
@@ -7285,7 +7345,7 @@
   ]
  },
  {
-  "id": 536,
+  "id": 529,
   "tool": 528,
   "title": "Change Tempo (Keep Pitch)",
   "purpose": "Make audio faster or slower while keeping its pitch",
@@ -7298,7 +7358,7 @@
   ]
  },
  {
-  "id": 537,
+  "id": 530,
   "tool": 537,
   "title": "Pitch Shifter",
   "purpose": "Shift pitch up or down in semitones while keeping the length",
@@ -7312,7 +7372,7 @@
   ]
  },
  {
-  "id": 538,
+  "id": 531,
   "tool": 541,
   "title": "Reverse Audio",
   "purpose": "Play and save a recording backwards",
@@ -7324,7 +7384,7 @@
   ]
  },
  {
-  "id": 539,
+  "id": 532,
   "tool": 536,
   "title": "Normalize Audio",
   "purpose": "Raise audio level so the loudest peak reaches a target",
@@ -7336,7 +7396,7 @@
   ]
  },
  {
-  "id": 540,
+  "id": 533,
   "tool": 539,
   "title": "Remove Silence",
   "purpose": "Cut long pauses and trim silent starts and ends",
@@ -7350,9 +7410,9 @@
   ]
  },
  {
-  "id": 541,
+  "id": 534,
   "tool": 544,
-  "title": "Stereo Mono",
+  "title": "Stereo ↔ Mono",
   "purpose": "Convert between stereo and mono and manipulate channels",
   "listing": true,
   "options": [
@@ -7363,7 +7423,7 @@
   ]
  },
  {
-  "id": 542,
+  "id": 535,
   "tool": 523,
   "title": "Audio to WAV Converter",
   "purpose": "Convert MP3, M4A, Ogg, FLAC or video audio to WAV at chosen bit depth and sample rate",
@@ -7380,7 +7440,7 @@
   ]
  },
  {
-  "id": 543,
+  "id": 536,
   "tool": 521,
   "title": "Audio Joiner",
   "purpose": "Merge several audio files into one, with gaps or crossfades",
@@ -7394,7 +7454,7 @@
   ]
  },
  {
-  "id": 544,
+  "id": 537,
   "tool": 534,
   "title": "Frequency Sweep",
   "purpose": "Play a tone gliding from low to high frequency",
@@ -7405,7 +7465,7 @@
   ]
  },
  {
-  "id": 545,
+  "id": 538,
   "tool": 525,
   "title": "Binaural Beats",
   "purpose": "Play slightly different tones in each ear through headphones",
@@ -7416,7 +7476,7 @@
   ]
  },
  {
-  "id": 546,
+  "id": 539,
   "tool": 532,
   "title": "DTMF Tone Generator",
   "purpose": "Generate telephone keypad tones for any number",
@@ -7427,7 +7487,7 @@
   ]
  },
  {
-  "id": 547,
+  "id": 540,
   "tool": 542,
   "title": "Rotate / Flip Video",
   "purpose": "Turn a sideways video upright or mirror it",
@@ -7439,7 +7499,7 @@
   ]
  },
  {
-  "id": 548,
+  "id": 541,
   "tool": 529,
   "title": "Change Video Speed",
   "purpose": "Speed a video up or slow it down while keeping audio pitch",
@@ -7451,7 +7511,7 @@
   ]
  },
  {
-  "id": 549,
+  "id": 542,
   "tool": 546,
   "title": "Video Converter (WebM / MP4)",
   "purpose": "Re-encode a video to WebM or MP4, whichever the browser can encode",
@@ -7462,5 +7522,665 @@
    "Real-time MediaRecorder encoding",
    "Preview updates while options are adjusted"
   ]
+ },
+ {
+  "tool": 600,
+  "options": [
+   "Choose a clear scan or image. Check recognized text for mistakes."
+  ],
+  "listing": false,
+  "title": "OCR · Image or PDF",
+  "purpose": "Recognize text in images or scanned PDF pages with Apple Vision.",
+  "id": 543
+ },
+ {
+  "tool": 601,
+  "options": [
+   "Use an unlocked PDF. Check line breaks and columns in the DOCX."
+  ],
+  "listing": false,
+  "title": "PDF to Word",
+  "purpose": "Export recognized or selectable text as a reflowed DOCX.",
+  "id": 544
+ },
+ {
+  "tool": 602,
+  "options": [
+   "Check the completed fields before sharing the PDF."
+  ],
+  "listing": false,
+  "title": "PDF Form Filler",
+  "purpose": "Enter one field name=value per line for text fields.",
+  "id": 545
+ },
+ {
+  "tool": 603,
+  "options": [
+   "Review the sanitized copy before sharing."
+  ],
+  "listing": false,
+  "title": "Sanitize PDF",
+  "purpose": "Rebuild visible pages as images. Check visible details before sharing.",
+  "id": 546
+ },
+ {
+  "tool": 604,
+  "options": [
+   "Select two versions of the same PDF."
+  ],
+  "listing": false,
+  "title": "Visual PDF Compare",
+  "purpose": "Choose two PDFs with the same page count. Bright areas mark changes.",
+  "id": 547
+ },
+ {
+  "tool": 605,
+  "options": [
+   "Check the sizes of the resulting parts against the limit."
+  ],
+  "listing": false,
+  "title": "Split PDF by Size",
+  "purpose": "Maximum MB per part. A single oversized page cannot be split.",
+  "id": 548
+ },
+ {
+  "tool": 606,
+  "options": [
+   "Review extracted rows in the spreadsheet before using them."
+  ],
+  "listing": false,
+  "title": "PDF to Excel",
+  "purpose": "Export recognized lines to XLSX. Tabs separate columns.",
+  "id": 549
+ },
+ {
+  "tool": 607,
+  "options": [
+   "Choose an image with a distinct subject. Requires macOS 14 or later."
+  ],
+  "listing": false,
+  "title": "AI Background Remover",
+  "purpose": "Isolate foreground objects with Vision on macOS 14 or newer.",
+  "id": 550
+ },
+ {
+  "tool": 608,
+  "options": [
+   "Check edges at actual size after enlarging."
+  ],
+  "listing": false,
+  "title": "Image Upscaler",
+  "purpose": "Lanczos scaling by 2 or 3. Enter the factor.",
+  "id": 551
+ },
+ {
+  "tool": 609,
+  "options": [
+   "Use a sharp image with a clear margin around the code."
+  ],
+  "listing": false,
+  "title": "QR & Barcode Scanner",
+  "purpose": "Scan one or many images using Apple Vision.",
+  "id": 552
+ },
+ {
+  "tool": 610,
+  "options": [
+   "Compare with the checksum published by the file provider."
+  ],
+  "listing": false,
+  "title": "Verify Checksum",
+  "purpose": "Enter the expected SHA-256 digest.",
+  "id": 553
+ },
+ {
+  "tool": 611,
+  "options": [
+   "Set width in pixels and JPEG quality from 1 to 100 percent."
+  ],
+  "listing": false,
+  "title": "Image Pipeline",
+  "purpose": "Resize, JPEG compress and convert to WebP. Enter maximum pixels and quality percent.",
+  "id": 554
+ },
+ {
+  "tool": 612,
+  "options": [
+   "Select multiple photos and check their order."
+  ],
+  "listing": false,
+  "title": "Collage Maker",
+  "purpose": "Choose two or more images for a square-cell contact sheet.",
+  "id": 555
+ },
+ {
+  "tool": 613,
+  "options": [
+   "Check color and orientation after conversion."
+  ],
+  "listing": false,
+  "title": "HEIC, RAW & TIFF Converter",
+  "purpose": "Convert files supported by ImageIO to PNG, TIFF, ICNS or JPG.",
+  "id": 556
+ },
+ {
+  "tool": 614,
+  "options": [
+   "Use a CSV with column headers."
+  ],
+  "listing": false,
+  "title": "CSV to Excel",
+  "purpose": "Create an XLSX workbook with text cells.",
+  "id": 557
+ },
+ {
+  "tool": 615,
+  "options": [
+   "Choose a key column and check duplicate rows before replacing data."
+  ],
+  "listing": false,
+  "title": "Dedupe by Key",
+  "purpose": "Enter a column heading. Keeps the first record per key.",
+  "id": 558
+ },
+ {
+  "tool": 616,
+  "options": [
+   "Use matching column names across the CSV files."
+  ],
+  "listing": false,
+  "title": "Join CSV Files",
+  "purpose": "Select two CSVs and enter a shared key heading for an inner join.",
+  "id": 559
+ },
+ {
+  "tool": 617,
+  "options": [
+   "Check group labels and numeric values in the result."
+  ],
+  "listing": false,
+  "title": "Pivot Table",
+  "purpose": "Enter row heading and column heading separated by a comma. Counts records.",
+  "id": 560
+ },
+ {
+  "tool": 618,
+  "options": [
+   "Check missing values and column types."
+  ],
+  "listing": false,
+  "title": "CSV Profile",
+  "purpose": "Count rows, columns and missing cells.",
+  "id": 561
+ },
+ {
+  "tool": 619,
+  "options": [
+   "Check delimiters and rows in the exported CSV."
+  ],
+  "listing": false,
+  "title": "Excel to CSV",
+  "purpose": "Read the first worksheet of an XLSX workbook, using cached values.",
+  "id": 562
+ },
+ {
+  "tool": 620,
+  "options": [
+   "Choose a folder you can read."
+  ],
+  "listing": false,
+  "title": "Empty Folder Finder",
+  "purpose": "List empty subfolders without deleting anything.",
+  "id": 563
+ },
+ {
+  "tool": 621,
+  "options": [
+   "Review your folder and back it up before reorganizing."
+  ],
+  "listing": false,
+  "title": "Organize Folder",
+  "purpose": "Copy top-level files into groups by type or date. Enter type or date.",
+  "id": 564
+ },
+ {
+  "tool": 622,
+  "options": [
+   "Select a folder and check any flagged files locally."
+  ],
+  "listing": false,
+  "title": "Folder Privacy Scan",
+  "purpose": "Scan image GPS, camera details and PDF author metadata recursively.",
+  "id": 565
+ },
+ {
+  "tool": 623,
+  "options": [
+   "Keep all parts together for reassembly."
+  ],
+  "listing": false,
+  "title": "File Splitter",
+  "purpose": "Enter part size in MB, 1 to 512.",
+  "id": 566
+ },
+ {
+  "tool": 624,
+  "options": [
+   "Select all parts in their original sequence."
+  ],
+  "listing": false,
+  "title": "File Joiner",
+  "purpose": "Join numbered parts in filename order. Enter the original extension.",
+  "id": 567
+ },
+ {
+  "tool": 625,
+  "options": [
+   "Use an audio file and check the detected time ranges."
+  ],
+  "listing": false,
+  "title": "Silence Detector",
+  "purpose": "Find quiet segments of at least half a second in audio.",
+  "id": 568
+ },
+ {
+  "tool": 626,
+  "options": [
+   "Select clips in playback order."
+  ],
+  "listing": false,
+  "title": "Video Merger",
+  "purpose": "Join clips of matching orientation and dimensions.",
+  "id": 569
+ },
+ {
+  "tool": 627,
+  "options": [
+   "Check that the destination player supports HEVC."
+  ],
+  "listing": false,
+  "title": "HEVC Video",
+  "purpose": "Encode H.265 in a MOV container.",
+  "id": 570
+ },
+ {
+  "tool": 628,
+  "options": [
+   "Use a file with an audio track."
+  ],
+  "listing": false,
+  "title": "Audio to M4A",
+  "purpose": "Encode Apple-supported audio as AAC in M4A.",
+  "id": 571
+ },
+ {
+  "tool": 629,
+  "options": [
+   "Use a lossless source to retain its quality."
+  ],
+  "listing": false,
+  "title": "Audio to FLAC",
+  "purpose": "Convert decoded audio to lossless FLAC.",
+  "id": 572
+ },
+ {
+  "tool": 630,
+  "options": [
+   "Choose a local SQLite database."
+  ],
+  "listing": false,
+  "title": "SQLite Viewer",
+  "purpose": "Read table names and preview up to 100 rows per table as text.",
+  "id": 573
+ },
+ {
+  "tool": 631,
+  "options": [
+   "Use a certificate file without a private key."
+  ],
+  "listing": false,
+  "title": "X.509 Certificate Decoder",
+  "purpose": "Inspect a PEM or DER certificate.",
+  "id": 574
+ },
+ {
+  "tool": 632,
+  "options": [
+   "Check the eyes at full resolution."
+  ],
+  "listing": false,
+  "title": "Red-Eye Correction",
+  "purpose": "Run Core Image automatic red-eye detection.",
+  "id": 575
+ },
+ {
+  "tool": 633,
+  "options": [
+   "Check the four corners and orientation."
+  ],
+  "listing": false,
+  "title": "Perspective Correction",
+  "purpose": "Enter top-left, top-right, bottom-right and bottom-left x y pairs from bottom left.",
+  "id": 576
+ },
+ {
+  "tool": 634,
+  "options": [
+   "Check the color preview before exporting."
+  ],
+  "listing": false,
+  "title": "Color LUT",
+  "purpose": "Select an image and a 3D .cube LUT with standard 0–1 domain.",
+  "id": 577
+ },
+ {
+  "tool": 635,
+  "options": [
+   "Keep a lossless copy of the image."
+  ],
+  "listing": false,
+  "title": "Image Steganography",
+  "purpose": "Enter text to hide in a PNG or leave empty to read Miracle text. No encryption.",
+  "id": 578
+ },
+ {
+  "tool": 636,
+  "options": [
+   "Enable Apple Intelligence on macOS 26 or later."
+  ],
+  "listing": false,
+  "title": "Local Summarizer",
+  "purpose": "Summarize PDF or UTF-8 text in sections with Apple Intelligence.",
+  "id": 579
+ },
+ {
+  "tool": 637,
+  "options": [
+   "Use a readable PDF and enable Apple Intelligence on macOS 26 or later."
+  ],
+  "listing": false,
+  "title": "Ask a PDF",
+  "purpose": "Enter a question. Apple Intelligence answers from one matching excerpt. Check the source.",
+  "id": 580
+ },
+ {
+  "tool": 638,
+  "options": [
+   "Install both languages in System Settings. Enter language codes such as en es."
+  ],
+  "listing": false,
+  "title": "Offline Translator",
+  "purpose": "Choose a text file or PDF. Enter installed languages, e.g. en es.",
+  "id": 581
+ },
+ {
+  "tool": 639,
+  "options": [
+   "Install speech recognition for the desired locale on macOS 26 or later."
+  ],
+  "listing": false,
+  "title": "Transcribe to Subtitles",
+  "purpose": "Apple Speech. Enter an installed locale and output format, e.g. en-US srt or en-US vtt.",
+  "id": 582
+ },
+ {
+  "tool": 640,
+  "options": [
+   "Allow screen recording in Privacy & Security and choose a non-sensitive window."
+  ],
+  "listing": false,
+  "title": "Screen to GIF",
+  "purpose": "Record the main display for up to 25 seconds, without audio.",
+  "id": 583
+ },
+ {
+  "tool": 641,
+  "options": [
+   "Compare playback speed and file size."
+  ],
+  "listing": false,
+  "title": "GIF Optimizer",
+  "purpose": "Resize animation frames. Enter a maximum dimension in pixels, default 480.",
+  "id": 584
+ },
+ {
+  "tool": 642,
+  "options": [
+   "Check the voice and background tracks before mixing."
+  ],
+  "listing": false,
+  "title": "Audio Ducking",
+  "purpose": "Mix two equal-rate mono tracks. The second reduces the first when active.",
+  "id": 585
+ },
+ {
+  "tool": 643,
+  "options": [
+   "Review the metadata fields on each selected photo."
+  ],
+  "listing": false,
+  "title": "Bulk Photo Metadata",
+  "purpose": "Write an author and description to JPEG copies. Separate with a vertical bar.",
+  "id": 586
+ },
+ {
+  "tool": 650,
+  "options": [
+   "Generate identifiers and copy the result."
+  ],
+  "listing": false,
+  "title": "ULID Generator",
+  "purpose": "Generate a time-sortable identifier with random suffix.",
+  "id": 587
+ },
+ {
+  "tool": 651,
+  "options": [
+   "Use a secret key and the exact message text."
+  ],
+  "listing": false,
+  "title": "HMAC-SHA256",
+  "purpose": "Enter message and supply the key in Extra.",
+  "id": 588
+ },
+ {
+  "tool": 652,
+  "options": [
+   "Paste both sets of variables without production secrets."
+  ],
+  "listing": false,
+  "title": "Environment Diff",
+  "purpose": "Enter two .env texts separated by a line containing three dashes. Shows changed keys only.",
+  "id": 589
+ },
+ {
+  "tool": 653,
+  "options": [
+   "Paste a Dockerfile and review each reported line."
+  ],
+  "listing": false,
+  "title": "Dockerfile Linter",
+  "purpose": "Flag common missing and unsafe defaults.",
+  "id": 590
+ },
+ {
+  "tool": 654,
+  "options": [
+   "Paste valid JSON and check the XML root."
+  ],
+  "listing": false,
+  "title": "JSON to XML",
+  "purpose": "Convert an object or array to typed XML elements.",
+  "id": 591
+ },
+ {
+  "tool": 655,
+  "options": [
+   "Use representative JSON with all expected fields."
+  ],
+  "listing": false,
+  "title": "JSON to Python",
+  "purpose": "Generate a Python literal from a JSON object or array.",
+  "id": 592
+ },
+ {
+  "tool": 656,
+  "options": [
+   "Check generated Swift types for optional fields."
+  ],
+  "listing": false,
+  "title": "JSON to Swift",
+  "purpose": "Infer top-level Swift properties for simple objects.",
+  "id": 593
+ },
+ {
+  "tool": 657,
+  "options": [
+   "Check generated Go field types before use."
+  ],
+  "listing": false,
+  "title": "JSON to Go",
+  "purpose": "Infer top-level Go struct fields for simple objects.",
+  "id": 594
+ },
+ {
+  "tool": 658,
+  "options": [
+   "Remove secrets before pasting log entries."
+  ],
+  "listing": false,
+  "title": "Log Analyzer",
+  "purpose": "Count log levels and list frequent messages.",
+  "id": 595
+ },
+ {
+  "tool": 659,
+  "options": [
+   "Paste a GraphQL schema and review its types."
+  ],
+  "listing": false,
+  "title": "GraphQL Schema Viewer",
+  "purpose": "Index type and operation declarations.",
+  "id": 596
+ },
+ {
+  "tool": 660,
+  "options": [
+   "Use a text .proto definition."
+  ],
+  "listing": false,
+  "title": "Protobuf Viewer",
+  "purpose": "Index message, enum and service declarations.",
+  "id": 597
+ },
+ {
+  "tool": 661,
+  "options": [
+   "Review paths and operations from your API specification."
+  ],
+  "listing": false,
+  "title": "OpenAPI Viewer",
+  "purpose": "List paths and operations from OpenAPI JSON.",
+  "id": 598
+ },
+ {
+  "tool": 662,
+  "options": [
+   "Use a sample passphrase, never a live password."
+  ],
+  "listing": false,
+  "title": "Password Strength",
+  "purpose": "Local length and pattern heuristic. Never use a real password in shared sessions.",
+  "id": 599
+ },
+ {
+  "tool": 663,
+  "options": [
+   "Choose SRT or VTT and check cue timestamps."
+  ],
+  "listing": false,
+  "title": "Subtitle Editor",
+  "purpose": "Edit SRT or VTT text. Enter srt or vtt in Extra to convert timestamps.",
+  "id": 600
+ },
+ {
+  "tool": 664,
+  "options": [
+   "Check the generated component in your React project."
+  ],
+  "listing": false,
+  "title": "SVG to React",
+  "purpose": "Convert simple, trusted SVG markup to JSX. Review before use.",
+  "id": 601
+ },
+ {
+  "tool": 665,
+  "options": [
+   "Check class order before replacing the source."
+  ],
+  "listing": false,
+  "title": "Tailwind Class Sorter",
+  "purpose": "Group utilities by layout, spacing, typography and color. Uses a simplified order.",
+  "id": 602
+ },
+ {
+  "tool": 666,
+  "options": [
+   "Review the formatted code before saving."
+  ],
+  "listing": false,
+  "title": "JS & TS Formatter",
+  "purpose": "Indent simple brace-delimited source. Keeps original line boundaries.",
+  "id": 603
+ },
+ {
+  "tool": 667,
+  "options": [
+   "Test the minified copy before deployment."
+  ],
+  "listing": false,
+  "title": "JS & TS Minifier",
+  "purpose": "Trim whitespace and remove blank and comment-only lines. Single-line strings only.",
+  "id": 604
+ },
+ {
+  "tool": 701,
+  "options": [
+   "Set clip length in seconds from 1 to 3600. Default 30."
+  ],
+  "listing": false,
+  "title": "Split Video",
+  "purpose": "Save separate MP4 clips at a fixed interval in a ZIP archive.",
+  "id": 605
+ },
+ {
+  "tool": 702,
+  "options": [
+   "Enter left and top offsets and a positive width and height in pixels."
+  ],
+  "listing": false,
+  "title": "Redact Video",
+  "purpose": "Cover a rectangle throughout the video. Enter left, top, width and height in pixels.",
+  "id": 606
+ },
+ {
+  "tool": 703,
+  "options": [
+   "Choose a nonnegative start and a positive duration in seconds."
+  ],
+  "listing": false,
+  "title": "Bleep Audio",
+  "purpose": "Replace the selected interval with a tone in a new WAV file.",
+  "id": 607
+ },
+ {
+  "tool": 704,
+  "options": [
+   "Select a video containing an audio track."
+  ],
+  "listing": false,
+  "title": "Video to MP3",
+  "purpose": "Save the first audio track of a video as an MP3 file.",
+  "id": 608
  }
 ]

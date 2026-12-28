@@ -1,5 +1,27 @@
 # Changelog
 
+## Miracle 2.0.5 for Mac
+
+Build 228 · Apple Silicon · macOS 13 or later
+
+### What changed
+
+- Home and All Tools now use the same card grid. Filter by input type or batch support, star a tool, or drop a file onto its card.
+- Each workspace shows accepted inputs. More tools have labelled controls, units and validation before a job starts.
+- Choose **Settings → General → Show Miracle in Dock** independently of the menu bar icon. If both are hidden, reopen Miracle through Spotlight or Applications.
+- Results show output paths and file details, including image dimensions, PDF page counts or media duration where available.
+- Fixed ICO export for rectangular images and preserved smaller icon sizes. Screen, voice and webcam recorders now wait for macOS to confirm recording has started.
+
+### Installation
+
+Download **miracle.dmg**, quit Miracle and drag the app into Applications. This build is ad-hoc signed and has not been notarized by Apple. Verify the checksum before opening. No activation key is required.
+
+The optional **Office pack** is unchanged. Keep your existing installation or install it through Optional Downloads. Native Pages export requires Apple Pages. Some tools require a newer macOS version, installed language models or device permissions.
+
+### Testing
+
+The 608-tool catalog has 590 sample output checks, 13 hosted workflow checks and five live capture checks across the preview builds. This covers representative inputs. Output accuracy, every format combination and every manual interaction have not been verified.
+
 ## Miracle 2.0 for Apple Silicon
 Build 223 · macOS 13 or later · no activation key
 
