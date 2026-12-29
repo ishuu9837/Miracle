@@ -219,20 +219,24 @@ struct ToolLibrary: View {
                 Button(action:settings){ Image(systemName:"gearshape").frame(width:32,height:32).background(MiracleSurface(shape:Circle())) }
                     .keyboardShortcut(",").help("Settings (⌘ ,)").accessibilityLabel("Settings")
             }.padding(.leading,84).padding(.trailing,16).frame(height:60)
-        }.frame(height:60)
-        .overlay {
             HStack(spacing:2) {
                 ForEach(["Home","All Tools","Quick Actions","Presets"],id:\.self) { name in
-                    Button {navigate(name)} label:{
-                        Text(name).font(.system(size:12,weight:tab == name ? .bold:.medium))
-                            .foregroundStyle(MiracleTheme.text.opacity(tab == name ? 1:0.76))
-                            .padding(.horizontal,15).frame(height:30)
-                            .glassSelection(selection, selected: tab == name).contentShape(Capsule())
-                    }
+                    Button { navigate(name) } label: {
+                        Text(name).font(.system(size:12,weight:.semibold))
+                            .foregroundStyle(tab == name || contrast == .increased ? Color.white : Color.white.opacity(0.8))
+                            .padding(.horizontal,proxy.size.width < 960 ? 10 : 15).frame(height:30)
+                            .background {
+                                if tab == name {
+                                    Capsule().fill(.white.opacity(contrast == .increased ? 0.32 : 0.17))
+                                        .matchedGeometryEffect(id:"tab",in:selection)
+                                }
+                            }.contentShape(Capsule())
+                    }.accessibilityAddTraits(tab == name ? .isSelected : [])
                 }
-            }.glassGroup().animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: tab)
-            .padding(2)
-        }.padding(.vertical, 3)
+            }.padding(4).background(MiracleSurface(shape:Capsule()))
+                .animation(reduceMotion ? nil : .easeInOut(duration:0.22),value:tab)
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
+        }.frame(height:60)
     }
     private func workspaceIcon(_ name:String)->String {
         ["Favorites":"star","Notes":"note.text","Vault":"lock","Studios":"folder","Pipeline":"arrow.triangle.2.circlepath"][name] ?? "arrow.counterclockwise"
