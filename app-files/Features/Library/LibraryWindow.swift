@@ -616,8 +616,8 @@ private struct HomeDesk:View {
                 VStack(alignment:.leading,spacing:0) {
                     Text("Drop a file.")
                     Text("Pick what’s next.").foregroundStyle(Color(rgb:0xc3ceff))
-                }.font(.custom("Manrope",size:40).weight(.heavy)).tracking(-1.4).lineLimit(1).minimumScaleFactor(0.55)
-                Text("Every conversion, OCR scan, and compression runs privately on your Mac.").font(.custom("Manrope",size:14)).foregroundStyle(Color.librarySecondary)
+                }.font(.custom("Manrope",size:32).bold()).tracking(-1.4).lineLimit(1).minimumScaleFactor(0.55)
+                Text("Convert, scan and compress files privately on your Mac.").font(.custom("Manrope",size:14)).foregroundStyle(Color.librarySecondary)
             }.frame(maxWidth:.infinity,alignment:.leading)
             Button(action:pick) {
                 VStack(spacing:8) {
