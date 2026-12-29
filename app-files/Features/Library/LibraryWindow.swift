@@ -471,10 +471,22 @@ struct ToolCard: View {
     let entry: ToolEntry
     let pinned: Bool
     let open,pin: () -> Void
+    var compact = false
+    @Environment(\.colorSchemeContrast) private var contrast
     @State private var hover = false
     var body: some View {
         ZStack(alignment:.topTrailing) {
             Button(action:open) {
+                if compact {
+                    VStack(alignment:.leading,spacing:9) {
+                        HStack(spacing:10) {
+                            Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).frame(width:22)
+                            Text(entry.title).font(.custom("Manrope",size:16).bold()).lineLimit(1).minimumScaleFactor(0.82)
+                        }.padding(.trailing,29)
+                        Text(entry.compactSummary).font(.system(size:13)).foregroundStyle(contrast == .increased ? Color.white : Color.librarySecondary).lineLimit(1)
+                    }.padding(.horizontal,16).frame(maxWidth:.infinity,minHeight:82,alignment:.leading)
+                        .contentShape(Rectangle())
+                } else {
                 VStack(alignment:.leading,spacing:10) {
                     Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).foregroundStyle(.white)
                         .frame(width:52,height:52)
@@ -491,12 +503,13 @@ struct ToolCard: View {
                         Image(systemName:"chevron.right").font(.caption)
                     }.foregroundStyle(Color.primary)
                 }.multilineTextAlignment(.leading).padding(22).frame(maxWidth:.infinity,alignment:.leading).frame(height:264).contentShape(Rectangle())
-            }.buttonStyle(.plain).help(entry.summary)
+                }
+            }.buttonStyle(.plain).help(entry.summary).accessibilityLabel(entry.title)
             Button(action:pin) {
-                Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(19)
+                Image(systemName:pinned ? "star.fill":"star").foregroundStyle(pinned ? crimson:.white.opacity(0.45)).padding(compact ? 14 : 19)
             }.buttonStyle(.plain).accessibilityLabel((pinned ? "Remove from favorites, " : "Add to favorites, ") + entry.title).help("Toggle favorite")
-        }.materialPanel(28)
-        .overlay(RoundedRectangle(cornerRadius:28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(0.1)).allowsHitTesting(false))
+        }.materialPanel(compact ? 16 : 28)
+        .overlay(RoundedRectangle(cornerRadius:compact ? 16 : 28,style:.continuous).strokeBorder(hover ? crimson : .white.opacity(contrast == .increased ? 0.65 : 0.1)).allowsHitTesting(false))
         .offset(y:hover && !reduced ? -2:0)
         .animation(reduced ? nil : .easeOut(duration:0.14),value:hover)
         #if DEBUG
@@ -644,7 +657,7 @@ private struct HomeDesk:View {
             }
             LazyVGrid(columns:ToolCard.columns,spacing:14) {
                 ForEach(items) { item in
-                    ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)})
+                    ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)},compact:current=="Home")
                     .onDrop(of:[.fileURL],isTargeted:nil){ providers in
                         receiveFiles(providers){run(item,$0)};return true
                     }
