@@ -655,7 +655,7 @@ private struct HomeDesk:View {
                 Spacer()
                 if title=="Everyday tools" { Button("All \(ToolEntry.all.count) tools ›"){navigate("All Tools")}.foregroundStyle(Color(rgb:0x8fa0ff)) }
             }
-            LazyVGrid(columns:ToolCard.columns,spacing:14) {
+            LazyVGrid(columns:current == "Home" ? [GridItem(.adaptive(minimum:250),spacing:14)] : ToolCard.columns,spacing:14) {
                 ForEach(items) { item in
                     ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)},compact:current=="Home")
                     .onDrop(of:[.fileURL],isTargeted:nil){ providers in
