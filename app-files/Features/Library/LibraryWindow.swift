@@ -381,8 +381,8 @@ struct ToolLibrary: View {
                             }
                             Spacer(minLength:0)
                             HStack(spacing:9) {
-                                Image(systemName:"magnifyingglass").foregroundStyle(searching ? crimson : Color.secondary)
-                                TextField("Search tools",text:$query).textFieldStyle(.plain).focused($searching)
+                                Image(systemName:"magnifyingglass").foregroundStyle(searching ? crimson : Color.librarySecondary)
+                                TextField("Filter tools",text:$query,prompt:Text("Filter tools").foregroundColor(.librarySecondary)).textFieldStyle(.plain).focused($searching)
                                     .onSubmit { if let first = matching.first {openTool(first)} }
                                 if !query.isEmpty {
                                     Button { query = "" } label: { Image(systemName:"xmark.circle.fill") }.help("Clear search")
