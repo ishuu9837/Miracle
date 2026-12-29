@@ -253,3 +253,41 @@ footer>div{gap:12px}
   .picker{grid-area:4/1/5/3;margin:0 auto;background:#0d1931b0;border-radius:32px}
   .picker button{padding:6px 12px;font-size:12px}
 }
+
+/* Translucent controls over the original mountain landscape. */
+:root{
+  --frost:rgba(246,251,255,.56);
+  --glass-edge:inset 0 1px 1px #fff, inset 0 -1px 1px #ffffff70, 0 0 0 1px #415e861c, 0 5px 16px #132c500d;
+  --glass-filter:blur(18px) saturate(145%);
+}
+.nav.scrolled,.nav.expanded,.nav.expanded nav{background:#f7fbffdc}
+.nav.scrolled,.nav.expanded,.watch,.update,.showcase :is(.prev,.next),.screen,.picker,
+.format-tabs,#mode-switch,.tour-platforms,.nav-download,.actions .button{
+  -webkit-backdrop-filter:var(--glass-filter);
+  backdrop-filter:var(--glass-filter);
+}
+.watch,.update,.showcase :is(.prev,.next),.picker,.nav-download,.button,.format-tabs,#mode-switch,.tour-platforms{
+  box-shadow:var(--glass-edge);
+}
+.watch,.update,.showcase :is(.prev,.next){background:var(--frost)}
+.watch:hover,.showcase :is(.prev,.next):hover,.update:hover{background:#ffffffec}
+.nav-download,.button{background:#101d35ec;box-shadow:inset 0 1px 1px #ffffff5e,0 3px 9px #0c20351f}
+.screen{background:#ffffff40;box-shadow:inset 0 1px 2px #fff,0 0 0 1px #ffffff98,0 20px 52px #081b4838}
+.picker{width:fit-content;border-radius:40px;background:#091b38a8;box-shadow:inset 0 1px 1px #ffffff54,0 0 0 1px #ffffff38}
+.picker button[aria-pressed=true]{background:#fffffff5;box-shadow:0 2px 6px #101d3526}
+.format-tabs,#mode-switch,.tour-platforms{background:#e8f1fbd9}
+.platform-card,.format-panel,.guide-platforms article,.guide-callout,.guide-notice{
+  background:#edf4fbd9;box-shadow:var(--glass-edge);
+}
+.shots article button{box-shadow:inset 0 1px 2px white,0 0 0 1px #24467320}
+@media(min-width:931px){
+  .nav:not(.scrolled) nav{background:#ffffff57;padding:10px 22px;border-radius:40px;box-shadow:var(--glass-edge);
+    -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+  .nav.scrolled nav{padding:10px 22px}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root{--frost:#fff;--glass-filter:none}
+  .nav,.nav.scrolled,.nav.expanded,.nav.expanded nav,.nav:not(.scrolled) nav,.screen{background:white}
+  .picker,.button,.nav-download{background:var(--ink)}
+  .format-tabs,#mode-switch,.tour-platforms,.platform-card,.format-panel{background:#edf4fb}
+}
