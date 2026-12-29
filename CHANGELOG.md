@@ -1,5 +1,28 @@
 # Changelog
 
+## Miracle 2.0.9 for Mac
+
+Build 233 · Apple Silicon · macOS 13 or later
+
+### Home and navigation
+
+- Compact cards put Compress PDF and Merge PDF side by side at the 780 × 550 minimum window size.
+- Use ⌘K for Quick Commands and ⌘F to filter tools. The sidebar fades at the bottom when there’s more to scroll.
+- Batch conversions and Float shelf are in Quick Actions. Optional downloads and About are in Settings.
+- The window keeps its background blur. Navigation uses native Liquid Glass on macOS 26 and later, with standard materials on older systems. The Home headline now uses a supported Manrope weight.
+
+### XS wheel
+
+Start dragging a file in Finder, then tap Shift. The wheel adapts to the available formats. Its centre shows the file size at rest and the selected action on hover. Haptics follow selection changes on supported hardware.
+
+### Verification and limits
+
+The catalog report covers 608 tools across 12 categories with sample outputs, rendering, workflow and device checks. Coverage varies by tool and does not establish that every option or input works. Camera photo, webcam video, microphone, screen video and screen GIF captures decoded successfully. The accessibility review used the Mac’s normal display settings and an isolated test build with all three accessibility branches enabled. System-wide enabled settings remain unverified.
+
+### Install
+
+Quit Miracle, open **miracle.dmg**, and drag Miracle into Applications. This build is ad hoc signed and not notarized by Apple. Check the SHA-256 digest before opening. The optional Office pack is unchanged. Existing installations can keep it.
+
 ## Miracle 2.0.8 for Mac
 
 Build 231 · Apple Silicon · macOS 13 or later
