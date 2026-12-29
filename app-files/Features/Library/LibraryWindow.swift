@@ -662,13 +662,13 @@ private struct HomeDesk:View {
         else {
             hero
             HStack {
-                Image(systemName:"magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search tools",text:$query).textFieldStyle(.plain).focused($searchFocus)
+                Image(systemName:"magnifyingglass").foregroundStyle(contrast == .increased ? Color.white : Color.librarySecondary)
+                TextField("Filter tools",text:$query,prompt:Text("Filter tools").foregroundColor(contrast == .increased ? .white : .librarySecondary)).textFieldStyle(.plain).focused($searchFocus)
                 if !query.isEmpty {Button {query=""} label:{Image(systemName:"xmark.circle.fill")}}
                 Button("⌘ F"){searchFocus=true}.keyboardShortcut("f").font(.caption).foregroundStyle(.secondary)
             }.padding(.horizontal,13).frame(minHeight:46)
                 .searchFieldSurface()
-                .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searchFocus ? crimson : .clear).allowsHitTesting(false)).padding(.vertical,16)
+                .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(searchFocus ? crimson : .clear).allowsHitTesting(false)).padding(.vertical,10)
             if !files.isEmpty {
                 HStack {
                     Text(files.count==1 ? files[0].lastPathComponent:"\(files.count) files").lineLimit(1)
