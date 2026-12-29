@@ -4,7 +4,7 @@ Static HTML, CSS, and browser JavaScript. The app artwork comes from `app-files/
 
 ## Deploy to Vercel
 
-1. Import `ishuu9837/Miracle` and select the `main` branch.
+1. Import `ishuu-me/Miracle` and select the `main` branch.
 2. Keep **Root Directory** at the repository root (`./`).
 3. Use framework preset **Other**. The root `vercel.json` sets **Output Directory** to `web-frontend` and skips installation and build commands.
 4. Deploy. No environment variables or ChatGPT sign-in are required by the website.
