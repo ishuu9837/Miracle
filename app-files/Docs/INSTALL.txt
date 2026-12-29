@@ -1,32 +1,23 @@
-Miracle 2.0 • All Tools preview • Build 223 for Apple Silicon
-macOS 13 or later
+Miracle 2.0.9 for Mac · Build 233
+Apple Silicon · macOS 13 or later
 
-Quit the previous version from the menu bar before replacing it. Drag Miracle into Applications. Hover over the new menu bar icon to check for Build 223. This preview shares its app name and settings with earlier builds. Keep a copy of an earlier build before replacing it.
+Quit Miracle before replacing an earlier copy. Drag Miracle into Applications, then launch it there. This build is ad hoc signed and has no Apple notarization. Verify the download against SHA256SUMS.txt before opening it. Keep system security protections enabled.
 
-Launch Miracle from Applications. It starts in the menu bar. Click its icon and choose Open Miracle to show Quick Actions and the Dock icon. Close the main window to return to menu bar mode. Minimizing keeps the window in the Dock.
+Open Miracle from the menu bar. In Settings, choose whether to show Miracle in the Dock. Find Office downloads in Settings and open Batch conversions or Float shelf in Quick Actions.
 
-The library includes up to 608 registered tools. Counts follow search and Favorites. Tools that require a newer macOS version are hidden. Check the workspace for supported options. The CSS preview styles one block. The LaTeX editor imports .tex files and ZIP projects with UTF-8 .tex sources. Compile locally with pdfLaTeX or XeLaTeX and preview, copy or save the PDF. Capture tools need device permissions. Screen recording supports an optional microphone and omits system audio.
+Select Wagon Wheel, Bar, Bento, Notch, Shelf or Command HUD in Presets. Start dragging a file in Finder, then tap Shift to open format actions. Release Shift and drop on a format. Press Command during the drag for editing tools. Shortcuts may require macOS input permissions.
 
- In Settings → Preset Studio, choose Wagon Wheel, Bar, Bento, Notch, Shelf or Command HUD. Tap Shift during a file drag to open the format wheel. Release Shift and drop on the desired format.
-
-Drag Sample.png inside Preset Studio to check the glow. Save preset applies the controls to that layout. To see the other tools, use the dots button or arrow keys. Shift opens the selected preset in Finder. Shortcuts may need macOS input permissions and can conflict with existing shortcuts.
+Use Command-K for quick commands and Command-F to filter tools. The library lists up to 608 tools across 12 categories. Scroll the sidebar for Security and Media. Availability varies by macOS version and installed software. Capture tools need device permissions. Screen recording can include the microphone and omits system audio.
 
 Hash creates a SHA-256 text file. Encrypt creates a .miracle file. Select that file and choose Decrypt to recover a copy using the same password. Passwords cannot be recovered. Text and encryption tools accept files up to 64 MiB. Batch Rename makes numbered copies. Document exports reflow the text. Background removal requires macOS 14. PDF compression requires macOS 13.4.
 
 Conversions run locally with macOS frameworks, FFmpeg and the optional Office pack. Check Settings → Formats for outputs. Camera RAW and HEIC support depends on macOS. Audio extraction requires an audio track. Native Pages export requires Apple Pages and Automation permission. Rich document conversions use Office import filters. Text formats cannot retain full page layout or embedded media. PDF to spreadsheet exports page numbers and text. SVG exports vector elements and keeps original bitmap content rasterized. CSV and TSV export the first worksheet. PDF/A output requires independent validation for archival use.
 
-This is a local ad-hoc signed build without Apple notarization. macOS may block it. Keep system security protections enabled.
-
-
-Build 217
-
-With Wagon Wheel selected, press Shift in Finder before dragging or clicking an action. Ordinary drags never invoke the wheel. Menu and shelf requests use Bento when the wheel is unarmed. In the main window, use Control-Command-F for fullscreen and Command-K for the command palette. Drop files on Quick Actions for contextual tools.
-
 The library contains 604 entries before system availability checks. The catalog tracks registrations, not independently validated feature parity. Seven duplicate entries were consolidated and 62 entries added. Subcategories are inferred from names. The saved image pipeline uses resize, JPEG compression and WebP in that order. JPEG removes transparency. The result view shows file sizes for regular files and thumbnails for supported images. Direct save tools use their own result views.
 
 macOS 26 with installed assets is required for speech transcription, translation and Apple Intelligence features. Transcription uses Apple Speech instead of Whisper. Ask a PDF answers one question from a keyword-ranked excerpt. Verify AI output against the source. The summarizer handles text and PDF chunks. Translation expects two installed language codes. OCR uses Vision. The upscaler uses Lanczos. Object removal stretches adjacent pixels. PDF sanitation rasterizes pages and does not redact visible information. PDF comparison expects matching page counts. Form filling targets text widgets. PDF Office exports reflow text, with tab-separated cells for Excel. The spreadsheet reader handles sheet1.xml and cached values. The JS and TS utilities handle simple line-based formatting only. ZIP projects are read in memory. Save edited TeX files individually. The bundled subset supports common math, BibTeX, TikZ and Beamer examples. Some fonts and packages are unavailable. Use trusted projects only. Compilation has no time limit.
 
-Not included in this preview
+Not included
 
 Whisper, speaker identification, generative image inpainting, multi-turn document chat, PDF/A certification, PDF linearization, JPEG XL encoding, RAW output, bcrypt, Argon2, Parquet, PGP and secure file shredding. No secure erasure guarantee is made for SSD or snapshot storage.
 
