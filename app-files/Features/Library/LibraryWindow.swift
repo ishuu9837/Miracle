@@ -46,11 +46,11 @@ private extension View {
         titlebarAppearsTransparent = true
         appearance = NSAppearance(named:.darkAqua)
         isReleasedWhenClosed = false; isMovableByWindowBackground = true
-        minSize = CGSize(width:780,height:550)
         let view = ToolLibrary(model:model,settings:settings,history:history,close:{ [weak self] in self?.close() },minimize:{ [weak self] in self?.miniaturize(nil) })
-        let host = NSHostingView(rootView:view.ignoresSafeArea())
+        let host = NSHostingView(rootView:view.frame(minWidth:780,minHeight:550).ignoresSafeArea())
         if #available(macOS 13.3, *) { host.safeAreaRegions = [] }
         contentView = host
+        minSize = CGSize(width:780,height:550)
         center()
     }
 }
