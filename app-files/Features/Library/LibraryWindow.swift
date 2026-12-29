@@ -92,7 +92,7 @@ struct ToolEntry: Codable, Identifiable, Sendable {
         if let symbol=Self.symbolsByID[id] {return symbol}
         let terms = title.lowercased()
         let symbols = [("compress","arrow.down.right.and.arrow.up.left"),("split","scissors"),
-                       ("merge","square.stack"),("rotate","rotate.right"),("crop","crop"),
+                       ("merge","doc.on.doc"),("rotate","rotate.right"),("crop","crop"),
                        ("resize","arrow.up.left.and.arrow.down.right"),("encrypt","lock"),
                        ("decrypt","lock.open"),("color","eyedropper"),("gradient","circle.lefthalf.filled"),
                        ("qr code","qrcode"),("barcode","barcode"),("password","key"),
