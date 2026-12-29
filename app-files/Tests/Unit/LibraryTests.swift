@@ -37,6 +37,15 @@ final class LibraryTests:XCTestCase {
         XCTAssertTrue(result.entries(in:"Developer").isEmpty)
         XCTAssertTrue(LibraryResults(query:"",favorites:[]).tools.isEmpty)
     }
+    @MainActor func testHomeMergeIconAndShortDescriptions() throws {
+        let merge = try XCTUnwrap(ToolEntry.available.first { $0.id == 121 })
+        XCTAssertEqual(merge.icon,"doc.on.doc")
+        XCTAssertNotNil(NSImage(systemSymbolName:merge.icon,accessibilityDescription:nil))
+        for entry in ToolEntry.available where entry.compactSummary != entry.summary {
+            let width = (entry.compactSummary as NSString).size(withAttributes:[.font:NSFont.systemFont(ofSize:13)]).width
+            XCTAssertLessThanOrEqual(width,250-32,entry.title)
+        }
+    }
     func testText() throws {
         XCTAssertEqual(try TextTools.run(209,"hello WORLD",""),"helloWorld")
         XCTAssertEqual(try TextTools.run(318,"me user@example.org",""),"user@example.org")
