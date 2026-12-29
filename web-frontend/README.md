@@ -9,7 +9,7 @@ Static HTML, CSS, and browser JavaScript. The app artwork comes from `app-files/
 3. Use framework preset **Other**. The root `vercel.json` sets **Output Directory** to `web-frontend` and skips installation and build commands.
 4. Deploy. No environment variables or ChatGPT sign-in are required by the website.
 
-The Mac DMG and Windows archives link directly to their separate GitHub releases. Mac v2.0.8 is an unnotarized release for Apple Silicon and macOS 13+. Windows v0.3.2 has separate unsigned x64 (Intel/AMD) and ARM64 compact `.7z` packages with bundled offline engines. Extract the complete folder with Windows 11 24H2+ Extract All or an updated 7-Zip. The release records exact sizes and test scope; x64 verification here is under Windows ARM emulation. See the Windows release and feature guide for verification scope, prerequisites and fidelity limits.
+The Mac DMG and Windows archives link directly to their separate GitHub releases. Mac v2.0.9 is an unnotarized release for Apple Silicon and macOS 13+. Windows v0.3.2 has separate unsigned x64 (Intel/AMD) and ARM64 compact `.7z` packages with bundled offline engines. Extract the complete folder with Windows 11 24H2+ Extract All or an updated 7-Zip. The release records exact sizes and test scope; x64 verification here is under Windows ARM emulation. See the Windows release and feature guide for verification scope, prerequisites and fidelity limits.
 
 ## Screenshot gallery
 
