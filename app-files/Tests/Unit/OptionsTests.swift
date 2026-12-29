@@ -266,7 +266,12 @@ extension OptionsTests {
             do {
                 let evidence=try await probeTool(t,source)
                 print("PROBE",n,"OUTPUT",evidence)
-            } catch {print("PROBE",n,"REVIEW",error.localizedDescription.prefix(140))}
+            } catch {
+                // Separate suites verify recipes, capture devices, TeX and keyboard input.
+                let delegated = ImageRecipe.ids.contains(n) || [98,118,253,543,551,553,640].contains(n)
+                if !delegated { XCTFail("Unexpected probe failure for \(n): \(error)") }
+                print("PROBE",n,"REVIEW",error.localizedDescription.prefix(140))
+            }
             fflush(stdout)
         }
     }
