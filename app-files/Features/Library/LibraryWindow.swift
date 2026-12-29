@@ -596,6 +596,9 @@ private struct HomeDesk:View {
     let current:String
     @State private var query=""
     @State private var hover=false
+    @State private var pointing=false
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceTransparency) private var opaque
     static let everyday=[109,121,601,128,158,60,600,39,43,88,607,530,704,435]
     private func entries(_ ids:[Int])->[ToolEntry] {
         ids.compactMap {id in ToolEntry.available.first{$0.id==id}}
@@ -621,15 +624,15 @@ private struct HomeDesk:View {
             }.frame(maxWidth:.infinity,alignment:.leading)
             Button(action:pick) {
                 VStack(spacing:8) {
-                    Image(systemName:"arrow.up.to.line").frame(width:48,height:48)
-                        .background(ContentSurface(shape: Circle()))
+                    Image(systemName:"tray.and.arrow.down").font(.system(size:25,weight:.medium))
                     Text("Drop any file here").font(.custom("Manrope",size:14).bold())
                     Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(Color.librarySecondary)
-                }.frame(maxWidth:.infinity,minHeight:164)
-                    .materialPanel(22)
-                    .overlay(RoundedRectangle(cornerRadius:22).stroke(hover ? crimson:Color(rgb:0x3a418a),style:StrokeStyle(lineWidth:1.5,dash:[5])))
-            }
-        }.padding(28).materialPanel(28)
+                }.frame(maxWidth:.infinity,minHeight:138)
+                    .background(Color.black.opacity(opaque ? 1 : 0.28),in:RoundedRectangle(cornerRadius:18))
+                    .overlay(RoundedRectangle(cornerRadius:18).strokeBorder(.white.opacity(hover || pointing ? 1 : contrast == .increased ? 0.7 : 0.34),style:StrokeStyle(lineWidth:hover || pointing ? 2:1,dash:[5,4])))
+                    .contentShape(Rectangle())
+            }.onHover { pointing=$0 }
+        }.padding(.horizontal,22).padding(.vertical,14).materialPanel(24)
         .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
     }
     private func tiles(_ title:String,_ items:[ToolEntry])->some View {
