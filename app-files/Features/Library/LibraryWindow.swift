@@ -214,9 +214,9 @@ struct ToolLibrary: View {
                         Text("⌘ K").font(.system(size:12,weight:.semibold))
                     }.padding(.horizontal,12).frame(height:32).background(MiracleSurface(shape:Capsule()))
                 }.keyboardShortcut("k").help("Quick Commands").accessibilityLabel("Quick Commands")
-                Button(action:history){ Image(systemName:"clock").frame(width:32,height:32).contentShape(Circle()) }
+                Button(action:history){ Image(systemName:"clock").frame(width:32,height:32).background(MiracleSurface(shape:Circle())).contentShape(Circle()) }
                     .help("History").accessibilityLabel("History")
-                Button(action:settings){ Image(systemName:"gearshape").frame(width:32,height:32).background(MiracleSurface(shape:Circle())) }
+                Button(action:settings){ Image(systemName:"gearshape").frame(width:32,height:32).background(MiracleSurface(shape:Circle())).contentShape(Circle()) }
                     .keyboardShortcut(",").help("Settings (⌘ ,)").accessibilityLabel("Settings")
             }.padding(.leading,84).padding(.trailing,16).frame(height:60)
             HStack(spacing:2) {
@@ -241,14 +241,18 @@ struct ToolLibrary: View {
     private func workspaceIcon(_ name:String)->String {
         ["Favorites":"star","Notes":"note.text","Vault":"lock","Studios":"folder","Pipeline":"arrow.triangle.2.circlepath"][name] ?? "arrow.counterclockwise"
     }
+    private func sidebarHeading(_ title:String) -> some View {
+        Text(title).font(.system(size:10,weight:.bold)).tracking(1.2)
+            .foregroundStyle(Color.librarySecondary).padding(.leading,12).padding(.vertical,10)
+            .accessibilityAddTraits(.isHeader)
+    }
     private var sidebar:some View {
         let results = LibraryResults(query:tab == "All Tools" ? query : "",favorites:filteredIDs)
         let matches = results.entries(in:category)
         return GeometryReader { viewport in
                     ScrollView {
                         VStack(alignment:.leading,spacing:4) {
-                            Text("CATEGORIES").font(.system(size:10,weight:.bold)).tracking(1.2)
-                                .foregroundStyle(Color.librarySecondary).padding(.leading,12).padding(.vertical,10)
+                            sidebarHeading("CATEGORIES")
                             ForEach([LibraryResults.everything]+ToolEntry.categories,id:\.self) { group in
                                 CategoryRow(name:group,count:results.counts[group,default:0],selected:tab == "All Tools" && category == group) {
                                     if tab != "All Tools" { navigate("All Tools") }; category = group; subgroup = ""
@@ -265,6 +269,7 @@ struct ToolLibrary: View {
                                 if group == LibraryResults.everything { Divider().padding(.vertical,5).padding(.horizontal,8) }
                             }
                             Divider().padding(8)
+                            sidebarHeading("WORKSPACE")
                             ForEach(["Favorites","Notes","Vault","Studios","Pipeline","Replay Intro"],id:\.self) { name in
                                 Button { navigate(name) } label: {
                                     Label(name,systemImage:workspaceIcon(name))
@@ -274,7 +279,7 @@ struct ToolLibrary: View {
                                         .contentShape(Rectangle())
                                 }
                             }
-                        }.padding(12).background(GeometryReader { content in
+                        }.padding(12).padding(.bottom,12).background(GeometryReader { content in
                             let remaining = content.frame(in:.named("categories")).maxY - viewport.size.height
                             Color.clear.onAppear { moreCategories = remaining > 1 }
                                 .onChange(of:remaining > 1) { moreCategories = $0 }
@@ -284,7 +289,7 @@ struct ToolLibrary: View {
                         VStack(spacing:0) {
                             Color.black
                             if moreCategories {
-                                LinearGradient(colors:[.black,.black.opacity(0.12)],startPoint:.top,endPoint:.bottom).frame(height:44)
+                                LinearGradient(colors:[.black,.black.opacity(0.12)],startPoint:.top,endPoint:.bottom).frame(height:14)
                             }
                         }
                     }
@@ -453,8 +458,8 @@ private struct CategoryRow: View {
                 Spacer(minLength:1)
                 Text(String(count)).font(.system(size:11,weight:.medium,design:.rounded).monospacedDigit())
                     .frame(minWidth:21)
-                    .foregroundStyle(selected ? MiracleTheme.text : MiracleTheme.text.opacity(0.65))
-            }.foregroundStyle(selected ? MiracleTheme.text : MiracleTheme.text.opacity(hover ? 1 : 0.8))
+                    .foregroundStyle(selected ? MiracleTheme.text : MiracleTheme.text.opacity(0.82))
+            }.foregroundStyle(selected ? MiracleTheme.text : MiracleTheme.text.opacity(hover ? 1 : 0.9))
                 .padding(.horizontal,11).frame(height:34).contentShape(Rectangle())
                 .background(selected ? crimson : .white.opacity(hover ? 0.065 : 0),in:RoundedRectangle(cornerRadius:9,style:.continuous))
         }.accessibilityLabel("\(name), \(count) tools")
@@ -478,13 +483,13 @@ struct ToolCard: View {
         ZStack(alignment:.topTrailing) {
             Button(action:open) {
                 if compact {
-                    VStack(alignment:.leading,spacing:9) {
+                    VStack(alignment:.leading,spacing:5) {
                         HStack(spacing:10) {
-                            Image(systemName:entry.icon).font(.system(size:16,weight:.medium)).frame(width:22)
+                            Image(systemName:entry.homeIcon).font(.system(size:16,weight:.medium)).frame(width:22)
                             Text(entry.title).font(.custom("Manrope",size:16).bold()).lineLimit(1).minimumScaleFactor(0.82)
                         }.padding(.trailing,29)
                         Text(entry.compactSummary).font(.system(size:13)).foregroundStyle(contrast == .increased ? Color.white : Color.librarySecondary).lineLimit(1)
-                    }.padding(.horizontal,16).frame(maxWidth:.infinity,minHeight:82,alignment:.leading)
+                    }.padding(.horizontal,16).frame(maxWidth:.infinity,minHeight:64,alignment:.leading)
                         .contentShape(Rectangle())
                 } else {
                 VStack(alignment:.leading,spacing:10) {
@@ -612,7 +617,7 @@ private struct HomeDesk:View {
     @State private var pointing=false
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityReduceTransparency) private var opaque
-    static let everyday=[109,121,601,128,158,60,600,39,43,88,607,530,704,435]
+    static let everyday=[109,121,601,128,158,60,600,39,43,88,607,530]
     private func entries(_ ids:[Int])->[ToolEntry] {
         ids.compactMap {id in ToolEntry.available.first{$0.id==id}}
     }
@@ -640,12 +645,12 @@ private struct HomeDesk:View {
                     Image(systemName:"tray.and.arrow.down").font(.system(size:25,weight:.medium))
                     Text("Drop any file here").font(.custom("Manrope",size:14).bold())
                     Text("Or click to choose files").font(.custom("Manrope",size:12)).foregroundStyle(Color.librarySecondary)
-                }.frame(maxWidth:.infinity,minHeight:138)
+                }.frame(maxWidth:.infinity,minHeight:126)
                     .background(Color.black.opacity(opaque ? 1 : 0.28),in:RoundedRectangle(cornerRadius:18))
                     .overlay(RoundedRectangle(cornerRadius:18).strokeBorder(.white.opacity(hover || pointing ? 1 : contrast == .increased ? 0.7 : 0.34),style:StrokeStyle(lineWidth:hover || pointing ? 2:1,dash:[5,4])))
                     .contentShape(Rectangle())
             }.onHover { pointing=$0 }
-        }.padding(.horizontal,22).padding(.vertical,14).materialPanel(24)
+        }.padding(.horizontal,22).padding(.vertical,12).materialPanel(24)
         .onDrop(of:[.fileURL],isTargeted:$hover){ providers in receiveFiles(providers,completion:choose);return true }
     }
     private func tiles(_ title:String,_ items:[ToolEntry])->some View {
@@ -655,7 +660,7 @@ private struct HomeDesk:View {
                 Spacer()
                 if title=="Everyday tools" { Button("All \(ToolEntry.all.count) tools ›"){navigate("All Tools")}.foregroundStyle(Color(rgb:0x8fa0ff)) }
             }
-            LazyVGrid(columns:current == "Home" ? [GridItem(.adaptive(minimum:250),spacing:14)] : ToolCard.columns,spacing:14) {
+            LazyVGrid(columns:current == "Home" ? [GridItem(.adaptive(minimum:250),spacing:14)] : ToolCard.columns,spacing:current == "Home" ? 8 : 14) {
                 ForEach(items) { item in
                     ToolCard(entry:item,pinned:pinned.contains{$0.id==item.id},open:{run(item,files)},pin:{pin(item)},compact:current=="Home")
                     .onDrop(of:[.fileURL],isTargeted:nil){ providers in
@@ -663,7 +668,7 @@ private struct HomeDesk:View {
                     }
                 }
             }
-        }.padding(.bottom,24)
+        }.padding(.bottom,current == "Home" ? 14 : 24)
     }
     @ViewBuilder private var content:some View {
         if current=="Notes" { MarkdownNote() }
@@ -713,6 +718,14 @@ private struct HomeDesk:View {
 }
 
 extension ToolEntry {
+    var homeIcon: String {
+        switch id {
+        case 43: return "photo"
+        case 530: return "film"
+        case 128: return "square.and.pencil"
+        default: return icon
+        }
+    }
     var compactSummary: String {
         switch id {
         case 109: return "Reduce PDF file size"

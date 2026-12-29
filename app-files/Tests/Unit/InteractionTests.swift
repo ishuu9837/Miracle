@@ -311,7 +311,13 @@ extension InteractionTests {
                              settings:SettingsStore(defaults:defaults))
         model.showIntro = false
         model.showChanges = false
+        // Populate two rows of recents without touching the user's saved history.
+        defaults.set("704,435,121,128,60",forKey:"library.recents")
         let library = LibraryWindow(model:model,settings:{},history:{})
+        let host = NSHostingView(rootView:ToolLibrary(model:model,settings:{},history:{},close:{},minimize:{})
+            .defaultAppStorage(defaults).frame(minWidth:780,minHeight:550).ignoresSafeArea())
+        if #available(macOS 13.3, *) { host.safeAreaRegions = [] }
+        library.contentView = host
         defer { library.close(); backing.close() }
         library.setFrame(frame.insetBy(dx:72,dy:48), display:true)
         library.level = NSWindow.Level(rawValue:backing.level.rawValue+1)
@@ -342,6 +348,9 @@ extension InteractionTests {
             _ = try capture(name)
         }
 
+        library.setFrame(NSRect(x:frame.midX-600,y:frame.midY-366,width:1200,height:732),display:true)
+        try await Task.sleep(for:.milliseconds(550))
+        _ = try capture("default")
         let original = library.frame
         library.setFrame(NSRect(x:frame.midX-390,y:frame.midY-275,width:780,height:550),display:true)
         try await Task.sleep(for:.milliseconds(600))
@@ -352,7 +361,7 @@ extension InteractionTests {
 
         #if DEBUG
         // Drive the card's normal hover state without moving the user's pointer.
-        let card = try XCTUnwrap(ToolEntry.all.first { $0.title == "Compress PDF" })
+        let card = try XCTUnwrap(ToolEntry.all.first { $0.title == "Sign PDF" })
         NotificationCenter.default.post(name:ToolCard.previewHover,object:card.id)
         try await Task.sleep(for:.milliseconds(400))
         _ = try capture("hover")
@@ -382,12 +391,19 @@ extension InteractionTests {
         try await Task.sleep(for:.milliseconds(500))
         _ = try capture("wheel")
         wheel.orderOut(nil)
+        library.setFrame(NSRect(x:frame.midX-390,y:frame.midY-275,width:780,height:550),display:true)
         library.orderFrontRegardless()
         try await Task.sleep(for:.milliseconds(650))
         func scrollViews(_ view: NSView) -> [NSScrollView] {
             if let scroll = view as? NSScrollView { return [scroll] }
             return view.subviews.flatMap { scrollViews($0) }
         }
+        let sidebar = try XCTUnwrap(scrollViews(host).first { abs($0.frame.width-204) < 2 })
+        let sidebarClip = sidebar.contentView
+        sidebarClip.scroll(to:NSPoint(x:0,y:sidebarClip.documentRect.height-sidebarClip.bounds.height))
+        sidebar.reflectScrolledClipView(sidebarClip)
+        try await Task.sleep(for:.milliseconds(450))
+        _ = try capture("workspace")
         let scroll = try XCTUnwrap(scrollViews(try XCTUnwrap(library.contentView)).max { $0.frame.width < $1.frame.width })
         let clip = scroll.contentView
         let distance = min(1100,clip.documentRect.height-clip.bounds.height)
