@@ -113,7 +113,7 @@ struct PresetGallery:View {
                     Spacer()
                     Button(action:customize) {Label("Preset Studio",systemImage:"slider.horizontal.3").padding(10).panel()}
                 }
-                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16),count:3),spacing:16) {
+                LazyVGrid(columns:[GridItem(.adaptive(minimum:244),spacing:16)],spacing:16) {
                     ForEach(Array(InteractionPreset.allCases.enumerated()),id:\.offset) { index,preset in
                         let active = preferences.preset == preset
                         Button {preferences.preset = preset} label:{
