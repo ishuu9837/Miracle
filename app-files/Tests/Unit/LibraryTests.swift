@@ -12,6 +12,14 @@ final class LibraryTests:XCTestCase {
         XCTAssertTrue(ToolEntry.all.allSatisfy(\.ready))
         print("CATALOG",FileTools.ids.count,TextTools.ids.count,ToolEntry.all.filter{!$0.ready}.map(\.id))
     }
+    func testSidebarAccountsForEveryTool() {
+        let results = LibraryResults(query:"", favorites:nil)
+        let rows = ToolEntry.categories.flatMap { results.entries(in:$0) }
+        XCTAssertEqual(rows.count,608)
+        XCTAssertEqual(Set(rows.map(\.id)),Set(ToolEntry.available.map(\.id)))
+        XCTAssertEqual(results.counts["Security"],10)
+        XCTAssertEqual(results.counts["Media"],49)
+    }
     func testCountsFollowSearchAndFavorites() {
         let all = LibraryResults(query:"", favorites:nil)
         XCTAssertGreaterThan(all.counts["Developer"] ?? 0,105)
