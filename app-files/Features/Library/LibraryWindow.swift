@@ -700,6 +700,25 @@ private struct HomeDesk:View {
 }
 
 extension ToolEntry {
+    var compactSummary: String {
+        switch id {
+        case 109: return "Reduce PDF file size"
+        case 121: return "Combine PDFs in any order"
+        case 601: return "Export PDF text to Word"
+        case 128: return "Add text, images and signatures"
+        case 158: return "Place a signature on a PDF"
+        case 60: return "Combine photos into one PDF"
+        case 600: return "Extract text from scans"
+        case 39: return "Convert HEIC photos to JPEG"
+        case 43: return "Reduce image file size"
+        case 88: return "Frame and style screenshots"
+        case 607: return "Isolate the foreground"
+        case 530: return "Reduce video file size"
+        case 704: return "Extract audio from a video"
+        case 435: return "Create a QR code for a link or text"
+        default: return summary
+        }
+    }
     var homeTitle:String {
         [123:"Organize Pages",128:"Edit PDF",600:"OCR",43:"Compress Image",52:"Resize Image",45:"Crop Image",53:"Rotate Image",607:"Remove Background",59:"Watermark",612:"Combine Images",50:"Metadata Remover",88:"Mark Up Screenshot",4:"Icon Maker",535:"GIF Maker",546:"Convert Video",538:"Mute Video",524:"Trim Audio",521:"Join Audio",388:"Size Analyzer",226:"Checksum",435:"QR Code"][id] ?? title
     }
