@@ -1,0 +1,609 @@
+ID,Category,Tool,Accepted input,Evidence (sample coverage only)
+1,Images,Add Border & Frame,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+2,Images,Add Caption to Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+3,Images,Add Text to Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+4,Images,App Icon Generator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",folder with content
+5,Images,AVIF to JPG,AVIF,Image recipe rendered and decoded
+6,Images,AVIF to PNG,AVIF,Image recipe rendered and decoded
+7,Images,Background Generator,Editor controls · no file needed,artwork render
+8,Images,Batch Compressor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+9,Images,Batch Converter,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+10,Images,Batch Crop to Ratio,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+11,Images,Batch Image Processor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+12,Images,Batch Resize,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+13,Images,Batch Rotate,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+14,Images,Black & White Threshold,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+15,Images,Blur & Redact,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+16,Images,Blur Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+17,Images,BMP to PNG,BMP,Image recipe rendered and decoded
+18,Images,Browser Mockup,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+19,Images,Circle Crop,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+20,Images,Color Blindness Check (Image),"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+21,Images,Color Blindness Simulator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+22,Images,Color Extractor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+23,Images,Colorize Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+24,Images,Contact Sheet,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+25,Images,CSS Pattern Generator,Text · type or paste,editor fixture 0 · 102 bytes
+26,Images,Duotone Effect,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+27,Images,Edge Detection,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+28,Images,Emboss Effect,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+29,Images,Extract PDF Images,PDF,folder with content
+30,Images,Favicon Generator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",folder with content
+31,Images,Film Grain,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+32,Images,Gamma Correction,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+33,Images,GIF Frame Extractor,GIF,folder with content
+34,Images,GIF Maker,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> gif
+35,Images,GIF to PNG,GIF,Image recipe rendered and decoded
+36,Images,Grayscale Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+37,Images,Green Screen Remover,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+38,Images,Halftone Generator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+39,Images,HEIC to JPG,"HEIC, HEIF",Image recipe rendered and decoded
+40,Images,Hue Shift,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+41,Images,Image Combiner,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+42,Images,Image Compare,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Mounted workflow check in RemainingTests
+43,Images,Image Compressor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+44,Images,Image Converter,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+45,Images,Image Cropper,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+46,Images,Image Dimensions,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+47,Images,Image Effects,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+48,Images,Image Filters,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+49,Images,Image Flipper,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+50,Images,Image Metadata & EXIF,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+51,Images,Image Optimizer,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+52,Images,Image Resizer,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+53,Images,Image Rotator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+54,Images,Image Splitter,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",folder with content
+55,Images,Image to ASCII Art,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+56,Images,Image to Base64,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+57,Images,Image to ICO,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> ico
+58,Images,Image Viewer,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Mounted workflow check in RemainingTests
+59,Images,Image Watermark,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+60,Images,Images to PDF,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> pdf
+61,Images,Invert Colors,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+62,Images,JPG to PNG,"JPG, JPEG",Image recipe rendered and decoded
+63,Images,JPG to WebP,"JPG, JPEG",Image recipe rendered and decoded
+64,Images,Laptop Mockup,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+65,Images,Letter / Emoji Favicon,Editor controls · no file needed,artwork render
+66,Images,macOS Window Frame,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+67,Images,Meme Generator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+68,Images,Mesh Gradient Generator,Editor controls · no file needed,artwork render
+69,Images,Noise Texture Generator,Editor controls · no file needed,generated image
+70,Images,Palette from Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+71,Images,Pattern Generator,Editor controls · no file needed,artwork render
+72,Images,PDF to Images,PDF,queue pdf -> png
+73,Images,Phone Mockup,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+74,Images,Photo Editor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+75,Images,Photo to Pencil Sketch,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+76,Images,Pixelate,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+78,Images,Placeholder Image Generator,Editor controls · no file needed,artwork render
+79,Images,PNG to JPG,PNG,Image recipe rendered and decoded
+80,Images,PNG to WebP,PNG,Image recipe rendered and decoded
+81,Images,Posterize Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+83,Images,Remove Solid Background,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+84,Images,Object Eraser,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+85,Images,Remove White Background,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+86,Images,"Rotate, Flip & Crop (Batch)","Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+87,Images,Rounded Corners,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+88,Images,Screenshot Studio,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+89,Images,Sepia Filter,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+90,Images,Sharpen Image,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+91,Images,Signature Extractor,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+92,Images,Solarize,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+93,Images,Sprite Sheet Generator,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+94,Images,Stitch Images (Side by Side),"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+95,Images,Stitch Screenshots (Vertical),"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+96,Images,SVG to PNG,SVG,Image recipe rendered and decoded
+97,Images,Vignette,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",Image recipe rendered and decoded
+98,Images,Webcam Photo,Camera · allow camera access,Live capture jpg 1 frames
+99,Images,WebP to JPG,WebP,Image recipe rendered and decoded
+100,Images,WebP to PNG,WebP,Image recipe rendered and decoded
+101,Images,Windows Window Frame,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+102,PDF,Add Date to PDF,PDF,queue pdf -> pdf
+103,PDF,Add Margins to PDF,PDF,queue pdf -> pdf
+104,PDF,Add Page Numbers,PDF,queue pdf -> pdf
+105,PDF,Add Watermark,PDF,queue pdf -> pdf
+106,PDF,Bates Numbering,PDF,queue pdf -> pdf
+107,PDF,Change PDF Password,PDF,queue pdf -> pdf
+108,PDF,Compare PDFs,PDF,queue pdf -> txt
+109,PDF,Compress PDF,PDF,queue pdf -> pdf
+110,PDF,Crop PDF,PDF,queue pdf -> pdf
+111,PDF,Delete Pages,PDF,queue pdf -> pdf
+112,PDF,Duplicate Pages,PDF,queue pdf -> pdf
+113,PDF,Excel to PDF,"XLSX, XLS, ODS",queue xlsx -> pdf
+114,PDF,Extract Odd or Even Pages,PDF,queue pdf -> pdf
+115,PDF,Extract Pages,PDF,queue pdf -> pdf
+116,PDF,Flatten PDF Form,PDF,queue pdf -> pdf
+117,PDF,HTML to PDF,HTML,queue html -> pdf
+118,PDF,LaTeX Editor,LaTeX source · TEX,TeX engines compiled sample PDF with text readback
+119,PDF,Markdown to PDF,Markdown · MD,queue md -> pdf
+120,PDF,Merge Front & Back Scans,PDF,queue pdf -> pdf
+121,PDF,Merge PDF,PDF,queue pdf -> pdf
+122,PDF,N-up PDF (Pages per Sheet),PDF,queue pdf -> pdf
+123,PDF,Page Organizer,PDF,queue pdf -> pdf
+124,PDF,PDF Annotator,PDF,queue pdf -> pdf
+125,PDF,PDF Attachment Extractor,PDF,folder with content
+126,PDF,PDF Booklet Maker,PDF,queue pdf -> pdf
+127,PDF,PDF Color Space Inspector,PDF,queue pdf -> txt
+128,PDF,PDF Editor,PDF,queue pdf -> pdf
+129,PDF,PDF Font Inspector,PDF,queue pdf -> txt
+130,PDF,PDF Header & Footer,PDF,queue pdf -> pdf
+131,PDF,PDF Metadata,PDF,queue pdf -> txt
+132,PDF,PDF Page Counter,PDF,queue pdf -> txt
+133,PDF,PDF Page Size & Orientation,PDF,queue pdf -> txt
+134,PDF,PDF Presentation Mode,PDF,Mounted workflow check in RemainingTests
+135,PDF,PDF Screenshot,PDF,queue pdf -> png
+136,PDF,PDF Size Analyzer,PDF,queue pdf -> txt
+137,PDF,PDF Structure Inspector,PDF,queue pdf -> txt
+138,PDF,PDF Studio,PDF,queue pdf -> pdf
+139,PDF,PDF to HTML,PDF,queue pdf -> html
+140,PDF,PDF to JPG,PDF,queue pdf -> jpg
+141,PDF,PDF to PNG,PDF,queue pdf -> png
+142,PDF,PDF to Text,PDF,queue pdf -> txt
+143,PDF,PDF to WebP,PDF,queue pdf -> webp
+144,PDF,PDF Version Checker,PDF,queue pdf -> txt
+145,PDF,PDF Viewer,PDF,Mounted workflow check in RemainingTests
+146,PDF,PDF Word Counter,PDF,queue pdf -> txt
+147,PDF,PowerPoint to PDF,"PPTX, PPT",queue pptx -> pdf
+148,PDF,Protect PDF,PDF,queue pdf -> pdf
+149,PDF,Redact PDF (secure),PDF,queue pdf -> pdf
+150,PDF,Remove Pages by Range,PDF,queue pdf -> pdf
+151,PDF,Remove PDF Metadata,PDF,queue pdf -> pdf
+152,PDF,Remove PDF Watermark,PDF,queue pdf -> pdf
+153,PDF,Reorder Pages,PDF,queue pdf -> pdf
+154,PDF,Resize PDF Pages,PDF,queue pdf -> pdf
+155,PDF,Restrict PDF Permissions,PDF,queue pdf -> pdf
+156,PDF,Reverse Pages,PDF,queue pdf -> pdf
+157,PDF,Rotate Pages,PDF,queue pdf -> pdf
+158,PDF,Sign PDF,PDF,queue pdf -> pdf
+159,PDF,Split PDF,PDF,queue pdf -> pdf
+160,PDF,Text to PDF,Plain text · TXT,queue txt -> pdf
+161,PDF,Unlock PDF,PDF,queue pdf -> pdf
+162,PDF,Word to PDF,"DOCX, DOC",queue docx -> pdf
+163,Data,Column Merger,CSV text · include column headers,editor fixture 0 · 31 bytes
+164,Data,Column Splitter,CSV text · include column headers,editor fixture 0 · 23 bytes
+165,Data,CSV Analyzer,CSV text · include column headers,editor fixture 0 · 42 bytes
+166,Data,CSV Charts,CSV text · include column headers,editor fixture 0 · 43 bytes
+167,Data,CSV Cleaner,CSV text · include column headers,editor fixture 0 · 31 bytes
+168,Data,CSV Delimiter Converter,CSV text · include column headers,editor fixture 0 · 31 bytes
+169,Data,CSV Formatter,CSV text · include column headers,editor fixture 0 · 31 bytes
+170,Data,CSV Studio,CSV text · include column headers,editor fixture 0 · 31 bytes
+171,Data,CSV to JSON,CSV files · UTF-8,queue csv -> json
+172,Data,CSV to SQL INSERT,CSV text · include column headers,editor fixture 0 · 115 bytes
+173,Data,CSV to TSV,CSV files · UTF-8,queue csv -> tsv
+174,Data,CSV Validator,CSV text · include column headers,editor fixture 0 · 9 bytes
+175,Data,Duplicate Row Finder,CSV text · include column headers,editor fixture 0 · 11 bytes
+176,Data,JSON Diff,JSON text,editor fixture 6 · 16 bytes
+177,Data,JSON Escape,JSON text,editor fixture 0 · 35 bytes
+178,Data,JSON Flatten,JSON text,editor fixture 2 · 34 bytes
+179,Data,JSON Formatter,JSON text,editor fixture 2 · 34 bytes
+180,Data,JSON Minifier,JSON text,editor fixture 2 · 23 bytes
+181,Data,JSON Schema Generator,JSON text,editor fixture 2 · 137 bytes
+182,Data,JSON Sort Keys,JSON text,editor fixture 2 · 34 bytes
+183,Data,JSON Studio,JSON text,editor fixture 2 · 34 bytes
+184,Data,JSON to CSV,JSON file · array of objects,queue json -> csv
+185,Data,JSON to SQL INSERT,JSON text,editor fixture 3 · 57 bytes
+186,Data,JSON to TypeScript,JSON text,editor fixture 2 · 60 bytes
+187,Data,JSON Unescape,JSON text,tool-specific text sample
+188,Data,JSON Unflatten,JSON text,editor fixture 2 · 34 bytes
+189,Data,JSON Validator,JSON text,editor fixture 2 · 10 bytes
+190,Data,JSON Viewer,JSON text,editor fixture 2 · 34 bytes
+191,Data,JSONPath Tester,JSON text,editor fixture 2 · 5 bytes
+192,Data,Missing Value Analyzer,CSV text · include column headers,editor fixture 0 · 42 bytes
+193,Data,Mock CSV Generator,Text · type or paste,editor fixture 0 · 362 bytes
+194,Data,Mock Data Generator,Text · type or paste,editor fixture 0 · 1065 bytes
+195,Data,Percentile Calculator,"Numbers · Values, then percentile in Extra (default 50)",calculator
+196,Data,Sort & Filter Data,CSV text · include column headers,editor fixture 0 · 31 bytes
+197,Data,Standard Deviation Calculator,Numbers · Values for population standard deviation,calculator
+198,Data,Statistics Calculator,Numbers · List of values,calculator
+199,Data,TSV to CSV,TSV file,queue tsv -> csv
+200,Data,YAML ⇄ JSON,YAML or JSON text,editor fixture 2 · 23 bytes
+201,Developer,2FA Code Generator (TOTP),Base32 secret,editor fixture 0 · 6 bytes
+202,Developer,8px Grid Calculator,Numbers · Pixel size to snap to the nearest 8 pt,calculator
+203,Developer,ASCII Table,Text · type or paste,editor fixture 0 · 1239 bytes
+204,Developer,Axios Code Generator,URL · include https://,editor fixture 5 · 50 bytes
+205,Developer,Base32 Encode / Decode,Text · type or paste,editor fixture 0 · 50 bytes
+206,Developer,Base64 Decoder,Base64 text,editor fixture 8 · 5 bytes
+207,Developer,Base64 Encoder,Text · type or paste,editor fixture 0 · 44 bytes
+209,Developer,camelCase,Text · type or paste,editor fixture 0 · 27 bytes
+210,Developer,chmod Calculator,Three octal digits · e.g. 755,tool-specific text sample
+211,Developer,Code to Image,Source code · paste as text,artwork render
+212,Developer,Color Picker,Colour picker · no file needed,Mounted workflow check in RemainingTests
+213,Developer,CONSTANT_CASE,Text · type or paste,editor fixture 0 · 31 bytes
+214,Developer,Contrast Checker,Two hex colours · e.g. #112233 #ffffff,tool-specific text sample
+215,Developer,Conventional Commit Builder,Text · type or paste,editor fixture 0 · 38 bytes
+216,Developer,Cron Expression Helper,Text · type or paste,editor fixture 0 · 89 bytes
+217,Developer,CSS clamp() Generator,"Numbers · Minimum size, maximum size, minimum viewport, maximum viewport in px",calculator
+218,Developer,CSS Formatter,CSS source,editor fixture 0 · 31 bytes
+219,Developer,CSS Minifier,CSS source,editor fixture 0 · 31 bytes
+220,Developer,CSS Playground,CSS source,CSS sample render
+221,Developer,cURL Converter,cURL command,tool-specific text sample
+222,Developer,cURL Generator,URL · include https://,editor fixture 5 · 41 bytes
+223,Developer,Diff Checker,Text · type or paste,editor fixture 0 · 75 bytes
+224,Developer,dot.case,Text · type or paste,editor fixture 0 · 31 bytes
+225,Developer,fetch() Code Generator,URL · include https://,editor fixture 5 · 46 bytes
+226,Developer,File Hash / Checksum,File · any format,queue png -> txt
+227,Developer,Git Branch Name Generator,Text · type or paste,editor fixture 0 · 31 bytes
+228,Developer,Git Command Reference,Text · type or paste,editor fixture 0 · 277 bytes
+229,Developer,GitHub URL Parser,URL · include https://,tool-specific text sample
+230,Developer,Gitignore Generator,Text · type or paste,editor fixture 0 · 46 bytes
+231,Developer,Golden Ratio Calculator,Numbers · Length,calculator
+232,Developer,Hash Generator,Text · type or paste,editor fixture 0 · 416 bytes
+233,Developer,Hex Decoder,Hexadecimal text,editor fixture 6 · 1 bytes
+234,Developer,Hex Encoder,Text · type or paste,editor fixture 0 · 62 bytes
+235,Developer,Hex Viewer,File · any format,queue png -> txt
+237,Developer,HTML Decoder,Text · type or paste,editor fixture 0 · 31 bytes
+238,Developer,HTML Encoder,Text · type or paste,editor fixture 0 · 31 bytes
+239,Developer,HTML Formatter,HTML markup,editor fixture 0 · 31 bytes
+240,Developer,HTML Minifier,HTML markup,editor fixture 0 · 31 bytes
+242,Developer,HTTP Headers Reference,Text · type or paste,editor fixture 0 · 280 bytes
+243,Developer,HTTP Status Codes,Text · type or paste,editor fixture 15 · 354 bytes
+244,Developer,HTTPie Command Generator,URL · include https://,editor fixture 5 · 39 bytes
+245,Developer,IP Address Converter,Text · type or paste,editor fixture 6 · 8 bytes
+246,Developer,IP Range to CIDR,Two IPv4 addresses,tool-specific text sample
+247,Developer,IPv6 Calculator,IPv6 network · CIDR notation,tool-specific text sample
+249,Developer,JWT Decoder,JWT token,generated sample readback
+250,Developer,JWT Generator / Signer,JSON object and signing secret,tool-specific text sample
+251,Developer,kebab-case,Text · type or paste,editor fixture 0 · 31 bytes
+252,Developer,Key Pair Generator,Text · type or paste,editor fixture 0 · 419 bytes
+253,Developer,Keyboard Inspector,Keyboard · press a key,Mounted workflow check in RemainingTests
+254,Developer,lowercase,Text · type or paste,editor fixture 0 · 31 bytes
+255,Developer,MIME Type Lookup,Text · type or paste,editor fixture 1 · 69 bytes
+256,Developer,Mock JSON Generator,Text · type or paste,editor fixture 0 · 1064 bytes
+257,Developer,Morse Code Translator,Text · type or paste,editor fixture 0 · 116 bytes
+258,Developer,Nano ID Generator,Text · type or paste,editor fixture 0 · 21 bytes
+259,Developer,Number Base Converter,Text · type or paste,tool-specific text sample
+260,Developer,Open Graph Image (1200×630),Editor controls · no file needed,artwork render
+261,Developer,PascalCase,Text · type or paste,editor fixture 0 · 27 bytes
+262,Developer,path/case,Text · type or paste,editor fixture 0 · 31 bytes
+263,Developer,px ⇄ rem / em Converter,"Numbers · Pixels, root font size",calculator
+264,Developer,Query String Builder,Key=value pairs · one per line,editor fixture 5 · 28 bytes
+265,Developer,Query String Parser,Text · type or paste,editor fixture 0 · 34 bytes
+266,Developer,Random String Generator,Text · type or paste,editor fixture 0 · 32 bytes
+267,Developer,Regex Escape,Text · type or paste,editor fixture 0 · 31 bytes
+268,Developer,Regex Match Extractor,Text and regular expression,editor fixture 0 · 21 bytes
+269,Developer,Regex Patterns,Text · type or paste,editor fixture 0 · 107 bytes
+270,Developer,Regex Splitter,Text and regular expression,editor fixture 0 · 23 bytes
+271,Developer,Regex Tester,Text and regular expression,editor fixture 0 · 21 bytes
+272,Developer,ROT13,Text · type or paste,editor fixture 0 · 31 bytes
+273,Developer,RSA Key Generator,Text · type or paste,editor fixture 0 · 3060 bytes
+274,Developer,Secret Key Generator,Text · type or paste,editor fixture 0 · 44 bytes
+275,Developer,SemVer Calculator,Semantic version · e.g. 1.2.3,tool-specific text sample
+276,Developer,SemVer Parser,Semantic version · e.g. 1.2.3,tool-specific text sample
+277,Developer,Sentence case,Text · type or paste,editor fixture 0 · 31 bytes
+278,Developer,Slug Generator,Text · type or paste,editor fixture 0 · 31 bytes
+279,Developer,snake_case,Text · type or paste,editor fixture 0 · 31 bytes
+280,Developer,SQL Formatter,SQL source,editor fixture 0 · 31 bytes
+281,Developer,SQL IN Clause Generator,Text · type or paste,editor fixture 0 · 44 bytes
+282,Developer,SQL INSERT Generator,Text · type or paste,editor fixture 0 · 115 bytes
+283,Developer,SQL Minifier,SQL source,editor fixture 0 · 31 bytes
+284,Developer,SSH Key Generator,Text · type or paste,editor fixture 0 · 469 bytes
+285,Developer,Subnet / CIDR Calculator,IPv4 network · CIDR notation,tool-specific text sample
+286,Developer,Subnet Splitter,IPv4 network · CIDR notation,tool-specific text sample
+287,Developer,Text ⇄ ASCII Codes,Text · type or paste,editor fixture 0 · 114 bytes
+288,Developer,Text ⇄ Binary,Text · type or paste,editor fixture 0 · 239 bytes
+289,Developer,Text ⇄ Octal,Text · type or paste,editor fixture 0 · 119 bytes
+290,Developer,Text ⇄ Unicode Code Points,Text · type or paste,editor fixture 0 · 152 bytes
+291,Developer,Timestamp Converter,Text · type or paste,editor fixture 4 · 31 bytes
+292,Developer,Title Case,Text · type or paste,editor fixture 0 · 31 bytes
+293,Developer,Unicode Character Inspector,Text · type or paste,editor fixture 0 · 848 bytes
+294,Developer,Unicode Escape Converter,Text · type or paste,editor fixture 0 · 152 bytes
+295,Developer,Unix Timestamp,Text · type or paste,editor fixture 4 · 10 bytes
+296,Developer,UPPERCASE,Text · type or paste,editor fixture 0 · 31 bytes
+297,Developer,URL Cleaner,URL · include https://,editor fixture 5 · 28 bytes
+298,Developer,URL Decoder,Text · type or paste,editor fixture 0 · 31 bytes
+299,Developer,URL Encoder,Text · type or paste,editor fixture 0 · 39 bytes
+300,Developer,URL Parser,URL · include https://,editor fixture 5 · 27 bytes
+301,Developer,User-Agent Inspector,Text · type or paste,editor fixture 9 · 15 bytes
+302,Developer,UTM Cleaner,URL · include https://,editor fixture 5 · 28 bytes
+303,Developer,UTM Link Builder,Text · type or paste,tool-specific text sample
+304,Developer,UUID Generator,Text · type or paste,editor fixture 0 · 36 bytes
+305,Developer,Viewport Unit Calculator,"Numbers · Pixels, viewport width",calculator
+306,Developer,Whitespace Visualizer,Text · type or paste,editor fixture 0 · 39 bytes
+307,Developer,XML Formatter,XML markup,editor fixture 9 · 133 bytes
+308,Developer,XML Validator,XML markup,editor fixture 9 · 9 bytes
+309,Developer,YAML Formatter,YAML text,editor fixture 2 · 23 bytes
+310,Text,Bold Text Generator,Text · type or paste,editor fixture 0 · 112 bytes
+311,Text,Bubble Text,Text · type or paste,editor fixture 0 · 85 bytes
+312,Text,Case Converter,Text · type or paste,editor fixture 0 · 31 bytes
+313,Text,Character Counter,Text · type or paste,editor fixture 0 · 52 bytes
+314,Text,Cursive Text Generator,Text · type or paste,editor fixture 0 · 112 bytes
+315,Text,Decrypt Text,Text · type or paste,generated sample readback
+316,Text,Duplicate Word Finder,Text · type or paste,editor fixture 0 · 21 bytes
+317,Text,Encrypt Text,Text · type or paste,tool-specific text sample
+318,Text,Extract Emails,Text · type or paste,tool-specific text sample
+319,Text,Extract Hashtags,Text · type or paste,editor fixture 7 · 7 bytes
+320,Text,Extract Mentions,Text · type or paste,tool-specific text sample
+321,Text,Extract Numbers,Text · type or paste,editor fixture 1 · 8 bytes
+322,Text,Extract Phone Numbers,Text · type or paste,editor fixture 4 · 10 bytes
+323,Text,Extract URLs,Text · type or paste,editor fixture 5 · 28 bytes
+324,Text,Fancy Text Generator,Text · type or paste,editor fixture 0 · 112 bytes
+325,Text,Fancy Text to Plain Text,Text · type or paste,editor fixture 0 · 31 bytes
+326,Text,Find & Replace,Text · type or paste,editor fixture 0 · 31 bytes
+327,Text,HTML to Markdown,HTML markup,editor fixture 0 · 31 bytes
+328,Text,Italic Text Generator,Text · type or paste,editor fixture 0 · 112 bytes
+329,Text,Line Counter,Text · type or paste,editor fixture 0 · 1 bytes
+330,Text,Line Numbers,Text · type or paste,editor fixture 0 · 40 bytes
+331,Text,Lorem Ipsum,Text · type or paste,editor fixture 0 · 448 bytes
+332,Text,Markdown Diff,Markdown text,editor fixture 0 · 75 bytes
+333,Text,Markdown Editor,Markdown text,Mounted workflow check in RemainingTests
+334,Text,Markdown Formatter,Text · type or paste,editor fixture 0 · 31 bytes
+335,Text,Markdown Link Extractor,Markdown text,tool-specific text sample
+336,Text,Markdown Preview,Markdown text,Mounted workflow check in RemainingTests
+337,Text,Markdown to HTML,Markdown text,editor fixture 0 · 162 bytes
+338,Text,Markdown TOC Generator,Markdown text,editor fixture 7 · 19 bytes
+339,Text,Paragraph Counter,Text · type or paste,editor fixture 0 · 1 bytes
+340,Text,Reading Time,Text · type or paste,editor fixture 0 · 30 bytes
+341,Text,Remove Duplicate Lines,Text · type or paste,editor fixture 0 · 19 bytes
+342,Text,Remove Empty Lines,Text · type or paste,editor fixture 0 · 31 bytes
+343,Text,Remove Extra Spaces,Text · type or paste,editor fixture 0 · 31 bytes
+344,Text,Repeated Phrase Finder,Text · type or paste,editor fixture 0 · 16 bytes
+345,Text,Reverse Lines,Text · type or paste,editor fixture 0 · 31 bytes
+346,Text,Sentence Counter,Text · type or paste,editor fixture 0 · 1 bytes
+347,Text,Shuffle Lines,Text · type or paste,editor fixture 0 · 31 bytes
+348,Text,Small Caps Text,Text · type or paste,editor fixture 0 · 72 bytes
+349,Text,Smart Quotes to Straight,Text · type or paste,editor fixture 0 · 31 bytes
+350,Text,Sort Lines,Text · type or paste,editor fixture 0 · 31 bytes
+351,Text,Strikethrough Text,Text · type or paste,editor fixture 0 · 93 bytes
+352,Text,Strip HTML Tags,Text · type or paste,editor fixture 0 · 31 bytes
+353,Text,Text Analyzer,Text · type or paste,editor fixture 0 · 102 bytes
+354,Text,Text Cleaner,Text · type or paste,editor fixture 0 · 31 bytes
+355,Text,Text Diff,Text · type or paste,editor fixture 0 · 75 bytes
+356,Text,Text Redactor,Text · type or paste,editor fixture 0 · 31 bytes
+357,Text,Trim Whitespace,Text · type or paste,editor fixture 0 · 31 bytes
+358,Text,Upside Down Text,Text · type or paste,editor fixture 0 · 53 bytes
+359,Text,Word Counter,Text · type or paste,editor fixture 0 · 73 bytes
+360,Design,Aspect Ratio Calculator,"Numbers · Width, height",calculator
+361,Design,Border Radius,Text · type or paste,editor fixture 0 · 20 bytes
+362,Design,CSS Blob Generator,Text · type or paste,editor fixture 0 · 94 bytes
+363,Design,CSS Button Generator,Text · type or paste,editor fixture 0 · 124 bytes
+364,Design,CSS Noise Generator,Text · type or paste,editor fixture 0 · 338 bytes
+365,Design,DPI & Print Size,"Numbers · Pixel width, pixel height, DPI",calculator
+366,Design,Font Pairing,Text · type or paste,editor fixture 0 · 159 bytes
+367,Design,Font Preview,Editor controls · no file needed,artwork render
+368,Design,Glassmorphism Generator,Text · type or paste,editor fixture 0 · 160 bytes
+369,Design,Gradient Generator,Text · type or paste,editor fixture 0 · 73 bytes
+370,Design,Neo-Brutalism Generator,Text · type or paste,editor fixture 0 · 98 bytes
+371,Design,Neumorphism Generator,Text · type or paste,editor fixture 0 · 119 bytes
+372,Design,Palette Generator,Text · type or paste,editor fixture 0 · 47 bytes
+373,Design,Responsive Font Calculator,"Numbers · Minimum size, maximum size, minimum viewport, maximum viewport in px",calculator
+374,Design,Shadow Generator,Text · type or paste,editor fixture 0 · 58 bytes
+375,Design,Spacing Calculator,Numbers · Base spacing,calculator
+376,Design,SVG Inspector,SVG markup,editor fixture 9 · 21 bytes
+377,Design,SVG Optimizer,SVG markup,editor fixture 9 · 126 bytes
+378,Design,SVG Viewer,SVG markup,Mounted workflow check in RemainingTests
+379,Design,Text Shadow Generator,Text · type or paste,editor fixture 0 · 57 bytes
+380,Design,Type Scale,"Numbers · Base type size, scale factor",calculator
+381,Files,Archive Browser,"Archives · ZIP, TAR, GZ, RAR",queue zip -> txt
+382,Files,Batch Rename,File · any format,queue png -> png
+383,Files,Decrypt File,File encrypted by Miracle,queue png -> png
+384,Files,Duplicate File Finder,Multiple files · any format,queue png -> txt
+385,Files,Encrypt File,File · any format,queue png -> miracle
+386,Files,File Compare,Multiple files · any format,queue png -> txt
+387,Files,File Inspector,File · any format,queue png -> txt
+388,Files,File Size Analyzer,File · any format,queue png -> txt
+389,Files,File Type Detector,File · any format,queue png -> txt
+390,Files,Folder Overview,Folder,queue png -> txt
+391,Files,ZIP Creator,Files or folders,queue png -> zip
+392,Files,Archive Extractor,"Archives · ZIP, TAR, GZ, RAR",folder with content
+393,Utilities,Add / Subtract Days,Date · YYYY-MM-DD,editor fixture 6 · 10 bytes
+394,Utilities,Age Calculator,Date · YYYY-MM-DD,editor fixture 4 · 27 bytes
+395,Utilities,Amount in Words (Cheque Writer),Numbers · Whole amount for a cheque,calculator
+396,Utilities,Area Converter,Numbers · Square metres,calculator
+397,Utilities,Average Calculator,Numbers · Values,calculator
+398,Utilities,Barcode Generator,Code 128 · ASCII text,generated image
+399,Utilities,BMI Calculator,"Numbers · Weight in kg, height in cm",calculator
+400,Utilities,Bytes Converter,Numbers · Bytes,calculator
+401,Utilities,CAGR Calculator,"Numbers · Initial value, final value, years",calculator
+402,Utilities,Calorie Calculator (TDEE),"Numbers · Weight in kg, height in cm, age, activity factor. Mifflin–St Jeor estimates for both equations.",calculator
+403,Utilities,Compound Interest,"Numbers · Principal, annual rate %, years, compounds per year",calculator
+404,Utilities,Contact QR Code (vCard),"Name, phone and email · one per line",generated image
+405,Utilities,Countdown,Target date and time · ISO 8601,Mounted workflow check in RemainingTests
+407,Utilities,Date Difference,Date · YYYY-MM-DD,editor fixture 4 · 6 bytes
+408,Utilities,Dice Roller & Coin Flip,Numbers · Number of six-sided dice (1–100),calculator
+409,Utilities,Discount Calculator,"Numbers · Price, discount %",calculator
+410,Utilities,Duration Calculator,Numbers · Seconds,calculator
+411,Utilities,EAN-13 Barcode,EAN-13 · 12 or 13 digits,barcode render
+412,Utilities,Electricity Cost Calculator,"Numbers · Watts, hours per day, cost per kWh, days",calculator
+413,Utilities,EMI Calculator,"Numbers · Principal, annual interest %, months",calculator
+414,Utilities,Exponent & Root Calculator,"Numbers · Base, exponent",calculator
+415,Utilities,Factorial Calculator,Numbers · Whole number 0–170,calculator
+416,Utilities,Fraction Calculator,"Numbers · Numerator, denominator",calculator
+417,Utilities,Fuel Cost Calculator,"Numbers · Distance km, km per litre, cost per litre",calculator
+418,Utilities,GCD & LCM Calculator,Numbers · Two positive integers,calculator
+419,Utilities,Hourly ↔ Annual Salary,"Numbers · Hourly rate, hours per week, weeks per year",calculator
+420,Utilities,Image QR Code Scanner,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+421,Utilities,Inflation Calculator,"Numbers · Amount, inflation %, years",calculator
+422,Utilities,ISO 8601 Formatter,Text · type or paste,editor fixture 4 · 31 bytes
+423,Utilities,Length Converter,Numbers · Metres,calculator
+424,Utilities,Loan Calculator,"Numbers · Principal, annual interest %, months",calculator
+425,Utilities,Logarithm Calculator,"Numbers · Number, logarithm base",calculator
+426,Utilities,Metronome,Tempo · 30–240 BPM,Mounted workflow check in RemainingTests
+427,Utilities,Modulo Calculator,"Numbers · Dividend, divisor",calculator
+428,Utilities,Mortgage Calculator,"Numbers · Loan amount, annual rate %, months",calculator
+429,Utilities,Number to Words,Numbers · Number,calculator
+430,Utilities,Percentage Calculator,"Numbers · Part, total",calculator
+431,Utilities,Percentage Change,"Numbers · Old value, new value",calculator
+432,Utilities,Pomodoro Timer,Focus duration · minutes,Mounted workflow check in RemainingTests
+433,Utilities,Prime Number Checker,Numbers · Integer up to 1 trillion,calculator
+434,Utilities,Proportion Calculator,Numbers · A B C for A/B = C/X,calculator
+435,Utilities,QR Code Generator,Text or URL,generated image
+436,Utilities,Quadratic Equation Solver,Numbers · Quadratic coefficients a b c,calculator
+437,Utilities,Random Color Generator,Text · type or paste,editor fixture 0 · 7 bytes
+438,Utilities,Random Name Generator,Text · type or paste,editor fixture 0 · 7 bytes
+439,Utilities,Random Number Generator,Numbers · Minimum and maximum integers,calculator
+440,Utilities,Random Picker,Text · type or paste,editor fixture 0 · 11 bytes
+441,Utilities,Ratio Calculator,Numbers · Two positive integers,calculator
+442,Utilities,Relative Time,Date · YYYY-MM-DD,editor fixture 4 · 11 bytes
+443,Utilities,Resolution Calculator,Numbers · Width and height in pixels,calculator
+444,Utilities,ROI Calculator,"Numbers · Investment cost, final value",calculator
+445,Utilities,Roman Numeral Converter,Text · type or paste,editor fixture 6 · 3 bytes
+446,Utilities,Rule of 72,Numbers · Annual growth %,calculator
+447,Utilities,Running Pace Calculator,"Numbers · Distance in km, minutes",calculator
+448,Utilities,Savings Goal Calculator,"Numbers · Savings goal, saved so far, months left",calculator
+450,Utilities,Scientific Calculator,Text · type or paste,editor fixture 4 · 4 bytes
+451,Utilities,Simple Interest,"Numbers · Principal, annual rate %, years",calculator
+452,Utilities,SIP Calculator,"Numbers · Monthly deposit, annual rate %, months (beginning of month)",calculator
+453,Utilities,Speed Converter,Numbers · Metres per second,calculator
+454,Utilities,Split Bill Calculator,"Numbers · Total bill, number of people",calculator
+455,Utilities,Stopwatch,Live controls · no file needed,Mounted workflow check in RemainingTests
+456,Utilities,Temperature Converter,Numbers · Celsius,calculator
+457,Utilities,Time Calculator,"Numbers · Hours, minutes, seconds",calculator
+458,Utilities,Time Zone Converter,ISO 8601 timestamp and time zone,tool-specific text sample
+459,Utilities,Tip Calculator,"Numbers · Bill, tip %",calculator
+460,Utilities,Tone Generator,Frequency in Hz and duration in seconds,tone WAV
+461,Utilities,Unit Converter,Value and units · e.g. 10 m cm,tool-specific text sample
+462,Utilities,Unit Price Comparison,"Numbers · Cost, quantity",calculator
+463,Utilities,UPC-A Barcode,UPC-A · 11 or 12 digits,barcode render
+464,Utilities,VAT / GST / Sales Tax,"Numbers · Net amount, tax rate %",calculator
+465,Utilities,Volume Converter,Numbers · Litres,calculator
+466,Utilities,Week Number,Date · YYYY-MM-DD,editor fixture 4 · 1 bytes
+467,Utilities,Weight Converter,Numbers · Kilograms,calculator
+468,Utilities,Weighted Average,Numbers · Value and weight pairs,calculator
+469,Utilities,White / Pink / Brown Noise,"Noise colour · white, pink or brown",tone WAV
+470,Utilities,Wi-Fi QR Code,Wi-Fi name and password · one per line,generated image
+471,Utilities,Working Days Calculator,Date · YYYY-MM-DD,editor fixture 4 · 1 bytes
+472,Utilities,World Clock,Text · type or paste,editor fixture 15 · 170 bytes
+473,Business,Break-even Calculator,"Numbers · Fixed costs, unit price, unit variable cost",calculator
+474,Business,Commission Calculator,"Numbers · Sales, commission %, base earnings",calculator
+475,Business,Conversion Rate Calculator,"Numbers · Conversions, visitors",calculator
+476,Business,CPC Calculator,"Numbers · Cost, clicks",calculator
+477,Business,CPM Calculator,"Numbers · Cost, impressions",calculator
+478,Business,Credit Note,Form fields · text and amounts,form PDF readback
+479,Business,CTR Calculator,"Numbers · Clicks, impressions",calculator
+480,Business,Expense Report,Form fields · text and amounts,form PDF readback
+481,Business,Freelance Rate Calculator,"Numbers · Target annual income, expenses, billable hours per year, tax %",calculator
+483,Business,Invoice Generator,Form fields · text and amounts,form PDF readback
+484,Business,Markup Calculator,"Numbers · Cost, markup %",calculator
+485,Business,Packing Slip,Form fields · text and amounts,form PDF readback
+486,Business,Profit Margin Calculator,"Numbers · Revenue, cost",calculator
+487,Business,Proforma Invoice,Form fields · text and amounts,form PDF readback
+488,Business,Purchase Order Generator,Form fields · text and amounts,form PDF readback
+489,Business,Quote / Estimate Generator,Form fields · text and amounts,form PDF readback
+490,Business,Receipt Generator,Form fields · text and amounts,form PDF readback
+491,Business,Revenue Calculator,"Numbers · Price, units sold, monthly growth %, months",calculator
+492,Business,ROAS Calculator,"Numbers · Revenue, advertising cost",calculator
+493,Business,Simple Bill Generator,Form fields · text and amounts,form PDF readback
+494,Business,Timesheet to Invoice,Form fields · text and amounts,form PDF readback
+495,Social,Caption Formatter,Text · type or paste,editor fixture 0 · 31 bytes
+496,Social,Hashtag Formatter,Text · type or paste,editor fixture 0 · 36 bytes
+497,Social,Instagram Post (1080×1080),"Canvas · text and optional image (PNG, JPG)",canvas render
+498,Social,Instagram Story (1080×1920),"Canvas · text and optional image (PNG, JPG)",canvas render
+499,Social,Line Break Formatter,Text · type or paste,editor fixture 0 · 39 bytes
+500,Social,LinkedIn Banner (1584×396),"Canvas · text and optional image (PNG, JPG)",canvas render
+501,Social,LinkedIn Post (1200×627),"Canvas · text and optional image (PNG, JPG)",canvas render
+502,Social,Profile Picture Maker,"Canvas · text and optional image (PNG, JPG)",canvas render
+503,Social,Social Character Counter,Text · type or paste,editor fixture 0 · 31 bytes
+504,Social,Social Image Maker,"Canvas · text and optional image (PNG, JPG)",canvas render
+505,Social,Social Image Resizer,"Canvas · text and optional image (PNG, JPG)",canvas render
+506,Social,Thread Splitter,Text · type or paste,editor fixture 0 · 31 bytes
+507,Social,X / Twitter Header (1500×500),"Canvas · text and optional image (PNG, JPG)",canvas render
+508,Social,X / Twitter Post Image (1600×900),"Canvas · text and optional image (PNG, JPG)",canvas render
+509,Social,YouTube Banner (2560×1440),"Canvas · text and optional image (PNG, JPG)",canvas render
+510,Social,YouTube Thumbnail (1280×720),"Canvas · text and optional image (PNG, JPG)",canvas render
+513,Security,Passphrase Generator,Text · type or paste,editor fixture 0 · 84 bytes
+514,Security,Password Generator,Generator · no file needed,editor fixture 0 · 32 bytes
+515,Security,PIN Generator,Generator · no file needed,editor fixture 0 · 6 bytes
+516,Security,Random Base64 / Key Generator,Generator · no file needed,editor fixture 0 · 44 bytes
+517,Security,Random Hex Generator,Generator · no file needed,editor fixture 0 · 64 bytes
+518,Security,Token Inspector,Text · type or paste,generated sample readback
+519,Media,Audio Fade In / Out,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+520,Media,Audio Inspector,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> txt
+521,Media,Audio Joiner,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+522,Media,Audio Spectrogram,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> png
+523,Media,Audio to WAV Converter,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+524,Media,Audio Trimmer,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> m4a
+525,Media,Binaural Beats,Frequency in Hz and duration in seconds,tone WAV
+526,Media,Change Audio Speed,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+527,Media,Change Audio Volume,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+528,Media,Change Tempo (Keep Pitch),"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+529,Media,Change Video Speed,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+530,Media,Compress Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+531,Media,Crop Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+532,Media,DTMF Tone Generator,Phone keypad · up to 120 characters,tone WAV
+533,Media,Extract Audio from Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+534,Media,Frequency Sweep,Frequency in Hz and duration in seconds,tone WAV
+535,Media,Images to GIF,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> gif
+536,Media,Normalize Audio,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+537,Media,Pitch Shifter,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+538,Media,Remove Audio from Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+539,Media,Remove Silence,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+540,Media,Resize Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+541,Media,Reverse Audio,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+542,Media,Rotate / Flip Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+543,Media,Screen Recorder,Display · allow screen recording,Live capture mov 2.3333333333333335 seconds decoded
+544,Media,Stereo ↔ Mono,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+545,Media,Trim Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+546,Media,Video Converter (WebM / MP4),"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+547,Media,Video Frame Extractor,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> png
+548,Media,Video Metadata,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> txt
+549,Media,Video Thumbnails,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> jpg
+550,Media,Video to GIF,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> gif
+551,Media,Voice Recorder,Microphone · allow microphone access,Live capture m4a 2.0893333333333333 seconds decoded
+552,Media,Waveform Viewer,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> png
+553,Media,Webcam Recorder,Camera · allow camera access,Live capture mov 2.00022 seconds decoded
+600,Images,OCR · Image or PDF,"PDF or Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue pdf -> txt
+601,PDF,PDF to Word,PDF,queue pdf -> docx
+602,PDF,PDF Form Filler,PDF,queue pdf -> pdf
+603,PDF,Sanitize PDF,PDF,queue pdf -> pdf
+604,PDF,Visual PDF Compare,PDF,queue pdf -> pdf
+605,PDF,Split PDF by Size,PDF,folder with content
+606,PDF,PDF to Excel,PDF,queue pdf -> xlsx
+607,Images,AI Background Remover,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+608,Images,Image Upscaler,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+609,Images,QR & Barcode Scanner,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> txt
+610,Security,Verify Checksum,File · any format,queue png -> txt
+611,Images,Image Pipeline,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> webp
+612,Images,Collage Maker,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+613,Images,"HEIC, RAW & TIFF Converter","HEIC, RAW, TIFF",queue tiff -> png
+614,Data,CSV to Excel,CSV files · UTF-8,queue csv -> xlsx
+615,Data,Dedupe by Key,CSV files · UTF-8,queue csv -> csv
+616,Data,Join CSV Files,CSV files · UTF-8,queue csv -> csv
+617,Data,Pivot Table,CSV files · UTF-8,queue csv -> csv
+618,Data,CSV Profile,CSV files · UTF-8,queue csv -> txt
+619,Data,Excel to CSV,"XLSX, XLS, ODS",queue xlsx -> csv
+620,Files,Empty Folder Finder,Folder,queue png -> txt
+621,Files,Organize Folder,Folder,folder with content
+622,Security,Folder Privacy Scan,Folder,queue png -> txt
+623,Files,File Splitter,File · any format,folder with content
+624,Files,File Joiner,Multiple files · any format,queue png -> bin
+625,Media,Silence Detector,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> txt
+626,Media,Video Merger,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mov
+627,Media,HEVC Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mov
+628,Media,Audio to M4A,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> m4a
+629,Media,Audio to FLAC,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> flac
+630,Developer,SQLite Viewer,"SQLite database · SQLITE, SQLITE3, DB",queue sqlite -> txt
+631,Developer,X.509 Certificate Decoder,"X.509 certificate · PEM, DER",queue pem -> txt
+632,Images,Red-Eye Correction,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+633,Images,Perspective Correction,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+634,Images,Color LUT,"Image (PNG, JPG, TIFF) and a 3D LUT (.cube)",queue png -> png
+635,Security,Image Steganography,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> png
+636,Utilities,Local Summarizer,PDF or UTF-8 text · up to 1 MB of text,queue txt -> txt
+637,PDF,Ask a PDF,PDF or UTF-8 text · up to 1 MB of text,queue pdf -> txt
+638,Utilities,Offline Translator,PDF or UTF-8 text · up to 1 MB of text,queue txt -> txt
+639,Media,Transcribe to Subtitles,"Speech recording · WAV, M4A",queue aiff -> srt
+640,Media,Screen to GIF,Display · allow screen recording,Live capture gif 24 frames
+641,Media,GIF Optimizer,GIF,queue gif -> gif
+642,Media,Audio Ducking,"Background · MP4, MOV, M4V or audio   /   Voice · MP3, WAV, M4A, AAC, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+643,Files,Bulk Photo Metadata,"Images · PNG, JPG, HEIC, TIFF, BMP, WebP",queue png -> jpg
+650,Developer,ULID Generator,Generator · no file needed,editor fixture 0 · 26 bytes
+651,Developer,HMAC-SHA256,Text · type or paste,editor fixture 0 · 64 bytes
+652,Developer,Environment Diff,Two .env blocks separated by a line containing ---,tool-specific text sample
+653,Developer,Dockerfile Linter,Dockerfile text,editor fixture 0 · 38 bytes
+654,Developer,JSON to XML,JSON text,editor fixture 2 · 119 bytes
+655,Developer,JSON to Python,JSON text,editor fixture 2 · 26 bytes
+656,Developer,JSON to Swift,JSON text,editor fixture 2 · 70 bytes
+657,Developer,JSON to Go,JSON text,editor fixture 2 · 80 bytes
+658,Developer,Log Analyzer,Text · type or paste,editor fixture 0 · 67 bytes
+659,Developer,GraphQL Schema Viewer,GraphQL schema text,tool-specific text sample
+660,Developer,Protobuf Viewer,Protobuf source · .proto,tool-specific text sample
+661,Developer,OpenAPI Viewer,OpenAPI JSON,tool-specific text sample
+662,Security,Password Strength,Text · type or paste,editor fixture 0 · 94 bytes
+663,Media,Subtitle Editor,"Subtitle text · SRT, VTT",editor fixture 14 · 44 bytes
+664,Developer,SVG to React,SVG markup,editor fixture 9 · 146 bytes
+665,Developer,Tailwind Class Sorter,Text · type or paste,editor fixture 0 · 31 bytes
+666,Developer,JS & TS Formatter,JavaScript or TypeScript source,editor fixture 0 · 31 bytes
+667,Developer,JS & TS Minifier,JavaScript or TypeScript source,editor fixture 0 · 31 bytes
+701,Media,Split Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> zip
+702,Media,Redact Video,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp4
+703,Media,Bleep Audio,"Audio · MP3, WAV, M4A, FLAC, AIFF, OGG, OPUS, WMA",queue wav -> wav
+704,Media,Video to MP3,"Video · MP4, MOV, MKV, AVI, WebM, WMV",queue mp4 -> mp3
