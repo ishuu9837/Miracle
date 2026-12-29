@@ -135,7 +135,8 @@ struct ToolLibrary: View {
     @State var tab = "Home"
     @State private var subgroup = ""
     @AppStorage("intro200") private var finishedIntro=false
-    @State private var setup=false
+    @State private var moreCategories = true
+    @Environment(\.colorSchemeContrast) private var contrast
     private var batchSession:BatchSession {model.batchSession}
     @State private var studioOpen=false
     @State private var batchOpen=false
@@ -319,19 +320,6 @@ struct ToolLibrary: View {
                     }
                 }
             }.frame(maxWidth:.infinity,maxHeight:.infinity)
-            Divider()
-            HStack {
-                Label("On-device  ·  Local processing",systemImage:"lock.shield")
-                Spacer()
-                Button("Batch conversions"){
-                    if !inputs.isEmpty {batchSession.add(inputs)}
-                    batchOpen=true
-                }
-                Button("Optional downloads"){setup=true}
-                Button("Float shelf"){model.showShelf?()}
-                Divider().frame(height:11)
-                Text("MIRACLE " + MiracleTheme.version).font(.custom("Doto",size:12).bold()).foregroundStyle(Color(rgb:0xd3daff))
-            }.font(.caption).foregroundStyle(Color.librarySecondary).padding(.horizontal,22).frame(height:35)
             }
         }.buttonStyle(.plain).tint(crimson).foregroundStyle(MiracleTheme.text)
         .background { LibraryBackdrop().ignoresSafeArea().allowsHitTesting(false) }.environment(\.colorScheme,.dark)
@@ -346,14 +334,12 @@ struct ToolLibrary: View {
         } message:{ Text("A new window background keeps text readable, with standard panels and a clearer search field.") }
         .task(id:model.editorRequest?.id) {
             guard let request=model.editorRequest else {return}
-            setup=false
             receive(request.files)
             session=request.id
             openTool(request.tool)
             model.editorRequest=nil
         }
         .sheet(isPresented:$batchOpen){BatchDesk(model:model,session:batchSession)}
-        .sheet(isPresented:$setup) { OptionalDownloads() }
         .sheet(isPresented:$palette) {
             CommandSearch(recent:recent,pinned:pinned,open:openTool,action:{ name in palette=false;navigate(name) })
         }
