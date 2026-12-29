@@ -193,6 +193,7 @@ extension OptionsTests {
         ctx.setFillColor(CGColor(gray:0.45,alpha:1));ctx.fill(CGRect(x:0,y:0,width:320,height:240))
         ctx.setFillColor(CGColor(gray:1,alpha:1));ctx.fillEllipse(in:CGRect(x:20,y:50,width:60,height:120))
         try ImageEngine.write(XCTUnwrap(ctx.makeImage()),to:file,format:"png",quality:1)
+        XCTAssertTrue(Set(ImageRecipe.ids).isSubset(of:Set(ToolEntry.all.map(\.id))))
         for id in ImageRecipe.ids.sorted() {
             do {
                 let recipe=ImageRecipe(id:id)
