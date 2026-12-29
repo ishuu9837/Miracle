@@ -207,17 +207,16 @@ struct ToolLibrary: View {
                 Image(nsImage: MiracleTheme.logo).resizable().scaledToFit().frame(width:29,height:29)
                 if proxy.size.width >= 900 { Text("Miracle").font(.headline) }
                 Spacer()
-                HStack(spacing: 0) {
-                    Button { palette = true } label: {
-                        if proxy.size.width >= 900 { Text("⌘ K").frame(width: 54, height: 32) }
-                        else { Image(systemName: "magnifyingglass").frame(width: 32, height: 32) }
-                    }.keyboardShortcut("k").accessibilityLabel("Search tools")
-                    Divider().frame(height: 16)
-                    Button(action:history){ Image(systemName:"clock").frame(width:34,height:32) }
-                        .help("History").accessibilityLabel("History")
-                    Button(action:settings){ Image(systemName:"gearshape").frame(width:34,height:32) }
-                        .help("Settings").accessibilityLabel("Settings")
-                }.padding(.horizontal, 5).background(MiracleSurface(shape: Capsule()))
+                Button { palette = true } label: {
+                    HStack(spacing:7) {
+                        if proxy.size.width >= 1000 { Text("Commands").font(.system(size:12,weight:.medium)) }
+                        Text("⌘ K").font(.system(size:12,weight:.semibold))
+                    }.padding(.horizontal,12).frame(height:32).background(MiracleSurface(shape:Capsule()))
+                }.keyboardShortcut("k").help("Quick Commands").accessibilityLabel("Quick Commands")
+                Button(action:history){ Image(systemName:"clock").frame(width:32,height:32).contentShape(Circle()) }
+                    .help("History").accessibilityLabel("History")
+                Button(action:settings){ Image(systemName:"gearshape").frame(width:32,height:32).background(MiracleSurface(shape:Circle())) }
+                    .keyboardShortcut(",").help("Settings (⌘ ,)").accessibilityLabel("Settings")
             }.padding(.leading,84).padding(.trailing,16).frame(height:60)
         }.frame(height:60)
         .overlay {
@@ -286,7 +285,7 @@ struct ToolLibrary: View {
                 if selected == nil {sidebar;Divider()}
                 if ["Home","Notes","Vault"].contains(tab) && selected==nil {
                 HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin,current:tab).id(tab)
-                    .background(Button("Search"){palette=true}.keyboardShortcut("k").opacity(0))
+
                 } else if let tool = selected {
                     ToolWorkspace(tool:tool,model:model,back:{selected=nil},initial:inputs,openRelated:openTool).id(tool.id).id(session)
                 } else if tab == "Presets" {
