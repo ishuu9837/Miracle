@@ -705,7 +705,7 @@ private struct HomeDesk:View {
     var body:some View {
             GeometryReader { area in
                 ScrollView {
-                    LazyVStack(alignment:.leading,spacing:0){content}.padding(22).frame(width:area.size.width,alignment:.leading)
+                    LazyVStack(alignment:.leading,spacing:0){content}.padding(.horizontal,18).padding(.bottom,18).frame(width:area.size.width,alignment:.leading)
                 }.id(current)
             }
         .onChange(of:files){if !$0.isEmpty {query=""}}
