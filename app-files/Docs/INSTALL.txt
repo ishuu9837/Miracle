@@ -1,4 +1,4 @@
-Miracle 2.0.9 for Mac · Build 233
+Miracle 2.0.9 for Mac · Build 234
 Apple Silicon · macOS 13 or later
 
 Quit Miracle before replacing an earlier copy. Drag Miracle into Applications, then launch it there. This build is ad hoc signed and has no Apple notarization. Verify the download against SHA256SUMS.txt before opening it. Keep system security protections enabled.
