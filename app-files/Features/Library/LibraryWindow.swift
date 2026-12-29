@@ -244,7 +244,7 @@ struct ToolLibrary: View {
     private var sidebar:some View {
         let results = LibraryResults(query:tab == "All Tools" ? query : "",favorites:filteredIDs)
         let matches = results.entries(in:category)
-        return
+        return GeometryReader { viewport in
                     ScrollView {
                         VStack(alignment:.leading,spacing:4) {
                             Text("CATEGORIES").font(.system(size:10,weight:.bold)).tracking(1.2)
@@ -274,8 +274,23 @@ struct ToolLibrary: View {
                                         .contentShape(Rectangle())
                                 }
                             }
-                        }.padding(12)
-                    }.frame(width:204).materialPanel(16)
+                        }.padding(12).background(GeometryReader { content in
+                            let remaining = content.frame(in:.named("categories")).maxY - viewport.size.height
+                            Color.clear.onAppear { moreCategories = remaining > 1 }
+                                .onChange(of:remaining > 1) { moreCategories = $0 }
+                        })
+                    }.coordinateSpace(name:"categories")
+                    .mask {
+                        VStack(spacing:0) {
+                            Color.black
+                            if moreCategories {
+                                LinearGradient(colors:[.black,.black.opacity(0.12)],startPoint:.top,endPoint:.bottom).frame(height:44)
+                            }
+                        }
+                    }
+        }.frame(width:204).clipShape(RoundedRectangle(cornerRadius:20))
+            .background(MiracleSurface(shape:RoundedRectangle(cornerRadius:20)))
+            .padding(.leading,12).padding(.bottom,12)
     }
     var body: some View {
         let recent = recents.split(separator:",").compactMap { id in ToolEntry.available.first { String($0.id) == id } }
