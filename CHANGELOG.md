@@ -76,7 +76,7 @@ Already on build 223? Download **miracle.dmg** again and replace the app to get 
 - Settings groups less-used controls under expandable sections. Open Presets → Preset Studio to adjust the selected layout.
 - Choose a size from −5 to +5 in 5% steps. Zero restores the default size. The wheel now respects your saved size.
 
-[Updated app source](https://github.com/ishuu9837/Miracle/tree/b6fd1828b140f49c9177172e68764414c00e3822) · The original v2.0 source tag is unchanged.
+[Updated app source](https://github.com/ishuu-me/Miracle/tree/b6fd1828b140f49c9177172e68764414c00e3822) · The original v2.0 source tag is unchanged.
 
 ### What’s new
 - Search the redesigned Tool Library with Command-K, star frequently used tools and drop files directly onto Home.
