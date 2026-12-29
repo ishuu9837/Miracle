@@ -301,7 +301,19 @@ struct ToolLibrary: View {
 
                         switch tab {
                         case "Quick Actions":
-                            GeometryReader { area in ScrollView {WelcomeView(model:model,mode:$quickMode,inputs:$inputs,open:openTool).frame(width:area.size.width)} }
+                            GeometryReader { area in
+                                ScrollView {
+                                    HStack(spacing:18) {
+                                        Button {
+                                            if !inputs.isEmpty { batchSession.add(inputs) }
+                                            batchOpen=true
+                                        } label: { Label("Batch conversions",systemImage:"square.stack") }
+                                        Button { model.showShelf?() } label: { Label("Float shelf",systemImage:"tray") }
+                                        Spacer()
+                                    }.buttonStyle(.bordered).padding(.horizontal,22)
+                                    WelcomeView(model:model,mode:$quickMode,inputs:$inputs,open:openTool).frame(width:area.size.width)
+                                }
+                            }
                         default:catalog(recent,pinned)
                         }
                     }
