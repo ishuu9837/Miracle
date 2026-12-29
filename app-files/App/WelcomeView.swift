@@ -46,7 +46,7 @@ struct WelcomeView: View {
             dropZone
             if !toured {
                 HStack {
-                    Label("Select files in Finder, press ⇧ Shift, then click an option or drop onto it.",systemImage:"shift")
+                    Label("Start dragging files in Finder, tap ⇧ Shift, then drop on an option.",systemImage:"shift")
                     Spacer()
                     Button("Got it"){ toured = true }.bold()
                 }.padding(14).panel()

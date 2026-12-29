@@ -32,6 +32,21 @@ struct WheelView: View {
     let drop: ([NSItemProvider],FileOption) -> Void
     let hub: () -> Void
     let hubText: String
+    var files: [URL] = []
+    @State private var idleSize = ""
+
+    nonisolated static func sizeLabel(_ urls: [URL]) -> String {
+        guard !urls.isEmpty else { return "" }
+        var total: Int64 = 0
+        for url in urls {
+            guard !Task.isCancelled,
+                  let values = try? url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey]),
+                  values.isRegularFile == true, let bytes = values.fileSize else { return "" }
+            total += Int64(bytes)
+        }
+        return ByteCountFormatter.string(fromByteCount: total, countStyle: .file)
+    }
+
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.accessibilityReduceTransparency) private var opaque
     @Environment(\.accessibilityReduceMotion) private var reduced
@@ -67,7 +82,7 @@ struct WheelView: View {
                 }.buttonStyle(.plain).contentShape(wedge).accessibilityLabel(option.title).help(option.unavailableReason ?? option.note ?? option.title)
             }
             Button(action: hub) {
-                Text(options.first { $0.id == hovered }?.title ?? "")
+                Text(options.first { $0.id == hovered }?.title ?? idleSize)
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .lineLimit(1).minimumScaleFactor(0.55)
                     .frame(width: style.inner*2-8, height: 34)
@@ -79,6 +94,13 @@ struct WheelView: View {
             }.buttonStyle(.plain).accessibilityLabel(hubText)
         }
         .frame(width: size, height: size)
+        .task(id: files) {
+            idleSize = ""
+            let inputs = files
+            let work = Task.detached(priority: .userInitiated) { Self.sizeLabel(inputs) }
+            let label = await withTaskCancellationHandler(operation: { await work.value }, onCancel: { work.cancel() })
+            if !Task.isCancelled { idleSize = label }
+        }
         .onContinuousHover { phase in
             guard !dragging else { return }
             if case let .active(point) = phase {

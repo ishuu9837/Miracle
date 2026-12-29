@@ -13,6 +13,30 @@ final class InteractionTests: XCTestCase {
         }
     }
 
+    func testWheelRequiresNewDragAndFreshPress() {
+        for fresh in [false,true] {
+            for down in [false,true] {
+                for baseline: Int? in [nil,5,6] {
+                    XCTAssertEqual(GestureEngine.canOpenWheel(freshShift:fresh, mouseDown:down,
+                        baseline:baseline, generation:6), fresh && down && baseline == 5)
+                }
+            }
+        }
+        XCTAssertTrue(WheelPreferences().haptic)
+    }
+
+    func testWheelIdleSize() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let urls = ["a","b"].map {root.appendingPathComponent($0)}
+        for url in urls { try Data(count:1500).write(to:url) }
+        XCTAssertEqual(WheelView.sizeLabel(urls),ByteCountFormatter.string(fromByteCount:3000,countStyle:.file))
+        XCTAssertEqual(WheelView.sizeLabel([urls[0]]),ByteCountFormatter.string(fromByteCount:1500,countStyle:.file))
+        XCTAssertEqual(WheelView.sizeLabel([root]),"")
+        XCTAssertEqual(WheelView.sizeLabel([]),"")
+    }
+
     func testShiftShortcutRequiresFreshShiftPress() {
         for key: UInt16 in [56, 60] {
             XCTAssertTrue(GestureEngine.startsShiftShortcut(key, flags: .shift, wasShifted: false))

@@ -50,7 +50,7 @@ struct WheelPreferences:Codable,Equatable {
     var scale=1.0
     var menu=true
     var sound=false
-    var haptic=false
+    var haptic=true
     var revealDesktop=false
     var replace=false
     var whatsNew=true

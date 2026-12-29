@@ -3,7 +3,8 @@ import AppKit
 @MainActor final class GestureEngine {
     private var monitors: [Any] = []
     private let model: AppModel
-    static let events: NSEvent.EventTypeMask = [.flagsChanged,.keyDown]
+    static let events: NSEvent.EventTypeMask = [.flagsChanged,.keyDown,.leftMouseDown,.leftMouseUp]
+    private var dragBaseline: Int?
     private var shifted = false
     init(model: AppModel) { self.model = model }
     func start() {
@@ -28,6 +29,10 @@ import AppKit
     nonisolated static func startsShiftShortcut(_ key: UInt16, flags: NSEvent.ModifierFlags, wasShifted: Bool) -> Bool {
         (key == 56 || key == 60) && flags == .shift && !wasShifted
     }
+    nonisolated static func canOpenWheel(freshShift: Bool, mouseDown: Bool, baseline: Int?, generation: Int) -> Bool {
+        guard let baseline else { return false }
+        return freshShift && mouseDown && generation != baseline
+    }
     private func mapped(_ code:UInt16,_ flags:NSEvent.ModifierFlags)->WheelMode? {
         let key:DragKey
         switch code {
@@ -41,6 +46,13 @@ import AppKit
         return WheelMode.allCases.first{model.settings.wheel.key($0)==key}
     }
     private func handle(_ event: NSEvent,local: Bool) -> Bool {
+        // A previous Finder drag can leave file URLs on the pasteboard.
+        if event.type == .leftMouseDown {
+            dragBaseline = NSPasteboard(name: .drag).changeCount
+            shifted = event.modifierFlags.contains(.shift)
+            return false
+        }
+        if event.type == .leftMouseUp { dragBaseline = nil; return false }
         let wheel = model.wheelController
         let flags = event.modifierFlags.intersection([.shift,.command,.option,.control])
         let wasShifted = shifted
@@ -63,38 +75,28 @@ import AppKit
             DispatchQueue.main.async { [weak self] in self?.summon(local: local) }
             return true
         }
-        if event.type == .flagsChanged {
-            if let pressed=mapped(event.keyCode,flags),
-               NSEvent.pressedMouseButtons & 1 != 0 {
-                let drag = NSPasteboard(name:.drag)
-                var urls = (drag.readObjects(forClasses:[NSURL.self], options:[.urlReadingFileURLsOnly:true]) as? [URL]) ?? []
-                if urls.isEmpty, !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
-                    urls = (try? FinderSelection.read()) ?? []
-                }
-                if !urls.isEmpty {
-                    model.selected = urls
-                    wheel?.show(at:NSEvent.mouseLocation,drag:true,shiftRequested:true,initialMode:pressed)
-                    return false
-                }
-            }
-            if wheel?.visible == true {
-                if let mode = mapped(event.keyCode,flags), mode != model.mode {
-                    model.mode = mode
-                }
-                return false
-            }
-            if Self.startsShiftShortcut(event.keyCode, flags: flags, wasShifted: wasShifted), !local, NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" {
-                summon(local:false,shiftRequested:true)
-            }
+        if wheel?.visible == true {
+            if let mode = mapped(event.keyCode, flags), mode != model.mode { model.mode = mode }
+            return false
         }
+        let board = NSPasteboard(name: .drag)
+        guard Self.canOpenWheel(
+            freshShift: Self.startsShiftShortcut(event.keyCode, flags: flags, wasShifted: wasShifted),
+            mouseDown: NSEvent.pressedMouseButtons & 1 != 0,
+            baseline: dragBaseline, generation: board.changeCount
+        ), let urls = board.readObjects(forClasses: [NSURL.self],
+            options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty else { return false }
+        model.selected = urls
+        wheel?.show(at: NSEvent.mouseLocation, drag: true, shiftRequested: true,
+                    initialMode: mapped(event.keyCode, flags) ?? .convert)
         return false
     }
-    private func summon(local: Bool,shiftRequested:Bool = false) {
+    private func summon(local: Bool) {
         do {
             if !local { model.selected = try FinderSelection.read() }
             model.mode = .convert
             if model.selected.isEmpty && model.settings.preset != .shelf && model.settings.preset != .wheel { model.chooseFiles() }
-            else { model.wheelController?.show(at:NSEvent.mouseLocation,drag:false,shiftRequested:shiftRequested) }
+            else { model.wheelController?.show(at:NSEvent.mouseLocation,drag:false) }
         } catch { model.fail(error); model.showHUD?() }
     }
 }

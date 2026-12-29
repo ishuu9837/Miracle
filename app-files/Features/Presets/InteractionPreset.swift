@@ -117,6 +117,9 @@ struct PresetPanel: View {
             .presetFocusAppearance()
             .tint(style.active)
             .onAppear {
+                if preset == .wheel && !sample && model.settings.wheel.haptic {
+                    NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
+                }
                 search = preset == .command && !sample
                 withAnimation(reduced ? nil : .spring(response: 0.28,dampingFraction: 0.82)) { expanded = true }
             }
@@ -158,7 +161,7 @@ struct PresetPanel: View {
                         Button("Cancel",action:dismiss)
                     }.frame(width:style.outer*2,height:style.outer*2).background(MiracleSurface(shape:Circle()))
                 } else {
-                WheelView(options: page,style: style,hovered: $hover,active: active,select: select,drop: drop,hub: back,hubText: parent == nil ? "Cancel" : "Back")
+                WheelView(options: page,style: style,hovered: $hover,active: active,select: select,drop: drop,hub: back,hubText: parent == nil ? "Cancel" : "Back", files: files)
                 }
                 HStack { modes; navigation(total) }.padding(10).background(MiracleSurface(shape: Capsule(style: .continuous)))
             }

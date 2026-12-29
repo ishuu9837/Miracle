@@ -108,7 +108,7 @@ struct PresetGallery:View {
                 HStack {
                     VStack(alignment:.leading,spacing:7) {
                         Text("Interaction presets").font(.system(size:32,weight:.bold))
-                        Text("Press Shift in Finder to show actions for your selection.").foregroundStyle(.secondary)
+                        Text("Drag files in Finder, then tap Shift to open the wheel.").foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button(action:customize) {Label("Preset Studio",systemImage:"slider.horizontal.3").padding(10).panel()}
