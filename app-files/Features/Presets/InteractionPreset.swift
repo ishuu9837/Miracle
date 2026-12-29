@@ -159,9 +159,9 @@ struct PresetPanel: View {
                         Image(systemName:"tray.and.arrow.down").font(.largeTitle).foregroundStyle(style.active)
                         Text("Drop files here").font(.headline)
                         Button("Cancel",action:dismiss)
-                    }.frame(width:style.outer*2,height:style.outer*2).background(MiracleSurface(shape:Circle()))
+                    }.frame(width:WheelView.side,height:WheelView.side).background(MiracleSurface(shape:Circle()))
                 } else {
-                WheelView(options: page,style: style,hovered: $hover,active: active,select: select,drop: drop,hub: back,hubText: parent == nil ? "Cancel" : "Back", files: files)
+                WheelView(options: page,hovered: $hover,active: active,select: select,drop: drop,hub: back,hubText: parent == nil ? "Cancel" : "Back", files: files)
                 }
                 HStack { modes; navigation(total) }.padding(10).background(MiracleSurface(shape: Capsule(style: .continuous)))
             }

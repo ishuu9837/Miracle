@@ -66,7 +66,7 @@ final class InteractionTests: XCTestCase {
                     let angle = boundary + offset
                     let point = CGPoint(x: 172 + 103*cos(angle), y: 172 + 103*sin(angle))
                     let expected = offset < 0 ? index : (index + 1) % count
-                    XCTAssertEqual(WheelHitTesting.index(at:point,count:count,size:344,hub:42),expected)
+                    XCTAssertEqual(WheelHitTesting.index(at:point,count:count,size:344,hub:42,hover:true),expected)
                 }
             }
         }
@@ -151,6 +151,21 @@ extension InteractionTests {
 }
 
 extension InteractionTests {
+    func testXSWheelGeometryAndFileActions() {
+        for count in 1...10 {
+            for i in 0..<count {
+                let angle = CGFloat(i)*2 * .pi/CGFloat(count) - .pi/2
+                let point = CGPoint(x:112+73*cos(angle),y:112+73*sin(angle))
+                let logical = WheelHitTesting.logical(point, side:224)
+                XCTAssertEqual(WheelHitTesting.index(at:logical,count:count,size:300),i)
+                let seam = angle + .pi/CGFloat(count)
+                XCTAssertNil(WheelHitTesting.index(at:CGPoint(x:150+73*cos(seam),y:150+73*sin(seam)),count:count,size:300))
+            }
+        }
+        let tools = ContextActionEngine.options([URL(fileURLWithPath:"/Example.png")],mode:.tools)
+        XCTAssertEqual(tools.map(\.wheelItem.title),MiracleTool.allCases.map(\.rawValue))
+    }
+
     func testClockwiseDragFormats() {
         let expected = ["jpg":"PNG WEBP HEIC TIFF AVIF BMP PDF","mov":"MP4 MKV WEBM AVI WMV GIF MP3","mp3":"M4A WAV FLAC OGG OPUS AIFF WMA","pdf":"DOCX PAGES PPTX XLSX JPG PNG SVG EPUB TXT MD","docx":"PAGES PDF TXT MD HTML EPUB PNG JPG","pptx":"JPG PNG PDF","xlsx":"ODS CSV TSV PDF","epub":"PDF DOCX PAGES TXT MD HTML","srt":"VTT TXT","zip":"TAR GZIP","vtt":"SRT TXT","mp4":"MOV MKV WEBM AVI WMV GIF MP3","png":"JPG WEBP HEIC TIFF AVIF BMP PDF","wav":"M4A MP3 FLAC OGG OPUS AIFF WMA"]
         for (ext,names) in expected {
@@ -187,7 +202,7 @@ private struct WheelReview: View {
                     }
                 }
             }
-            WheelView(options: fixture.options, style: PresetStyle(), hovered: $fixture.hovered,
+            WheelView(options: fixture.options, hovered: $fixture.hovered,
                       active: fixture.hovered, select: { _ in }, drop: { _, _ in }, hub: {}, hubText: "Back")
             Button {} label: { Label("Back", systemImage: "chevron.backward") }
                 .glassControl().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).padding()
@@ -234,9 +249,8 @@ extension InteractionTests {
         fixture.hovered = nil
         fixture.backdrop = .white
         let recording = try capture("Hover-"+UUID().uuidString+".mov", movie: true)
-        let style = PresetStyle()
-        let size = style.outer * 2 + 16
-        let radius = (style.inner + style.outer) / 2
+        let size: CGFloat = 300
+        let radius: CGFloat = 73
         let count = fixture.options.count
         for background in [Color.white, Color.black] {
             fixture.backdrop = background
@@ -244,7 +258,7 @@ extension InteractionTests {
             for i in fixture.options.indices {
                 let angle = 2 * Double.pi * Double(i) / Double(count)
                 let point = CGPoint(x: size/2 + radius*sin(angle), y: size/2 - radius*cos(angle))
-                let hit = try XCTUnwrap(WheelHitTesting.index(at: point, count: count, size: size, hub: style.inner))
+                let hit = try XCTUnwrap(WheelHitTesting.index(at: point, count: count, size: size))
                 XCTAssertEqual(hit, i)
                 fixture.hovered = fixture.options[hit].id
                 try await Task.sleep(for: .milliseconds(475))
@@ -350,11 +364,10 @@ extension InteractionTests {
         defer { wheel.close() }
         let options = CapabilityRegistry.shiftWheel([URL(fileURLWithPath:"/Sample.png")])
         let active = try XCTUnwrap(options.first { $0.title == "HEIC" }).id
-        let style = PresetStyle()
-        wheel.contentView = NSHostingView(rootView: WheelView(options:options,style:style,
+        wheel.contentView = NSHostingView(rootView: WheelView(options:options,
             hovered:.constant(active),active:active,select:{ _ in },drop:{ _,_ in },hub:{},hubText:"Back")
             .environment(\.colorScheme,.dark))
-        let side = style.outer*2+16
+        let side = WheelView.side
         wheel.setFrame(NSRect(x:frame.midX-side/2,y:frame.midY-side/2,width:side,height:side),display:true)
         wheel.level = settings.level
         wheel.orderFrontRegardless()
@@ -385,5 +398,61 @@ extension InteractionTests {
         }
         recording.waitUntilExit()
         XCTAssertEqual(recording.terminationStatus,0)
+    }
+}
+
+extension InteractionTests {
+    @MainActor func testXSFileFamilies() async throws {
+        let sources = ["jpg","mov","mp3","pdf","docx","pptx","xlsx","epub","srt","zip"]
+        let rows = sources.flatMap { ext -> [[FileOption]] in
+            let input = [URL(fileURLWithPath: "/Sample." + ext)]
+            return [CapabilityRegistry.shiftWheel(input), ContextActionEngine.options(input, mode: .tools),
+                    ContextActionEngine.options(input, mode: .actions)]
+        }
+        for options in rows {
+            for start in stride(from: 0, to: options.count, by: 10) {
+                let page = Array(options.dropFirst(start).prefix(10))
+                XCTAssertEqual(Set(page.map(\.id)).count, page.count)
+                for (i, option) in page.enumerated() {
+                    let angle = Double(i) * 2 * .pi / Double(page.count) - .pi/2
+                    let radius = option.wheelItem.artwork.radius
+                    let location = CGPoint(x:150+cos(angle)*radius, y:150+sin(angle)*radius)
+                    XCTAssertEqual(WheelHitTesting.index(at:location,count:page.count,size:300),i)
+                    XCTAssertNotNil(NSImage(systemSymbolName:option.wheelItem.artwork.symbol,accessibilityDescription:nil), option.title)
+                }
+            }
+        }
+        guard let dir = ProcessInfo.processInfo.environment["MIRACLE_XS_REVIEW"] else { return }
+        let panel = FloatingHUDPanel()
+        defer { panel.close() }
+        let samples = (0..<10).map { $0 * 3 } + [1,28]
+        let labels = sources.map { $0.uppercased() } + ["Image tools","Archive tools"]
+        let grid = Grid(horizontalSpacing: 12,verticalSpacing: 12) {
+            ForEach(0..<3, id: \.self) { row in
+                GridRow {
+                    ForEach(0..<4, id: \.self) { column in
+                        let i = row * 4 + column
+                        VStack {
+                            Text(labels[i]).font(.headline)
+                            WheelView(options:rows[samples[i]],hovered:.constant(nil),active:nil,
+                                      select:{_ in},drop:{_,_ in},hub:{},hubText:"Cancel")
+                        }
+                    }
+                }
+            }
+        }.padding().background(LinearGradient(colors:[.indigo,.black],startPoint:.topLeading,endPoint:.bottomTrailing))
+            .environment(\.colorScheme,.dark)
+        let host = NSHostingView(rootView:grid)
+        panel.contentView = host
+        panel.setContentSize(host.fittingSize)
+        panel.center()
+        panel.orderFrontRegardless()
+        try await Task.sleep(for:.milliseconds(750))
+        let capture = Process()
+        capture.executableURL = URL(fileURLWithPath:"/usr/sbin/screencapture")
+        capture.arguments = ["-x","-o","-l",String(panel.windowNumber),dir+"/Families.png"]
+        try capture.run()
+        capture.waitUntilExit()
+        XCTAssertEqual(capture.terminationStatus,0)
     }
 }

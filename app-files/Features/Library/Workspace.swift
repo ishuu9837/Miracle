@@ -142,15 +142,10 @@ private struct PresetSketch:View {
         Group {
             switch preset {
             case .wheel:
-                ZStack {
-                    ForEach(0..<6,id:\.self) { i in
-                        Circle().trim(from:0.005,to:0.162)
-                            .stroke(i == 1 ? PresetStyle.selection : Color(white:0.14),lineWidth:42)
-                            .frame(width:90,height:90).rotationEffect(.degrees(Double(i*60-120)))
-                        Image(systemName:icons[i]).foregroundStyle(i == 1 ? PresetStyle.selectionText : .white).offset(x:46*sin(Double(i)*Double.pi/3),y: -46*cos(Double(i)*Double.pi/3))
-                    }
-                    Text("PDF").font(.caption.bold())
-                }
+                XSFace(items: ContextActionEngine.options([URL(fileURLWithPath: "/Sample.png")], mode: .tools).map(\.wheelItem),
+                       showOuterRing: true, activeIndex: 1, cursor: nil, hubLabel: "", hubAction: "Dismiss",
+                       select: { _ in }, dismiss: {})
+                    .scaleEffect(0.60).frame(width: 132, height: 132).allowsHitTesting(false)
             case .bar,.notch:
                 HStack(spacing:4) {ForEach(0..<5,id:\.self) {i in icon(i,35)}}
                     .padding(6).panel(preset == .bar ? 24:11,Color(white:0.09))

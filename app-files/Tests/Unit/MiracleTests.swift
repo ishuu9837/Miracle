@@ -24,10 +24,11 @@ final class MiracleTests: XCTestCase {
     }
     func option(_ kind: OperationKind) -> FileOption { .init(id: "test", title: "Test", symbol: "photo", kind: kind) }
     func testWheelSectorHitAreaExcludesHubAndEmptyLayouts() {
-        let sector = WheelSector(index: 0, count: 6)
+        let sector = FilletedAnnularSector(index: 0, count: 6)
         XCTAssertTrue(sector.path(in: .zero).isEmpty)
         let path = sector.path(in: CGRect(x: 0, y: 0, width: 340, height: 340))
-        XCTAssertTrue(path.contains(CGPoint(x: 170, y: 50)))
+        XCTAssertTrue(path.contains(CGPoint(x: 170, y: 60)))
+        XCTAssertFalse(path.contains(CGPoint(x: 170, y: 50)))
         XCTAssertFalse(path.contains(CGPoint(x: 170, y: 170)))
         XCTAssertFalse(path.contains(CGPoint(x: 170, y: 300)))
     }
