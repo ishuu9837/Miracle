@@ -155,7 +155,7 @@ struct SettingsView:View {
                             Text("Miracle " + MiracleTheme.version).font(.system(size:13).monospacedDigit())
                             Image(nsImage:MiracleTheme.logo).resizable().frame(width:72,height:72)
                             Text("Your files are processed on this Mac. Pack downloads contact GitHub only when requested.")
-                            Link("Release notes",destination:URL(string:"https://github.com/ishuu9837/Miracle/releases")!)
+                            Link("Release notes",destination:URL(string:"https://github.com/ishuu-me/Miracle/releases")!)
                         }
                     }
                 }.padding(.horizontal,4)
