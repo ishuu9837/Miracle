@@ -256,7 +256,12 @@ extension OptionsTests {
         guard let path=ProcessInfo.processInfo.environment["MIRACLE_PROBE"] else {throw XCTSkip("Set MIRACLE_PROBE to the generated formats directory")}
         let source=URL(fileURLWithPath:path)
         let filter=Set((ProcessInfo.processInfo.environment["PROBE_IDS"] ?? "").split(separator:",").compactMap{Int($0)})
+        let catalogIDs = Set(ToolEntry.all.map(\.id))
+        XCTAssertTrue(filter.isSubset(of:catalogIDs),"Unknown tool IDs in probe selection")
+        var visited = Set<Int>()
+        defer { XCTAssertEqual(visited,filter.isEmpty ? catalogIDs : filter) }
         for t in ToolEntry.all.sorted(by:{$0.id<$1.id}) where filter.isEmpty || filter.contains(t.id) {
+            XCTAssertTrue(visited.insert(t.id).inserted,"Duplicate catalog ID")
             let n=t.id
             do {
                 let evidence=try await probeTool(t,source)
