@@ -12,17 +12,17 @@
 
 | Platform | Current build | Download | Requirements |
 |---|---|---|---|
-| Mac | 2.0.9 · build 233 | [DMG · **43.9 MB**](https://github.com/ishuu9837/Miracle/releases/download/v2.0.9/miracle.dmg?rev=63d8d19c2428) | Apple Silicon, macOS 13+ |
-| Windows · Intel / AMD | 0.3.2 preview | [x64 · **275.7 MB**](https://github.com/ishuu9837/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-x64-v0.3.2-compact.7z) | Windows 11 x64 |
-| Windows · Snapdragon / ARM VM | 0.3.2 preview | [ARM64 · **240.9 MB**](https://github.com/ishuu9837/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-ARM64-v0.3.2-compact.7z) | Windows 11 ARM64 |
+| Mac | 2.0.9 · build 233 | [DMG · **43.9 MB**](https://github.com/ishuu-me/Miracle/releases/download/v2.0.9/miracle.dmg?rev=63d8d19c2428) | Apple Silicon, macOS 13+ |
+| Windows · Intel / AMD | 0.3.2 preview | [x64 · **275.7 MB**](https://github.com/ishuu-me/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-x64-v0.3.2-compact.7z) | Windows 11 x64 |
+| Windows · Snapdragon / ARM VM | 0.3.2 preview | [ARM64 · **240.9 MB**](https://github.com/ishuu-me/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-ARM64-v0.3.2-compact.7z) | Windows 11 ARM64 |
 
-[Optional Mac Office pack · 218.5 MB](https://github.com/ishuu9837/Miracle/releases/download/v2.0.9/Miracle-Office-26.2.7-222-arm64.zip) · Install from Optional downloads or select the original ZIP. No activation key is needed.
+[Optional Mac Office pack · 218.5 MB](https://github.com/ishuu-me/Miracle/releases/download/v2.0.9/Miracle-Office-26.2.7-222-arm64.zip) · Install from Optional downloads or select the original ZIP. No activation key is needed.
 
 **Installation notes.** The Mac app is ad-hoc signed and not Apple notarized. Windows builds are unsigned and cannot display a verified publisher. SmartScreen may warn; Smart App Control may block them. Clean-machine reputation checks remain pending. Do not disable security protections to obtain a test pass.
 
 Windows downloads include the .NET runtime and offline engines and expand to approximately **1.3 GB**. Extract the entire `.7z` using Windows 11 24H2+ **Extract All** or current 7-Zip. Keep `Miracle.exe`, `Engines`, and companion files together. If required, install the matching official Microsoft C++ runtime from `Prerequisites`; that installer can request UAC. The app itself runs with standard-user privileges.
 
-[Mac release & setup](https://github.com/ishuu9837/Miracle/releases/tag/v2.0.9) · [Windows release, SHA-256 files & checks](https://github.com/ishuu9837/Miracle/releases/tag/windows-v0.3.2-preview)
+[Mac release & setup](https://github.com/ishuu-me/Miracle/releases/tag/v2.0.9) · [Windows release, SHA-256 files & checks](https://github.com/ishuu-me/Miracle/releases/tag/windows-v0.3.2-preview)
 
 <img src="readme/title-overview.svg" width="100%" alt="Overview — Local power. Two native desktops.">
 <img src="readme/card-overview.svg" width="100%" alt="Mac uses Swift, SwiftUI and AppKit. Windows uses C#, WPF and .NET 10. Both run local conversion engines; support differs by platform.">
@@ -36,7 +36,7 @@ The [documentation](web-frontend/documentation.html) covers installation, conver
 
 ### Mac
 
-Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. Tap **Command** during a drag for editing tools. See the [2.0.9 notes](https://github.com/ishuu9837/Miracle/releases/tag/v2.0.9) and [sample checks for all 608 tools](app-files/Docs/Miracle-2.0.9-coverage.csv). Native Pages export requires Apple Pages and Automation permission.
+Start dragging a file in Finder and tap **Shift**. Release Shift and drop on the format you want. Miracle saves a separate copy. Tap **Command** during a drag for editing tools. See the [2.0.9 notes](https://github.com/ishuu-me/Miracle/releases/tag/v2.0.9) and [sample checks for all 608 tools](app-files/Docs/Miracle-2.0.9-coverage.csv). Native Pages export requires Apple Pages and Automation permission.
 
 ### Windows 0.3.2
 
