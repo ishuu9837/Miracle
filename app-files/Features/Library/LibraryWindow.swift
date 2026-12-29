@@ -300,9 +300,8 @@ struct ToolLibrary: View {
                 Entrance { finishedIntro=true;model.showIntro=false;tab="Home" }
             } else {
             header
-            Divider()
             HStack(spacing:0) {
-                if selected == nil {sidebar;Divider()}
+                if selected == nil {sidebar}
                 if ["Home","Notes","Vault"].contains(tab) && selected==nil {
                 HomeDesk(recent:recent,pinned:pinned,files:$inputs,run:runTool,navigate:navigate,pin:togglePin,current:tab).id(tab)
 
