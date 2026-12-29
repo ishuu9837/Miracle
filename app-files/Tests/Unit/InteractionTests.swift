@@ -342,6 +342,14 @@ extension InteractionTests {
             _ = try capture(name)
         }
 
+        let original = library.frame
+        library.setFrame(NSRect(x:frame.midX-390,y:frame.midY-275,width:780,height:550),display:true)
+        try await Task.sleep(for:.milliseconds(600))
+        XCTAssertEqual(library.frame.size, library.minSize)
+        _ = try capture("minimum")
+        library.setFrame(original,display:true)
+        try await Task.sleep(for:.milliseconds(700))
+
         #if DEBUG
         // Drive the card's normal hover state without moving the user's pointer.
         let card = try XCTUnwrap(ToolEntry.all.first { $0.title == "Compress PDF" })
