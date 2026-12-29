@@ -611,7 +611,7 @@ private struct HomeDesk:View {
     private var hero:some View {
         HStack(spacing:20) {
             VStack(alignment:.leading,spacing:10) {
-                Text("● \(ToolEntry.all.count) TOOLS · LOCAL PROCESSING").font(.custom("Doto",size:11).bold())
+                Text("\(ToolEntry.available.count) TOOLS").font(.system(size:11,weight:.semibold).monospacedDigit())
                     .padding(.horizontal,12).padding(.vertical,5).background(crimson.opacity(0.14),in:Capsule())
                 VStack(alignment:.leading,spacing:0) {
                     Text("Drop a file.")
