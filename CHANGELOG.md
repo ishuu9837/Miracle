@@ -2,7 +2,13 @@
 
 ## Miracle 2.0.9 for Mac
 
-Build 233 · Apple Silicon · macOS 13 or later
+Build 234 · Apple Silicon · macOS 13 or later
+
+### Home improvements in build 234
+
+- Everyday tools now fills four rows of three cards at the default window size. Recently used has room for its first row. Find Video to MP3 and QR Code Generator through Filter tools or All Tools.
+- Commands, History and Settings have separate controls. The new Workspace heading, shorter sidebar fade and brighter counts make navigation easier to scan.
+- Updated monochrome icons distinguish image and video compression from PDF actions.
 
 ### Home and navigation
 

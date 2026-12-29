@@ -12,7 +12,7 @@
 
 | Platform | Current build | Download | Requirements |
 |---|---|---|---|
-| Mac | 2.0.9 · build 233 | [DMG · **43.9 MB**](https://github.com/ishuu-me/Miracle/releases/download/v2.0.9/miracle.dmg?rev=63d8d19c2428) | Apple Silicon, macOS 13+ |
+| Mac | 2.0.9 · build 234 | [DMG · **43.9 MB**](https://github.com/ishuu-me/Miracle/releases/download/v2.0.9/miracle.dmg?rev=e4ddb4e3ac7a) | Apple Silicon, macOS 13+ |
 | Windows · Intel / AMD | 0.3.2 preview | [x64 · **275.7 MB**](https://github.com/ishuu-me/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-x64-v0.3.2-compact.7z) | Windows 11 x64 |
 | Windows · Snapdragon / ARM VM | 0.3.2 preview | [ARM64 · **240.9 MB**](https://github.com/ishuu-me/Miracle/releases/download/windows-v0.3.2-preview/Miracle-Windows-ARM64-v0.3.2-compact.7z) | Windows 11 ARM64 |
 
